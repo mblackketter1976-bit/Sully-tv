@@ -9483,6 +9483,120 @@
       },
       "status": "pending-playback",
       "metadataChecked": "2026-11-27"
+    },
+    {
+      "id": "commons:204312244",
+      "title": "AWAY (short film)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Short documentary about three women surfers at Rockaway Beach, New York City (2014)",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/AWAY_%28short_film%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:AWAY_(short_film).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Elisa Bates",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-05"
+    },
+    {
+      "id": "commons:204312309",
+      "title": "LEOPARD (short film)",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "Short drama film by James Arden about a young woman and her father (2021)",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/LEOPARD_%28short_film%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:LEOPARD_(short_film).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "James Arden",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-05"
+    },
+    {
+      "id": "commons:204320658",
+      "title": "Dark - Full Length Short Film",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "Full-length short film for the song \"Dark\" by My Darling Light, set in New York City (2021)",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Dark_-_Full_Length_Short_Film.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dark_-_Full_Length_Short_Film.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "My Darling Light",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-05"
+    },
+    {
+      "id": "commons:204320670",
+      "title": "NIMBI - A Short Documentary",
+      "kind": "documentary",
+      "year": "",
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Short documentary about the band Fond of Tigers recording an album in East Vancouver (2016)",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/NIMBI_-_A_Short_Documentary.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:NIMBI_-_A_Short_Documentary.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Colin Garcia",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-05"
+    },
+    {
+      "id": "commons:204320748",
+      "title": "GOLDFISH (2016) - Short Film",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "Award-winning short drama film by Christina Xing (2016)",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/GOLDFISH_%282016%29_-_Short_Film.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:GOLDFISH_(2016)_-_Short_Film.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Christina Xing",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-05"
     }
   ],
   "itemSchema": {
