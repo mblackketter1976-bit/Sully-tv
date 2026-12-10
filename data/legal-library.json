@@ -9620,6 +9620,55 @@
       },
       "metadataChecked": "2026-12-07",
       "status": "pending-playback"
+    },
+    {
+      "id": "commons:165970810",
+      "title": "Northern river otter at Seedskadee National Wildlife Refuge (25955339017)",
+      "kind": "other",
+      "year": "",
+      "genres": [
+        "Nature"
+      ],
+      "description": "A Northern river otter hunts for crayfish at Seedskadee NWR. \nVideo: Tom Koerner/USFWS",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Northern_river_otter_at_Seedskadee_National_Wildlife_Refuge_%2825955339017%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Northern_river_otter_at_Seedskadee_National_Wildlife_Refuge_(25955339017).webm",
+        "licenseUrl": "",
+        "attribution": "USFWS Mountain Prairie",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-10"
+    },
+    {
+      "id": "commons:146708460",
+      "title": "Destiny Zukevich et al. - Jeremy (2024)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation",
+        "Horror"
+      ],
+      "description": "Jeremy is an American stop-motion-animated short film created by Destiny Zukevich (destinykawaii), Angelica Gallegos, and Brianna Vela.\n\n\nThis paper cut-out horror animation draws inspiration from the Slavic urban legend, the Bubak.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Destiny_Zukevich_et_al._-_Jeremy_%282024%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Destiny_Zukevich_et_al._-_Jeremy_(2024).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Destiny Zukevich (destinykawaii) et al.",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-10"
     }
   ],
   "itemSchema": {
