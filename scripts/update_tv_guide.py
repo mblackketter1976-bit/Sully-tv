@@ -1,99 +1,133 @@
 #!/usr/bin/env python3
-"""Fetch sourced XMLTV schedules for Sully TV. No inferred programs."""
-import datetime as dt
-import gzip
-import io
+"""Refresh partial national US schedule listings from the licensed TVmaze API."""
+import argparse
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 import json
-import os
-import urllib.request
-import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
 from pathlib import Path
+import tempfile
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-API = "https://iptv-org.github.io/api/"
-NOW = dt.datetime.now(dt.timezone.utc)
-UA = {"User-Agent": "SullyTV-Guide/1.0 (public XMLTV integration)"}
+API = "https://api.tvmaze.com/schedule"
+STREAMS = "https://iptv-org.github.io/api/streams.json"
+LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
+# TVmaze network ID -> exact US network name, Sully channel ID, reviewed stream feeds.
+# Do not match local affiliates, West feeds, or networks with ambiguous stream identities.
+NETWORKS = {
+    40: ("CNN", "CNN.us", {"HD", "SD"}),
+    201: ("MS NOW", "MSNOW.us", {"SD"}),
+    467: ("BYUtv", "BYUTV.us", {"SD"}),
+    39: ("ESPN", "ESPN.us", {"HD", "SD"}),
+    52: ("Bravo", "Bravo.us", {"East"}),
+    214: ("SEC Network", "SECNetwork.us", {"SD"}),
+    75: ("REELZ", "Reelz.us", {"SD"}),
+    53: ("History", "History.us", {"East"}),
+    1039: ("Disney Junior", "DisneyJunior.us", {"East"}),
+    30: ("USA Network", "USANetwork.us", {"East"}),
+    81: ("Food Network", "FoodNetwork.us", {"East"}),
+    8: ("HBO", "HBO.us", {"East"}),
+    192: ("HGTV", "HGTV.us", {"East"}),
+    18: ("Lifetime", "Lifetime.us", {"East"}),
+    540: ("PBS Kids", "PBSKids.us", {"SD"}),
+    107: ("Destination America", "DestinationAmerica.us", {"SD"}),
+    42: ("National Geographic", "NationalGeographic.us", {"East"}),
+}
 
-def fetch(url, max_bytes=12_000_000):
-    if not url.startswith("https://"):
-        raise ValueError("HTTPS required")
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=24) as response:
-        data = response.read(max_bytes + 1)
-    if len(data) > max_bytes:
-        raise ValueError("Guide exceeds size limit")
-    return gzip.decompress(data) if data[:2] == b"\\x1f\\x8b" else data
 
-def json_api(path):
-    return json.loads(fetch(API + path, 8_000_000))
+def fetch_json(url, limit):
+    request = Request(url, headers={"User-Agent": "SullyTV-Guide/2.0", "Accept": "application/json"})
+    with urlopen(request, timeout=16) as response:
+        if urlsplit(response.geturl()).scheme != "https":
+            raise ValueError("HTTPS redirect required")
+        data = response.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("Schedule metadata exceeds size limit")
+    result = json.loads(data)
+    if not isinstance(result, list):
+        raise ValueError("Expected a list from the schedule service")
+    return result
 
-def xmltv_time(raw):
-    try:
-        raw = raw.strip()
-        stamp = dt.datetime.strptime(raw[:14], "%Y%m%d%H%M%S")
-        offset = raw[14:].strip()
-        if offset and len(offset) == 5 and offset[0] in "+-":
-            sign = 1 if offset[0] == "+" else -1
-            mins = sign * (int(offset[1:3]) * 60 + int(offset[3:]))
-            return stamp.replace(tzinfo=dt.timezone(dt.timedelta(minutes=mins)))
-        return stamp.replace(tzinfo=dt.timezone.utc)
-    except (ValueError, TypeError, AttributeError):
-        return None
 
-def main():
-    streams = json_api("streams.json")
-    live = {x.get("channel") for x in streams if x.get("channel") and x.get("url")}
-    guides = json_api("guides.json")
-    by_url = defaultdict(set)
-    for g in guides:
-        channel = g.get("channel")
-        if channel not in live:
-            continue
-        for source in g.get("sources") or []:
-            url = source.get("url", "")
-            if url.startswith("https://") and source.get("format", "XML").upper() in ("XML", "XMLTV"):
-                by_url[url].add(channel)
-    # Prefer sources covering the most live stations, avoid a large global download.
-    choices = sorted(by_url, key=lambda u: len(by_url[u]), reverse=True)[:12]
-    results = defaultdict(list)
-    sources = {}
-    for url in choices:
-        try:
-            raw = fetch(url)
-            if len(raw) > 28_000_000:
+def collect(now, fetch=fetch_json):
+    streams = defaultdict(set)
+    for row in fetch(STREAMS, 12_000_000):
+        if isinstance(row, dict) and row.get("channel") and row.get("url"):
+            streams[row["channel"]].add(row.get("feed"))
+    approved = {n: (name, channel) for n, (name, channel, feeds) in NETWORKS.items()
+                if streams[channel] and streams[channel] <= feeds}
+    slots = defaultdict(dict)
+    for delta in range(-1, 3):
+        day = (now.date() + timedelta(days=delta)).isoformat()
+        for episode in fetch(API + "?" + urlencode({"country": "US", "date": day}), 2_000_000):
+            if not isinstance(episode, dict):
                 continue
-            root = ET.fromstring(raw)
-            if root.tag != "tv":
+            show = episode.get("show")
+            network = show.get("network") if isinstance(show, dict) else None
+            if not isinstance(network, dict):
                 continue
-            expected = by_url[url]
-            added = 0
-            for p in root.iter("programme"):
-                channel = p.get("channel", "")
-                if channel not in expected:
+            match = approved.get(network.get("id"))
+            country = network.get("country")
+            if not match or network.get("name") != match[0] or not isinstance(country, dict) or country.get("code") != "US":
+                continue
+            title = show.get("name")
+            runtime = episode.get("runtime")
+            stamp = episode.get("airstamp")
+            if not isinstance(title, str) or not title.strip() or type(runtime) is not int or not 0 < runtime <= 720 or not isinstance(stamp, str):
+                continue
+            try:
+                start = datetime.fromisoformat(stamp)
+                if start.tzinfo is None:
                     continue
-                start, end = xmltv_time(p.get("start")), xmltv_time(p.get("stop"))
-                if not start or not end or end <= start or end < NOW or start > NOW + dt.timedelta(days=3):
-                    continue
-                title = p.findtext("title", "").strip()
-                if not title or len(title) > 220 or (end-start)>dt.timedelta(hours=12):
-                    continue
-                entry = {"title": title, "start": start.isoformat(), "end": end.isoformat(), "source": url}
-                if entry not in results[channel]:
-                    results[channel].append(entry)
-                    added += 1
-            if added:
-                sources[url] = added
-        except (OSError, ValueError, ET.ParseError, TimeoutError, EOFError) as exc:
-            print("Skipping source:", url, str(exc)[:120])
-    output = {"updated": NOW.isoformat(), "channels": {k: sorted(v, key=lambda p: p["start"])[:160] for k,v in results.items()}, "sourceCounts": sources}
-    destination = ROOT / "data/tv-guide.json"
-    # Keep last valid data if upstream sources are all down. The UI will mark it stale.
-    if not results and destination.exists():
-        print("No fresh listings; preserving prior file")
-        return
+                start = start.astimezone(timezone.utc)
+                end = start + timedelta(minutes=runtime)
+            except (ValueError, OverflowError):
+                continue
+            if end <= now or start >= now + timedelta(days=3):
+                continue
+            item = {"title": title.strip()[:220], "start": start.isoformat(),
+                    "end": end.isoformat(), "source": "TVmaze"}
+            if isinstance(episode.get("url"), str) and episode["url"].startswith("https://www.tvmaze.com/episodes/"):
+                item["url"] = episode["url"]
+            slots[match[1]][(item["start"], item["end"], item["title"])] = item
+
+    channels = {}
+    for channel, episodes in sorted(slots.items()):
+        ordered = sorted(episodes.values(), key=lambda p: (p["start"], p["end"], p["title"]))
+        accepted = []
+        for episode in ordered:
+            if not accepted or episode["start"] >= accepted[-1]["end"]:
+                accepted.append(episode)
+        channels[channel] = accepted[:160]
+    return {"updated": now.isoformat(), "channels": channels,
+            "sourceCounts": {"TVmaze": sum(map(len, channels.values()))},
+            "sources": {"TVmaze": {"url": "https://www.tvmaze.com/api", "license": LICENSE,
+                                   "coverage": "Partial US network listings; live feeds may differ."}}}
+
+
+def refresh(destination, now, fetch=fetch_json):
+    candidate = collect(now, fetch)
+    if not candidate["channels"]:
+        print("No fresh listings; leaving the previous guide untouched")
+        return candidate
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":"))+"\\n", encoding="utf-8")
-    print("Updated", len(results), "channels with", sum(map(len, results.values())), "program listings")
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False) as f:
+            name = Path(f.name)
+            json.dump(candidate, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        name.replace(destination)
+    finally:
+        if name is not None:
+            name.unlink(missing_ok=True)
+    print("Updated", len(candidate["channels"]), "channels with", candidate["sourceCounts"]["TVmaze"], "program listings")
+    return candidate
+
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "data/tv-guide.json")
+    args = parser.parse_args()
+    refresh(args.output, datetime.now(timezone.utc))

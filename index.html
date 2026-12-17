@@ -2943,7 +2943,12 @@ function renderGuide(){
   const scheduled=matches.filter(c=>fresh&&(sullyGuideData.channels[c.id]||[]).some(p=>p&&p.title&&Number.isFinite(Date.parse(p.start))&&Number.isFinite(Date.parse(p.end))&&Date.parse(p.end)>Date.parse(p.start)&&slots.some(d=>Date.parse(p.start)<=d.getTime()&&Date.parse(p.end)>d.getTime())));
   const shown=scheduled.slice(0,limit);count.textContent=shown.length+" / "+scheduled.length+" scheduled channels";
 
-  guideStatus.textContent=fresh?"Verified program listings updated "+updated.toLocaleString()+" · Only channels with actual scheduled shows appear":"Waiting for fresh verified program listings · No unscheduled channels shown";
+  guideStatus.textContent=fresh?"Program listings updated "+updated.toLocaleString():"Waiting for fresh program listings · No unscheduled channels shown";
+  if(fresh&&sullyGuideData?.sources?.TVmaze){
+   const credit=document.createElement("a");credit.href="https://www.tvmaze.com/api";credit.textContent="TVmaze";
+   const license=document.createElement("a");license.href="https://creativecommons.org/licenses/by-sa/4.0/";license.textContent="CC BY-SA 4.0";
+   guideStatus.append(" · Partial US network schedules from ",credit," (",license,"). Actual streams may differ.");
+  }
   const table=document.createElement("div");table.className="sullyRetroGuideTable";table.setAttribute("role","table");table.setAttribute("aria-label","Live television time grid");
   const header=document.createElement("div");header.className="sullyRetroGuideRow sullyRetroGuideHead";header.setAttribute("role","row");
   const stationHead=document.createElement("div");stationHead.className="sullyRetroGuideStation";stationHead.textContent="CH · STATION";header.append(stationHead);
