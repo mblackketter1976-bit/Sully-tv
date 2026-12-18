@@ -10189,6 +10189,98 @@
       },
       "status": "pending-playback",
       "metadataChecked": "2026-12-17"
+    },
+    {
+      "id": "commons:73882351",
+      "title": "Animation of BepiColombo trajectory",
+      "kind": "other",
+      "year": "",
+      "genres": [],
+      "description": "Openly licensed video from Wikimedia Commons",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Animation_of_BepiColombo_trajectory.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Animation_of_BepiColombo_trajectory.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Phoenix7777",
+        "verifiedAt": "2026-12-18",
+        "notes": "Machine-readable Commons license; verify any third-party material before redistribution"
+      },
+      "metadataChecked": "2026-12-18",
+      "status": "pending-playback"
+    },
+    {
+      "id": "commons:106328183",
+      "title": "Skype Animation Test",
+      "kind": "other",
+      "year": "",
+      "genres": [],
+      "description": "Openly licensed video from Wikimedia Commons",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Skype_Animation_Test.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Skype_Animation_Test.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Greg Gunn",
+        "verifiedAt": "2026-12-18",
+        "notes": "Machine-readable Commons license; verify any third-party material before redistribution"
+      },
+      "metadataChecked": "2026-12-18",
+      "status": "pending-playback"
+    },
+    {
+      "id": "commons:106533617",
+      "title": "Knickpleuelmotor-Animation-Video",
+      "kind": "other",
+      "year": "",
+      "genres": [],
+      "description": "Openly licensed video from Wikimedia Commons",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Knickpleuelmotor-Animation-Video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-sa-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Knickpleuelmotor-Animation-Video.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "MichaelFrey",
+        "verifiedAt": "2026-12-18",
+        "notes": "Machine-readable Commons license; verify any third-party material before redistribution"
+      },
+      "metadataChecked": "2026-12-18",
+      "status": "pending-playback"
+    },
+    {
+      "id": "commons:112305298",
+      "title": "Dymaxion 2003 animation small1",
+      "kind": "other",
+      "year": "",
+      "genres": [],
+      "description": "Openly licensed video from Wikimedia Commons",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Dymaxion_2003_animation_small1.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dymaxion_2003_animation_small1.webm",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "attribution": "Chris Rywalt",
+        "verifiedAt": "2026-12-18",
+        "notes": "Machine-readable Commons license; verify any third-party material before redistribution"
+      },
+      "metadataChecked": "2026-12-18",
+      "status": "pending-playback"
     }
   ],
   "itemSchema": {
@@ -10216,6 +10308,6 @@
     "lastChecked": "YYYY-MM-DD",
     "status": "verified|needs_recheck|unavailable"
   },
-  "lastDiscovery": "2026-12-17",
+  "lastDiscovery": "2026-12-18",
   "lastCurated": "2026-10-24"
 }
