@@ -10281,6 +10281,30 @@
       },
       "metadataChecked": "2026-12-18",
       "status": "pending-playback"
+    },
+    {
+      "id": "commons:205081325",
+      "title": "Audiovisual documentary of Zangbeto, Badagry",
+      "kind": "documentary",
+      "year": "",
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Audiovisual documentary of Zangbeto, Badagry by Chief Hodonu Moses, Jimoh Ibrahim (Shadow), drummers Seyon Hodonu, Whesu Sesan, Sunmola Monday and Hodonu Micheal, and singers Idowu Apata, Sunday Avoseh, Iothene Eyeseni, Igbekele Apata, Segun Hodonu, Ade Hodonu, Ajobiyon Moeish, Taiwo Olofin, Sunmola and Nosiru Fatai, 17th September, 2026.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Audiovisual_documentary_of_Zangbeto%2C_Badagry.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Audiovisual_documentary_of_Zangbeto%2C_Badagry.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Tunde Oladimeji, Olaniyan Olushola, Isaac Olatunde, Babatunde Asaolu, Ajibola Adebayo Olayiwola, Ayokanmi Oyeyemi",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-18"
     }
   ],
   "itemSchema": {
