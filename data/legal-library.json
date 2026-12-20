@@ -10445,6 +10445,30 @@
       },
       "status": "pending-playback",
       "metadataChecked": "2026-12-19"
+    },
+    {
+      "id": "commons:205076724",
+      "title": "Audio-visual documentary of Igunnuko, Badagry.",
+      "kind": "documentary",
+      "year": "",
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Audiovisual documentary of Igunnuko, Badagry by Chief Sesi Akojenu Sulaimon (Akowe), Chief Babatunde Avoseh(Nnazo), Dayo Emenu, Gbeyon Modupe, Saidat Usman, Olatunji Awewe, Chief Sulaimon Saka (Saba of Igunnu), 19th September, 2026.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Audio-visual_documentary_of_Igunnuko%2C_Badagry..webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Audio-visual_documentary_of_Igunnuko%2C_Badagry..webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Tunde Oladimeji, Olaniyan Olushola, Isaac Olatunde, Babatunde Asaolu, Ajibola Adebayo Olayiwola, Ayokanmi Oyeyemi",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "metadataChecked": "2026-12-20"
     }
   ],
   "itemSchema": {
