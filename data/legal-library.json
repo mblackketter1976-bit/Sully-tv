@@ -10469,6 +10469,29 @@
       },
       "status": "pending-playback",
       "metadataChecked": "2026-12-20"
+    },
+    {
+      "id": "commons:205089636",
+      "title": "Audio-visual documentary of Egbin Kingdom",
+      "kind": "other",
+      "year": "",
+      "genres": [],
+      "description": "Openly licensed video from Wikimedia Commons",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Audio-visual_documentary_of_Egbin_Kingdom.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Audio-visual_documentary_of_Egbin_Kingdom.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution": "Tunde Oladimeji, Olaniyan Olushola, Isaac Olatunde, Babatunde Asaolu, Ajibola Adebayo Olayiwola, Ayokanmi Oyeyemi",
+        "verifiedAt": "2026-12-21",
+        "notes": "Machine-readable Commons license; verify any third-party material before redistribution"
+      },
+      "metadataChecked": "2026-12-21",
+      "status": "pending-playback"
     }
   ],
   "itemSchema": {
@@ -10496,6 +10519,6 @@
     "lastChecked": "YYYY-MM-DD",
     "status": "verified|needs_recheck|unavailable"
   },
-  "lastDiscovery": "2026-12-20",
+  "lastDiscovery": "2026-12-21",
   "lastCurated": "2026-10-24"
 }
