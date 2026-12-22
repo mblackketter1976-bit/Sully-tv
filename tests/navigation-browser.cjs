@@ -2,6 +2,8 @@ const fs=require('fs'),path=require('path'),http=require('http'),assert=require(
 const {chromium}=require('playwright');
 (async()=>{
  const root=process.cwd();
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+ assert.equal(manifest.name,'Sully TV');assert(manifest.icons.every(i=>i.src.includes('sully-brand')));
  const server=http.createServer((req,res)=>{
   const name=new URL(req.url,'http://local').pathname;
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
@@ -10,7 +12,7 @@ const {chromium}=require('playwright');
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.SULLY_TEST_CHROMIUM?{executablePath:process.env.SULLY_TEST_CHROMIUM}:{})});
  try{
   for(const width of [320,390,768,1920]){
    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'}),errors=[];
@@ -20,16 +22,26 @@ const {chromium}=require('playwright');
     if(url.origin===origin)return route.continue();
     if(url.hostname==='iptv-org.github.io'){
      const file=url.pathname.split('/').pop();let data=[];
-     if(file==='channels.json')data=[{id:'CNN.us',name:'CNN',country:'US',categories:['news'],is_nsfw:false,closed:null}];
-     if(file==='streams.json')data=[{channel:'CNN.us',url:'https://fixture.invalid/cnn.m3u8'}];
-     if(file==='countries.json')data=[{code:'US',name:'United States'}];
-     if(file==='feeds.json')data=[{channel:'CNN.us',languages:['eng']}];
+     if(file==='channels.json')data=[
+       {id:'CNN.us',name:'CNN',country:'US',categories:['news'],is_nsfw:false,closed:null},
+       {id:'Local.us',name:'Local News',country:'US',categories:['news']},
+       {id:'Spanish.us',name:'Noticias Español',country:'US',categories:['news']},
+       {id:'BBC.uk',name:'BBC',country:'GB',categories:['news']},
+       {id:'Mexico.mx',name:'Mexico TV',country:'MX',categories:['news']}];
+     if(file==='streams.json')data=['CNN.us','Local.us','Spanish.us','BBC.uk','Mexico.mx'].map(channel=>({channel,url:'https://fixture.invalid/'+channel+'.m3u8'}));
+     if(file==='countries.json')data=[{code:'US',name:'United States'},{code:'GB',name:'United Kingdom'},{code:'MX',name:'Mexico'}];
+     if(file==='feeds.json')data=[{channel:'CNN.us',languages:['eng']},{channel:'Spanish.us',languages:['spa']},{channel:'BBC.uk',languages:['eng']},{channel:'Mexico.mx',languages:['spa']}];
      return route.fulfill({json:data});
     }
     return route.abort();
    });
    await page.goto(origin,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===1);
+   await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===5);
+   assert(await page.getByRole('heading',{name:'What are we watching?'}).isVisible(),'Home must render on first visit');
+   assert.equal(await page.getByText(/Luna on the Streets/i).count(),0,'No branding from the removed channel');
+   assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el,'::before').display),'none','No oversized header artwork');
+   assert((await page.locator('link[rel=apple-touch-icon]').getAttribute('href')).includes('sully-brand'));
+
    for(const theme of ['classic','space','christmas']){
     await page.evaluate(theme=>sullyApplyTheme(theme),theme);
     for(const position of ['top','bottom']){
@@ -52,7 +64,7 @@ const {chromium}=require('playwright');
     const menu=await page.locator('#sullyMenu').boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox();
     assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Category menu must stay above navigation');
     await page.keyboard.press('Escape');assert.equal(await page.locator('#sullyMenu').isVisible(),false);
-    await page.locator('#sullyNavigationDock').getByRole('button',{name:'Find channels'}).click();
+    await page.locator('#search').click();
     assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
     // Use the exact registered category to preserve spelling and existing routing.
     await page.evaluate(()=>sullyCategory(tabs.find(t=>t.includes('Murder Mystery'))));
@@ -60,8 +72,9 @@ const {chromium}=require('playwright');
     await page.locator('#sullyBack').click();
     await page.locator('#sullyHome').click();
     assert.equal(await page.evaluate(()=>tab),'🏠 Home');
-    await page.locator('.quickGuide').click();
+    await page.getByRole('button',{name:/TV Guide/}).first().click();
     assert.equal(await page.evaluate(()=>tab),'📋 TV Guide');
+    await page.getByText('Sports & local schedules',{exact:true}).click();
     const region=page.getByLabel('Sports region',{exact:true}),team=page.getByLabel('Sports team',{exact:true});
     const cards=page.locator('.sullySportsResult');
     await region.selectOption('sacramento');await team.selectOption('all');
@@ -79,7 +92,8 @@ const {chromium}=require('playwright');
      assert.match(await a.getAttribute('aria-label'),/San Jose Sharks/);
     }
     await region.press('Tab');assert.equal(await team.evaluate(el=>el===document.activeElement),true);
-    await page.locator('#sullyHome').click();await page.locator('.quickGuide').click();
+    await page.locator('#sullyHome').click();await page.getByRole('button',{name:/TV Guide/}).first().click();
+    await page.getByText('Sports & local schedules',{exact:true}).click();
     assert.equal(await region.inputValue(),'bay');assert.equal(await team.inputValue(),'sharks');
     assert.equal(await cards.count(),1,'Saved selection must survive room navigation');
     const sportsLayout=await page.locator('.sullySportsDiscovery').evaluate(panel=>{
@@ -92,9 +106,21 @@ const {chromium}=require('playwright');
     await page.evaluate(()=>{scrollTo(0,document.documentElement.scrollHeight)});
     if(theme==='space')await page.screenshot({path:'navigation-'+width+'.png',fullPage:true});
    }
-   const quick=await page.locator('.sullyQuickBar button').evaluateAll(buttons=>buttons.map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
-   assert.equal(quick.length,7);assert(quick.every(r=>r.h>=44));
-   assert(!quick.some((a,i)=>quick.some((b,j)=>i<j&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y)));
+   const names=await page.locator('#sullyNavigationDock button').allTextContents();
+   assert.equal(names.length,5);
+   await page.locator('#sullyLive').click();
+   const us=await page.evaluate(()=>filtered().map(c=>c.id).sort());
+   assert.deepEqual(us,['CNN.us','Local.us'],'Default Live must exclude non-US and Spanish channels');
+   await page.getByRole('button',{name:'Foreign',exact:true}).click();
+   const foreign=await page.evaluate(()=>filtered().map(c=>c.id).sort());
+   assert.deepEqual(foreign,['BBC.uk','Mexico.mx','Spanish.us'],'Foreign category preserves international and non-English channels');
+   assert.equal(await page.locator('#content .card').count(),3);
+   await page.locator('#sullyDemand').click();
+   await page.getByRole('button',{name:'Movies',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Movies',exact:true}).click();
+   await page.getByRole('button',{name:'Shows',exact:true}).click();
+   assert.equal(await page.getByRole('button',{name:'Shows',exact:true}).getAttribute('aria-pressed'),'true');
+   await page.locator('#sullyHome').click();
    await page.evaluate(()=>openSullyThemes());
    await page.locator('#sullyThemeExitFixed').click();
    assert.equal(await page.locator('#sullyQuickPanel').isVisible(),false,'Theme Done must close panel');
