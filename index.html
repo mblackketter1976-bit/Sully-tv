@@ -930,6 +930,7 @@ header .sullyQuickBar .headerGuide{min-height:44px!important;font-size:12px!impo
 body:not(.sullyKidsMode){--clean-bg:#0b111a;--clean-panel:#172230;--clean-text:#eff5ff;--clean-accent:#e7b967}
 body[data-sully-theme="classic"]:not(.sullyKidsMode){background:#0b111a!important;color:#eff5ff!important;background-image:none!important}
 header{padding:8px 12px!important;position:sticky!important;top:0!important}
+header:has(#sullyQuickPanel:not([hidden])){z-index:1301!important}header #sullyQuickPanel:not([hidden]){max-height:calc(100dvh - 160px)!important;overflow:auto!important}header #sullyQuickPanel:not([hidden]) .sullyThemeFooter{position:sticky!important;bottom:0!important;z-index:1400!important}
 header .top{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:0!important;align-items:center!important}
 header .top>div:first-child{padding:0!important;width:100%!important;display:flex!important;justify-content:flex-start!important;gap:9px!important;align-items:center!important;flex-wrap:nowrap!important}
 header .top .logo{font-size:22px!important;letter-spacing:1px!important;margin:0!important}
@@ -946,7 +947,7 @@ header .top>div:first-child>small,header .installCompact,#sullyLibraryShortcut,#
 #nav:empty{display:none!important}
 main{max-width:1240px!important;padding:14px 14px 22px!important;display:flex!important;flex-direction:column!important}
 #content{order:2;min-width:0}
-#status{order:1;margin:8px 0!important}
+#status{order:1;margin:8px 0!important}#status:empty{display:none!important}
 #filters{order:1;margin:8px 0!important}
 #more{order:3}
 .sponsorSpot{order:4!important;margin:24px 0 0!important;padding:12px!important;border:0!important;box-shadow:none!important;background:#192332!important}
@@ -1522,12 +1523,30 @@ function sullyTitleSearch(q){
  $("status").textContent="Search: "+q;
 }
 
+function sullySimpleSearch(q){
+ if(!$("content").dataset.sullySearchActive)sullyRememberScreen();
+ $("content").dataset.sullySearchActive="1";
+ const root=$("content");root.replaceChildren();$("filters").hidden=true;$("more").hidden=true;$("status").textContent="";
+ const heading=document.createElement("h1");heading.textContent='Search: '+q;root.append(heading);
+ const titleBox=document.createElement("section"),liveBox=document.createElement("section");root.append(titleBox,liveBox);
+ const wait=document.createElement("p");wait.className="muted";wait.textContent="Finding titles…";titleBox.append(wait);
+ const term=q.trim().toLowerCase();
+ const list=channels.filter(c=>sullyChannelInRoom(c)&&streams.has(c.id)&&!unavailable.has(c.id)&&!sullyFailed(c.id)&&sullySearchScore(c.name,q)>=55).sort((a,b)=>sullySearchScore(b.name,q)-sullySearchScore(a.name,q)).slice(0,24);
+ if(list.length){sullyRowTitle(liveBox,"Live channels");const rail=document.createElement("div");rail.className="rail sullyRoomChannelRail";list.forEach(c=>rail.append(card(c)));liveBox.append(rail)}
+ const queryKey=q;Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([direct,links])=>{
+  if(!titleBox.isConnected||$("search").value.trim()!==queryKey)return;
+  const results=direct.filter(v=>v.title.toLowerCase().includes(term)).map(x=>({...x,_direct:true})).concat(links.filter(v=>v.kind!=="archive"&&v.title.toLowerCase().includes(term))).slice(0,36);
+  titleBox.replaceChildren();if(results.length){sullyRowTitle(titleBox,"Movies & shows");const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";results.forEach(x=>grid.append(sullyProgramCard(x,!x._direct)));titleBox.append(grid)}
+  else if(!list.length){const msg=document.createElement("p");msg.textContent="No matching titles in Sully TV yet.";titleBox.append(msg)}
+ }).catch(()=>{if(titleBox.isConnected)wait.textContent="Movie catalog temporarily unavailable."});
+ root.append(sullyAction("Search more providers",()=>sullyTitleSearch(q)));
+}
 function sullySubmitSearch(e){
 sullyHideSuggestions();
 if(e)e.preventDefault();
 page=0;
 const input=$("search");const q=input.value.trim();
-if(tab==="🍿 On Demand"){sullyDemandLimit=36;render()}else if(q)sullyTitleSearch(q);else render();
+if(tab==="🍿 On Demand"){sullyDemandLimit=36;render()}else if(q)sullySimpleSearch(q);else render();
 if(input)input.blur();
 jumpToCategory();
 }
@@ -1556,7 +1575,7 @@ $("sullySwipe").addEventListener("touchstart",e=>{if(e.target.closest("button"))
 $("sullySwipe").addEventListener("touchend",e=>{if(!sullyTouch||e.target.closest("button"))return;const t=e.changedTouches[0],dx=t.clientX-sullyTouch[0],dy=t.clientY-sullyTouch[1];sullyTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)changeChannel(dx<0?1:-1)},{passive:true});
 function sullySavePlace(){try{localStorage.setItem("sully-last-place",JSON.stringify({tab,scrollY:window.scrollY,sort:$("sort").value,country:$("country").value,category:$("category").value}))}catch(e){}}
 let sullyScrollSave;window.addEventListener("scroll",()=>{clearTimeout(sullyScrollSave);sullyScrollSave=setTimeout(sullySavePlace,400)},{passive:true});window.addEventListener("pagehide",sullySavePlace);
-function sullyRestorePlace(){try{const p=JSON.parse(localStorage.getItem("sully-last-place")||"null");if(!p||!tabs.includes(p.tab))return;tab=p.tab==="🌎 Worldwide"?"🌎 Foreign":p.tab;if(p.sort)$("sort").value=p.sort;if(p.country&&tab==="🌎 Foreign"&&[...$("country").options].some(o=>o.value===p.country))$("country").value=p.country;if(p.category&&[...$("category").options].some(o=>o.value===p.category))$("category").value=p.category;nav();render();setTimeout(()=>window.scrollTo({top:Math.max(0,p.scrollY||0),behavior:"instant"}),400)}catch(e){}}
+function sullyRestorePlace(){try{const p=JSON.parse(localStorage.getItem("sully-last-place")||"null");if(!p||!tabs.includes(p.tab)){nav();render();return;}tab=p.tab==="🌎 Worldwide"?"🌎 Foreign":p.tab;if(p.sort)$("sort").value=p.sort;if(p.country&&tab==="🌎 Foreign"&&[...$("country").options].some(o=>o.value===p.country))$("country").value=p.country;if(p.category&&[...$("category").options].some(o=>o.value===p.category))$("category").value=p.category;nav();render();setTimeout(()=>window.scrollTo({top:Math.max(0,p.scrollY||0),behavior:"instant"}),400)}catch(e){}}
 
 function jumpToCategory(){
  const target=$("content");
@@ -3923,6 +3942,7 @@ return r.json();
 
 async function init(){
 nav();
+render();
 hideRecord();
 
 try{
@@ -3991,7 +4011,7 @@ $("status").textContent="Unable to load live channels. Refresh to retry.";
 $("search").addEventListener("input",()=>{
 page=0;
 sullySuggest();
-render();
+if(tab==="🍿 On Demand")render();
 });
 $("search").addEventListener("focus",sullySuggest);
 $("search").addEventListener("keydown",e=>{if(e.key==="Escape")sullyHideSuggestions();});
@@ -4045,15 +4065,11 @@ $("installHelp").textContent=
 "Open your browser menu and look for Install app, Create shortcut, or Add to Home Screen.";
 }
 
-$("installHelp").scrollIntoView({
-behavior:"smooth",
-block:"center"
-});
+showSullyPanel("<strong>Install Sully TV</strong><p>"+$("installHelp").textContent+"</p><button onclick=\"closeSullyPanel()\">Close</button>");
 }
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 init();
-loadDemand();
 /* Restore the quick bar to its first button on each fresh page load. */
 requestAnimationFrame(()=>{const bar=document.querySelector(".sullyQuickBar");if(bar)bar.scrollLeft=0;});
 /* Arrow keys, Enter and Escape for keyboards and TV remotes that send key events.
