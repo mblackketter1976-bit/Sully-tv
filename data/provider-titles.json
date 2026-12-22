@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-24",
+  "updated": "2026-12-22",
   "description": "Verified provider title pages; availability varies by region and subscription. Links open providers, not hosted video.",
   "items": [
     {
@@ -79,6 +79,76 @@
       "provider": "External catalog",
       "access": "Availability varies",
       "url": "https://www.justwatch.com/us/search?q=Steel%20Magnolias"
+    },
+    {
+      "id": "nasa-alien-earth-1",
+      "title": "Our Alien Earth: Iceland",
+      "year": "",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Space"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/our-alien-earth-iceland/"
+    },
+    {
+      "id": "nasa-alien-earth-2",
+      "title": "Our Alien Earth: Greenland",
+      "year": "",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Space"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/our-alien-earth-greenland/"
+    },
+    {
+      "id": "nasa-alien-earth-3",
+      "title": "Our Alien Earth: Greece",
+      "year": "",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Space"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/our-alien-earth-greece/"
+    },
+    {
+      "id": "nasa-alien-earth-4",
+      "title": "Our Alien Earth: The Lava Tubes of Mauna Loa, Hawai‘i",
+      "year": "",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Space"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/our-alien-earth-the-lava-tubes-of-mauna-loa-hawaii/"
+    },
+    {
+      "id": "nasa-cosmic-dawn",
+      "title": "Cosmic Dawn: The Untold Story of the James Webb Space Telescope",
+      "year": 2025,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Space"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/"
     }
   ]
 }
