@@ -42,11 +42,38 @@ def xmltv_time(raw):
     except (ValueError, TypeError, AttributeError):
         return None
 
+def source_channel_ids(expected, source_feeds, live_feeds, xml_ids):
+    """Match exact channel IDs or a feed explicitly identified by both APIs.
+
+    The UI is keyed by channel, not feed. Do not merge schedules from
+    different regional/time-shifted feeds or guess based on display names.
+    """
+    aliases = {channel: channel for channel in expected if channel in xml_ids}
+    for channel in expected:
+        if channel in aliases:
+            continue
+        feeds = live_feeds[channel]
+        if len(feeds) != 1:
+            continue
+        feed = next(iter(feeds))
+        if not feed or feed not in source_feeds[channel]:
+            continue
+        xml_id = channel + "@" + feed
+        if xml_id in xml_ids:
+            aliases[xml_id] = channel
+    return aliases
+
+
 def main():
     streams = json_api("streams.json")
-    live = {x.get("channel") for x in streams if x.get("channel") and x.get("url")}
+    live_feeds = defaultdict(set)
+    for x in streams:
+        if x.get("channel") and x.get("url"):
+            live_feeds[x["channel"]].add(x.get("feed"))
+    live = set(live_feeds)
     guides = json_api("guides.json")
     by_url = defaultdict(set)
+    feeds_by_url = defaultdict(lambda: defaultdict(set))
     for g in guides:
         channel = g.get("channel")
         if channel not in live:
@@ -55,6 +82,7 @@ def main():
             url = source.get("url", "")
             if url.startswith("https://") and source.get("format", "XML").upper() in ("XML", "XMLTV"):
                 by_url[url].add(channel)
+                feeds_by_url[url][channel].add(g.get("feed"))
     # Prefer sources covering the most live stations, avoid a large global download.
     choices = sorted(by_url, key=lambda u: len(by_url[u]), reverse=True)[:12]
     results = defaultdict(list)
@@ -73,10 +101,12 @@ def main():
             if root.tag != "tv":
                 continue
             expected = by_url[url]
+            xml_ids = {p.get("channel") for p in root.iter("programme")}
+            aliases = source_channel_ids(expected, feeds_by_url[url], live_feeds, xml_ids)
             added = 0
             for p in root.iter("programme"):
-                channel = p.get("channel", "")
-                if channel not in expected:
+                channel = aliases.get(p.get("channel", ""))
+                if channel is None:
                     continue
                 start, end = xmltv_time(p.get("start")), xmltv_time(p.get("stop"))
                 if not start or not end or end <= start or end < NOW or start > NOW + dt.timedelta(days=3):
@@ -104,3 +134,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
