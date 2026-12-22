@@ -514,6 +514,266 @@
       "access": "Archive source · rights claim requires review",
       "url": "https://archive.org/details/cruel-cruel-love-1914",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-custard-pies-1929",
+      "title": "Custard Pies (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Nature"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/custard-pies-1929",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-cyrano-de-bergerac-1900-directed-by-clement-maurice",
+      "title": "Cyrano De Bergerac (1900) Directed By Clément Maurice",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/cyrano-de-bergerac-1900-directed-by-clement-maurice",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dance-of-ouled-nail-1902-directed-by-segundo-de-chomon",
+      "title": "Dance Of Ouled Nail (1902) Directed By Segundo De Chomón",
+      "year": "1902",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dance-of-ouled-nail-1902-directed-by-segundo-de-chomon",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-danger-lights-1930",
+      "title": "Danger Lights (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/danger-lights-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-danger-lights-1930_202506",
+      "title": "Danger Lights (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Romance"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/danger-lights-1930_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dangerous-curves_1929_202506",
+      "title": "Dangerous Curves (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Comedy"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dangerous-curves_1929_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dansa-serpentina-1900",
+      "title": "Serpentine Dance (1900) Directed by Alice Guy-Blaché",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dansa-serpentina-1900",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-danse-slave-1900-directed-by-marguerite-vrignault",
+      "title": "Danse Slave (1900) Directed By Marguerite Vrignault",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/danse-slave-1900-directed-by-marguerite-vrignault",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-der.-hund.-von.-baskerville.-1929",
+      "title": "Der Hund Von Baskerville (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Horror",
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/der.-hund.-von.-baskerville.-1929",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-devilmaycare_1929_202506",
+      "title": "Devil-May-Care (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "Music"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/devilmaycare_1929_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-disraeli_1929_202506",
+      "title": "Disraeli (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/disraeli_1929_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dixiana-1930_202312",
+      "title": "Dixiana (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dixiana-1930_202312",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dobutsu-olympic-taikai-1928",
+      "title": "Dobutsu olympic taikai (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [
+        "Animation",
+        "Nature"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dobutsu-olympic-taikai-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-don-juan-1926-dvd-mkv",
+      "title": "Don Juan (1926) DVD MKV",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Action",
+        "Romance",
+        "Music"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/don-juan-1926-dvd-mkv",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-don-juan-1926_202507",
+      "title": "Don Juan (1926)",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [
+        "Action",
+        "Romance",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/don-juan-1926_202507",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dont-shove-1919-directed-by-alfred-j.-goulding",
+      "title": "Don't Shove (1919) Directed By Alfred J. Goulding",
+      "year": "1919",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dont-shove-1919-directed-by-alfred-j.-goulding",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dough-and-dynamite-1914",
+      "title": "Dough And Dynamite (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dough-and-dynamite-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dr.-jekyll-and-mr.-hyde-1920_202504",
+      "title": "Dr. Jekyll and Mr. Hyde (1920)",
+      "year": "1920",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dr.-jekyll-and-mr.-hyde-1920_202504",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-duo-1900-directed-by-marguerite-vrignault",
+      "title": "Duo (1900) Directed By Marguerite Vrignault",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/duo-1900-directed-by-marguerite-vrignault",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-dutch-treat-1930",
+      "title": "Dutch Treat (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/dutch-treat-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   ]
 }
