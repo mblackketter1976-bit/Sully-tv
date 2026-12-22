@@ -25,7 +25,7 @@ def fetch(url, max_bytes=12_000_000):
     return gzip.decompress(data) if data[:2] == b"\\x1f\\x8b" else data
 
 def json_api(path):
-    return json.loads(fetch(API + path, 8_000_000))
+    return json.loads(fetch(API + path, 16_000_000 if path == "guides.json" else 8_000_000))
 
 def xmltv_time(raw):
     try:
