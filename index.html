@@ -1656,7 +1656,7 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
    return !tokens.length||tokens.some(t=>[item.title,...(item.genres||[]),item.kind].join(" ").toLowerCase().includes(t));
   });
   if(!matches.length)return;
-  const label=document.createElement("p");label.className="muted";label.textContent=matches.length+" available title link(s)";wrap.insertBefore(label,grid);
+  const label=document.createElement("p");label.className="muted";label.textContent=matches.length+" provider and archive source link(s)";wrap.insertBefore(label,grid);
   matches.forEach(item=>{
    const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
    const name=document.createElement("strong");name.textContent="▶ "+item.title+" ("+item.year+")";
@@ -1668,7 +1668,7 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
  sullyGetPlayable().then(items=>{
   if(!wrap.isConnected||roomKey!==sullyActiveDiscoveryKey())return;
   const filter=(subtitle&&!/^All /i.test(subtitle)?subtitle:category).toLowerCase().replace(/documentary films/g,"documentary");
-  const tokens=filter.split(/[^a-z0-9]+/).filter(t=>t.length>3&&!["movies","movie","channel","station","featured","worldwide"].includes(t));
+  const tokens=filter.split(/[^a-z0-9]+/).filter(t=>t.length>3&&!["movies","movie","channel","station","featured","worldwide","demand","library"].includes(t));
   const found=items.filter(item=>{
    const kind=String(item.kind||"").toLowerCase();
    if(moviesOnly&&!["movie","short","documentary"].includes(kind))return false;
@@ -1683,7 +1683,7 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
   });
   if(!found.length){status.remove();if(!grid.children.length){setTimeout(()=>{if(wrap.isConnected&&!grid.children.length)wrap.remove()},400)}return;}
   status.textContent=found.length+" available title(s) — tap one to watch directly";
-  found.slice(0,80).forEach(item=>{
+  found.sort((a,b)=>({movie:0,show:1,documentary:2,short:3}[a.kind]??4)-({movie:0,show:1,documentary:2,short:3}[b.kind]??4)).slice(0,80).forEach(item=>{
    const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.playback.url;a.target="_blank";a.rel="noopener noreferrer";
    const title=document.createElement("strong");title.textContent="▶ "+item.title;
    const meta=document.createElement("small");meta.textContent=(item.kind||"Video")+" · Direct video";
@@ -3362,13 +3362,14 @@ function sullyPlayableGenre(root,term,scope="all"){
    const hay=[item.title,item.kind,...(item.genres||[])].join(" ").toLowerCase();
    return tokens.some(t=>hay.includes(t))
   });
-  const visible=found.filter(i=>sullyLanguageMatches(i));
+  const kindRank=i=>({movie:0,show:1,documentary:2,short:3}[i.kind]??4);
+  const visible=found.filter(i=>sullyLanguageMatches(i)).sort((a,b)=>kindRank(a)-kindRank(b));
   if(!visible.length){section.remove();return;}
   status.textContent=visible.length?visible.length+" verified playable title(s)":"No verified playable titles in this section yet. We only show programs with a confirmed legal source and the needed category information.";
   visible.slice(0,72).forEach(item=>{
    const card=document.createElement("article");card.className="sullyLibraryEntry";
    const name=document.createElement("strong");name.textContent=item.title;card.append(name);
-   const lang=document.createElement("small");lang.textContent=sullyLanguageDisplay(item);card.append(lang);
+   const lang=document.createElement("small");lang.textContent=[item.kind,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyLanguageDisplay(item)].filter(Boolean).join(" · ");card.append(lang);
    const watch=document.createElement("button");watch.textContent="▶ Watch";watch.onclick=()=>{
     const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";const panel=document.createElement("div");panel.className="sullyInfoPanel";
     const close=document.createElement("button");close.textContent="✕ Close";close.className="sullyInfoClose";

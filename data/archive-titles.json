@@ -1,5 +1,255 @@
 {
   "updated": "2026-12-22",
   "description": "Open-license metadata index. Watch on source site; licensing assertions are uploader-provided and require review before rehosting.",
-  "items": []
+  "items": [
+    {
+      "id": "archive-in-the-park-1915",
+      "title": "In The Park (1915)",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/in-the-park-1915",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-big-parade-1925_202505",
+      "title": "The Big Parade (1925)",
+      "year": "1925",
+      "kind": "archive",
+      "genres": [
+        "Western",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-big-parade-1925_202505",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-a-romeo-robin-1930",
+      "title": "A Romeo Robin (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-romeo-robin-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-yanky-clippers-1929",
+      "title": "Yanky Clippers (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/yanky-clippers-1929",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-across-to-singapore-1928_202507",
+      "title": "Across To Singapore (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/across-to-singapore-1928_202507",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-face-on-the-barroom-floor-1914",
+      "title": "The Face On The Barroom Floor (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-face-on-the-barroom-floor-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-big-swallow-1901-directed-by-james-williamson",
+      "title": "The Big Swallow (1901) Directed By James Williamson",
+      "year": "1901",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-big-swallow-1901-directed-by-james-williamson",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-apache-kid-1930",
+      "title": "The Apache Kid (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-apache-kid-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-ol-swimmin-hole-1928",
+      "title": "The Ol' Swimmin' Hole (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-ol-swimmin-hole-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-woman-trap_1929_202506",
+      "title": "Woman Trap (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/woman-trap_1929_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-valiant-1929_202507",
+      "title": "The Valiant (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-valiant-1929_202507",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-won-in-the-clouds-1928",
+      "title": "Won in the Clouds (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/won-in-the-clouds-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-a-page-of-madness-1926_202507",
+      "title": "A Page Of Madness (1926)",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [
+        "Horror",
+        "History",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-page-of-madness-1926_202507",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-africa-before-dark-1928",
+      "title": "Africa Before Dark (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/africa-before-dark-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-the-cameraman-1928_202507",
+      "title": "The Cameraman (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/the-cameraman-1928_202507",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-alice-and-the-dog-catcher-1924",
+      "title": "Alice and the Dog Catcher (1924)",
+      "year": "1924",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/alice-and-the-dog-catcher-1924",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-alice-in-the-wooly-west-1926",
+      "title": "Alice in the Wooly West (1926)",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/alice-in-the-wooly-west-1926",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-he-who-gets-slapped-1924-dvd-mkv-18fps",
+      "title": "He Who Gets Slapped (1924) DVD MKV (18 FPS)",
+      "year": "1924",
+      "kind": "archive",
+      "genres": [
+        "Horror",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/he-who-gets-slapped-1924-dvd-mkv-18fps",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-hot-tamale-1930",
+      "title": "Hot Tamale (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Comedy"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/hot-tamale-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-great-guns-1927",
+      "title": "Great Guns! (1927)",
+      "year": "1927",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/great-guns-1927",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  ]
 }

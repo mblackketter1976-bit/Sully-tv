@@ -9,12 +9,14 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 CATALOG = Path("data/legal-library.json")
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "SullyTVLibraryDiscovery/1.0 (GitHub project mblackketter1976-bit/Sully-tv; contact via GitHub)", "Accept": "application/json"}
 SEARCHES = [
+    "filetype:video full-length feature film", "filetype:video television episode",
     "filetype:video documentary", "filetype:video short film",
     "filetype:video public domain film", "filetype:video historical film",
     "filetype:video nature wildlife", "filetype:video science",
@@ -82,14 +84,24 @@ def discover():
     items = data.setdefault("items", [])
     seen = {str(x.get("id")) for x in items}
     added = 0
-    for search in SEARCHES:
+    # Rotate a small batch rather than issuing 20 expensive searches at once.
+    # Respect source rate-limit responses by stopping this run.
+    offset = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * 2 % len(SEARCHES) if SEARCHES else 0
+    searches = (SEARCHES[offset:] + SEARCHES[:offset])[:2]
+    for search in searches:
         if added >= LIMIT_PER_RUN:
             break
         try:
             result = request({"action":"query","generator":"search","gsrsearch":search,"gsrnamespace":6,
-                              "gsrlimit":40,"prop":"imageinfo","iiprop":"url|extmetadata|mime",
+                              "gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata|mime",
                               "format":"json","formatversion":2})
             pages = result.get("query",{}).get("pages",[])
+        except urllib.error.HTTPError as exc:
+            print("Search failed:", search, exc)
+            if exc.code in (429, 503):
+                print("Source requested backoff; stopping discovery until next scheduled run.")
+                break
+            continue
         except Exception as exc:
             print("Search failed:", search, exc)
             continue
@@ -135,10 +147,11 @@ def discover():
             items.append(item)
             seen.add(key)
             added += 1
-        time.sleep(1)
+        time.sleep(3)
     if added:
         CATALOG.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Added",added,"new videos; total",len(items))
 
 if __name__ == "__main__":
     discover()
+

@@ -4386,7 +4386,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:143289839",
@@ -4628,7 +4629,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:162971804",
@@ -4792,7 +4794,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:75489164",
@@ -4813,10 +4816,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:Safety_Last_(1923).webm",
         "licenseUrl": "",
         "attribution": "Fred C. Newmeyer and Sam Taylor",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-22"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "status": "verified",
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22",
+      "durationSeconds": 4362,
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:98951889",
@@ -5102,7 +5110,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:140928975",
@@ -7084,10 +7093,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:Three_Ages_(1923).webm",
         "licenseUrl": "",
         "attribution": "Buster Keaton",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-22"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "status": "verified",
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22",
+      "durationSeconds": 3821,
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:132157193",
@@ -7108,10 +7122,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:Souls_For_Sale_(1923).webm",
         "licenseUrl": "",
         "attribution": "Rupert Hughes",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-22"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "status": "verified",
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22",
+      "durationSeconds": 5366,
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:33189255",
@@ -7132,10 +7151,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:Silent_Witnesses_(1914).webm",
         "licenseUrl": "",
         "attribution": "Evgueny Bauer",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-22"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "status": "verified",
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22",
+      "durationSeconds": 3892,
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:45028408",
@@ -7159,7 +7183,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:60116006",
@@ -7231,7 +7256,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:107789745",
@@ -7255,7 +7281,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:131738131",
@@ -7279,7 +7306,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:143330632",
@@ -7325,7 +7353,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:36492030",
@@ -7399,7 +7428,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:80269578",
@@ -7423,7 +7453,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:133536681",
@@ -7448,7 +7479,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:133670848",
@@ -7474,7 +7506,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:133670850",
@@ -7500,7 +7533,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:158243894",
@@ -7546,10 +7580,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:Das_Wachsfigurenkabinett_(1924).webm",
         "licenseUrl": "",
         "attribution": "Paul Leni / Leo Birinski",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-22"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "status": "verified",
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22",
+      "durationSeconds": 4792,
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:146229674",
@@ -7574,7 +7613,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:146447955",
@@ -7622,7 +7662,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:163062026",
@@ -7693,7 +7734,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:57310595",
@@ -7995,7 +8037,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:202452110",
@@ -8043,7 +8086,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:124664837",
@@ -8113,7 +8157,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:195708496",
@@ -8725,7 +8770,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-11-10"
+      "metadataChecked": "2026-11-10",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:158528838",
@@ -10350,7 +10396,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-12-19"
+      "metadataChecked": "2026-12-19",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:158109089",
@@ -10371,10 +10418,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:The_Wolf_Song_(1929).webm",
         "licenseUrl": "",
         "attribution": "Oldkovies769",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-22"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-12-19"
+      "status": "verified",
+      "metadataChecked": "2026-12-19",
+      "verificationAttempt": "2026-12-22",
+      "durationSeconds": 3921,
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:148163633",
@@ -10398,7 +10450,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-12-19"
+      "metadataChecked": "2026-12-19",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:148265517",
@@ -10420,7 +10473,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-12-19"
+      "metadataChecked": "2026-12-19",
+      "verificationAttempt": "2026-12-22"
     },
     {
       "id": "commons:74809822",

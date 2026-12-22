@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sully-legal-library
+  group: sully-library-catalog
   cancel-in-progress: false
 jobs:
   discover:
@@ -28,3 +28,4 @@ jobs:
             git commit -m "Automatically discover openly licensed video catalog entries"
             git push
           fi
+
