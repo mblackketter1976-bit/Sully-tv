@@ -927,6 +927,7 @@ header .sullyQuickBar .headerGuide{min-height:44px!important;font-size:12px!impo
 </style>
 
 <style id="sullyCleanExperience">
+html{scroll-behavior:auto!important;scroll-padding-top:140px}main button,main a,main summary{scroll-margin-top:140px}
 body:not(.sullyKidsMode){--clean-bg:#0b111a;--clean-panel:#172230;--clean-text:#eff5ff;--clean-accent:#e7b967}
 body[data-sully-theme="classic"]:not(.sullyKidsMode){background:#0b111a!important;color:#eff5ff!important;background-image:none!important}
 header{padding:8px 12px!important;position:sticky!important;top:0!important}
@@ -1271,7 +1272,7 @@ function sullyGoHome(){
  const menu=$("sullyMenu");if(menu)menu.hidden=true;
  if(!$("viewer").hidden){$("viewer").hidden=true;try{player.pause()}catch(e){}}
  nav();render();sullySavePlace();sullyUpdateBack();
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,behavior:"instant"});
 }
 function sullyGoBack(){
  const wasSearch=!!$("content").dataset.sullySearchActive;
@@ -1285,7 +1286,7 @@ function sullyGoBack(){
  if(!previous.viewerVisible&& !$("viewer").hidden){$("viewer").hidden=true;try{player.pause()}catch(e){}}
  else if(previous.viewerVisible&&current){$("viewer").hidden=false}
  sullyUpdateBack();
- requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,previous.scrollY),behavior:"instant"}));
+ requestAnimationFrame(()=>{if(tab===previous.tab&&!$("content").dataset.sullySearchActive)window.scrollTo({top:Math.max(0,previous.scrollY),behavior:"instant"})});
 }
 
 
