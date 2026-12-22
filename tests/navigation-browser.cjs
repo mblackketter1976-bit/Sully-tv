@@ -2,6 +2,8 @@ const fs=require('fs'),path=require('path'),http=require('http'),assert=require(
 const {chromium}=require('playwright');
 (async()=>{
  const root=process.cwd();
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+ assert.equal(manifest.name,'Sully TV');assert(manifest.icons.every(i=>i.src.includes('sully-brand')));
  const server=http.createServer((req,res)=>{
   const name=new URL(req.url,'http://local').pathname;
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
@@ -35,6 +37,11 @@ const {chromium}=require('playwright');
    });
    await page.goto(origin,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===5);
+   assert(await page.getByRole('heading',{name:'What are we watching?'}).isVisible(),'Home must render on first visit');
+   assert.equal(await page.getByText(/Luna on the Streets/i).count(),0,'No branding from the removed channel');
+   assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el,'::before').display),'none','No oversized header artwork');
+   assert((await page.locator('link[rel=apple-touch-icon]').getAttribute('href')).includes('sully-brand'));
+
    for(const theme of ['classic','space','christmas']){
     await page.evaluate(theme=>sullyApplyTheme(theme),theme);
     for(const position of ['top','bottom']){

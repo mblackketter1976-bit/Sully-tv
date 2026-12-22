@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071733">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./sully-icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="./sully-icon-180.png" sizes="180x180">
-<link rel="icon" href="./sully-icon.svg" type="image/svg+xml">
+<link rel="icon" href="./sully-brand-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./sully-brand-180.png" sizes="180x180">
+<link rel="icon" href="./sully-brand.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sully TV">
-<title>Sully TV | Blackketter Entertainment</title>
+<title>Sully TV | Live TV &amp; On Demand</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <style>
 :root{color-scheme:dark}
@@ -200,19 +200,12 @@ header{position:relative}
 .guideRow strong{overflow-wrap:anywhere}.guideRow small{color:#bdcee6}
 @media(max-width:600px){.guideRow{grid-template-columns:1fr auto}.guideRow small{grid-column:1;grid-row:2}.guideRow button{grid-column:2;grid-row:1/3}}
 
-.lunaHub{border:1px solid #e8c785;border-radius:20px;padding:24px;margin:15px 0;background:radial-gradient(circle at 90% 5%,#805b8866,transparent 45%),linear-gradient(135deg,#263b60,#141e36);box-shadow:0 12px 30px #0007}
-.lunaHub h2{font-size:clamp(25px,4vw,38px);color:#ffebbd;margin:0 0 12px}
-.lunaHub p{line-height:1.6;color:#e0dbea}
-.lunaLaunch{display:inline-block;margin:15px 0;padding:16px 23px;background:linear-gradient(135deg,#a13e72,#61365d);border:1px solid #ffdcaa;border-radius:15px;color:#fff;text-decoration:none;font-weight:bold;box-shadow:0 5px 14px #0006}
-.lunaLaunch:focus-visible{outline:3px solid #ffe39e;outline-offset:3px}
 .categoryTiles button:first-child{background:linear-gradient(135deg,#a0578a,#5b366d);border-color:#f4d69e}
-.lunaChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}.lunaChoice{display:flex;flex-direction:column;gap:8px;padding:20px 14px;border:1px solid #e8c785;border-radius:14px;text-decoration:none;color:#fff;background:#233452}.lunaChoice small{color:#e0dbea}.lunaChoice:focus-visible,.lunaChoice:hover{outline:2px solid #ffe39e;outline-offset:2px}
-.lunaVideoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px;margin-top:18px}.lunaVideoCard{display:flex;flex-direction:column;gap:10px;background:#172740;border:1px solid #a48c62;border-radius:14px;padding:12px}.lunaVideoCard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.lunaVideoCard h3{font-size:1rem;line-height:1.35;flex:1}.lunaVideoCard a{color:#ffe39e}.lunaVideoArea{margin:18px 0}.lunaVideoArea iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;margin-top:10px}
 
 .sponsorSpot{margin:15px 0;padding:19px;border:1px solid #e8c785;border-radius:18px;background:linear-gradient(120deg,#51355c,#1a3152)}.sponsorLabel{font-size:11px;letter-spacing:1px;color:#ffe2a2;font-weight:800}.sponsorSpot h2{margin:8px 0}.sponsorSpot p{line-height:1.5;color:#f1e4f1}.sponsorActions{display:flex;gap:10px;flex-wrap:wrap}.sponsorActions a{display:inline-block;padding:12px 15px;background:#2a5787;border:1px solid #f2d89a;border-radius:10px;color:white;text-decoration:none;font-weight:bold}
 
-/* Blackketter Entertainment approved cinematic header artwork */
-header{background:#061739 url("./wide_cinematic_high_gloss_fantasy_luxury_logo_b.png") center center / cover no-repeat;border-bottom:2px solid #d9a54a;box-shadow:0 4px 24px #0009}
+/* Legacy header layout */
+header{background:#061739 none center center / cover no-repeat;border-bottom:2px solid #d9a54a;box-shadow:0 4px 24px #0009}
 header .top{background:linear-gradient(90deg,rgba(2,11,32,.78),rgba(3,15,42,.22) 45%,rgba(2,11,32,.78));border:1px solid #b88d4780;border-radius:14px;padding:10px;backdrop-filter:blur(1px)}
 header .sesBrand{display:none!important}
 header .logo{text-shadow:0 2px 8px #00112d,0 0 12px #00112d}
@@ -223,7 +216,7 @@ header .installCompact{background:rgba(3,15,43,.78);border-color:#d8a94d}
 
 /* Keep the entire cinematic logo unobstructed, with controls below the artwork */
 header{position:relative;background:#071733!important;padding:0 0 12px!important}
-header::before{content:"";display:block;width:100%;aspect-ratio:2048 / 768;background:#061739 url("./wide_cinematic_high_gloss_fantasy_luxury_logo_b.png") center center / contain no-repeat;border-bottom:2px solid #d9a54a}
+header::before{content:"";display:block;width:100%;aspect-ratio:2048 / 768;background:#061739 none center center / contain no-repeat;border-bottom:2px solid #d9a54a}
 header .top{margin:10px 12px 0!important;background:linear-gradient(120deg,#102448,#0a1b37)!important;border:1px solid #a9864d80;border-radius:13px;padding:10px;backdrop-filter:none!important}
 header .top .sesBrand{display:none!important}
 header .guideCompact{margin:9px 12px 0!important;background:transparent}
@@ -272,7 +265,7 @@ header .sullyQuickBar .headerGuide{width:100%!important;min-width:0!important;ma
 @media(max-width:600px){header .sullyQuickBar{gap:3px!important;padding-inline:3px!important}header .sullyQuickBar .headerGuide{font-size:clamp(8px,1.8vw,11px)!important;padding:5px 1px!important;border-radius:7px!important;letter-spacing:-.15px}}
 
 
-/* Previous-screen navigation, visible at top left without covering Luna */
+/* Previous-screen navigation */
 header .top{position:relative}
 header .sullyBack{position:absolute;left:10px;top:10px;z-index:2;background:#234770;border:1px solid #d9b56b;border-radius:10px;color:#fff4cf;padding:8px 12px;font-weight:700;font-size:13px;min-height:38px}
 header .sullyBack:disabled{opacity:.48;cursor:default}
@@ -298,19 +291,17 @@ header .top>div:first-of-type{padding-left:0!important}
 .sullyOfficialAnime{background:#0e2c4b;border:1px solid #d3b16c;border-radius:13px;padding:12px;margin:12px 0;color:#fff}.sullyOfficialAnime h3{margin:0 0 7px;color:#f8d88b}.sullyOfficialAnime p{font-size:12px;color:#d6dfef}.sullyOfficialLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sullyOfficialLinks a{display:block;text-decoration:none;background:#234a78;border:1px solid #d9b676;border-radius:9px;color:#fff;padding:12px;font-size:12px;font-weight:700}
 .sullyFanHub{padding:18px;border:1px solid #d5b778;border-radius:14px;background:#102b50;color:white}.sullyFanHub h2{color:#ffd8e7}.sullyFanHub p{color:#dce6f4;font-size:13px}.sullyFanHub h3{margin-top:20px}.sullyFanTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sullyFanLink{display:block;background:#244c7d;color:#fff!important;text-decoration:none;border:1px solid #dfbb76;border-radius:9px;padding:12px;margin:6px 0;font-weight:700;font-size:13px}.sullyFanSearch{display:flex;gap:8px;margin-top:16px}.sullyFanSearch input{flex:1;min-width:0;padding:10px;border-radius:8px}.sullyFanSearch button{border-radius:8px;padding:10px;background:#ad2e50;color:white}
 .sullyGold{background:linear-gradient(145deg,#f7dc82,#ac7519)!important;color:#211600!important;border:1px solid #ffeb9e!important;font-weight:900!important}.sullyGold.active{background:linear-gradient(145deg,#fff0b0,#d99c2d)!important;color:#1b1200!important}.sullySilverBlack{background:linear-gradient(145deg,#c5c9d1,#25272e 58%,#090a0d)!important;color:#fff!important;border:1px solid #c9d0dc!important;font-weight:800!important}.sullySilverBlack.active{background:linear-gradient(145deg,#f1f2f5,#565b67 48%,#111217)!important;color:#fff!important}.sullyYellow{background:linear-gradient(145deg,#fff6a5,#e9bd1d)!important;color:#292100!important;border:1px solid #ffe977!important;font-weight:800!important}.sullyYellow.active{background:linear-gradient(145deg,#fffbd0,#f6d447)!important;color:#221a00!important}
-.sullyLunaPink{background:linear-gradient(145deg,#ffb8d8,#e95a9c 55%,#ac2873)!important;color:#301020!important;border:1px solid #ffd3e7!important;font-weight:900!important}.sullyLunaPink.active{background:linear-gradient(145deg,#ffe0ed,#f47eb5 55%,#c83c89)!important;color:#2b0b1d!important}
 
 /* Section-wide backgrounds for the five personalized stations and Home. */
 body{--station-bg:#080f20;--station-header:#101c32;--station-card:#17263f;--station-border:#344d70;--station-accent:#69b9ff;background:var(--station-bg);transition:background .22s ease}
 body[data-station="home"]{--station-bg:linear-gradient(145deg,#30240e 0%,#171b28 48%,#0d1322 100%);--station-header:#30250f;--station-card:#302719;--station-border:#b58b3e;--station-accent:#f3cc72}
-body[data-station="luna"]{--station-bg:linear-gradient(145deg,#572341 0%,#2d1834 48%,#171024 100%);--station-header:#4d1d3d;--station-card:#46223d;--station-border:#d875a5;--station-accent:#ffb5d4}
 body[data-station="nicol"]{--station-bg:linear-gradient(145deg,#4d2246 0%,#251a38 55%,#130f24 100%);--station-header:#4b2447;--station-card:#3c2348;--station-border:#c67cb3;--station-accent:#ffc0e7}
 body[data-station="mike"]{--station-bg:linear-gradient(145deg,#353942 0%,#191c23 48%,#090b0f 100%);--station-header:#282b32;--station-card:#292d35;--station-border:#aeb6c2;--station-accent:#e6eaf1}
 body[data-station="michele"]{--station-bg:linear-gradient(145deg,#45215e 0%,#231637 50%,#130e23 100%);--station-header:#3c2053;--station-card:#322043;--station-border:#a379c9;--station-accent:#dfb8ff}
 body[data-station="summy"]{--station-bg:linear-gradient(145deg,#66511b 0%,#32291b 45%,#151923 100%);--station-header:#58451a;--station-card:#3e341f;--station-border:#e6bf47;--station-accent:#ffeb93}
 body[data-station] header{background:var(--station-header);border-bottom-color:var(--station-border)}
 body[data-station] .hero{background:linear-gradient(125deg,var(--station-card),#101728);border-color:var(--station-border)}
-body[data-station] .card,body[data-station] .panel,body[data-station] .lunaHub,body[data-station] .sullyFanHub,body[data-station] .sullyMovieGenres,body[data-station] .sullyOfficialAnime{background:var(--station-card);border-color:var(--station-border)}
+body[data-station] .card,body[data-station] .panel,body[data-station] .sullyFanHub,body[data-station] .sullyMovieGenres,body[data-station] .sullyOfficialAnime{background:var(--station-card);border-color:var(--station-border)}
 body[data-station] .art{background:linear-gradient(140deg,var(--station-card),#131a2c)}
 body[data-station] main h2,body[data-station] main h3{color:var(--station-accent)}
 body[data-station] .watch{background:var(--station-header);border:1px solid var(--station-border)}
@@ -720,13 +711,12 @@ body[data-sully-theme="space"][data-sully-variant="3"] .sullySpaceMoon{left:3%!i
 @media(max-width:700px){body[data-sully-theme="space"] .sullySpaceMoon{left:-12%!important;top:58%!important;width:50vw!important}body[data-sully-theme="space"] .sullySpaceSaturn{right:-25%!important;top:52%!important;width:100vw!important}}
 @media(prefers-reduced-motion:no-preference){body[data-sully-theme="space"] .sullySpaceMoon,body[data-sully-theme="space"] .sullySpaceSaturn{animation:none!important}}
 </style><style id="sullyNewThemeCategories2026">
-body[data-sully-theme="campfire"],body[data-sully-theme="waterfall"],body[data-sully-theme="kitty"],body[data-sully-theme="anime"],body[data-sully-theme="southpark"],body[data-sully-theme="familyguy"],body[data-sully-theme="dutton"],body[data-sully-theme="1883"],body[data-sully-theme="1923"],body[data-sully-theme="luna"]{--at-bg:#101b29;--at-panel:#152d41;--at-text:#f8f9ff;--at-accent:#ffce8d;background-image:linear-gradient(#09162550,#09162545),var(--sully-photo)!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+body[data-sully-theme="campfire"],body[data-sully-theme="waterfall"],body[data-sully-theme="kitty"],body[data-sully-theme="anime"],body[data-sully-theme="southpark"],body[data-sully-theme="familyguy"],body[data-sully-theme="dutton"],body[data-sully-theme="1883"],body[data-sully-theme="1923"]{--at-bg:#101b29;--at-panel:#152d41;--at-text:#f8f9ff;--at-accent:#ffce8d;background-image:linear-gradient(#09162550,#09162545),var(--sully-photo)!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
 body[data-sully-theme="kitty"]{--at-accent:#ffb9df;--sully-glass-button:#a7508880;--sully-glass:#4c284480}
 body[data-sully-theme="anime"]{--at-accent:#f9b9ff;--sully-glass-button:#6950a580}
 body[data-sully-theme="southpark"]{--at-accent:#e7f8ff;--sully-glass-button:#49779a80}
 body[data-sully-theme="familyguy"]{--at-accent:#f3d58c;--sully-glass-button:#537e9c80}
 body[data-sully-theme="dutton"],body[data-sully-theme="1883"],body[data-sully-theme="1923"]{--at-accent:#e6c38d;--sully-glass-button:#73533880}
-body[data-sully-theme="luna"]{--at-accent:#91d8ff;--sully-glass-button:#346a9b80}
 body[data-sully-theme="campfire"]{--at-accent:#ffae63;--sully-glass-button:#88492780}
 body[data-sully-theme="waterfall"]{--at-accent:#94e7e7;--sully-glass-button:#297c8380}
 body[data-sully-theme="kitty"] .sullyQuickPanel,body[data-sully-theme="anime"] .sullyQuickPanel{backdrop-filter:blur(12px)}
@@ -1014,6 +1004,27 @@ body:not(.sullyKidsMode) .sullyRoomChannelRail .info h3{font-size:15px!important
 @media(min-width:760px){#sullyNavigationDock{grid-template-columns:repeat(5,minmax(0,145px))!important;justify-content:center}}
 </style>
 
+
+<style id="sullyProfessionalBrand">
+/* Compact header and clean brand; optional themes stay in settings. */
+header{background:#101820!important;background-image:none!important;border:0!important;border-bottom:1px solid #283441!important;box-shadow:0 1px 16px #0005!important;padding:8px 14px!important;position:sticky!important;top:0!important}
+header::before,header::after{content:none!important;display:none!important;background:none!important;aspect-ratio:auto!important;height:0!important}
+header .top{background:transparent!important;border:0!important;box-shadow:none!important;margin:0 auto!important;padding:0!important;max-width:1240px!important;border-radius:0!important;flex-wrap:wrap!important}
+header .logo{display:flex!important;align-items:center!important;gap:9px!important;text-shadow:none!important;line-height:1!important;color:#f4f5f8!important;font-size:21px!important;letter-spacing:1.3px!important}
+header .logo .sullyBrandMark{display:flex!important;align-items:center!important;justify-content:center!important;width:33px;height:33px;border-radius:9px;background:#efc16b!important;color:#131d27!important;text-shadow:none!important;font-size:17px!important;padding-left:2px}
+header .logo .sullyBrandWord{color:#f8f9fb!important}
+header .logo .sullyBrandTv{color:#efc16b!important;margin-left:3px}
+#sullyBack:disabled{display:none!important}
+#sullySearchForm{max-width:680px!important}
+#sullySearchForm input{background:#1b2634!important;border:1px solid #3b4b5b!important;border-radius:10px!important;color:#f8fafd!important}
+header #sullySearchGo{background:#263443!important;border:1px solid #425365!important;border-radius:10px!important;color:#f7f9fc!important}
+body[data-sully-theme="classic"] .sullyCleanHero{background:linear-gradient(120deg,#1e2e42 0%,#132030 58%,#0e1620 100%)!important}
+.sullyCleanHero .sullyEyebrow{font-size:13px!important}
+.sullyCleanHero .sullyCleanActions{margin:16px 0 0!important}
+footer{border:none!important;background:none!important;color:#9daabd!important}
+@media(min-width:760px){header .top{flex-wrap:nowrap!important;align-items:center!important}header .top>div:first-child{flex:0 0 auto!important;width:auto!important;margin-right:auto!important}#sullySearchForm{flex:1 1 430px!important}header .logo{font-size:24px!important}}
+@media(max-width:759px){header .top>div:first-child{flex:1 1 100%!important;width:100%!important;justify-content:flex-start!important}header .top{row-gap:8px!important}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -1024,8 +1035,7 @@ body:not(.sullyKidsMode) .sullyRoomChannelRail .info h3{font-size:15px!important
 
 
 <div>
-<div class="logo">📺 SULLY <span>TV</span></div>
-<div class="sesBrand" aria-label="BES Blackketter Entertainment featuring Luna"><img class="besLogoImage" src="data:image/webp;base64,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" alt="Blackketter Entertainment B and E gold pillar logo featuring Luna"></div>
+<div class="logo" aria-label="Sully TV"><span class="sullyBrandMark" aria-hidden="true">▶</span><span class="sullyBrandWord">SULLY<span class="sullyBrandTv">TV</span></span></div>
 <section class="install installCompact" aria-label="Install Sully TV">
 <div class="installCompactRow"><span>📲 Sully TV on your device</span><button id="installBtn" onclick="installApp()">Install Sully TV</button></div>
 <p class="hint" id="installHelp">Free shortcut for Android, iPhone and tablets.</p>
@@ -1085,7 +1095,6 @@ body:not(.sullyKidsMode) .sullyRoomChannelRail .info h3{font-size:15px!important
 <nav id="nav" class="categoryTiles" aria-label="Sully TV categories"></nav>
 
 
-<section class="sponsorSpot" aria-label="Sully TV sponsor"><div class="sponsorLabel">✦ SULLY TV ORIGINAL SPONSOR ✦</div><h2>🐾 Meet Luna &amp; Old Sac Shirts &amp; Gifts</h2><p>Discover Luna on the Streets, her children's books, and the Sacramento souvenir shop behind her adventures. Watch our Good Day Sacramento television feature!</p><div class="sponsorActions"><a href="https://www.cbsnews.com/gooddaysacramento/video/shopping-at-old-sacramento-shirts-gifts/" target="_blank" rel="noopener noreferrer">📺 Good Day Sacramento feature</a><a href="https://www.youtube.com/@mblackketter" target="_blank" rel="noopener noreferrer">🐾 Luna's YouTube</a><button class="watch" style="flex:0 1 auto" onclick="tab='🐾 Luna on the Streets';page=0;nav();render();document.getElementById('content').scrollIntoView({behavior:'smooth'})">▶ Luna's Channel</button></div><p style="font-size:12px;margin-bottom:0">The TV feature opens on CBS's website. Animated commercials and future TV appearances coming soon.</p></section>
 
 <div class="filters" id="filters">
 <select id="country"><option value="">🌎 All Countries</option></select>
@@ -1102,8 +1111,8 @@ body:not(.sullyKidsMode) .sullyRoomChannelRail .info h3{font-size:15px!important
 </main>
 
 <footer>
-BES • Blackketter Entertainment<br>Sully TV 5.5 • Michele's Murder Mystery Channel<br>
-Free public streaming directory • Availability varies by provider.<br>
+Sully TV · Free public streaming directory<br>
+Availability varies by provider.<br>
 Recordings are stored locally on your device.
 </footer>
 
@@ -1119,7 +1128,6 @@ const tabs=[
 "🧸 Kids TV (2–8)",
 "📱 Streaming Platforms",
 "☰ More Channels",
-"🐾 Luna on the Streets",
 "💖 Nicol's Station",
 "🎤 Mike's Standup",
 "🔎 Michele's Murder Mystery Channel",
@@ -1558,12 +1566,12 @@ function sullyMenu(){
  const close=document.createElement("button");close.textContent="Close";close.className="sullyMenuClose";close.onclick=()=>m.hidden=true;m.append(close);
  const groups=[
   ["Browse",["📋 TV Guide","🌎 Foreign","🎬 Movies","🏆 Sports","📍 Local News","🧠 Documentaries","🧸 Kids TV (2–8)","⭐ Reality","⭐ Featured","🆕 Recently Added","☰ More Channels"]],
-  ["Your stations",["🐾 Luna on the Streets","💖 Nicol's Station","🎤 Mike's Standup","🔎 Michele's Murder Mystery Channel","🍥 Summy's Anime","👻 Robinson's Horror Channel","🎀 Hello Kitty","🏰 Disney","🦸 Marvel","⚡ DC"]],
+  ["Collections",["💖 Nicol's Station","🎤 Mike's Standup","🔎 Michele's Murder Mystery Channel","🍥 Summy's Anime","👻 Robinson's Horror Channel","🎀 Hello Kitty","🏰 Disney","🦸 Marvel","⚡ DC"]],
   ["Library and devices",["📚 Library","❤️ Favorites","▶ Continue Watching","🔴 My Recordings","📱 Streaming Platforms"]]
  ];
  for(const [label,items] of groups){
   const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent=label;m.append(h);
-  items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=t==="🌎 Foreign"?"🌎 Foreign channels":t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
+  items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=({"🌎 Foreign":"🌎 Foreign channels","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[t]||t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
  }
  const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent="Settings and tools";m.append(h);
  const actions=[["Settings",openSullySettings],["Themes",openSullyThemes],["Sleep timer",openSleepTimer],["Surprise me",surpriseMe],["Share Sully TV",shareSullyTV],["Install app",installApp],["Back to top",()=>window.scrollTo({top:0,behavior:"smooth"})]];
@@ -1589,7 +1597,7 @@ function jumpToCategory(){
 
 
 function sullyApplyStationTheme(){
- const themes={"🏠 Home":"home","🐾 Luna on the Streets":"luna","💖 Nicol's Station":"nicol","🎤 Mike's Standup":"mike","🔎 Michele's Murder Mystery Channel":"michele","🍥 Summy's Anime":"summy"};
+ const themes={"🏠 Home":"home","💖 Nicol's Station":"nicol","🎤 Mike's Standup":"mike","🔎 Michele's Murder Mystery Channel":"michele","🍥 Summy's Anime":"summy"};
  const theme=themes[tab];
  if(theme)document.body.dataset.station=theme;
  else delete document.body.dataset.station;
@@ -1598,7 +1606,7 @@ function sullyApplyStationTheme(){
 
 function sullyTile(t,kind){
  const b=document.createElement("button");b.type="button";
- const theme=t==="🏠 Home"?"sullyGold":t.includes("Luna on the Streets")?"sullyLunaPink":t.includes("Mike's Standup")?"sullySilverBlack":t.includes("Summy")?"sullyYellow":t.includes("Nicol")?"pink":t.includes("Michele")?"purple":"";
+ const theme=t==="🏠 Home"?"sullyGold":t.includes("Mike's Standup")?"sullySilverBlack":t.includes("Summy")?"sullyYellow":t.includes("Nicol")?"pink":t.includes("Michele")?"purple":"";
  const palettes={"📺 Live TV":"tileLive","🎬 Movies":"tileMovies","🏆 Sports":"tileSports","🎤 Mike's Standup":"tileComedy","🎀 Hello Kitty":"tileKids","☰ More Channels":"tileMore"};
  b.className=(t===tab?"active ":"")+theme+" "+(kind||"")+" "+(palettes[t]||"");
  const icon=document.createElement("span");icon.className="tileIcon";icon.textContent=t.split(" ")[0];
@@ -1615,7 +1623,7 @@ function nav(){
  if(tab!=="🌎 Foreign"){sullyEnglishOnly=false;sullySelectedLanguage="all";$("country").value="";}
  const selected=tab==="🏠 Home"?"sullyHome":tab==="🍿 On Demand"||tab==="🎬 Movies"||tab==="📚 Library"?"sullyDemand":tab==="❤️ Favorites"||tab==="▶ Continue Watching"||tab==="🔴 My Recordings"?"sullySaved":tab==="🇺🇸 USA"||tab==="📋 TV Guide"||tab==="🌎 Foreign"||tab==="☰ More Channels"?"sullyLive":"sullyCategories";
  for(const b of $("sullyNavigationDock").querySelectorAll("button")){b.classList.toggle("active",b.id===selected);if(b.id===selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
- document.querySelector(".sponsorSpot").hidden=tab!=="🏠 Home";
+
 }
 function sullyAction(label,fn,cls="sullyCleanButton"){const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.onclick=fn;return b}
 function sullyRowTitle(root,title,actionLabel,action){const row=document.createElement("div");row.className="sullySectionTitle";const h=document.createElement("h2");h.textContent=title;row.append(h);if(action)row.append(sullyAction(actionLabel,action,"sullyTextButton"));root.append(row)}
@@ -1637,12 +1645,6 @@ function sullyHomeScreen(root){
   const b=sullyAction(icon+"  "+label,()=>sullyCategory(dest),"sullyBrowseCard");browse.append(b)
  }
  root.append(browse);
- sullyRowTitle(root,"Your stations","All stations",sullyMenu);
- const family=document.createElement("div");family.className="sullyFamilyRail";
- for(const [t,name,emoji] of [["🐾 Luna on the Streets","Luna","🐾"],["💖 Nicol's Station","Nicol","💖"],["🎤 Mike's Standup","Mike","🎤"],["🔎 Michele's Murder Mystery Channel","Michele","🔎"],["🍥 Summy's Anime","Summy","🍥"]]){
-  const b=document.createElement("button");b.type="button";b.className="sullyProfileCard";const icon=document.createElement("span");icon.textContent=emoji;const text=document.createElement("strong");text.textContent=name;b.append(icon,text);b.onclick=()=>sullyCategory(t);family.append(b)
- }
- root.append(family);
  const feature=document.createElement("section");feature.className="sullyHomePrograms";root.append(feature);
  sullyGetPlayable().then(items=>{
   if(!feature.isConnected||tab!=="🏠 Home")return;
@@ -2522,7 +2524,7 @@ const root=$("content");
 root.innerHTML="";
 if(tab!=="🏠 Home"){
  const room=document.createElement("section");room.className="sullyRoomHeading";
- const heading=document.createElement("h1");const labels={"🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide"};
+ const heading=document.createElement("h1");const labels={"🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"};
  heading.textContent=labels[tab]||tab.replace(/^[^\p{L}]+/u,"").trim();room.append(heading);root.append(room);
  if(tab==="🌎 Foreign")sullyRoomLanguageControls(root);
  if(tab==="❤️ Favorites"||tab==="▶ Continue Watching")root.append(sullyAction("Foreign channels",()=>sullyCategory("🌎 Foreign")));
@@ -2541,13 +2543,6 @@ if(tab==="🏠 Home"){
 }
 
 if(sullyFanHubs[tab]){$("filters").hidden=true;if(tab==="🎤 Mike\'s Standup"){sullyStandupWatch();return;}sullyFanLive();sullyDirectTitleDiscovery(root,sullyFanHubs[tab].name||tab,"",false);sullyProgramButtons();const extras=document.createElement("details");extras.className="sullyRoomLiveDisclosure";const summary=document.createElement("summary");summary.textContent="More places to find "+sullyFanHubs[tab].name;extras.append(summary);root.append(extras);const startCount=root.children.length;if(tab==="🎤 Mike\'s Standup")sullyNetflixStandup();sullyFanHub();while(root.children.length>startCount)extras.append(root.children[startCount]);return;}
-
-if(tab==="🐾 Luna on the Streets"){
-$("filters").hidden=true;
-sullyDirectTitleDiscovery(root,"Luna","",false);
-renderLuna();
-return;
-}
 
 if(tab==="📋 TV Guide"){
 $("filters").hidden=true;
@@ -2750,7 +2745,7 @@ function shareSullyTV(){
 function showSullyShareLink(url){showSullyPanel('<strong>📤 Share Sully TV</strong><p>Copy this link and send it to friends:</p><input readonly aria-label="Sully TV website link" value="'+url+'" onclick="this.select()" style="width:100%;max-width:440px"><p>Sharing sends the website link; it does not cast to a television.</p><button onclick="closeSullyPanel()">Close</button>');}
 const sullyThemeOptions=[
 ["christmas","🎄 Christmas","Christmas magic"],["halloween","🎃 Halloween","Spooky nights"],["thanksgiving","🦃 Thanksgiving","Autumn harvest"],["easter","🐰 Easter","Springtime"],["valentine","💝 Valentine's Day","Hearts & roses"],["newyear","🎆 New Year's","Midnight sparkle"],["july4","🇺🇸 Fourth of July","Fireworks"],["stpatrick","☘️ St. Patrick's Day","Emerald celebration"],["mothersday","💐 Mother's Day","Flowers & love"],["fathersday","👔 Father's Day","Family celebration"],["memorial","🕯️ Memorial Day","Remembrance"],["labor","🛠️ Labor Day","End of summer"],["veterans","🎖️ Veterans Day","Honor & service"],["hanukkah","🕎 Hanukkah","Festival of lights"],["diwali","🪔 Diwali","Festival of lights"],["lunarnewyear","🧧 Lunar New Year","Lanterns & celebration"],
- ["classic","📺 Original","Classic Sully TV"],["space","🚀 Space","Stars & galaxies"],["rain","🌧️ Rainy Night","Stormy blue"],["snow","❄️ Snowfall","Winter sky"],["sunshine","☀️ Sunshine","Golden sunset"],["ocean","🌊 Ocean","Deep sea"],["forest","🌲 Forest","Evergreen"],["retro","🕹️ Retro","Vintage arcade"],["campfire","🔥 Campfire","Fireside nights"],["waterfall","💦 Waterfall","Cascading nature"],["kitty","🎀 Hello Kitty","Pink & playful"],["anime","🌸 Anime","Animated worlds"],["southpark","🏔️ South Park","Snowy cartoon town"],["familyguy","🏡 Family Guy","Suburban sitcom"],["dutton","🐎 Dutton Ranch","Western landscapes"],["1883","🌾 1883","Frontier journey"],["1923","🤠 1923","Western heritage"],["luna","🐶 Luna","Luna on the Streets"]
+ ["classic","📺 Original","Classic Sully TV"],["space","🚀 Space","Stars & galaxies"],["rain","🌧️ Rainy Night","Stormy blue"],["snow","❄️ Snowfall","Winter sky"],["sunshine","☀️ Sunshine","Golden sunset"],["ocean","🌊 Ocean","Deep sea"],["forest","🌲 Forest","Evergreen"],["retro","🕹️ Retro","Vintage arcade"],["campfire","🔥 Campfire","Fireside nights"],["waterfall","💦 Waterfall","Cascading nature"],["kitty","🎀 Hello Kitty","Pink & playful"],["anime","🌸 Anime","Animated worlds"],["southpark","🏔️ South Park","Snowy cartoon town"],["familyguy","🏡 Family Guy","Suburban sitcom"],["dutton","🐎 Dutton Ranch","Western landscapes"],["1883","🌾 1883","Frontier journey"],["1923","🤠 1923","Western heritage"]
 ];
 const sullySceneCanvas=document.getElementById("sullyAtmosphereCanvas");
 const sullySceneContext=sullySceneCanvas.getContext("2d",{alpha:false});
@@ -2857,10 +2852,10 @@ const sullyThemeVariants={
  sunshine:["Golden Sunset","Open Landscape","Desert Sun"],
  ocean:["Underwater","Ocean Waves","Open Sea"],
  forest:["Misty Woods","Deep Forest","Sunlit Forest"],
- retro:["Neon Arcade","Synthwave","Retro Sunset"],"1883":["Open Prairie","Frontier Sunset","Wagon Trail"],"1923":["Old West","Mountain Homestead","Golden Plains"],"campfire":["Forest Firelight","Cozy Cabin","Embers"],"waterfall":["Mountain Falls","Rainforest Falls","River Cascade"],"kitty":["Pink Bows","Sweet Pastels","Kawaii Garden"],"anime":["Cherry Blossoms","Neon City","Fantasy Sky"],"southpark":["Snowy Town","Mountain Night","Winter Hills"],"familyguy":["Suburban Street","Sunny Neighborhood","Living Room"],"dutton":["Montana Valley","Horse Country","Mountain Ranch"],"luna":["Blue-Eyed Frenchie","Old Sacramento","Cozy Christmas"]
+ retro:["Neon Arcade","Synthwave","Retro Sunset"],"1883":["Open Prairie","Frontier Sunset","Wagon Trail"],"1923":["Old West","Mountain Homestead","Golden Plains"],"campfire":["Forest Firelight","Cozy Cabin","Embers"],"waterfall":["Mountain Falls","Rainforest Falls","River Cascade"],"kitty":["Pink Bows","Sweet Pastels","Kawaii Garden"],"anime":["Cherry Blossoms","Neon City","Fantasy Sky"],"southpark":["Snowy Town","Mountain Night","Winter Hills"],"familyguy":["Suburban Street","Sunny Neighborhood","Living Room"],"dutton":["Montana Valley","Horse Country","Mountain Ranch"]
 };
 const sullyHolidayPhotos={"christmas":["1512389142860-9c449e58a543","1543589077-47d81606c1bf","1482517967863-00e15c9b44be"],"halloween":["1509557965875-b88c97052f0e","1473862170180-84427c485aca","1519608487953-e999c86e7455"],"thanksgiving":["1470252649378-9c29740c9fa8","1500534314209-a25ddb2bd429","1441974231531-c6227db76b6e"],"easter":["1490750967868-88aa4486c946","1462275646964-a0e3386b89fa","1470252649378-9c29740c9fa8"],"valentine":["1518199266791-5375a83190b7","1490750967868-88aa4486c946","1500534623283-312aade485b7"],"newyear":["1492684223066-81342ee5ff30","1519608487953-e999c86e7455","1477959858617-67f85cf4f1df"],"july4":["1492684223066-81342ee5ff30","1500534623283-312aade485b7","1519608487953-e999c86e7455"],"stpatrick":["1441974231531-c6227db76b6e","1473448912268-2022ce9509d8","1462275646964-a0e3386b89fa"],"mothersday":["1490750967868-88aa4486c946","1518199266791-5375a83190b7","1470252649378-9c29740c9fa8"],"fathersday":["1500534623283-312aade485b7","1473448912268-2022ce9509d8","1464822759023-fed622ff2c3b"],"memorial":["1500534623283-312aade485b7","1470252649378-9c29740c9fa8","1464822759023-fed622ff2c3b"],"labor":["1470252649378-9c29740c9fa8","1500534623283-312aade485b7","1507525428034-b723cf961d3e"],"veterans":["1500534623283-312aade485b7","1464822759023-fed622ff2c3b","1470252649378-9c29740c9fa8"],"hanukkah":["1512389142860-9c449e58a543","1492684223066-81342ee5ff30","1519608487953-e999c86e7455"],"diwali":["1492684223066-81342ee5ff30","1519608487953-e999c86e7455","1512389142860-9c449e58a543"],"lunarnewyear":["1492684223066-81342ee5ff30","1519608487953-e999c86e7455","1512389142860-9c449e58a543"]};
-const sullyAdditionalThemePhotos={"1883":["1500534314209-a25ddb2bd429","1470252649378-9c29740c9fa8","1500534623283-312aade485b7"],"1923":["1473448912268-2022ce9509d8","1464822759023-fed622ff2c3b","1500534314209-a25ddb2bd429"],"campfire":["1478131143081-80f7f84ca84d","1500530855697-b586d89ba3ee","1473448912268-2022ce9509d8"],"waterfall":["1432405972618-c60b0225b8f9","1470770841072-f978cf4d019e","1441974231531-c6227db76b6e"],"kitty":["1490750967868-88aa4486c946","1519608487953-e999c86e7455","1490730141103-6cac27aaab94"],"anime":["1490750967868-88aa4486c946","1519608487953-e999c86e7455","1470252649378-9c29740c9fa8"],"southpark":["1483664852095-d6cc6870702d","1517299321609-52687d1bc55a","1455156218388-5e61b526818b"],"familyguy":["1472224371017-08207f84aaae","1449844908441-8829872d2607","1497366811353-6870744d04b2"],"dutton":["1500534623283-312aade485b7","1464822759023-fed622ff2c3b","1470252649378-9c29740c9fa8"],"luna":["1473448912268-2022ce9509d8","1500534623283-312aade485b7","1483664852095-d6cc6870702d"]};
+const sullyAdditionalThemePhotos={"1883":["1500534314209-a25ddb2bd429","1470252649378-9c29740c9fa8","1500534623283-312aade485b7"],"1923":["1473448912268-2022ce9509d8","1464822759023-fed622ff2c3b","1500534314209-a25ddb2bd429"],"campfire":["1478131143081-80f7f84ca84d","1500530855697-b586d89ba3ee","1473448912268-2022ce9509d8"],"waterfall":["1432405972618-c60b0225b8f9","1470770841072-f978cf4d019e","1441974231531-c6227db76b6e"],"kitty":["1490750967868-88aa4486c946","1519608487953-e999c86e7455","1490730141103-6cac27aaab94"],"anime":["1490750967868-88aa4486c946","1519608487953-e999c86e7455","1470252649378-9c29740c9fa8"],"southpark":["1483664852095-d6cc6870702d","1517299321609-52687d1bc55a","1455156218388-5e61b526818b"],"familyguy":["1472224371017-08207f84aaae","1449844908441-8829872d2607","1497366811353-6870744d04b2"],"dutton":["1500534623283-312aade485b7","1464822759023-fed622ff2c3b","1470252649378-9c29740c9fa8"]};
 function sullyApplyVariant(index){
  const theme=document.body.dataset.sullyTheme||"classic";
  const count=(sullyThemeVariants[theme]||["Original"]).length;
@@ -2903,7 +2898,6 @@ const sullyThemePreviews={
 "southpark":"url(\'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=450&q=65\')",
 "familyguy":"url(\'https://images.unsplash.com/photo-1472224371017-08207f84aaae?auto=format&fit=crop&w=450&q=65\')",
 "dutton":"url(\'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=450&q=65\')",
-"luna":"url(\'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=450&q=65\')",
  classic:"linear-gradient(140deg,#102849,#294d73)",
  space:"url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=450&q=65')",
  rain:"url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=450&q=65')",
@@ -3324,44 +3318,6 @@ setNotice("");
 }
 
 
-async function renderLuna(){
-const root=$("content");
-$("status").textContent="Luna's YouTube video library";
-const panel=document.createElement("section");panel.className="lunaHub";
-const heading=document.createElement("h2");heading.textContent="🐾 Luna on the Streets";
-const desc=document.createElement("p");desc.textContent="Choose a video to watch Luna's adventures, stories, Shorts and Christmas specials.";
-panel.append(heading,desc);
-const link=document.createElement("a");link.className="lunaLaunch";
-link.href="https://www.youtube.com/channel/UCzl5MwPHJN0n2G0L8v4Pptw/videos";
-link.target="_blank";link.rel="noopener noreferrer";link.textContent="▶ View all videos on YouTube";
-panel.append(link);
-const videoArea=document.createElement("div");videoArea.className="lunaVideoArea";videoArea.hidden=true;
-const close=document.createElement("button");close.className="tool";close.textContent="✕ Close video";
-const frame=document.createElement("iframe");frame.title="Luna video player";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";
-close.onclick=()=>{frame.removeAttribute("src");videoArea.hidden=true};
-videoArea.append(close,frame);panel.append(videoArea);
-const grid=document.createElement("div");grid.className="lunaVideoGrid";panel.append(grid);
-const message=document.createElement("p");message.textContent="Loading Luna's videos…";panel.append(message);
-root.append(panel);
-try{
-const response=await fetch("./luna-videos.json?t="+Math.floor(Date.now()/3600000),{cache:"no-store"});
-if(!response.ok)throw Error("Video list not generated yet");
-const data=await response.json();
-if(tab!=="🐾 Luna on the Streets")return;
-if(!Array.isArray(data.videos)||!data.videos.length)throw Error("No videos available");
-message.textContent=data.videos.length+" Luna videos · New uploads are added automatically.";
-data.videos.forEach(video=>{
-if(!/^[A-Za-z0-9_-]{11}$/.test(video.id))return;
-const card=document.createElement("article");card.className="lunaVideoCard";
-const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+video.id+"/hqdefault.jpg";img.alt="Thumbnail for "+video.title;img.loading="lazy";
-const title=document.createElement("h3");title.textContent=video.title;
-const watch=document.createElement("button");watch.className="watch";watch.textContent="▶ Watch here";
-watch.onclick=()=>{frame.src="https://www.youtube-nocookie.com/embed/"+video.id+"?autoplay=1";videoArea.hidden=false;videoArea.scrollIntoView({behavior:"smooth",block:"start"})};
-const youtube=document.createElement("a");youtube.href="https://www.youtube.com/watch?v="+video.id;youtube.target="_blank";youtube.rel="noopener noreferrer";youtube.textContent="Open on YouTube";
-card.append(img,title,watch,youtube);grid.append(card);
-});
-}catch(error){message.textContent="The video gallery is being prepared. You can still browse all Luna videos using the YouTube link above."}
-}
 function providerCard(name,description,url,emoji){
 const box=document.createElement("div");
 box.className="card";
