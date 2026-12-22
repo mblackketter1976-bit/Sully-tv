@@ -23,8 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check FFmpeg
-        run: ffmpeg -version
+      - name: Install FFmpeg if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
       - name: Verify pending long-form videos
         run: python scripts/verify_pending.py
       - name: Find reusable video sources
@@ -36,6 +41,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/legal-library.json
             git commit -m "Automatically add licensed video catalog entries"
+            git pull --rebase
             git push
           else
             echo "No new eligible videos found"
