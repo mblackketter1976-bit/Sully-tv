@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://iptv-org.github.io/api/"
+US_GUIDE = "https://epg.kanya.io/us/guide.xml"
+US_GUIDE_LIMIT = 48_000_000
 NOW = dt.datetime.now(dt.timezone.utc)
 UA = {"User-Agent": "SullyTV-Guide/1.0 (public XMLTV integration)"}
 
@@ -59,8 +61,13 @@ def main():
     sources = {}
     for url in choices:
         try:
-            raw = fetch(url)
-            if len(raw) > 28_000_000:
+            if url == US_GUIDE:
+                raw = fetch(url, US_GUIDE_LIMIT)
+                xml_limit = US_GUIDE_LIMIT
+            else:
+                raw = fetch(url)
+                xml_limit = 28_000_000
+            if len(raw) > xml_limit:
                 continue
             root = ET.fromstring(raw)
             if root.tag != "tv":
@@ -92,7 +99,7 @@ def main():
         print("No fresh listings; preserving prior file")
         return
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":"))+"\\n", encoding="utf-8")
+    destination.write_text(json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print("Updated", len(results), "channels with", sum(map(len, results.values())), "program listings")
 
 if __name__ == "__main__":
