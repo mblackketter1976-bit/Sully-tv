@@ -1284,6 +1284,7 @@ body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!i
 @media(max-width:560px){.sullyHousePromoGrid{grid-template-columns:1fr;gap:8px}.sullyHousePromo{min-height:76px;padding:11px 13px!important;gap:11px}.sullyHousePromoMark{flex-basis:36px;height:36px}}
 </style>
 <link rel="stylesheet" href="house-ads.css">
+<style>.sullyHouseInterview{display:flex!important;align-items:center;gap:9px;margin-top:9px;width:fit-content;max-width:100%;color:#e8e9ee!important;text-decoration:none!important;font-size:13px;line-height:1.35;background:#ffffff09;border:1px solid #ffffff20;padding:9px 13px;border-radius:22px;min-height:44px}.sullyHouseInterview:hover,.sullyHouseInterview:focus-visible{border-color:#ffffff80}.sullyHouseInterview span:first-child{color:#f1d195}.sullyHouseInterview small{color:#c5c5cb;font-size:11px}@media(max-width:440px){.sullyHouseInterview{flex-wrap:wrap;gap:5px 8px;border-radius:12px}.sullyHouseInterview small{margin-left:18px;flex-basis:100%}}</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -1958,7 +1959,9 @@ function sullyHousePromos(root){
   const small=document.createElement("small");small.textContent=label;const name=document.createElement("strong");name.textContent=title;const detail=document.createElement("span");detail.textContent=caption;copy.append(small,name,detail);
   const arrow=document.createElement("span");arrow.className="sullyHousePromoArrow";arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");link.append(badge,copy,arrow);grid.append(link);
  }
- promo.append(grid);root.append(promo);
+ promo.append(grid);
+ const interview=document.createElement("a");interview.className="sullyHouseInterview";interview.href="https://www.cbsnews.com/gooddaysacramento/video/we-meet-luna-the-frenchie-the-inspiration-behind-the-book-luna-on-the-streets/";interview.target="_blank";interview.rel="noopener noreferrer";interview.setAttribute("aria-label","Watch the full Good Day Sacramento interview on CBS");
+ const play=document.createElement("span");play.textContent="▶";play.setAttribute("aria-hidden","true");const text=document.createElement("span");text.textContent="As seen on Good Day Sacramento";const duration=document.createElement("small");duration.textContent="Full interview · 4:49 ↗";interview.append(play,text,duration);promo.append(interview);root.append(promo);
 }
 function sullyHomeScreen(root){
  const hero=document.createElement("section");hero.className="sullyCleanHero sullyFeaturedHero";hero.style.setProperty("--sully-hero-art",'url("https://plus.nasa.gov/wp-content/uploads/2025/03/cosmic-dawn-thumbnail-horizontal-hero-16-9-without-title-e1743099539966.png?w=1400")');
