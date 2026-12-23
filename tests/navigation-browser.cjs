@@ -92,6 +92,8 @@ const {chromium}=require('playwright');
     await page.getByRole('button',{name:/TV Guide/}).first().click();
     assert.equal(await page.evaluate(()=>tab),'📋 TV Guide');
     await page.getByText('Sports & local schedules',{exact:true}).click();
+    await page.evaluate(()=>render());
+    assert(await page.locator('details.sullySportsDetails').evaluate(e=>e.open),'Sports panel remains open through a background redraw');
     const region=page.getByLabel('Sports region',{exact:true}),team=page.getByLabel('Sports team',{exact:true});
     const cards=page.locator('.sullySportsResult');
     await region.selectOption('sacramento');await team.selectOption('all');
