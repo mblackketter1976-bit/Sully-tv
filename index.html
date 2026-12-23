@@ -1231,6 +1231,8 @@ body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramMetaRow .sullyProgr
 body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramSave[aria-pressed=true]{color:#ff667c!important}
 .sullyResumeProgress{margin:2px 0;width:100%!important}.sullyPlaybackPanel{max-width:950px!important}
 @media(max-width:520px){.sullySearchGuideResults{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sullyFavoriteNowLabel{display:block;font-size:11px!important;color:#ddd!important;line-height:1.3;padding:0 2px 5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1900,6 +1902,7 @@ function sullyGroupChannels(list){
  return [...groups.values()].map(g=>({primary:g.primary,members:g.members.slice().sort((a,b)=>Number(b.id===g.primary.id)-Number(a.id===g.primary.id)||a.name.localeCompare(b.name,undefined,{numeric:true}))}));
 }
 function sullyGroupCard(g){return card(g.primary,g.members)}
+function sullyFavoriteNowCard(g){const el=sullyGroupCard(g);const {now,minutesLeft}=sullyGuideNowNext(g.primary);if(now){const label=document.createElement("small");label.className="sullyFavoriteNowLabel";label.textContent=now.title+" · "+minutesLeft+" min left";el.append(label)}return el}
 function sullyHomeScreen(root){
  const hero=document.createElement("section");hero.className="sullyCleanHero sullyFeaturedHero";hero.style.setProperty("--sully-hero-art",'url("https://plus.nasa.gov/wp-content/uploads/2025/03/cosmic-dawn-thumbnail-horizontal-hero-16-9-without-title-e1743099539966.png?w=1400")');
  const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="FLICKTOWN FEATURED · FREE DOCUMENTARY";
@@ -1913,6 +1916,7 @@ function sullyHomeScreen(root){
  const credit=document.createElement("small");credit.className="sullyHeroCredit";credit.textContent="Artwork: NASA+. Opens the official provider.";
  hero.append(cap,h,meta,p,buttons,credit);root.append(hero);
  sullySavedOrResumeSection(root,true);
+ const catchup=document.createElement("section");root.append(catchup);if(favorites.size)sullyLoadGuideData().then(()=>{if(!catchup.isConnected||tab!=="🏠 Home")return;const fav=channels.filter(c=>favorites.has(c.id)&&sullyDomestic(c)&&!unavailable.has(c.id)&&sullyGuideNowNext(c).now);if(fav.length)sullyHomeShelf(catchup,"Favorites on now",sullyGroupChannels(fav),sullyFavoriteNowCard,()=>sullyCategory("❤️ Favorites"),"live")});
  if(history.some(i=>channels.some(c=>c.id===i.id&&sullyDomestic(c)))){
   sullyRowTitle(root,"Recently watched channels","See all",()=>sullyCategory("▶ Continue Watching"));
   const rail=document.createElement("div");rail.className="rail sullyHomeRail";
@@ -2943,10 +2947,11 @@ if(!previous)return setNotice("Previous channel is unavailable.");
 watchChannel(previous);
 }
 function changeChannel(direction){
-const options=filtered().filter(c=>streams.has(c.id));
-if(!options.length)return setNotice("No channels available in this category.");
-const index=current?options.findIndex(c=>c.id===current.id):-1;
-watchChannel(options[(index+direction+options.length)%options.length]);
+const choices=filtered().filter(c=>streams.has(c.id));
+const groups=sullyGroupChannels(choices);
+if(!groups.length)return setNotice("No channels available in this category.");
+const index=current?groups.findIndex(g=>g.members.some(c=>c.id===current.id)):-1;
+watchChannel(groups[(index+direction+groups.length)%groups.length].primary);
 }
 function favoriteCurrent(){
 if(!current||!current.id||!streams.has(current.id))return setNotice("Choose a live channel first.");
@@ -3290,8 +3295,8 @@ function sullyGuideProgramDetails(c,p){
  overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
 }
 let sullyGuideData=null;
-let sullyGuideLoading=null;
-function sullyLoadGuideData(){if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
+let sullyGuideLoading=null,sullyGuideFetchedAt=0;
+function sullyLoadGuideData(){if(sullyGuideData&&Date.now()-sullyGuideFetchedAt<5*60*1000)return Promise.resolve(sullyGuideData);if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;sullyGuideFetchedAt=Date.now();return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
 function renderGuide(sportsWasOpen=false){
  const root=$("content");$("status").textContent="TV Guide · Live channel lineup";
  const title=document.createElement("p");title.textContent=sullyGuideForeign?"Foreign channel schedules":"US & English channel schedules";title.className="muted";root.append(title);
@@ -3970,7 +3975,7 @@ function sullyProgramCard(item,provider=false){
  if(provider){art.href=item.url;art.target="_blank";art.rel="noopener noreferrer";art.setAttribute("aria-label","Open "+item.title+" on "+(item.provider||"provider"))}
  else{art.type="button";art.onclick=()=>sullyOpenProgram(item);art.setAttribute("aria-label","Watch "+item.title)}
  const artwork=sullyPosterArt[item.title];const poster=artwork?.[0]||item.poster;
- if(poster&&poster.startsWith("https://")){const img=document.createElement("img");img.src=poster;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();if(artwork?.[1])img.title="Artwork source: "+artwork[1];art.append(img)}
+ if(poster&&poster.startsWith("https://")||!provider){const img=document.createElement("img");img.alt="";img.loading="lazy";let triedFallback=false;img.onerror=()=>{if(!provider&&!triedFallback){triedFallback=true;img.removeAttribute("src");sullyLibraryThumbnail(item,img)}else img.remove()};if(artwork?.[1])img.title="Artwork source: "+artwork[1];art.append(img);if(poster&&poster.startsWith("https://"))img.src=poster;else{triedFallback=true;requestAnimationFrame(()=>sullyLibraryThumbnail(item,img))}}
  const label=document.createElement("strong");label.textContent=item.title;art.append(label);
  const glyph=document.createElement("span");glyph.className="sullyProgramPlayGlyph";glyph.textContent=provider?"↗":"▶";glyph.setAttribute("aria-hidden","true");art.append(glyph);card.append(art);
  const row=document.createElement("div");row.className="sullyProgramMetaRow";
