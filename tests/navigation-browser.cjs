@@ -19,6 +19,10 @@ const {chromium}=require('playwright');
    page.on('pageerror',e=>errors.push(e.message));
    await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.origin===origin&&url.pathname==='/data/tv-guide.json'){
+     const now=Date.now(),p={title:'Fixture News Now',start:new Date(now-60*60*1000).toISOString(),end:new Date(now+60*60*1000).toISOString()},next={title:'Fixture News Next',start:p.end,end:new Date(now+120*60*1000).toISOString()};
+     return route.fulfill({json:{updated:new Date(now).toISOString(),channels:{'CNN.us':[p,next],'ABC.us':[p,next]}}});
+    }
     if(url.origin===origin)return route.continue();
     if(url.hostname==='iptv-org.github.io'){
      const file=url.pathname.split('/').pop();let data=[];
@@ -106,6 +110,18 @@ const {chromium}=require('playwright');
     assert.equal(await page.evaluate(()=>tab),'🏠 Home');
     await page.getByRole('button',{name:/TV Guide/}).first().click();
     assert.equal(await page.evaluate(()=>tab),'📋 TV Guide');
+    await page.getByRole('heading',{name:'On now',exact:true}).waitFor();
+    assert(await page.getByRole('button',{name:'Watch Fixture News Now on CNN'}).isVisible());
+    assert.equal(await page.evaluate(()=>sullyGuideNowNext(channels.find(c=>c.id==='CNN.us')).next.title),'Fixture News Next');
+    await page.locator('.sullyGuideAiring').first().click();
+    assert(await page.getByRole('dialog',{name:'Program details'}).isVisible());
+    await page.getByRole('dialog',{name:'Program details'}).getByRole('button',{name:/Close/}).click();
+    await page.evaluate(()=>{sullySetGuideHidden('CNN.us',true);render()});
+    await page.getByRole('button',{name:'Hidden',exact:true}).click();
+    await page.getByRole('button',{name:'Show CNN',exact:true}).click();
+    assert.equal(await page.evaluate(()=>sullyGuideHidden.has('CNN.us')),false);
+    await page.getByRole('button',{name:'All channels',exact:true}).click();
+
     await page.getByText('Sports & local schedules',{exact:true}).click();
     await page.evaluate(()=>render());
     assert(await page.locator('details.sullySportsDetails').evaluate(e=>e.open),'Sports panel remains open through a background redraw');
