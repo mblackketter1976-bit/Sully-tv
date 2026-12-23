@@ -2695,6 +2695,7 @@ function sullyKidsRoom(){
 function render(){
 document.body.classList.toggle("sullyKidsMode",tab==="🧸 Kids TV (2–8)");
 const root=$("content");
+const sportsWasOpen=tab==="📋 TV Guide"&&Boolean(root.querySelector("details.sullySportsDetails")?.open);
 root.innerHTML="";
 if(tab!=="🏠 Home"){
  const room=document.createElement("section");room.className="sullyRoomHeading";
@@ -2720,7 +2721,7 @@ if(sullyFanHubs[tab]){$("filters").hidden=true;if(tab==="🎤 Mike\'s Standup"){
 
 if(tab==="📋 TV Guide"){
 $("filters").hidden=true;
-renderGuide();
+renderGuide(sportsWasOpen);
 return;
 }
 
@@ -3152,7 +3153,7 @@ sullySavePlace();
 let sullyGuideData=null;
 let sullyGuideLoading=null;
 function sullyLoadGuideData(){if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
-function renderGuide(){
+function renderGuide(sportsWasOpen=false){
  const root=$("content");$("status").textContent="TV Guide · Live channel lineup";
  const title=document.createElement("p");title.textContent=sullyGuideForeign?"Foreign channel schedules":"US & English channel schedules";title.className="muted";root.append(title);
  
@@ -3195,7 +3196,7 @@ function renderGuide(){
  if(sportsTeams.some(x=>x.region===regionSelect.value&&x.id===savedSports.team)){teamSelect.value=savedSports.team;drawSportsDiscovery()}
  function saveSportsPreference(){try{localStorage.setItem(sportsPreferenceKey,JSON.stringify({region:regionSelect.value,team:teamSelect.value}))}catch(e){}}
  regionSelect.addEventListener("change",()=>{drawSportsDiscovery();saveSportsPreference()});
- teamSelect.addEventListener("change",()=>{drawSportsDiscovery();saveSportsPreference()});const sportsDetails=document.createElement("details");sportsDetails.className="sullyAdvanced";const sportsSummary=document.createElement("summary");sportsSummary.textContent="Sports & local schedules";sportsDetails.append(sportsSummary,sportsPanel);root.append(sportsDetails);
+ teamSelect.addEventListener("change",()=>{drawSportsDiscovery();saveSportsPreference()});const sportsDetails=document.createElement("details");sportsDetails.className="sullyAdvanced sullySportsDetails";sportsDetails.open=sportsWasOpen;const sportsSummary=document.createElement("summary");sportsSummary.textContent="Sports & local schedules";sportsDetails.append(sportsSummary,sportsPanel);root.append(sportsDetails);
  const guideStatus=document.createElement("p");guideStatus.className="muted";guideStatus.setAttribute("role","status");root.append(guideStatus);
  const toolbar=document.createElement("div");toolbar.className="sullyGuideToolbar";
  const search=document.createElement("input");search.type="search";search.placeholder="Find a station…";search.setAttribute("aria-label","Search stations");
