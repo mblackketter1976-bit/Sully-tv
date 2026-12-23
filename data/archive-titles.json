@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "description": "Open-license metadata index. Watch on source site; licensing assertions are uploader-provided and require review before rehosting.",
   "items": [
     {
@@ -773,6 +773,265 @@
       "provider": "Internet Archive",
       "access": "Archive source · rights claim requires review",
       "url": "https://archive.org/details/dutch-treat-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-early-experimental-sound-film-with-noble-sissle-and-eubie-blake-1923",
+      "title": "Early Experimental Sound Film",
+      "year": "1923",
+      "kind": "archive",
+      "genres": [
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/early-experimental-sound-film-with-noble-sissle-and-eubie-blake-1923",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-eccentric-dance-1902-directed-by-alice-guy-blache",
+      "title": "Eccentric Dance (1902) Directed By Alice Guy Blaché",
+      "year": "1902",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/eccentric-dance-1902-directed-by-alice-guy-blache",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-eleven-p.-m.-1928",
+      "title": "Eleven P. M. (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/eleven-p.-m.-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-empty-socks-1927_202502",
+      "title": "Empty Socks (1927)",
+      "year": "1927",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/empty-socks-1927_202502",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-evangeline-1929",
+      "title": "Evangeline (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/evangeline-1929",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-explosion-of-a-motor-car-1900-directed-by-cecil-m.-hepworth",
+      "title": "Explosion Of A Motor Car (1900) Directed By Cecil M. Hepworth",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/explosion-of-a-motor-car-1900-directed-by-cecil-m.-hepworth",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-extravagance-1930",
+      "title": "Extravagance (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/extravagance-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-farm-relief-1929",
+      "title": "Farm Relief (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Nature"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/farm-relief-1929",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-fast-and-furious-1927-colorized",
+      "title": "Fast And Furious 1927 Colorized",
+      "year": "1927",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "History",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/fast-and-furious-1927-colorized",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-fatty-joins-the-force-1913",
+      "title": "Fatty Joins the Force (1913)",
+      "year": "1913",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/fatty-joins-the-force-1913",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-faust-1926_202505",
+      "title": "Faust (1926)",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/faust-1926_202505",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-fiery-fireman-1928",
+      "title": "Fiery Fireman (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/fiery-fireman-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-filibus-1915",
+      "title": "Filibus (1915)",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "Sci-Fi",
+        "History",
+        "Science",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/filibus-1915",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-fire-1901-directed-by-james-williamson",
+      "title": "Fire! (1901) Directed By James Williamson",
+      "year": "1901",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/fire-1901-directed-by-james-williamson",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-fireman-save-my-child-1918-directed-by-alfred-j.-goulding",
+      "title": "Fireman, Save My Child (1918) Directed By Alfred J. Goulding",
+      "year": "1918",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/fireman-save-my-child-1918-directed-by-alfred-j.-goulding",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-foolish-wives-1922",
+      "title": "Foolish Wives",
+      "year": "1922",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/foolish-wives-1922",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-foolish-wives-1922_202505",
+      "title": "Foolish Wives (1922)",
+      "year": "1922",
+      "kind": "archive",
+      "genres": [
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/foolish-wives-1922_202505",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-four-sons_1928_202506",
+      "title": "Four Sons (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/four-sons_1928_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-from-hand-to-mouth-1919-directed-by-alfred-j.-goulding-hal-roach",
+      "title": "From Hand To Mouth (1919) Directed By Alfred J. Goulding, Hal Roach",
+      "year": "1919",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/from-hand-to-mouth-1919-directed-by-alfred-j.-goulding-hal-roach",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-frozen-frolics-1930",
+      "title": "Frozen Frolics (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/frozen-frolics-1930",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   ]
