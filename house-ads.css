@@ -21,3 +21,4 @@
 @keyframes ftAdPulse{from{transform:translateY(-50%) scale(.94)}to{transform:translateY(-50%) scale(1.03)}}
 @media(max-width:500px){.ftAdMessage{max-width:100%}.ftAdMark{right:0;opacity:.24}.ftAdArt{padding:2vw}.ftAdBottom{flex-wrap:wrap}.ftHouseAd .ftAdBottom .ftAdCta,.ftHouseAd .ftAdBottom .ftAdClose{min-height:44px!important}}
 @media(prefers-reduced-motion:reduce){.ftAdEnter,.ftAdMark{animation:none}}
+.ftAdLinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ftHouseAd .ftAdSecondary{background:#ffffff19!important;color:white!important;border:1px solid #ffffff44!important}.ftAdSecondary:hover{background:#ffffff30!important}

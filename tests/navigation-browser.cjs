@@ -53,7 +53,8 @@ const {chromium}=require('playwright');
    assert(await page.getByRole('heading',{name:'Cosmic Dawn'}).isVisible(),'Home must render on first visit');
    assert.equal(await page.locator('header').getByText(/Luna on the Streets/i).count(),0,'Keep Luna out of the main service brand');
    const promo=page.getByRole('region',{name:'Promotions from Flicktown'});await promo.waitFor();
-   assert.equal(await promo.getByRole('link').count(),2);
+   assert.equal(await promo.getByRole('link').count(),3);
+   assert.equal(await promo.getByRole('link',{name:'Watch the full Good Day Sacramento interview on CBS'}).getAttribute('href'),'https://www.cbsnews.com/gooddaysacramento/video/we-meet-luna-the-frenchie-the-inspiration-behind-the-book-luna-on-the-streets/');
    assert.equal(await promo.getByRole('link',{name:/Luna on the Streets/}).getAttribute('href'),'https://www.youtube.com/@mblackketter');
    assert.equal(await promo.getByRole('link',{name:/Old Sac Shirts/}).getAttribute('href'),'https://linktr.ee/oldsacshirtsandgifts');
    assert.equal(await promo.locator('iframe,video').count(),0,'No forced or hidden YouTube playback');
@@ -222,6 +223,7 @@ const {chromium}=require('playwright');
    await page.getByRole('button',{name:'▶ Preview'}).first().click();const ad=page.getByRole('dialog',{name:'Luna on the Streets commercial'});await ad.waitFor();
    assert.equal(await ad.getByRole('link',{name:'Meet Luna on YouTube ↗'}).getAttribute('href'),'https://www.youtube.com/@mblackketter');
    assert.equal(await ad.locator('iframe,video').count(),0);
+   assert.equal(await ad.getByRole('link',{name:'Watch Good Day Sacramento · 4:49 ↗'}).getAttribute('href'),'https://www.cbsnews.com/gooddaysacramento/video/we-meet-luna-the-frenchie-the-inspiration-behind-the-book-luna-on-the-streets/');
    assert(await ad.evaluate(e=>{let r=e.getBoundingClientRect();return r.width<=innerWidth&&r.height<=innerHeight&&r.width>=innerWidth*.98&&r.height>=innerHeight*.98}));
    await page.screenshot({path:'commercial-preview-'+width+'.png'});
    if(width===320){await page.getByText('Luna on the Streets — 30-second preview completed.').waitFor({timeout:35000});assert.equal(await ad.isVisible(),false)}else{await ad.getByRole('button',{name:'End preview'}).click()}
