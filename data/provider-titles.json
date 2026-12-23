@@ -3,6 +3,67 @@
   "description": "Verified provider title pages; availability varies by region and subscription. Links open providers, not hosted video.",
   "items": [
     {
+      "id": "loc-hitch-hiker-1953",
+      "title": "The Hitch-Hiker",
+      "aliases": [
+        "The Hitchhiker",
+        "Ida Lupino"
+      ],
+      "year": 1953,
+      "kind": "movie",
+      "genres": [
+        "Film noir",
+        "Thriller"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · 71 min",
+      "url": "https://www.loc.gov/item/2023602025/"
+    },
+    {
+      "id": "commons-paywall-2018",
+      "title": "Paywall: The Business of Scholarship",
+      "aliases": [
+        "Jason Schmitt"
+      ],
+      "year": 2018,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Education"
+      ],
+      "provider": "Wikimedia Commons",
+      "access": "Free · 65 min",
+      "url": "https://commons.wikimedia.org/wiki/File:2018_documentary_'Paywall_%E2%80%93_The_Business_of_Scholarship'.ogg"
+    },
+    {
+      "id": "nara-2569670",
+      "title": "The Big Picture: Why NATO?",
+      "year": "1950s",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "History",
+        "Military"
+      ],
+      "provider": "Wikimedia Commons",
+      "access": "Free · 29 min",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Big_Picture_-_Why_NATO.ogv"
+    },
+    {
+      "id": "nara-2569547",
+      "title": "The Big Picture: The WAC Is a Soldier, Too",
+      "year": 1954,
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "History",
+        "Military"
+      ],
+      "provider": "Wikimedia Commons",
+      "access": "Free · 28 min",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Picture-_The_WAC_is_a_Soldier,_Too.ogv"
+    },
+    {
       "id": "netflix-murder-mystery-2019",
       "title": "Murder Mystery",
       "year": 2019,

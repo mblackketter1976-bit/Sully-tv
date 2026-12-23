@@ -3,6 +3,89 @@
   "description": "Curated, rights-documented playable videos selected for viewer value; low-value clips excluded.",
   "items": [
     {
+      "id": "commons:184762716",
+      "title": "Moby Dick (1930)",
+      "kind": "movie",
+      "year": 1930,
+      "language": "English",
+      "country": "US",
+      "genres": [
+        "Adventure",
+        "Drama"
+      ],
+      "description": "Ahab pursues a white whale in the English-language adaptation starring John Barrymore.",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Moby_Dick_1930_Poster.jpg",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/Moby_Dick_%281930_film%29.webm/Moby_Dick_%281930_film%29.webm.480p.vp9.webm"
+      },
+      "audioLabel": "English audio",
+      "durationSeconds": 4657,
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Moby_Dick_(1930_film).webm",
+        "licenseUrl": "",
+        "attribution": "Warner Bros. Pictures / Vitaphone, directed by Lloyd Bacon",
+        "territory": "US",
+        "territoryNote": "U.S. public domain · Other territories unreviewed",
+        "notes": "Original 1930 U.S. sound film, public domain in the U.S. from 2026. This review covers the Vitaphone soundtrack as part of the 1930 film only. Applies to this Commons VP9/Opus 480p transcode only. No added score identified.",
+        "verifiedAt": "2026-12-22",
+        "references": [
+          "https://catalog.afi.com/Film/10817-MOBY-DICK",
+          "https://cspd.law.duke.edu/publicdomainday/2026"
+        ]
+      },
+      "edition": {
+        "sha256": "4e5248ac7ad16aa1d7b8a094a8f0246534bb127250c2096cb7d059159953a96a",
+        "bytes": 319390067
+      },
+      "status": "verified",
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Full video and audio decode. Chromium start, midpoint seek and natural end on desktop and mobile emulation using exact file bytes. No hardware phone certification."
+    },
+    {
+      "id": "commons:202804898",
+      "title": "The Girl Said No (1930)",
+      "kind": "movie",
+      "year": 1930,
+      "language": "English",
+      "country": "US",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "description": "A brash young graduate tries to win over a rival’s secretary while learning to support his family.",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/b/bb/The_Girl_Said_No_%281930%29_Poster.jpg",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/The_Girl_Said_No_%281930%29.webm/The_Girl_Said_No_%281930%29.webm.480p.vp9.webm"
+      },
+      "audioLabel": "English audio",
+      "durationSeconds": 5484,
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Girl_Said_No_(1930).webm",
+        "licenseUrl": "",
+        "attribution": "Metro-Goldwyn-Mayer, directed by Sam Wood",
+        "territory": "US",
+        "territoryNote": "U.S. public domain · Other territories unreviewed",
+        "notes": "Original 1930 U.S. sound film, public domain in the U.S. from 2026. Original MGM sound edition. The song credited by AFI appeared in sheet music in 1929 (Johns Hopkins Levy Collection 044.070a). Applies to this Commons VP9/Opus 480p transcode only. No added score identified.",
+        "verifiedAt": "2026-12-22",
+        "references": [
+          "https://catalog.afi.com/Film/9373-THE-GIRL-SAID-NO",
+          "https://cspd.law.duke.edu/publicdomainday/2026",
+          "https://levysheetmusic.mse.jhu.edu/collection/044/070a"
+        ]
+      },
+      "edition": {
+        "sha256": "1c68251503e0c79f570c923fa6cfddfd4b541d902240f5b6967811de20d64f8c",
+        "bytes": 486991769
+      },
+      "status": "verified",
+      "lastChecked": "2026-12-22",
+      "playbackCheck": "Full video and audio decode. Chromium start, midpoint seek and natural end on desktop and mobile emulation using exact file bytes. No hardware phone certification."
+    },
+    {
       "id": "commons:46671233",
       "title": "Glass Half - 3D animation with OpenGL cartoon rendering",
       "kind": "short",
@@ -4808,6 +4891,7 @@
     {
       "id": "commons:75489164",
       "title": "Safety Last (1923)",
+      "audioLabel": "Silent · No audio track",
       "kind": "movie",
       "year": "",
       "genres": [

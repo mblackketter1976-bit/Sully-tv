@@ -1645,8 +1645,14 @@ function sullySimpleSearch(q){
  if(list.length){sullyRowTitle(liveBox,"Live channels");const rail=document.createElement("div");rail.className="rail sullyRoomChannelRail";list.forEach(c=>rail.append(card(c)));liveBox.append(rail)}
  const queryKey=q;Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([direct,links])=>{
   if(!titleBox.isConnected||$("search").value.trim()!==queryKey)return;
-  const results=direct.filter(v=>v.title.toLowerCase().includes(term)).map(x=>({...x,_direct:true})).concat(links.filter(v=>v.kind!=="archive"&&v.title.toLowerCase().includes(term))).slice(0,36);
-  titleBox.replaceChildren();if(results.length){sullyRowTitle(titleBox,"Movies & shows");const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";results.forEach(x=>grid.append(sullyProgramCard(x,!x._direct)));titleBox.append(grid)}
+  const results=direct.filter(v=>v.title.toLowerCase().includes(term)).map(x=>({...x,_direct:true})).concat(links.filter(v=>v.kind!=="archive"&&[v.title,...(v.aliases||[])].some(x=>x.toLowerCase().includes(term)))).slice(0,36);
+  titleBox.replaceChildren();if(results.length){
+    for(const own of [true,false]){
+     const section=results.filter(item=>!!item._direct===own);if(!section.length)continue;
+     sullyRowTitle(titleBox,own?"On Sully TV":"On other services");
+     const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";section.forEach(x=>grid.append(sullyProgramCard(x,!own)));titleBox.append(grid);
+    }
+   }
   else if(!list.length){const msg=document.createElement("p");msg.textContent="No matching titles in Sully TV yet.";titleBox.append(msg)}
  }).catch(()=>{if(titleBox.isConnected)wait.textContent="Movie catalog temporarily unavailable."});
  root.append(sullyAction("Search more providers",()=>sullyTitleSearch(q)));
@@ -1890,9 +1896,10 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
  const h=document.createElement("h2");h.textContent="🎞️ "+(subtitle||category)+" — titles to watch";wrap.append(h);
  const status=document.createElement("p");status.className="muted";status.textContent="Looking for directly accessible titles…";wrap.append(status);
  const grid=document.createElement("div");grid.className="sullyLibraryResults";wrap.append(grid);
+ const providers=document.createElement("section");wrap.append(providers);
  root.append(wrap);
  const roomKey=sullyActiveDiscoveryKey();
- sullyGetProviderTitles().then(items=>{
+ const pendingLinks=sullyGetProviderTitles().then(items=>{
   if(!wrap.isConnected||roomKey!==sullyActiveDiscoveryKey())return;
   const term=(subtitle&&!/^All /i.test(subtitle)?subtitle:category).toLowerCase();
   const tokens=term.split(/[^a-z0-9]+/).filter(t=>t.length>3&&!["movies","movie","channel","station","featured","worldwide","demand","library"].includes(t));
@@ -1906,12 +1913,13 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
    return !tokens.length||tokens.some(t=>[item.title,...(item.genres||[]),item.kind].join(" ").toLowerCase().includes(t));
   });
   if(!matches.length)return;
-  const label=document.createElement("p");label.className="muted";label.textContent=matches.length+" provider and archive source link(s)";wrap.insertBefore(label,grid);
+  const label=document.createElement("p");label.className="muted";label.textContent="On other services";
+  const links=document.createElement("div");links.className="sullyLibraryResults";providers.append(label,links);
   matches.forEach(item=>{
    const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
    const name=document.createElement("strong");name.textContent="▶ "+item.title+" ("+item.year+")";
    const info=document.createElement("small");info.textContent=item.provider+" · "+item.access;
-   a.append(name,info);grid.append(a);
+   a.append(name,info);links.append(a);
   });
  });
 
@@ -1931,12 +1939,12 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
    const hay=[item.title,item.kind,...(item.genres||[])].join(" ").toLowerCase();
    return !tokens.length||tokens.some(t=>hay.includes(t));
   });
-  if(!found.length){status.remove();if(!grid.children.length){setTimeout(()=>{if(wrap.isConnected&&!grid.children.length)wrap.remove()},400)}return;}
+  if(!found.length){status.remove();grid.remove();pendingLinks.then(()=>{if(!providers.childElementCount)wrap.remove()});return;}
   status.textContent=found.length+" available title(s) — tap one to watch directly";
   found.sort((a,b)=>({movie:0,show:1,documentary:2,short:3}[a.kind]??4)-({movie:0,show:1,documentary:2,short:3}[b.kind]??4)).slice(0,80).forEach(item=>{
    const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.playback.url;a.target="_blank";a.rel="noopener noreferrer";
    const title=document.createElement("strong");title.textContent="▶ "+item.title;
-   const meta=document.createElement("small");meta.textContent=(item.kind||"Video")+" · Direct video";
+   const meta=document.createElement("small");meta.textContent=[item.kind||"Video","Direct video",sullyEditionLabel(item)].filter(Boolean).join(" · ");
    a.append(title,meta);grid.append(a);
   });
  }).catch(()=>{if(wrap.isConnected)status.textContent="Title catalog temporarily unavailable."});
@@ -3568,14 +3576,14 @@ function sullyPlayableGenre(root,term,scope="all"){
   visible.slice(0,72).forEach(item=>{
    const card=document.createElement("article");card.className="sullyLibraryEntry";
    const name=document.createElement("strong");name.textContent=item.title;card.append(name);
-   const lang=document.createElement("small");lang.textContent=[item.kind,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyLanguageDisplay(item)].filter(Boolean).join(" · ");card.append(lang);
+   const lang=document.createElement("small");lang.textContent=[item.kind,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyEditionLabel(item)||sullyLanguageDisplay(item)].filter(Boolean).join(" · ");card.append(lang);
    const watch=document.createElement("button");watch.textContent="▶ Watch";watch.onclick=()=>{
     const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";const panel=document.createElement("div");panel.className="sullyInfoPanel";
     const close=document.createElement("button");close.textContent="✕ Close";close.className="sullyInfoClose";
     const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=item.playback.url;video.style.cssText="width:100%;max-height:55vh";
     const source=document.createElement("a");source.href=item.rights.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Source and license ↗";
     const dismiss=()=>{video.pause();overlay.remove()};close.onclick=dismiss;overlay.onclick=e=>{if(e.target===overlay)dismiss()};
-    const language=document.createElement("p");language.textContent=sullyLanguageDisplay(item);panel.append(close,language,video,source);overlay.append(panel);document.body.append(overlay)
+    const language=document.createElement("p");language.textContent=sullyEditionLabel(item)||sullyLanguageDisplay(item);panel.append(close,language,video,source);overlay.append(panel);document.body.append(overlay)
    };card.append(watch);list.append(card)
   })
  }).catch(()=>{if(section.isConnected)status.textContent="Library temporarily unavailable."})
@@ -3656,6 +3664,7 @@ async function renderLibrary(){
     const card=document.createElement("article");card.className="sullyLibraryEntry";
     const info=document.createElement("div");info.className="sullyLibraryEntryInfo";
     const name=document.createElement("strong");name.textContent=item.title;info.append(name);
+    if(item.audioLabel){const audio=document.createElement("small");audio.textContent=sullyEditionLabel(item);info.append(audio)}
     const license=document.createElement("small");license.textContent="License: "+(item.rights?.basis||"See source")+" · "+sullyLanguageLabel(item);info.append(license);
     const poster=document.createElement("div");poster.className="sullyLibraryPoster";
     const image=document.createElement("img");image.alt="Preview thumbnail for "+item.title;image.loading="lazy";
@@ -3668,7 +3677,7 @@ async function renderLibrary(){
       const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";
       const panel=document.createElement("div");panel.className="sullyInfoPanel";
       const close=document.createElement("button");close.className="sullyInfoClose";close.textContent="✕ Close";
-      const title=document.createElement("h3");title.textContent=item.title;
+      const title=document.createElement("h3");title.textContent=[item.title,sullyEditionLabel(item)].filter(Boolean).join(" · ");
       const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=item.playback.url;video.style.cssText="width:100%;max-height:55vh";
       const source=document.createElement("a");source.href=item.rights?.source||"#";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Source & license ↗";
       const dismiss=()=>{video.pause();overlay.remove()};close.onclick=dismiss;overlay.onclick=e=>{if(e.target===overlay)dismiss()};
@@ -3691,12 +3700,15 @@ const sullyPosterArt={
  "The Wolf Song (1929)":["https://upload.wikimedia.org/wikipedia/commons/0/08/The_Wolf_Song_1929_Poster.jpg","https://commons.wikimedia.org/wiki/File:The_Wolf_Song_1929_Poster.jpg"]
 };
 
+function sullyEditionLabel(item){
+ return [item.audioLabel,item.rights?.territory==="US"&&item.rights.basis==="public-domain"?"U.S. public domain":""].filter(Boolean).join(" · ");
+}
 function sullyProgramCard(item,provider=false){
  const card=document.createElement("article");card.className="sullyCleanProgram";
  const art=document.createElement("div");art.className="sullyProgramArt "+(item.kind||"other");const badge=document.createElement("span");badge.className="sullyProgramKind";badge.textContent=item.kind==="movie"?"MOVIE":item.kind==="show"?"SHOW":item.kind==="documentary"?"DOCUMENTARY":item.kind==="archive"?"ARCHIVE SOURCE":"VIDEO";art.append(badge);
  const artwork=sullyPosterArt[item.title];const poster=artwork?.[0]||item.poster;if(poster&&poster.startsWith("https://")){const img=document.createElement("img");img.src=poster;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();art.append(img)}
  const label=document.createElement("strong");label.textContent=item.title;art.append(label);card.append(art);
- const meta=document.createElement("small");meta.textContent=provider?[item.provider,item.access].filter(Boolean).join(" · "):[Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",item.rights?.basis||"Licensed source"].filter(Boolean).join(" · ");card.append(meta);
+ const meta=document.createElement("small");meta.textContent=provider?[item.provider,item.access].filter(Boolean).join(" · "):[Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyEditionLabel(item)||item.rights?.basis||"Licensed source"].filter(Boolean).join(" · ");card.append(meta);
  if(provider){const a=document.createElement("a");a.className="sullyCleanWatch";a.textContent=item.kind==="archive"?"Open source":"Watch on provider";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
  else{const b=sullyAction("▶ Watch",()=>sullyOpenProgram(item),"sullyCleanWatch");card.append(b)}
  return card
@@ -3705,31 +3717,39 @@ function sullyOpenProgram(item){
  const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");
  const panel=document.createElement("div");panel.className="sullyInfoPanel";
  const close=sullyAction("✕ Close",()=>{video.pause();overlay.remove()},"sullyInfoClose");
- const h=document.createElement("h3");h.textContent=item.title;
+ const h=document.createElement("h3");h.textContent=[item.title,sullyEditionLabel(item)].filter(Boolean).join(" · ");
  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.style.cssText="width:100%;max-height:55vh";video.src=item.playback.url;
+ const fail=document.createElement("p");fail.hidden=true;fail.setAttribute("role","status");
+ video.addEventListener("error",()=>{fail.textContent="This copy couldn’t play here. Try the source link below.";fail.hidden=false});
  const source=document.createElement("a");source.href=item.rights.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Source and license";
- panel.append(close,h,video,source);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay){video.pause();overlay.remove()}};document.body.append(overlay)
+ panel.append(close,h,video,fail,source);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay){video.pause();overlay.remove()}};document.body.append(overlay)
 }
 function renderDemand(){
  const root=$("content");$("status").textContent="";
  const toolbar=document.createElement("div");toolbar.className="sullyDemandTabs";
- const kinds=[["all","All"],["movie","Movies"],["show","Shows"],["documentary","Documentaries"],["short","Shorts"],["sources","Sources"]];
+ const kinds=[["all","All"],["movie","Movies"],["show","Shows"],["documentary","Documentaries"],["short","Shorts"],["sources","Provider links"]];
  const status=document.createElement("p");status.className="muted";const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";
  const more=sullyAction("Show more",()=>{sullyDemandLimit+=36;draw()},"sullyCleanButton");more.hidden=true;
  const footer=document.createElement("details");footer.className="sullyAdvanced";const summary=document.createElement("summary");summary.textContent="More streaming services";footer.append(summary);
  const providers=document.createElement("div");providers.className="grid";providers.append(providerCard("Tubi","Free movies and television","https://tubitv.com/","🎬"),providerCard("Pluto TV","Free live and on-demand TV","https://pluto.tv/","📺"),providerCard("Plex","Free movies and shows","https://watch.plex.tv/","🍿"),providerCard("NASA+","Free documentaries and series","https://plus.nasa.gov/","★"));footer.append(providers);
- root.append(toolbar,status,grid,more,footer);status.textContent="Loading titles…";
+ const external=document.createElement("section");
+ root.append(toolbar,status,grid,more,external,footer);status.textContent="Loading titles…";
  let direct=[],links=[];
  const draw=()=>{
   if(!root.isConnected||tab!=="🍿 On Demand")return;
   toolbar.replaceChildren();for(const [kind,label] of kinds){const b=sullyAction(label,()=>{sullyDemandKind=kind;sullyDemandLimit=36;draw()},"sullyDemandChip");b.classList.toggle("selected",sullyDemandKind===kind);b.setAttribute("aria-pressed",String(sullyDemandKind===kind));toolbar.append(b)}
-  const q=$("search").value.trim().toLowerCase();const matches=item=>!q||[item.title,...(item.genres||[])].join(" ").toLowerCase().includes(q);
+  const q=$("search").value.trim().toLowerCase();const matches=item=>!q||[item.title,...(item.aliases||[]),...(item.genres||[])].join(" ").toLowerCase().includes(q);
   const domestic=item=>{const c=sullyDetectLanguage(item).codes;return /silent film|no dialogue/i.test(item.description||"")||!c.length||c.includes("en")};
   const allowed=item=>sullyDemandKind==="all"||sullyDemandKind==="sources"||item.kind===sullyDemandKind;
   const rank={movie:0,show:1,documentary:2,short:3,other:4};
-  const entries=(sullyDemandKind==="sources"?links:direct.filter(domestic).map(x=>({...x,_direct:true})).concat(links.filter(x=>x.kind!=="archive"))).filter(x=>allowed(x)&&matches(x)).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));
+  const entries=(sullyDemandKind==="sources"?links:direct.filter(domestic).map(x=>({...x,_direct:true}))).filter(x=>allowed(x)&&matches(x)).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));
   grid.replaceChildren();entries.slice(0,sullyDemandLimit).forEach(x=>grid.append(sullyProgramCard(x,!x._direct)));
-  status.textContent=entries.length+" title"+(entries.length===1?"":"s")+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
+  status.textContent=entries.length+(sullyDemandKind==="sources"?" external links":" on Sully TV")+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
+  external.replaceChildren();
+  if(sullyDemandKind!=="sources" && (sullyDemandKind!=="all" || q)){
+   const other=links.filter(x=>allowed(x)&&matches(x));
+   if(other.length){sullyRowTitle(external,"On other services");const rail=document.createElement("div");rail.className="sullyCleanProgramGrid";other.forEach(x=>rail.append(sullyProgramCard(x,true)));external.append(rail)}
+  }
  };
  Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([a,b])=>{if(!grid.isConnected)return;direct=a;links=b;draw()}).catch(()=>{if(grid.isConnected)status.textContent="Library temporarily unavailable. Please try again."})
 }
