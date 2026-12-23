@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "description": "Verified provider title pages; availability varies by region and subscription. Links open providers, not hosted video.",
   "items": [
     {
@@ -149,6 +149,341 @@
       "provider": "NASA+",
       "access": "Free · official provider",
       "url": "https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/"
+    },
+    {
+      "id": "nasa-doc-artemis-i",
+      "title": "Artemis I: The Documentary",
+      "year": 2023,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/artemis-i-the-documentary/",
+      "durationSeconds": 2046,
+      "description": "Follow Orion and the team preparing the first Artemis flight around the Moon.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-journeys-apollo",
+      "title": "The Journeys of Apollo",
+      "year": 2009,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/the-journeys-of-apollo/",
+      "durationSeconds": 3464,
+      "description": "Apollo's lunar missions, narrated by Peter Cullen.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-armstrong-50-years",
+      "title": "Armstrong 50th Anniversary Documentary",
+      "year": 2008,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "History",
+        "Biography"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/armstrong-50th-anniversary-documentary/",
+      "durationSeconds": 5229,
+      "description": "Neil Armstrong looks back on NASA's first fifty years.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-apollo-13-home-safe",
+      "title": "Apollo 13: Home Safe",
+      "year": 2023,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/apollo-13-home-safe/",
+      "durationSeconds": 1786,
+      "description": "Astronauts and mission controllers remember bringing Apollo 13 home.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-apollo-17",
+      "title": "Apollo 17: On the Shoulders of Giants",
+      "year": 1973,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/apollo-17-on-the-shoulders-of-giants-2/",
+      "durationSeconds": 1710,
+      "description": "The last crewed Apollo mission to the Moon.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-birth-of-nasa",
+      "title": "The Birth of NASA Documentary",
+      "year": 2024,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/the-birth-of-nasa-documentary/",
+      "durationSeconds": 1486,
+      "description": "An account of NASA's beginnings and early achievements.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-planetary-defenders",
+      "title": "Planetary Defenders",
+      "year": 2025,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/planetary-defenders/",
+      "durationSeconds": 4508,
+      "description": "Meet the scientists searching for asteroids that could threaten our planet.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-other-worlds-europa",
+      "title": "Other Worlds: Europa",
+      "year": 2024,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science",
+        "Nature"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/other-worlds-europa/",
+      "durationSeconds": 1583,
+      "description": "Explore the ocean beneath Europa's icy surface.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-wildfires",
+      "title": "Operation Earth: Wildfires",
+      "year": 2023,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Nature",
+        "Science",
+        "Environment"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/operation-earth-wildfires-2/",
+      "durationSeconds": 1703,
+      "description": "How space-based research assists wildfire monitoring in Northern California.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-space-rocks",
+      "title": "JPL and the Space Age: The Hunt for Space Rocks",
+      "year": 2023,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/jpl-and-the-space-age-the-hunt-for-space-rocks/",
+      "durationSeconds": 6735,
+      "description": "The history of asteroid and comet research at JPL.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-changing-face-mars",
+      "title": "JPL and the Space Age: The Changing Face of Mars",
+      "year": 2023,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/jpl-and-the-space-age-the-changing-face-of-mars/",
+      "durationSeconds": 4731,
+      "description": "From early Mars flybys to Viking's historic landings.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "nasa-doc-seeds-of-discovery",
+      "title": "Seeds of Discovery (1970)",
+      "year": 1970,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science",
+        "History"
+      ],
+      "language": "en",
+      "provider": "NASA+",
+      "access": "Free · official provider",
+      "url": "https://plus.nasa.gov/video/seeds-of-discovery-1970-2/",
+      "durationSeconds": 1575,
+      "description": "A historical look ahead to planetary exploration in the 1970s.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "pbs-frontline-age-of-ai",
+      "title": "In the Age of AI",
+      "year": 2019,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Technology",
+        "Science",
+        "Business"
+      ],
+      "language": "en",
+      "provider": "PBS FRONTLINE",
+      "access": "Free · official provider (availability varies by region)",
+      "url": "https://www.pbs.org/wgbh/frontline/documentary/in-the-age-of-ai/",
+      "durationSeconds": 6840,
+      "description": "Artificial intelligence, work, privacy and the changing economy.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "pbs-frontline-amazon-empire",
+      "title": "Amazon Empire: The Rise and Reign of Jeff Bezos",
+      "year": 2020,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Business",
+        "Technology",
+        "Biography"
+      ],
+      "language": "en",
+      "provider": "PBS FRONTLINE",
+      "access": "Free · official provider (availability varies by region)",
+      "url": "https://www.pbs.org/wgbh/frontline/documentary/amazon-empire/",
+      "durationSeconds": 6840,
+      "description": "An investigation of Amazon's growth and its influence.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "pbs-frontline-facebook-dilemma",
+      "title": "The Facebook Dilemma",
+      "year": 2018,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Technology",
+        "Business"
+      ],
+      "language": "en",
+      "provider": "PBS FRONTLINE",
+      "access": "Free · official provider (availability varies by region)",
+      "url": "https://www.pbs.org/wgbh/frontline/documentary/facebook-dilemma/",
+      "description": "The social network's rise and consequences for society.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "pbs-frontline-musk-twitter",
+      "title": "Elon Musk's Twitter Takeover",
+      "year": 2023,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Technology",
+        "Business",
+        "Biography"
+      ],
+      "language": "en",
+      "provider": "PBS FRONTLINE",
+      "access": "Free · official provider (availability varies by region)",
+      "url": "https://www.pbs.org/wgbh/frontline/documentary/elon-musks-twitter-takeover/",
+      "durationSeconds": 6840,
+      "description": "An investigation of the transformation of Twitter into X.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "pbs-frontline-scammed",
+      "title": "Scammed",
+      "year": 2026,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Crime",
+        "Technology",
+        "Business"
+      ],
+      "language": "en",
+      "provider": "PBS FRONTLINE",
+      "access": "Free · official provider (availability varies by region)",
+      "url": "https://www.pbs.org/wgbh/frontline/documentary/scammed/",
+      "durationSeconds": 5033,
+      "description": "FRONTLINE and AP investigate the industry behind online fraud.",
+      "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "pbs-frontline-hurricane-helene",
+      "title": "Hurricane Helene's Deadly Warning",
+      "year": 2025,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Nature",
+        "Environment",
+        "Science"
+      ],
+      "language": "en",
+      "provider": "PBS FRONTLINE",
+      "access": "Free · official provider (availability varies by region)",
+      "url": "https://www.pbs.org/wgbh/frontline/documentary/hurricane-helenes-deadly-warning/",
+      "durationSeconds": 3263,
+      "description": "An investigation of preparedness and the impact of Hurricane Helene.",
+      "availabilityChecked": "2026-12-23"
     }
   ]
 }
