@@ -6,6 +6,7 @@ import io
 import json
 import os
 import urllib.request
+from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -64,6 +65,82 @@ def source_channel_ids(expected, source_feeds, live_feeds, xml_ids):
     return aliases
 
 
+# Only public, program-specific images from the source guide, never channel logos.
+ART_HOSTS = {
+    "images.pluto.tv", "metadata-static.plex.tv", "vod-static.plex.tv",
+    "image.tmdb.org", "images.frequency.com", "img.static-ottera.com",
+    "tmsimg.com", "www.tmsimg.com", "image.xumo.com",
+    "partner-upload-assets.wurl.com", "ingest-assets.wurl.com",
+    "amagicloud-lionsgate.s3.amazonaws.com", "m.media-amazon.com",
+    "img.jwplayer.com", "cdn.jwplayer.com",
+}
+
+
+def program_art(p):
+    """Return a direct artwork reference. Keep remote media out of the repository."""
+    candidates = [x.text or x.get("src", "") for x in p.findall("image")]
+    candidates.extend(x.get("src", "") for x in p.findall("icon"))
+    for value in candidates:
+        value = value.strip()
+        if len(value) > 550 or any(ch.isspace() or ch in '\\<>"' for ch in value):
+            continue
+        try:
+            u = urlsplit(value)
+        except ValueError:
+            continue
+        if u.scheme != "https" or u.netloc not in ART_HOSTS or u.fragment:
+            continue
+        if not u.path.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            continue
+        if any(term in u.path.lower() for term in
+               ("/channels/", "/logos/", "placeholder", "default.", "artwork_vertical", "no_image", "noimage")):
+            continue
+        if u.netloc == "images.pluto.tv":
+            if not u.path.startswith(("/series/", "/episodes/")):
+                continue
+            if not set(parse_qs(u.query, keep_blank_values=True)) <= {"fill", "fit", "fm", "h", "q", "w"}:
+                continue
+        elif u.query:
+            continue
+        if u.netloc == "image.tmdb.org":
+            value = value.replace("/t/p/original/", "/t/p/w500/")
+        return value
+    return ""
+
+
+def program_metadata(programs, aliases):
+    """Ignore shared placeholders and keep the original schedule identity."""
+    holders = {}
+    result = {}
+    for p in programs:
+        channel = aliases.get(p.get("channel"))
+        if not channel:
+            continue
+        title = p.findtext("title", "").strip()
+        if not title or len(title) > 220:
+            continue
+        key = (channel, p.get("start"), p.get("stop"), title)
+        info = result.setdefault(key, {})
+        categories = list(dict.fromkeys(
+            text for x in p.findall("category")
+            if (text := (x.text or "").strip()) and len(text) <= 48
+            and text.lower() not in {"no info available", "unknown", "n/a"}
+        ))
+        if categories:
+            info.setdefault("categories", categories[:5])
+        image = program_art(p)
+        if image:
+            # The same channel artwork may occur under different thumbnail sizes.
+            ident = image.split("?")[0]
+            if holders.setdefault(ident, title.casefold()) != title.casefold():
+                holders[ident] = None
+            info.setdefault("image", image)
+    for info in result.values():
+        if "image" in info and holders[info["image"].split("?")[0]] is None:
+            del info["image"]
+    return result
+
+
 def main():
     streams = json_api("streams.json")
     live_feeds = defaultdict(set)
@@ -103,6 +180,7 @@ def main():
             expected = by_url[url]
             xml_ids = {p.get("channel") for p in root.iter("programme")}
             aliases = source_channel_ids(expected, feeds_by_url[url], live_feeds, xml_ids)
+            metadata = program_metadata(root.iter("programme"), aliases) if url == US_GUIDE else {}
             added = 0
             for p in root.iter("programme"):
                 channel = aliases.get(p.get("channel", ""))
@@ -115,6 +193,7 @@ def main():
                 if not title or len(title) > 220 or (end-start)>dt.timedelta(hours=12):
                     continue
                 entry = {"title": title, "start": start.isoformat(), "end": end.isoformat(), "source": url}
+                entry.update(metadata.get((channel, p.get("start"), p.get("stop"), title), {}))
                 if entry not in results[channel]:
                     results[channel].append(entry)
                     added += 1

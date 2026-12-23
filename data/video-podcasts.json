@@ -1,0 +1,257 @@
+[
+  {
+    "series": "The Joe Rogan Experience",
+    "title": "Brian Cox",
+    "year": 2024,
+    "mins": 176,
+    "category": "Science",
+    "keywords": "JRE 2217 physics astronomy universe space",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Rc7OHXJtWco",
+    "creator": "PowerfulJRE",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "This Past Weekend",
+    "title": "Bobby Lee with Theo Von",
+    "year": 2026,
+    "mins": 114,
+    "category": "Comedy",
+    "keywords": "657 comedians funny",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=SLLCT-fYTTU",
+    "creator": "Theo Von",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "StarTalk",
+    "title": "Neil & Jordan Confront Conspiracies",
+    "year": 2026,
+    "mins": 80,
+    "category": "Science",
+    "keywords": "Cosmic Queries 116 Neil deGrasse Tyson Jordan Klepper conspiracy comedy space astronomy",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=HDoPPFsVHmw",
+    "creator": "StarTalk",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "New Heights",
+    "title": "Adam Sandler on Happy Gilmore 2",
+    "year": 2024,
+    "mins": 101,
+    "category": "Sports",
+    "keywords": "98 Jason Kelce Travis Kelce football NFL Olympics comedy",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=dBwQT2UsBV8",
+    "creator": "New Heights",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "The Rest Is History",
+    "title": "Claudius, the Emperor Who Conquered Britain",
+    "year": 2025,
+    "mins": 63,
+    "category": "History",
+    "keywords": "Tom Holland Dominic Sandbrook ancient Rome Roman emperors",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=l2JjrgoJEIE",
+    "creator": "The Rest Is History",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Lex Fridman Podcast",
+    "title": "Paul Rosolie on Uncontacted Tribes in the Amazon",
+    "year": 2026,
+    "mins": 186,
+    "category": "Nature",
+    "keywords": "489 jungle wildlife rainforest",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Z-FRe5AKmCU",
+    "creator": "Lex Fridman",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Happy Sad Confused",
+    "title": "Christopher Nolan on Oppenheimer",
+    "year": 2023,
+    "mins": 39,
+    "category": "Film",
+    "keywords": "Josh Horowitz James Bond Cillian Murphy Robert Downey Jr movies",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=eWBJ-60L8Lg",
+    "creator": "Josh Horowitz",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Bad Friends",
+    "title": "Bobby Has Night Sweats and Brad Pitt Fever Dreams",
+    "year": 2022,
+    "mins": 71,
+    "category": "Comedy",
+    "keywords": "110 Bobby Lee Andrew Santino comedians funny",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=AjJ1yBFO7h8",
+    "creator": "Bad Friends",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Waveform",
+    "title": "Waveform’s Favorite Cameras",
+    "year": 2025,
+    "mins": 75,
+    "category": "Technology",
+    "keywords": "WVFRM MKBHD Marques Brownlee photography tech",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=B6Su6HUJNoY",
+    "creator": "WVFRM Podcast",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "This Week in Space",
+    "title": "Alienspotting",
+    "year": 2026,
+    "mins": 68,
+    "category": "Science",
+    "keywords": "TWiT extraterrestrial life aliens astronomy",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=VUvqCyKn7s0",
+    "creator": "This Week in Space",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Lex Fridman Podcast",
+    "title": "Dan Carlin on Hardcore History",
+    "year": 2020,
+    "mins": 201,
+    "category": "History",
+    "keywords": "136",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=-k-ztNsBM54",
+    "creator": "Lex Fridman",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "StarTalk",
+    "title": "Black Holes and Dark Energy",
+    "year": 2020,
+    "mins": 54,
+    "category": "Science",
+    "keywords": "Cosmic Queries Neil deGrasse Tyson space astronomy",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=BEwYqByCIUs",
+    "creator": "StarTalk",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Lex Fridman Podcast",
+    "title": "Graham Hancock on the Ice Age",
+    "year": 2024,
+    "mins": 153,
+    "category": "History",
+    "keywords": "449 lost civilization ancient human history",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=NMHiLvirCb0",
+    "creator": "Lex Fridman",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Lex Fridman Podcast",
+    "title": "David Kipping on Alien Civilizations and Habitable Worlds",
+    "year": 2023,
+    "mins": 227,
+    "category": "Science",
+    "keywords": "355 exoplanets space astronomy extraterrestrial life aliens",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=uZN5xjoS6TU",
+    "creator": "Lex Fridman",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "series": "Lex Fridman Podcast",
+    "title": "Sean Carroll on Relativity, Black Holes and Aliens",
+    "year": 2024,
+    "mins": 155,
+    "category": "Science",
+    "keywords": "428 quantum mechanics space physics",
+    "format": "filmed-episode",
+    "provider": "YouTube",
+    "url": "https://www.youtube.com/watch?v=tdv7r2JSokI",
+    "creator": "Lex Fridman",
+    "verifiedFrames": [
+      1,
+      2,
+      3
+    ]
+  }
+]
