@@ -1179,6 +1179,27 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:abso
 /* Flicktown wordmark fits even narrow mobile headers. */
 body:not(.sullyKidsMode) .logo .sullyBrandWord{letter-spacing:-.035em!important;white-space:nowrap!important}
 @media(max-width:380px){body:not(.sullyKidsMode) .logo .sullyBrandWord{font-size:clamp(15px,5vw,19px)!important}}
+
+/* Stage 1: actual featured artwork, quiet channel grouping and art-first program cards. */
+body:not(.sullyKidsMode) .sullyCleanHero.sullyFeaturedHero{min-height:clamp(285px,32vw,480px)!important;padding:clamp(22px,5vw,66px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;border:0!important}
+body:not(.sullyKidsMode) .sullyFeaturedHero::before{inset:0 0 0 22%!important;background-position:center right!important;opacity:1!important}
+body:not(.sullyKidsMode) .sullyFeaturedHero::after{background:linear-gradient(90deg,#101012 15%,#101012ef 32%,#10101270 56%,transparent 90%),linear-gradient(0deg,#101012,transparent 32%,transparent 90%,#10101233)!important}
+body:not(.sullyKidsMode) .sullyFeaturedHero h1{font-size:clamp(40px,6.6vw,84px)!important;letter-spacing:-.065em!important;line-height:.98!important;max-width:90%!important;margin:10px 0!important}
+body:not(.sullyKidsMode) .sullyFeaturedHero p{max-width:min(440px,95%)!important;font-size:clamp(14px,1.3vw,17px)!important;line-height:1.48!important;margin:10px 0!important}
+.sullyHeroMeta{font-size:13px;font-weight:600;color:#d5d7df}.sullyHeroWatch{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-decoration:none!important;min-height:44px!important;padding:10px 17px!important;background:#eee!important;color:#101012!important;font-size:14px!important;font-weight:750!important;border-radius:22px!important}.sullyHeroCredit{font-size:11px;color:#b9b9be;margin-top:15px}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .info{display:flex!important;align-items:baseline!important;gap:6px!important}body:not(.sullyKidsMode) .card.sullyPolishedChannel .info h3{flex:1;min-width:0}
+.sullyFeedCount{font-size:10px;color:#b8b9c1;white-space:nowrap;flex:none}.sullyFeedList{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+body:not(.sullyKidsMode) .sullyCinematicProgram{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:3px!important;overflow:visible!important}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt.sullyProgramPlay{position:relative!important;display:flex!important;align-items:flex-start!important;justify-content:flex-end!important;width:100%!important;aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:9px!important;overflow:hidden!important;background:#272a33!important;color:#fff!important;text-decoration:none!important;text-align:left!important;box-shadow:none!important;padding:13px 39px 12px 12px!important;isolation:isolate}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt.sullyProgramPlay img{opacity:.86!important;z-index:-3!important;object-fit:cover!important;width:100%!important;height:100%!important;object-position:center 35%!important}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlay::after{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(0deg,#08090ce8 1%,#13151b36 60%,transparent)}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlay strong{font-size:clamp(13px,1.22vw,18px)!important;font-weight:750!important;line-height:1.15!important;text-shadow:0 1px 10px #000!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;max-width:100%!important}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlayGlyph{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:27px;height:27px;background:#14151bcc;border-radius:50%;font-size:12px;color:#fff;z-index:3}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramMetaRow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:4px}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramMetaRow small{padding:2px 0 2px 2px!important;min-height:0!important;color:#b9bac2!important;font-size:11px!important;line-height:1.25}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramDetails{min-width:36px!important;min-height:36px!important;width:36px!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:17px!important;color:#c1c3cc!important;padding:0!important}
+body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlay:focus-visible,body:not(.sullyKidsMode) .sullyHeroWatch:focus-visible{outline:2px solid #fff!important;outline-offset:-2px!important}
+@media(max-width:600px){body:not(.sullyKidsMode) .sullyFeaturedHero{min-height:325px!important;padding:20px!important;justify-content:flex-end!important}body:not(.sullyKidsMode) .sullyFeaturedHero::before{inset:0!important;background-position:64% top!important;opacity:.76!important}body:not(.sullyKidsMode) .sullyFeaturedHero::after{background:linear-gradient(0deg,#101012 4%,#101012da 56%,#10101240 95%)!important}body:not(.sullyKidsMode) .sullyFeaturedHero h1{font-size:41px!important}body:not(.sullyKidsMode) .sullyFeaturedHero .sullyCleanActions{gap:5px!important}}
 </style>
 </head>
 <body>
@@ -1714,7 +1735,7 @@ if(tab==="🍿 On Demand"){sullyDemandLimit=36;render()}else if(q)sullySimpleSea
 if(input)input.blur();
 jumpToCategory();
 }
-function sullyCategory(t){if(t==="🌎 Worldwide")t="🌎 Foreign";sullyGuideForeign=false;if(t!=="🌎 Foreign"){$("country").value="";sullySelectedLanguage="all";sullyEnglishOnly=false;}$( "category").value="";document.body.classList.toggle("sullyKidsMode",t==="🧸 Kids TV (2–8)");if(t!==tab||$("content").dataset.sullySearchActive)sullyRememberScreen();delete $("content").dataset.sullySearchActive;tab=t;if(tab==="🎬 Movies")sullyMovieGenre="All Movies";page=0;$("search").value="";$("sullyMenu").hidden=true;nav();render();window.scrollTo({top:0,behavior:"instant"});sullySavePlace()}
+function sullyCategory(t,collection=null){sullyDemandCollection=collection;if(t==="🌎 Worldwide")t="🌎 Foreign";sullyGuideForeign=false;if(t!=="🌎 Foreign"){$("country").value="";sullySelectedLanguage="all";sullyEnglishOnly=false;}$( "category").value="";document.body.classList.toggle("sullyKidsMode",t==="🧸 Kids TV (2–8)");if(t!==tab||$("content").dataset.sullySearchActive)sullyRememberScreen();delete $("content").dataset.sullySearchActive;tab=t;if(tab==="🎬 Movies")sullyMovieGenre="All Movies";page=0;$("search").value="";$("sullyMenu").hidden=true;nav();render();window.scrollTo({top:0,behavior:"instant"});sullySavePlace()}
 function sullyMenu(){
  const m=$("sullyMenu");m.hidden=!m.hidden;if(m.hidden)return;m.replaceChildren();
  const heading=document.createElement("div");heading.className="sullyMenuHeading";heading.textContent="Explore Flicktown";m.append(heading);
@@ -1801,13 +1822,41 @@ function sullyHomeShelf(root,title,items,makeCard,onSeeAll,kind){
  if("ResizeObserver" in window){const observer=new ResizeObserver(()=>{if(!track.isConnected){observer.disconnect();return}update()});observer.observe(track)}
  requestAnimationFrame(update);
 }
+function sullyGroupChannels(list){
+ const norm=c=>String(c.name||"").trim().toLowerCase().replace(/\s+/g," ");
+ const scope=c=>String(c.country||"").toUpperCase()+"|"+sullyDetectLanguage(c).codes.slice().sort().join(",")+"|";
+ const byName=new Map();
+ for(const c of list){const k=scope(c)+norm(c);if(!byName.has(k))byName.set(k,[]);byName.get(k).push(c)}
+ const groups=new Map();
+ for(const c of list){
+  let base=c;
+  const numbered=norm(c).match(/^(.*)\s+\d{1,2}$/);
+  if(numbered){
+   const candidates=byName.get(scope(c)+numbered[1])||[];
+   const match=candidates.find(x=>x.id!==c.id&&((logos.get(x.id)&&logos.get(x.id)===logos.get(c.id))||numbered[1]==="abc news live"));
+   if(match)base=match;
+  }
+  let key=scope(base)+norm(base);
+  if(norm(base)!=="abc news live"){const logo=logos.get(base.id);key+="|"+(logo||base.id)}
+  if(!groups.has(key))groups.set(key,{primary:base,members:[]});
+  const g=groups.get(key);if(!g.members.some(x=>x.id===c.id))g.members.push(c);
+  if(norm(c)===norm(base))g.primary=c;
+ }
+ return [...groups.values()].map(g=>({primary:g.primary,members:g.members.slice().sort((a,b)=>Number(b.id===g.primary.id)-Number(a.id===g.primary.id)||a.name.localeCompare(b.name,undefined,{numeric:true}))}));
+}
+function sullyGroupCard(g){return card(g.primary,g.members)}
 function sullyHomeScreen(root){
- const hero=document.createElement("section");hero.className="sullyCleanHero";hero.style.setProperty("--sully-hero-art",'url("https://upload.wikimedia.org/wikipedia/commons/5/5d/IS%26EB_building_facade_in_Safety_Last%21.jpg")');
- const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="FREE TO EXPLORE · US & ENGLISH";
- const h=document.createElement("h1");h.textContent="What are we watching?";
- const p=document.createElement("p");p.textContent="Find live television, movies and your favorite shows in one place.";
- const buttons=document.createElement("div");buttons.className="sullyCleanActions";buttons.append(sullyAction("▶ Watch live",()=>sullyCategory("🇺🇸 USA"),"sullyPrimary"),sullyAction("Browse movies & shows",()=>sullyCategory("🍿 On Demand")));
- hero.append(cap,h,p,buttons);root.append(hero);
+ const hero=document.createElement("section");hero.className="sullyCleanHero sullyFeaturedHero";hero.style.setProperty("--sully-hero-art",'url("https://plus.nasa.gov/wp-content/uploads/2025/03/cosmic-dawn-thumbnail-horizontal-hero-16-9-without-title-e1743099539966.png?w=1400")');
+ const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="FLICKTOWN FEATURED · FREE DOCUMENTARY";
+ const h=document.createElement("h1");h.textContent="Cosmic Dawn";
+ const meta=document.createElement("div");meta.className="sullyHeroMeta";meta.textContent="2025 • TV-G • English • NASA+";
+ const p=document.createElement("p");p.textContent="The remarkable journey behind the James Webb Space Telescope, from its ambitious design to the moment it opened a new window onto our universe.";
+ const buttons=document.createElement("div");buttons.className="sullyCleanActions";
+ const watch=document.createElement("a");watch.className="sullyHeroWatch";watch.textContent="▶ Watch free on NASA+";watch.href="https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/";watch.target="_blank";watch.rel="noopener noreferrer";
+ const featuredTitle={title:"Cosmic Dawn: The Untold Story of the James Webb Space Telescope",kind:"documentary",year:2025,provider:"NASA+",access:"Free · official provider",url:"https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/",description:p.textContent,genres:["Documentary","Space","Science"]};
+ buttons.append(watch,sullyAction("ⓘ Details",()=>sullyOpenProgramDetails(featuredTitle,true)),sullyAction("Watch live",()=>sullyCategory("🇺🇸 USA")));
+ const credit=document.createElement("small");credit.className="sullyHeroCredit";credit.textContent="Artwork: NASA+. Opens the official provider.";
+ hero.append(cap,h,meta,p,buttons,credit);root.append(hero);
  if(history.some(i=>channels.some(c=>c.id===i.id&&sullyDomestic(c)))){
   sullyRowTitle(root,"Continue watching","See all",()=>sullyCategory("▶ Continue Watching"));
   const rail=document.createElement("div");rail.className="rail sullyHomeRail";
@@ -1824,7 +1873,7 @@ function sullyHomeScreen(root){
  const domestic=channels.filter(c=>sullyDomestic(c)&&!unavailable.has(c.id)&&!sullyFailed(c.id));
  const byRoom=(room)=>domestic.filter(c=>categoryMatch(c,room));
  const tagged=(...tags)=>domestic.filter(c=>tags.some(t=>(c.sullyTags||[]).includes(t))||(c.categories||[]).some(t=>tags.includes(t)));
- const liveShelf=(name,items,dest)=>sullyHomeShelf(live,name,items,card,()=>sullyCategory(dest),"live");
+ const liveShelf=(name,items,dest)=>sullyHomeShelf(live,name,sullyGroupChannels(items),sullyGroupCard,()=>sullyCategory(dest),"live");
  liveShelf("Live TV",domestic,"🇺🇸 USA");
  liveShelf("Movie channels",byRoom("🎬 Movies"),"🎬 Movies");
  liveShelf("Sports",byRoom("🏆 Sports"),"🏆 Sports");
@@ -1849,6 +1898,7 @@ function sullyHomeScreen(root){
   demandShelf("Free TV shows","show");
   demandShelf("Documentaries","documentary");
   demandShelf("Short films","short");
+  for(const [key,label] of Object.entries(sullyCollectionNames)){const entries=titles.filter(i=>sullyCollectionMatch(i,key));if(entries.length>=2)sullyHomeShelf(feature,label,entries,program,()=>{sullyDemandKind="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand",key)},"program")};
  }).catch(()=>{});
 
 }
@@ -2173,7 +2223,7 @@ function sullyProgramInfo(show){
  overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
 }
 
-function sullyChannelInfo(c){
+function sullyChannelInfo(c,feeds=[c]){
  const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Channel information");
  const panel=document.createElement("div");panel.className="sullyInfoPanel";
  const close=document.createElement("button");close.className="sullyInfoClose";close.textContent="✕ Close";close.onclick=()=>overlay.remove();panel.append(close);
@@ -2185,12 +2235,17 @@ function sullyChannelInfo(c){
  const controls=document.createElement("div");controls.className="sullyServiceActions";
  const watch=document.createElement("button");watch.textContent="▶ Watch Channel";watch.onclick=()=>{overlay.remove();watchChannel(c)};controls.append(watch);
  const search=document.createElement("button");search.textContent="🔎 Search Channel";search.onclick=()=>{overlay.remove();$("search").value=c.name;sullyTitleSearch(c.name);jumpToCategory()};controls.append(search);
- panel.append(controls);overlay.append(panel);
- overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};
- document.body.append(overlay);close.focus();
+ panel.append(controls);
+ if(feeds.length>1){
+  const fee=document.createElement("h3");fee.textContent="Available feeds ("+feeds.length+")";panel.append(fee);
+  const note=document.createElement("p");note.textContent="Choose another feed if the first one is unavailable. Each feed stays separate in the guide.";note.className="muted";panel.append(note);
+  const alternatives=document.createElement("div");alternatives.className="sullyFeedList";
+  feeds.forEach(f=>{const b=sullyAction(f.name,()=>{overlay.remove();watchChannel(f)});b.setAttribute("aria-label","Watch feed "+f.name);alternatives.append(b)});panel.append(alternatives);
+ }
+ overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
 }
 
-function card(c){
+function card(c,feeds=[c]){
 const el=document.createElement("div");
 el.className="card sullyPolishedChannel";
 const art=document.createElement("div");
@@ -2211,12 +2266,13 @@ const glyph=document.createElement("span");glyph.className="sullyChannelPlayGlyp
 play.append(brand,glyph,live);
 art.append(play);
 const controls=document.createElement("div");controls.className="actions sullyChannelQuickActions";
-const about=document.createElement("button");about.type="button";about.className="sullyInfoBtn";about.textContent="ⓘ";about.title="Channel information";about.setAttribute("aria-label","Information about "+c.name);about.onclick=()=>sullyChannelInfo(c);
+const about=document.createElement("button");about.type="button";about.className="sullyInfoBtn";about.textContent="ⓘ";about.title="Channel information";about.setAttribute("aria-label","Information about "+c.name);about.onclick=()=>sullyChannelInfo(c,feeds);
 const save=document.createElement("button");save.type="button";save.className="save";save.textContent=favorites.has(c.id)?"♥":"♡";save.title=favorites.has(c.id)?"Remove from My List":"Add to My List";save.setAttribute("aria-label",save.title+": "+c.name);save.setAttribute("aria-pressed",String(favorites.has(c.id)));
 save.onclick=()=>{if(favorites.has(c.id))favorites.delete(c.id);else favorites.add(c.id);saveState();render()};
 controls.append(about,save);art.append(controls);
 const info=document.createElement("div");info.className="info";
 const title=document.createElement("h3");title.textContent=c.name;title.title=c.name;info.append(title);
+if(feeds.length>1){const n=document.createElement("span");n.className="sullyFeedCount";n.textContent=feeds.length+" feeds";info.append(n);el.dataset.feedCount=String(feeds.length)}
 el.append(art,info);return el;
 }
 
@@ -2749,7 +2805,8 @@ if(tab==="🎬 Movies")root.append(sullyMovieGenreBar());
 else if(sullySubcategories[tab])root.append(sullySubBar());
 
 const list=filtered();
-$("status").textContent=list.length.toLocaleString()+" channels";
+const groups=tab==="❤️ Favorites"||tab==="▶ Continue Watching"?list.map(c=>({primary:c,members:[c]})):sullyGroupChannels(list);
+$("status").textContent=groups.length.toLocaleString()+" channels"+(groups.length<list.length?" · "+list.length.toLocaleString()+" feeds":"");
 
 if(tab==="🏠 Home"){
 if(history.length){
@@ -2789,8 +2846,8 @@ rail.className="rail sullyRoomChannelRail";
 
 // Keep the first two rows visible; tuck remaining live feeds into a disclosure.
 // Use the same four-column mobile grid as the visible room layout.
-const initialLiveCount=Math.min(list.length,24*(page+1));
-list.slice(0,initialLiveCount).forEach(c=>rail.append(card(c)));root.append(rail);
+const initialLiveCount=Math.min(groups.length,24*(page+1));
+groups.slice(0,initialLiveCount).forEach(g=>rail.append(sullyGroupCard(g)));root.append(rail);
 
 if(tab==="🎬 Movies")root.append(sullyMovieOnDemandBrowse());
 else if(tab!=="🇺🇸 USA"&&tab!=="❤️ Favorites"&&tab!=="▶ Continue Watching")sullyRoomOnDemandBrowse();
@@ -2808,7 +2865,7 @@ if(!list.length&&tab!=="🎬 Movies"){
 
 if(tab==="🍥 Summy's Anime")root.append(sullyOfficialAnime());
 
-if(list.length>(page+1)*24){
+if(groups.length>(page+1)*24){
 $("more").hidden=false;
 $("more").onclick=()=>{
 page++;
@@ -3754,9 +3811,22 @@ async function renderLibrary(){
  }catch(e){count.textContent="Library temporarily unavailable. Please try again.";results.replaceChildren()}
 }
 
-let sullyDemandKind="all",sullyDemandLimit=36;
+let sullyDemandKind="all",sullyDemandLimit=36,sullyDemandCollection=null;
+function sullyIsSilent(i){return /\bsilent film\b|\bno dialogue\b/i.test(String(i.description||"")+" "+String(i.audioLanguage||""))||/^(silent|none)$/i.test(i.language||"")}
+function sullyCollectionMatch(i,collection){
+ const tags=(i.genres||[]).map(x=>String(x).toLowerCase());
+ if(collection==="space")return tags.some(x=>["space","science","astronomy","nature"].includes(x))&&["documentary","show","short"].includes(i.kind);
+ if(collection==="quick")return Number.isFinite(i.durationSeconds)&&i.durationSeconds>0&&i.durationSeconds<=20*60&&["short","documentary","show"].includes(i.kind);
+ if(collection==="classic")return i.kind==="movie"&&sullyIsSilent(i);
+ return true;
+}
+const sullyCollectionNames={space:"Space & science",quick:"Quick watches",classic:"Silent classics"};
+
 // Public-domain original film publicity images; source pages retained for provenance.
 const sullyPosterArt={
+ "Our Alien Earth: Iceland":["https://plus.nasa.gov/wp-content/uploads/2024/08/ouralienearth-episode1-still1-1.png?w=1400","https://plus.nasa.gov/video/our-alien-earth-iceland/"],
+ "Our Alien Earth: The Lava Tubes of Mauna Loa, Hawai‘i":["https://plus.nasa.gov/wp-content/uploads/2025/12/episode4-hiking.png?w=1400","https://plus.nasa.gov/video/our-alien-earth-the-lava-tubes-of-mauna-loa-hawaii/"],
+ "Cosmic Dawn: The Untold Story of the James Webb Space Telescope":["https://plus.nasa.gov/wp-content/uploads/2025/03/cosmic-dawn-thumbnail-horizontal-hero-16-9-without-title-e1743099539966.png?w=1400","https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/"],
  "Safety Last (1923)":["https://upload.wikimedia.org/wikipedia/commons/5/5e/Safety_last_poster.jpg","https://commons.wikimedia.org/wiki/File:Safety_last_poster.jpg"],
  "Three Ages (1923)":["https://upload.wikimedia.org/wikipedia/commons/c/c4/3_Ages_%281923%29_Poster.jpg","https://commons.wikimedia.org/wiki/File:3_Ages_(1923)_Poster.jpg"],
  "Souls For Sale (1923)":["https://upload.wikimedia.org/wikipedia/commons/3/32/Souls_for_Sale_%281923%29_film_poster.jpg","https://commons.wikimedia.org/wiki/File:Souls_for_Sale_(1923)_film_poster.jpg"],
@@ -3765,15 +3835,29 @@ const sullyPosterArt={
  "The Wolf Song (1929)":["https://upload.wikimedia.org/wikipedia/commons/0/08/The_Wolf_Song_1929_Poster.jpg","https://commons.wikimedia.org/wiki/File:The_Wolf_Song_1929_Poster.jpg"]
 };
 
+function sullyOpenProgramDetails(item,provider=false){
+ const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Title details");
+ const panel=document.createElement("div");panel.className="sullyInfoPanel";const close=sullyAction("✕ Close",()=>overlay.remove(),"sullyInfoClose");panel.append(close);
+ const h=document.createElement("h2");h.textContent=item.title;panel.append(h);
+ const meta=document.createElement("p");meta.textContent=[item.year,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyIsSilent(item)?"Silent film – may have no audio":"",...(item.genres||[]),provider?item.access:"Free to watch here"].filter(Boolean).join(" · ");panel.append(meta);
+ if(item.description){const p=document.createElement("p");p.textContent=item.description;panel.append(p)}
+ const controls=document.createElement("div");controls.className="sullyServiceActions";
+ if(provider){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="▶ Open "+(item.provider||"provider");controls.append(a)}
+ else{controls.append(sullyAction("▶ Play",()=>{overlay.remove();sullyOpenProgram(item)},"sullyPrimary"));const link=document.createElement("a");link.href=item.rights.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Source and license";controls.append(link)}
+ panel.append(controls);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
+}
 function sullyProgramCard(item,provider=false){
- const card=document.createElement("article");card.className="sullyCleanProgram";
- const art=document.createElement("div");art.className="sullyProgramArt "+(item.kind||"other");const badge=document.createElement("span");badge.className="sullyProgramKind";badge.textContent=item.kind==="movie"?"MOVIE":item.kind==="show"?"SHOW":item.kind==="documentary"?"DOCUMENTARY":item.kind==="archive"?"ARCHIVE SOURCE":"VIDEO";art.append(badge);
- const artwork=sullyPosterArt[item.title];const poster=artwork?.[0]||item.poster;if(poster&&poster.startsWith("https://")){const img=document.createElement("img");img.src=poster;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();art.append(img)}
- const label=document.createElement("strong");label.textContent=item.title;art.append(label);card.append(art);
- const meta=document.createElement("small");meta.textContent=provider?[item.provider,item.access].filter(Boolean).join(" · "):[Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",item.rights?.basis||"Licensed source"].filter(Boolean).join(" · ");card.append(meta);
- if(provider){const a=document.createElement("a");a.className="sullyCleanWatch";a.textContent=item.kind==="archive"?"Open source":"Watch on provider";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
- else{const b=sullyAction("▶ Watch",()=>sullyOpenProgram(item),"sullyCleanWatch");card.append(b)}
- return card
+ const card=document.createElement("article");card.className="sullyCleanProgram sullyCinematicProgram";
+ const art=document.createElement(provider?"a":"button");art.className="sullyProgramArt sullyProgramPlay "+(item.kind||"other");
+ if(provider){art.href=item.url;art.target="_blank";art.rel="noopener noreferrer";art.setAttribute("aria-label","Open "+item.title+" on "+(item.provider||"provider"))}
+ else{art.type="button";art.onclick=()=>sullyOpenProgram(item);art.setAttribute("aria-label","Watch "+item.title)}
+ const artwork=sullyPosterArt[item.title];const poster=artwork?.[0]||item.poster;
+ if(poster&&poster.startsWith("https://")){const img=document.createElement("img");img.src=poster;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();if(artwork?.[1])img.title="Artwork source: "+artwork[1];art.append(img)}
+ const label=document.createElement("strong");label.textContent=item.title;art.append(label);
+ const glyph=document.createElement("span");glyph.className="sullyProgramPlayGlyph";glyph.textContent=provider?"↗":"▶";glyph.setAttribute("aria-hidden","true");art.append(glyph);card.append(art);
+ const row=document.createElement("div");row.className="sullyProgramMetaRow";
+ const meta=document.createElement("small");meta.textContent=provider?[item.access?.startsWith("Free")?"Free on "+(item.provider||"provider"):(item.access||"Provider"),Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · "):[sullyIsSilent(item)?"Silent film":"Free here",Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · ");
+ const details=sullyAction("ⓘ",()=>sullyOpenProgramDetails(item,provider),"sullyProgramDetails");details.title="Details";details.setAttribute("aria-label","Details about "+item.title);row.append(meta,details);card.append(row);return card
 }
 function sullyOpenProgram(item){
  const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");
@@ -3796,14 +3880,14 @@ function renderDemand(){
  let direct=[],links=[];
  const draw=()=>{
   if(!root.isConnected||tab!=="🍿 On Demand")return;
-  toolbar.replaceChildren();for(const [kind,label] of kinds){const b=sullyAction(label,()=>{sullyDemandKind=kind;sullyDemandLimit=36;draw()},"sullyDemandChip");b.classList.toggle("selected",sullyDemandKind===kind);b.setAttribute("aria-pressed",String(sullyDemandKind===kind));toolbar.append(b)}
+  toolbar.replaceChildren();for(const [kind,label] of kinds){const b=sullyAction(label,()=>{sullyDemandCollection=null;sullyDemandKind=kind;sullyDemandLimit=36;draw()},"sullyDemandChip");b.classList.toggle("selected",sullyDemandKind===kind);b.setAttribute("aria-pressed",String(sullyDemandKind===kind));toolbar.append(b)}
   const q=$("search").value.trim().toLowerCase();const matches=item=>!q||[item.title,...(item.genres||[])].join(" ").toLowerCase().includes(q);
   const domestic=item=>{const c=sullyDetectLanguage(item).codes;return /silent film|no dialogue/i.test(item.description||"")||!c.length||c.includes("en")};
   const allowed=item=>sullyDemandKind==="all"||sullyDemandKind==="sources"||item.kind===sullyDemandKind;
   const rank={movie:0,show:1,documentary:2,short:3,other:4};
-  const entries=(sullyDemandKind==="sources"?links:direct.filter(domestic).map(x=>({...x,_direct:true})).concat(links.filter(x=>x.kind!=="archive"))).filter(x=>allowed(x)&&matches(x)).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));
+  const entries=(sullyDemandKind==="sources"?links:direct.filter(domestic).map(x=>({...x,_direct:true})).concat(links.filter(x=>x.kind!=="archive"))).filter(x=>allowed(x)&&matches(x)&&sullyCollectionMatch(x,sullyDemandCollection)).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));
   grid.replaceChildren();entries.slice(0,sullyDemandLimit).forEach(x=>grid.append(sullyProgramCard(x,!x._direct)));
-  status.textContent=entries.length+" title"+(entries.length===1?"":"s")+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
+  status.textContent=(sullyDemandCollection?sullyCollectionNames[sullyDemandCollection]+" · ":"")+entries.length+" title"+(entries.length===1?"":"s")+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
  };
  Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([a,b])=>{if(!grid.isConnected)return;direct=a;links=b;draw()}).catch(()=>{if(grid.isConnected)status.textContent="Library temporarily unavailable. Please try again."})
 }
