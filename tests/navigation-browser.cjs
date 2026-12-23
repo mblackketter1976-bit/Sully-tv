@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
   const name=new URL(req.url,'http://local').pathname;
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
-  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return}res.setHeader('Content-Type',file.endsWith('.html')?'text/html':file.endsWith('.js')?'application/javascript':file.endsWith('.json')?'application/json':'application/octet-stream');res.end(data)});
+  fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return}res.setHeader('Content-Type',file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':file.endsWith('.js')?'application/javascript':file.endsWith('.json')?'application/json':'application/octet-stream');res.end(data)});
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
@@ -215,6 +215,18 @@ const {chromium}=require('playwright');
    await page.screenshot({path:'navigation-player-'+width+'.png'});
    await theater.getByRole('button',{name:'Close live player'}).click();
    assert.equal(await theater.isVisible(),false);
+   const adPolicy=await page.evaluate(async()=>{const api=window.FlicktownHouseAds;const permissions=await fetch('./data/house-ad-permissions.json').then(r=>r.json());const demo=[{channelId:'test',sourceUrl:'https://example.test/stream.m3u8',midroll:true,evidence:'https://example.test/rights',verifiedDate:'2026-12-23'}];const c=api.clock({intervalMs:3000});const no=c.tick(1000,false);c.tick(1000,true);c.tick(1000,true);let first=c.tick(1000,true);const blocked=c.tick(1000,true);c.done();c.tick(1000,true);c.tick(1000,true);let second=c.tick(1000,true);return {duration:api.durationMs,denied:!api.eligible(permissions.channels,'CNN.us','https://example.test/stream.m3u8'),allowed:api.eligible(demo,'test','https://example.test/stream.m3u8'),fallbackDenied:!api.eligible(demo,'test','https://example.test/other.m3u8'),no,blocked,first:first?.id,second:second?.id}});
+   assert.deepEqual(adPolicy,{duration:30000,denied:true,allowed:true,fallbackDenied:true,no:null,blocked:null,first:'luna',second:'old-sac'});
+   await page.goto(origin+'/house-commercials.html');await page.getByRole('heading',{name:'House commercial studio'}).waitFor();
+   assert.equal(await page.getByRole('button',{name:'▶ Preview'}).count(),3);
+   await page.getByRole('button',{name:'▶ Preview'}).first().click();const ad=page.getByRole('dialog',{name:'Luna on the Streets commercial'});await ad.waitFor();
+   assert.equal(await ad.getByRole('link',{name:'Meet Luna on YouTube ↗'}).getAttribute('href'),'https://www.youtube.com/@mblackketter');
+   assert.equal(await ad.locator('iframe,video').count(),0);
+   assert(await ad.evaluate(e=>{let r=e.getBoundingClientRect();return r.width<=innerWidth&&r.height<=innerHeight&&r.width>=innerWidth*.98&&r.height>=innerHeight*.98}));
+   await page.screenshot({path:'commercial-preview-'+width+'.png'});
+   if(width===320){await page.getByText('Luna on the Streets — 30-second preview completed.').waitFor({timeout:35000});assert.equal(await ad.isVisible(),false)}else{await ad.getByRole('button',{name:'End preview'}).click()}
+   await page.getByRole('button',{name:'▶ Preview'}).nth(1).click();const shop=page.getByRole('dialog',{name:'Old Sac Shirts & Gifts commercial'});await shop.waitFor();
+   assert.equal(await shop.getByRole('link',{name:'Discover the shop ↗'}).getAttribute('href'),'https://linktr.ee/oldsacshirtsandgifts');await shop.getByRole('button',{name:'End preview'}).click();
    console.log('PASS navigation, themes, category menu, search, back/home, guide and quick-control layout at '+width+'px');
    await page.close();
   }
