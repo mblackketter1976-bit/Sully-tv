@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 (async()=>{
  const root=process.cwd();
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
- assert.equal(manifest.name,'Sully TV');assert(manifest.icons.every(i=>i.src.includes('sully-brand')));
+ assert.equal(manifest.name,'Flicktown');assert(manifest.icons.every(i=>i.src.includes('sully-brand')));
  const server=http.createServer((req,res)=>{
   const name=new URL(req.url,'http://local').pathname;
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
@@ -39,6 +39,23 @@ const {chromium}=require('playwright');
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===5);
    assert(await page.getByRole('heading',{name:'What are we watching?'}).isVisible(),'Home must render on first visit');
    assert.equal(await page.getByText(/Luna on the Streets/i).count(),0,'No branding from the removed channel');
+   assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'Flicktown','New brand on header');
+   assert.match(await page.title(),/^Flicktown/);
+   const firstChannel=page.locator('.sullyHomeShelf .sullyPolishedChannel').first();
+   await firstChannel.waitFor();
+   assert.equal(await firstChannel.locator('.info small').count(),0,'Redundant channel metadata belongs in details');
+   assert.equal(await firstChannel.locator('.watch.sullyChannelPlay').count(),1,'Artwork is the main play control');
+   const detail=firstChannel.getByRole('button',{name:/Information about/});
+   await detail.focus();
+   await detail.click();
+   const dialog=page.getByRole('dialog',{name:'Channel information'});
+   assert(await dialog.isVisible());
+   await dialog.getByRole('button',{name:/Close/}).click();
+   const favorite=firstChannel.getByRole('button',{name:/Add to My List/});
+   await favorite.focus();await favorite.click();
+   const remove=firstChannel.getByRole('button',{name:/Remove from My List/});
+   await remove.focus();await remove.click();
+
    assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el,'::before').display),'none','No oversized header artwork');
    assert((await page.locator('link[rel=apple-touch-icon]').getAttribute('href')).includes('sully-brand'));
 
