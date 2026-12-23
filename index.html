@@ -1200,6 +1200,27 @@ body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramMetaRow small{paddi
 body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramDetails{min-width:36px!important;min-height:36px!important;width:36px!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:17px!important;color:#c1c3cc!important;padding:0!important}
 body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlay:focus-visible,body:not(.sullyKidsMode) .sullyHeroWatch:focus-visible{outline:2px solid #fff!important;outline-offset:-2px!important}
 @media(max-width:600px){body:not(.sullyKidsMode) .sullyFeaturedHero{min-height:325px!important;padding:20px!important;justify-content:flex-end!important}body:not(.sullyKidsMode) .sullyFeaturedHero::before{inset:0!important;background-position:64% top!important;opacity:.76!important}body:not(.sullyKidsMode) .sullyFeaturedHero::after{background:linear-gradient(0deg,#101012 4%,#101012da 56%,#10101240 95%)!important}body:not(.sullyKidsMode) .sullyFeaturedHero h1{font-size:41px!important}body:not(.sullyKidsMode) .sullyFeaturedHero .sullyCleanActions{gap:5px!important}}
+
+/* Stage 2: schedule-first, concise programme guide. */
+.sullyGuideViewTabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;scrollbar-width:none}
+.sullyGuideViewTabs .sullyGuideViewButton{min-height:44px!important;flex:none!important;border-radius:22px!important;background:#202126!important;border:0!important;padding:8px 14px!important;color:#ddd!important;font-size:13px!important;box-shadow:none!important}.sullyGuideViewTabs .sullyGuideViewButton[aria-pressed=true]{background:#efc16b!important;color:#151515!important}
+.sullyGuideOnNow h2{font-size:20px;margin:18px 0 10px}.sullyGuideNowRail{display:flex;overflow-x:auto;gap:10px;padding:2px 0 10px;scroll-snap-type:x proximity}
+.sullyGuideNowRail .sullyGuideNowCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;flex:0 0 clamp(170px,27%,265px);scroll-snap-align:start;background:linear-gradient(135deg,#343238,#1a1a1e)!important;border:1px solid #35353a!important;border-radius:8px!important;min-height:108px!important;text-align:left!important;padding:13px!important;color:#f5f5f5!important;box-shadow:none!important}
+.sullyGuideNowCard strong{font-size:16px!important;line-height:1.2}.sullyGuideNowCard>span:not(.sullyGuideProgress){font-size:11px;color:#c9c8ce}
+.sullyGuideProgress{display:block;width:100%;height:3px;border-radius:3px;background:#5b5b62;overflow:hidden}.sullyGuideProgress span{display:block;height:100%;background:#edc16d}
+body:not(.sullyKidsMode) .sullyRetroGuideTable{background:#16171b!important;border:0!important}
+body:not(.sullyKidsMode) .sullyRetroGuideRow{min-height:58px!important;gap:1px}
+body:not(.sullyKidsMode) .sullyRetroGuideHead{min-height:40px!important;background:#1b1c21!important;color:#f1f1f3!important}
+body:not(.sullyKidsMode) .sullyRetroGuideRow>*{border:0!important;box-shadow:none!important;border-radius:0!important}
+body:not(.sullyKidsMode) .sullyRetroGuideStationButton{background:#27282f!important;color:#f2f2f5!important;text-shadow:none!important}
+body:not(.sullyKidsMode) .sullyRetroGuideNumber{background:transparent!important;color:#edc16d!important;font-family:inherit!important;font-size:13px!important}
+body:not(.sullyKidsMode) .sullyRetroGuideTime{font-family:inherit!important;color:#d2d2d6!important;font-size:12px!important}
+body:not(.sullyKidsMode) .sullyRetroGuideCell.sullyRetroGuideProgram{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:4px!important;background:#262730!important;color:#e5e5e9!important;padding:8px!important;text-align:left!important;overflow:hidden!important}
+body:not(.sullyKidsMode) .sullyRetroGuideProgram strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;font-size:12px!important}
+body:not(.sullyKidsMode) .sullyRetroGuideProgram small{font-size:10px!important;color:#b8b8bf!important}
+body:not(.sullyKidsMode) .sullyRetroGuideProgram.sullyGuideAiring{background:#37332b!important}
+body:not(.sullyKidsMode) .sullyRetroGuideUnknown{background:#1d1e24!important;color:#8d8e96!important}
+.sullyGuideHiddenList{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -2231,10 +2252,13 @@ function sullyChannelInfo(c,feeds=[c]){
  const logo=logos.get(c.id);if(logo){const img=document.createElement("img");img.className="sullyInfoLogo";img.src=logo;img.alt="Channel logo";img.onerror=()=>img.remove();panel.append(img)}
  const meta=document.createElement("p");meta.textContent="🔴 Live TV · "+(c.countryName||c.country||"Worldwide")+" · "+sullyLanguageDisplay(c);panel.append(meta);
  const genres=document.createElement("p");genres.textContent="Categories: "+((c.categories||[]).join(", ")||"Not specified");panel.append(genres);
- const schedule=document.createElement("div");schedule.className="panel";schedule.textContent="Now playing: Program details aren't available for this channel yet. Flicktown won't guess the show or episode.";panel.append(schedule);
+ const schedule=document.createElement("div");schedule.className="panel";panel.append(schedule);
+ const showSchedule=()=>{const {now,next,minutesLeft}=sullyGuideNowNext(c);schedule.replaceChildren();const nowText=document.createElement("p");nowText.textContent=now?"On now: "+now.title+" · "+minutesLeft+" min left":"On now: No verified schedule for this feed.";schedule.append(nowText);if(next){const n=document.createElement("p");n.textContent="Next: "+next.title+" · "+sullyGuideTime(next.start);schedule.append(n)}};
+ showSchedule();sullyLoadGuideData().then(()=>{if(schedule.isConnected)showSchedule()});
  const controls=document.createElement("div");controls.className="sullyServiceActions";
  const watch=document.createElement("button");watch.textContent="▶ Watch Channel";watch.onclick=()=>{overlay.remove();watchChannel(c)};controls.append(watch);
  const search=document.createElement("button");search.textContent="🔎 Search Channel";search.onclick=()=>{overlay.remove();$("search").value=c.name;sullyTitleSearch(c.name);jumpToCategory()};controls.append(search);
+ const hide=sullyAction(sullyGuideHidden.has(c.id)?"Show in guide":"Hide from guide",()=>{sullySetGuideHidden(c.id,!sullyGuideHidden.has(c.id));hide.textContent=sullyGuideHidden.has(c.id)?"Show in guide":"Hide from guide";if(tab==="📋 TV Guide")render()});controls.append(hide);
  panel.append(controls);
  if(feeds.length>1){
   const fee=document.createElement("h3");fee.textContent="Available feeds ("+feeds.length+")";panel.append(fee);
@@ -3207,6 +3231,27 @@ tab="📋 TV Guide";nav();render();
 jumpToCategory();
 sullySavePlace();
 }
+let sullyGuideView="all";
+let sullyGuideHidden=new Set();try{sullyGuideHidden=new Set(JSON.parse(localStorage.getItem("flicktown-guide-hidden")||"[]"))}catch(e){}
+function sullySetGuideHidden(id,hide){if(hide)sullyGuideHidden.add(id);else sullyGuideHidden.delete(id);try{localStorage.setItem("flicktown-guide-hidden",JSON.stringify([...sullyGuideHidden]))}catch(e){}}
+function sullyGuidePrograms(c,at=Date.now()){
+ const updated=Date.parse(sullyGuideData?.updated||"");
+ if(!Number.isFinite(updated)||at-updated>36*3600000||updated-at>3600000)return [];
+ return (sullyGuideData?.channels?.[c.id]||[]).filter(p=>p&&p.title&&Number.isFinite(Date.parse(p.start))&&Date.parse(p.end)>Date.parse(p.start)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+}
+function sullyGuideNowNext(c,at=Date.now()){
+ const list=sullyGuidePrograms(c,at);const now=list.find(p=>Date.parse(p.start)<=at&&at<Date.parse(p.end));const next=list.find(p=>Date.parse(p.start)>= (now?Date.parse(now.end):at));
+ return {now,next,minutesLeft:now?Math.ceil((Date.parse(now.end)-at)/60000):null};
+}
+function sullyGuideTime(x){return new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+function sullyGuideProgramDetails(c,p){
+ const overlay=document.createElement("div");overlay.className="sullyInfoOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Program details");
+ const panel=document.createElement("div");panel.className="sullyInfoPanel";const close=sullyAction("✕ Close",()=>overlay.remove(),"sullyInfoClose");panel.append(close);
+ const h=document.createElement("h2");h.textContent=p.title;panel.append(h);const meta=document.createElement("p");const active=Date.parse(p.start)<=Date.now()&&Date.now()<Date.parse(p.end);
+ meta.textContent=c.name+" · "+new Date(p.start).toLocaleDateString()+" · "+sullyGuideTime(p.start)+"–"+sullyGuideTime(p.end)+(active?" · On now":"");panel.append(meta);
+ const desc=document.createElement("p");desc.textContent=p.description||p.desc||"Program information from the sourced guide. Playback tunes to the channel's current live stream.";panel.append(desc);const watch=sullyAction(active?"▶ Watch now":"▶ Watch channel live",()=>{overlay.remove();watchChannel(c)},"sullyPrimary");panel.append(watch);
+ overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
+}
 let sullyGuideData=null;
 let sullyGuideLoading=null;
 function sullyLoadGuideData(){if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
@@ -3274,6 +3319,8 @@ function renderGuide(sportsWasOpen=false){
  const clock=document.createElement("span");clock.className="sullyGuideClock";
  const count=document.createElement("span");count.className="muted";
  toolbar.append(search,genre);if(sullyGuideForeign)toolbar.append(country,englishOnly,language);toolbar.append(back,now,forward,clock,count);root.append(toolbar);
+ const views=document.createElement("div");views.className="sullyGuideViewTabs";root.append(views);
+ const onNow=document.createElement("section");onNow.className="sullyGuideOnNow";root.append(onNow);
  const scroller=document.createElement("div");scroller.className="sullyRetroGuideScroll";root.append(scroller);
  const more=document.createElement("button");more.className="watch";more.textContent="Show more stations";root.append(more);
  let offset=0,limit=36;
@@ -3291,7 +3338,10 @@ function renderGuide(sportsWasOpen=false){
  }
  const fmt=d=>d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
  function draw(){
-  scroller.replaceChildren();
+  scroller.replaceChildren();onNow.replaceChildren();views.replaceChildren();
+  for(const [value,label] of [["all","All channels"],["favorites","Favorites"],["recent","Recent"],["hidden","Hidden"]]){
+   const b=sullyAction(label,()=>{sullyGuideView=value;limit=36;draw()},"sullyGuideViewButton");b.setAttribute("aria-pressed",String(sullyGuideView===value));views.append(b)
+  }
   const base=new Date();base.setMinutes(Math.floor(base.getMinutes()/30)*30,0,0);base.setMinutes(base.getMinutes()+offset*30);
   const slots=Array.from({length:6},(_,i)=>new Date(base.getTime()+i*1800000));
   const endTime=new Date(base.getTime()+slots.length*1800000);
@@ -3299,6 +3349,9 @@ function renderGuide(sportsWasOpen=false){
   const matches=channels.filter(c=>{
    if(unavailable.has(c.id)||sullyFailed(c.id)||!streams.has(c.id))return false;
    if(sullyGuideForeign?sullyDomestic(c):!sullyDomestic(c))return false;
+   if(sullyGuideView==="hidden"? !sullyGuideHidden.has(c.id) : sullyGuideHidden.has(c.id))return false;
+   if(sullyGuideView==="favorites"&&!favorites.has(c.id))return false;
+   if(sullyGuideView==="recent"&&!history.some(h=>h.id===c.id))return false;
    if(country.value&&String(c.country||"").toUpperCase()!==country.value)return false;
    if(search.value&&!c.name.toLowerCase().includes(search.value.trim().toLowerCase()))return false;
    if(genre.value!=="All Categories"&&group(c)!==genre.value)return false;
@@ -3308,7 +3361,17 @@ function renderGuide(sportsWasOpen=false){
   }).sort((a,b)=>group(a).localeCompare(group(b))||a.name.localeCompare(b.name));
   const updated=sullyGuideData?.updated?new Date(sullyGuideData.updated):null;
   const fresh=updated&&Number.isFinite(updated.getTime())&&Date.now()-updated.getTime()<36*3600000;
-  const scheduled=matches.filter(c=>fresh&&(sullyGuideData.channels[c.id]||[]).some(p=>p&&p.title&&Number.isFinite(Date.parse(p.start))&&Number.isFinite(Date.parse(p.end))&&Date.parse(p.end)>Date.parse(p.start)&&slots.some(d=>Date.parse(p.start)<=d.getTime()&&Date.parse(p.end)>d.getTime())));
+  const scheduled=matches.filter(c=>fresh&&sullyGuidePrograms(c).some(p=>slots.some(d=>Date.parse(p.start)<=d.getTime()&&Date.parse(p.end)>d.getTime())));
+  if(sullyGuideView==="hidden"){
+   const section=document.createElement("div");section.className="sullyGuideHiddenList";
+   if(!matches.length){const p=document.createElement("p");p.textContent="No hidden channels in this room.";section.append(p)}
+   matches.forEach(c=>{const b=sullyAction("Show "+c.name,()=>{sullySetGuideHidden(c.id,false);draw()});section.append(b)});onNow.append(section);
+  }else if(offset===0){
+   const live=sullyGroupChannels(matches.filter(c=>sullyGuideNowNext(c).now)).slice(0,8);
+   if(live.length){const h=document.createElement("h2");h.textContent="On now";onNow.append(h);const rail=document.createElement("div");rail.className="sullyGuideNowRail";
+    live.forEach(g=>{const c=g.primary,{now,minutesLeft}=sullyGuideNowNext(c);if(!now)return;const b=sullyAction("",()=>watchChannel(c),"sullyGuideNowCard");b.setAttribute("aria-label","Watch "+now.title+" on "+c.name);const label=document.createElement("strong");label.textContent=now.title;
+     const meta=document.createElement("span");meta.textContent=c.name+" · "+minutesLeft+" min left";const bar=document.createElement("span");bar.className="sullyGuideProgress";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,100*(Date.now()-Date.parse(now.start))/(Date.parse(now.end)-Date.parse(now.start))))+"%";bar.append(fill);b.append(label,meta,bar);rail.append(b)});onNow.append(rail)}
+  }
   const shown=scheduled.slice(0,limit);count.textContent=shown.length+" / "+scheduled.length+" scheduled channels";
 
   guideStatus.textContent=fresh?"Verified program listings updated "+updated.toLocaleString()+" · Only channels with actual scheduled shows appear":"Waiting for fresh verified program listings · No unscheduled channels shown";
@@ -3319,8 +3382,8 @@ function renderGuide(sportsWasOpen=false){
   shown.forEach((c,i)=>{
    const row=document.createElement("div");row.className="sullyRetroGuideRow";row.setAttribute("role","row");
    const station=document.createElement("button");station.className="sullyRetroGuideStation sullyRetroGuideStationButton";station.type="button";station.title="Watch "+c.name;station.onclick=()=>watchChannel(c);
-   const number=document.createElement("span");number.className="sullyRetroGuideNumber";number.textContent=String(i+1).padStart(2,"0");
-   const name=document.createElement("span");name.textContent=c.name;name.className="sullyRetroGuideName";station.append(number,name);row.append(station);
+   const number=document.createElement("span");number.className="sullyRetroGuideNumber";number.textContent=favorites.has(c.id)?"♥":"▶";number.setAttribute("aria-hidden","true");
+   const name=document.createElement("span");name.textContent=c.name;name.className="sullyRetroGuideName";station.setAttribute("aria-label","Watch channel "+c.name);station.append(number,name);row.append(station);
    // Display schedules only when actual start/end timestamps are provided.
    const programs=sullyGuideData?.channels?.[c.id]||[];
    const verified=programs.filter(p=>p&&p.title&&Number.isFinite(Date.parse(p.start))&&Number.isFinite(Date.parse(p.end))&&Date.parse(p.end)>Date.parse(p.start)&&Date.parse(p.end)>Date.now()-3600000);
@@ -3328,7 +3391,12 @@ function renderGuide(sportsWasOpen=false){
     const t=slots[j].getTime(),p=verified.find(p=>Date.parse(p.start)<=t&&Date.parse(p.end)>t);
     if(!p){const empty=document.createElement("div");empty.className="sullyRetroGuideCell sullyRetroGuideUnknown";empty.textContent=j===0?"LIVE · Schedule unavailable":"—";empty.title="No verified program information for this time";row.append(empty);j++;continue;}
     let span=1;while(j+span<slots.length&&Date.parse(p.end)>slots[j+span].getTime()&&Date.parse(p.start)<=slots[j+span].getTime())span++;
-    const show=document.createElement("button");show.className="sullyRetroGuideCell sullyRetroGuideProgram";show.style.gridColumn="span "+span;show.textContent=p.title;show.title=p.title+" · "+fmt(new Date(p.start))+"–"+fmt(new Date(p.end))+" · Watch "+c.name;show.onclick=()=>watchChannel(c);row.append(show);j+=span;
+    const show=document.createElement("button");show.className="sullyRetroGuideCell sullyRetroGuideProgram";show.style.gridColumn="span "+span;
+    const title=document.createElement("strong");title.textContent=p.title;show.append(title);
+    const active=Date.parse(p.start)<=Date.now()&&Date.now()<Date.parse(p.end);
+    const detail=document.createElement("small");detail.textContent=active?Math.ceil((Date.parse(p.end)-Date.now())/60000)+" min left":fmt(new Date(p.start));show.append(detail);
+    if(active){show.classList.add("sullyGuideAiring");const bar=document.createElement("span");bar.className="sullyGuideProgress";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,100*(Date.now()-Date.parse(p.start))/(Date.parse(p.end)-Date.parse(p.start))))+"%";bar.append(fill);show.append(bar)}
+    show.title=p.title+" · "+fmt(new Date(p.start))+"–"+fmt(new Date(p.end));show.onclick=()=>sullyGuideProgramDetails(c,p);row.append(show);j+=span;
    }
    table.append(row);
   });
