@@ -203,6 +203,13 @@ const {chromium}=require('playwright');
    await page.locator('#sullyThemeExitFixed').click();
    assert.equal(await page.locator('#sullyQuickPanel').isVisible(),false,'Theme Done must close panel');
    assert.deepEqual(errors,[]);
+   await page.evaluate(()=>watchChannel(channels.find(c=>c.id==='CNN.us')));
+   const theater=page.getByRole('dialog',{name:'Live TV player'});await theater.waitFor();
+   const screen=await theater.evaluate(e=>{const r=e.getBoundingClientRect(),v=e.querySelector('video').getBoundingClientRect(),bar=e.querySelector('.sullyPlayerBar').getBoundingClientRect();return {viewerW:r.width,viewerH:r.height,videoW:v.width,videoH:v.height,barH:bar.height,innerW:innerWidth,innerH:innerHeight,legacy:!!e.querySelector('.welcome')}});
+   assert(screen.videoH>screen.viewerH*.7&&screen.videoW>=screen.viewerW*.95&&screen.barH<screen.viewerH*.2&&!screen.legacy,JSON.stringify(screen));
+   await page.screenshot({path:'navigation-player-'+width+'.png'});
+   await theater.getByRole('button',{name:'Close live player'}).click();
+   assert.equal(await theater.isVisible(),false);
    console.log('PASS navigation, themes, category menu, search, back/home, guide and quick-control layout at '+width+'px');
    await page.close();
   }
