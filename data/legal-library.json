@@ -4245,10 +4245,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Documentary_Film_-_Hubble25.webm",
         "licenseUrl": "",
         "attribution": "NASA",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-23"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "status": "verified",
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23",
+      "durationSeconds": 1921,
+      "lastChecked": "2026-12-23",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:179364868",
@@ -4276,7 +4281,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:40108642",
@@ -4665,7 +4671,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:179574287",
@@ -4689,7 +4696,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:183835534",
@@ -7707,7 +7715,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:182437296",
@@ -7937,7 +7946,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:163900270",
@@ -7961,7 +7971,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:166540749",
@@ -7986,7 +7997,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:166607097",
@@ -8011,7 +8023,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:166650509",
@@ -8036,7 +8049,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:185756103",
