@@ -11,8 +11,8 @@
 <link rel="icon" href="./sully-brand.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sully TV">
-<title>Sully TV | Live TV &amp; On Demand</title>
+<meta name="apple-mobile-web-app-title" content="Flicktown">
+<title>Flicktown | Live TV &amp; On Demand</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <style>
 :root{color-scheme:dark}
@@ -106,7 +106,7 @@ header{position:relative}
 .beMonogram{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font-family:Georgia,serif;font-weight:900;letter-spacing:1px}.beOrnament{display:inline-block;font-size:.85em;color:#ffe7a0;text-shadow:0 0 7px #e9bd6d;transform:rotate(-25deg);margin:0 2px}.sesBrand .beMonogram{font-size:25px}@media(max-width:420px){.sesBrand .beMonogram{font-size:20px}}
 .top{position:relative;flex-wrap:wrap}.top>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;width:100%;gap:9px}.top .sesBrand{order:-1;flex:0 0 100%;width:100%;display:flex;justify-content:center;margin:3px auto 7px}.top .besLogoImage{width:176px;height:120px;max-width:65vw;object-fit:contain}.top>div:first-child small{flex-basis:100%;text-align:center}.top #search{margin-left:auto;margin-right:auto}@media(max-width:420px){.top .besLogoImage{width:176px;height:120px}}
 .top .installCompact{width:auto;max-width:100%;margin:0;padding:7px 11px;flex:0 1 auto}.top .installCompact .hint{font-size:10px}.guideCompact{display:flex;justify-content:center;margin:10px auto 4px}.guideCompact .headerGuide{margin:0;padding:9px 22px}.top>div:first-child .installCompact{order:0}
-/* Sully TV midnight-gold ornamental theme — CSS only */
+/* Flicktown midnight-gold ornamental theme — CSS only */
 :root{--gold:#e8c785;--gold-light:#fff0bf;--ink:#080e1d;--panel:#17243d}
 body{
  background:
@@ -239,7 +239,7 @@ header{padding-bottom:7px!important}
 @media(max-width:600px){header .top{padding:7px!important}header .top .logo{font-size:19px}header .top .installCompactRow span{font-size:11px}header .top .installCompact button{padding:6px 9px;font-size:12px}header .top .installCompact .hint{display:none}}
 
 
-/* One-row, equally sized Sully TV quick controls */
+/* One-row, equally sized Flicktown quick controls */
 header .sullyQuickBar{display:flex!important;flex-wrap:nowrap!important;justify-content:center;align-items:stretch;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:4px 8px 8px!important;max-width:100%;width:100%;box-sizing:border-box}
 header .sullyQuickBar .headerGuide{flex:0 0 142px;width:142px;min-width:142px;min-height:38px!important;white-space:nowrap;font-size:13px;padding:8px 6px!important;margin:0!important;background:#24476f;border:1px solid #e8c785;border-radius:10px;color:#fff0c4}
 header .sullyQuickBar .quickGuide{background:#ae2334!important;border-color:#f5a3a6;color:#fff}
@@ -454,7 +454,7 @@ body[data-station="movies"] .sullyRoomHeading{background:#121b27!important;borde
 .rail .card .actions button:hover,.sullyRoomChannelRail .card .actions button:hover{background:#374353!important;border-color:#b6a48b!important}
 </style>
 <style>
-/* Sully TV premium poster-first channel cards — 2026-10-25 */
+/* Flicktown premium poster-first channel cards — 2026-10-25 */
 .sullyRoomChannelRail .card{background:#111820!important;border:1px solid #303840!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden!important;transition:transform .18s ease,border-color .18s ease}
 .sullyRoomChannelRail .card:focus-within,.sullyRoomChannelRail .card:hover{border-color:#bca67d!important;transform:translateY(-2px)}
 .sullyRoomChannelRail .art{position:relative!important;height:auto!important;aspect-ratio:16/9!important;padding:12px!important;background:#e7e8e8!important;border:0!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
@@ -1175,6 +1175,10 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelPlay{width:100%;height:100
 body.sullyKidsMode .sullyPolishedChannel .sullyChannelBrand{display:grid;place-items:center}
 body.sullyKidsMode .sullyPolishedChannel .sullyChannelPlayGlyph{position:absolute;right:5px;bottom:5px}
 body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:absolute;top:2px;right:2px;margin:0}
+
+/* Flicktown wordmark fits even narrow mobile headers. */
+body:not(.sullyKidsMode) .logo .sullyBrandWord{letter-spacing:-.035em!important;white-space:nowrap!important}
+@media(max-width:380px){body:not(.sullyKidsMode) .logo .sullyBrandWord{font-size:clamp(15px,5vw,19px)!important}}
 </style>
 </head>
 <body>
@@ -1186,9 +1190,9 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:abso
 
 
 <div>
-<div class="logo" aria-label="Sully TV"><span class="sullyBrandMark" aria-hidden="true">▶</span><span class="sullyBrandWord">SULLY<span class="sullyBrandTv">TV</span></span></div>
-<section class="install installCompact" aria-label="Install Sully TV">
-<div class="installCompactRow"><span>📲 Sully TV on your device</span><button id="installBtn" onclick="installApp()">Install Sully TV</button></div>
+<div class="logo" aria-label="Flicktown"><span class="sullyBrandMark" aria-hidden="true">▶</span><span class="sullyBrandWord">FLICK<span class="sullyBrandTv">TOWN</span></span></div>
+<section class="install installCompact" aria-label="Install Flicktown">
+<div class="installCompactRow"><span>📲 Flicktown on your device</span><button id="installBtn" onclick="installApp()">Install Flicktown</button></div>
 <p class="hint" id="installHelp">Free shortcut for Android, iPhone and tablets.</p>
 </section>
 <small>Your world. Your channels.</small>
@@ -1196,7 +1200,7 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:abso
 <section class="hero" id="viewer" hidden>
 <div class="welcome">
 <small>● FREE LIVE TV & ON DEMAND</small>
-<h1>Welcome to Sully TV</h1>
+<h1>Welcome to Flicktown</h1>
 <p>Watch live television, discover free movies and shows, save favorites, and record compatible streams.</p>
 <button class="watch" onclick="jumpToCategory()">Explore Channels ↓</button>
 </div>
@@ -1222,7 +1226,7 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:abso
 <button id="sullyBack" onclick="sullyGoBack()" aria-label="Go back to previous screen" title="Back" disabled>‹</button><form id="sullySearchForm" class="sullySearchForm" role="search" onsubmit="sullySubmitSearch(event)"><input id="search" type="search" enterkeyhint="search" placeholder="Search movies, shows, channels" aria-label="Search channels"><button type="submit" id="sullySearchGo" aria-label="Show matching channels">Search</button><button type="button" id="sullyLibraryShortcut" onclick="sullyCategory('📚 Library')" aria-label="Open playable library" title="Library">📚 Library</button><button type="button" id="sullyStreamingShortcut" onclick="sullyCategory('📱 Streaming Platforms')" aria-label="Open streaming platforms" title="Streaming Platforms">📱 Streaming</button><div id="sullySuggestions" class="sullySuggestions" role="listbox" aria-label="Suggested channels" hidden></div></form>
 </div>
 
-<div class="guideCompact sullyQuickBar" role="toolbar" aria-label="Sully TV quick controls">
+<div class="guideCompact sullyQuickBar" role="toolbar" aria-label="Flicktown quick controls">
 <button class="headerGuide quickGuide" onclick="openGuide()">📋 TV Guide</button>
 <button class="headerGuide" onclick="quickFavorites()">❤️ Favorites</button>
 <button class="headerGuide" onclick="surpriseMe()">🎲 Surprise Me</button>
@@ -1236,14 +1240,14 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:abso
 </header>
 
 <nav id="sullyNavigationDock" aria-label="Page navigation">
-<button id="sullyHome" onclick="sullyGoHome()" aria-label="Go to Sully TV home"><span aria-hidden="true">⌂</span>Home</button>
+<button id="sullyHome" onclick="sullyGoHome()" aria-label="Go to Flicktown home"><span aria-hidden="true">⌂</span>Home</button>
 <button id="sullyLive" onclick="sullyCategory('🇺🇸 USA')" aria-label="Live TV"><span aria-hidden="true">◉</span>Live TV</button>
 <button id="sullyDemand" onclick="sullyCategory('🍿 On Demand')" aria-label="On Demand"><span aria-hidden="true">▶</span>On Demand</button>
 <button id="sullySaved" onclick="sullyCategory('❤️ Favorites')" aria-label="My List"><span aria-hidden="true">♡</span>My List</button>
 <button id="sullyCategories" onclick="sullyMenu()" aria-controls="sullyMenu" aria-expanded="false" aria-label="More"><span aria-hidden="true">☰</span>More</button>
 </nav><div id="sullyMenu" class="sullyMenu" hidden></div>
 <main>
-<nav id="nav" class="categoryTiles" aria-label="Sully TV categories"></nav>
+<nav id="nav" class="categoryTiles" aria-label="Flicktown categories"></nav>
 
 
 
@@ -1262,7 +1266,7 @@ body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:abso
 </main>
 
 <footer>
-Sully TV · Free public streaming directory<br>
+Flicktown · Free public streaming directory<br>
 Availability varies by provider.<br>
 Recordings are stored locally on your device.
 </footer>
@@ -1541,7 +1545,7 @@ function sullyTitleSearch(q){
  const h=document.createElement("h2");h.textContent="🔎 Search results for “"+q+"”";root.append(h);
  sullyPlayableGenre(root,q);
  const liveTitle=document.createElement("h2");liveTitle.textContent="🔴 LIVE TV — FIRST";root.append(liveTitle);
- const liveInfo=document.createElement("p");liveInfo.className="muted";liveInfo.textContent="Sully TV checks live channels before streaming services. Individual program schedules aren't indexed yet.";root.append(liveInfo);
+ const liveInfo=document.createElement("p");liveInfo.className="muted";liveInfo.textContent="Flicktown checks live channels before streaming services. Individual program schedules aren't indexed yet.";root.append(liveInfo);
  const needle=q.toLowerCase();
  const matches=channels.filter(c=>sullyChannelInRoom(c)&&streams.has(c.id)&&!unavailable.has(c.id)&&!sullyFailed(c.id)&&sullySearchScore(c.name,q)>=55).sort((a,b)=>sullySearchScore(b.name,q)-sullySearchScore(a.name,q)).slice(0,30);
  if(matches.length){
@@ -1619,7 +1623,7 @@ function sullyTitleSearch(q){
   });
  })();
  const headingMain=document.createElement("h3");headingMain.textContent="🎬 No verified playable match for “"+q+"”";panel.append(headingMain);
- const intro=document.createElement("p");intro.className="muted";intro.textContent="Sully TV hasn't verified a playable source for this title yet. That doesn't mean it's unavailable everywhere. We're expanding our legal catalog; meanwhile, see related recommendations below.";panel.append(intro);
+ const intro=document.createElement("p");intro.className="muted";intro.textContent="Flicktown hasn't verified a playable source for this title yet. That doesn't mean it's unavailable everywhere. We're expanding our legal catalog; meanwhile, see related recommendations below.";panel.append(intro);
  const details=document.createElement("details");details.className="sullySearchExtras";root.append(details);
  const summary=document.createElement("summary");summary.textContent="🌍 Additional streaming-platform searches (availability not verified)";details.append(summary);
  const extra=document.createElement("div");extra.className="sullySearchExtrasBody";details.append(extra);
@@ -1656,7 +1660,7 @@ function sullyTitleSearch(q){
  ];
  let owned=[];try{owned=JSON.parse(localStorage.getItem("sullySubscribedServices")||"[]");if(!Array.isArray(owned))owned=[]}catch(e){owned=[]}
  const title=document.createElement("h3");title.textContent="My streaming subscriptions";extra.append(title);
- const hint=document.createElement("p");hint.className="muted";hint.textContent="Select services you already pay for. Your choices are saved on this device; Sully TV cannot verify account access.";extra.append(hint);
+ const hint=document.createElement("p");hint.className="muted";hint.textContent="Select services you already pay for. Your choices are saved on this device; Flicktown cannot verify account access.";extra.append(hint);
  const prefs=document.createElement("div");prefs.className="sullyServicePrefs";
  services.filter(s=>!s.free).forEach(service=>{
   const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=owned.includes(service.name);
@@ -1697,7 +1701,7 @@ function sullySimpleSearch(q){
   if(!titleBox.isConnected||$("search").value.trim()!==queryKey)return;
   const results=direct.filter(v=>v.title.toLowerCase().includes(term)).map(x=>({...x,_direct:true})).concat(links.filter(v=>v.kind!=="archive"&&v.title.toLowerCase().includes(term))).slice(0,36);
   titleBox.replaceChildren();if(results.length){sullyRowTitle(titleBox,"Movies & shows");const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";results.forEach(x=>grid.append(sullyProgramCard(x,!x._direct)));titleBox.append(grid)}
-  else if(!list.length){const msg=document.createElement("p");msg.textContent="No matching titles in Sully TV yet.";titleBox.append(msg)}
+  else if(!list.length){const msg=document.createElement("p");msg.textContent="No matching titles in Flicktown yet.";titleBox.append(msg)}
  }).catch(()=>{if(titleBox.isConnected)wait.textContent="Movie catalog temporarily unavailable."});
  root.append(sullyAction("Search more providers",()=>sullyTitleSearch(q)));
 }
@@ -1713,7 +1717,7 @@ jumpToCategory();
 function sullyCategory(t){if(t==="🌎 Worldwide")t="🌎 Foreign";sullyGuideForeign=false;if(t!=="🌎 Foreign"){$("country").value="";sullySelectedLanguage="all";sullyEnglishOnly=false;}$( "category").value="";document.body.classList.toggle("sullyKidsMode",t==="🧸 Kids TV (2–8)");if(t!==tab||$("content").dataset.sullySearchActive)sullyRememberScreen();delete $("content").dataset.sullySearchActive;tab=t;if(tab==="🎬 Movies")sullyMovieGenre="All Movies";page=0;$("search").value="";$("sullyMenu").hidden=true;nav();render();window.scrollTo({top:0,behavior:"instant"});sullySavePlace()}
 function sullyMenu(){
  const m=$("sullyMenu");m.hidden=!m.hidden;if(m.hidden)return;m.replaceChildren();
- const heading=document.createElement("div");heading.className="sullyMenuHeading";heading.textContent="Explore Sully TV";m.append(heading);
+ const heading=document.createElement("div");heading.className="sullyMenuHeading";heading.textContent="Explore Flicktown";m.append(heading);
  const close=document.createElement("button");close.textContent="Close";close.className="sullyMenuClose";close.onclick=()=>m.hidden=true;m.append(close);
  const groups=[
   ["Browse",["📋 TV Guide","🌎 Foreign","🎬 Movies","🏆 Sports","📍 Local News","🧠 Documentaries","🧸 Kids TV (2–8)","⭐ Reality","⭐ Featured","🆕 Recently Added","☰ More Channels"]],
@@ -1725,7 +1729,7 @@ function sullyMenu(){
   items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=({"🌎 Foreign":"🌎 Foreign channels","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[t]||t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
  }
  const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent="Settings and tools";m.append(h);
- const actions=[["Settings",openSullySettings],["Themes",openSullyThemes],["Sleep timer",openSleepTimer],["Surprise me",surpriseMe],["Share Sully TV",shareSullyTV],["Install app",installApp],["Back to top",()=>window.scrollTo({top:0,behavior:"smooth"})]];
+ const actions=[["Settings",openSullySettings],["Themes",openSullyThemes],["Sleep timer",openSleepTimer],["Surprise me",surpriseMe],["Share Flicktown",shareSullyTV],["Install app",installApp],["Back to top",()=>window.scrollTo({top:0,behavior:"smooth"})]];
  for(const [label,action] of actions){const b=document.createElement("button");b.className="sullyMenuChoice";b.textContent=label;b.onclick=()=>{m.hidden=true;action()};m.append(b)}
 }
 function sullySearch(){const m=$("sullyMenu");m.hidden=true;const el=$("search");window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-90),behavior:"instant"});el.focus({preventScroll:true});el.select()}
@@ -2165,7 +2169,7 @@ function sullyProgramInfo(show){
  if(show.url){const link=document.createElement("a");link.href=show.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="TVmaze details ↗";actions.append(link)}
  const search=document.createElement("button");search.textContent="🔎 Find where to watch";search.onclick=()=>{overlay.remove();$("search").value=show.name;sullyTitleSearch(show.name);jumpToCategory()};actions.append(search);
  panel.append(actions);
- const note=document.createElement("small");note.textContent="TVmaze program data. Broadcast and episode dates do not establish that a show is currently airing on a Sully TV channel.";panel.append(note);
+ const note=document.createElement("small");note.textContent="TVmaze program data. Broadcast and episode dates do not establish that a show is currently airing on a Flicktown channel.";panel.append(note);
  overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
 }
 
@@ -2177,7 +2181,7 @@ function sullyChannelInfo(c){
  const logo=logos.get(c.id);if(logo){const img=document.createElement("img");img.className="sullyInfoLogo";img.src=logo;img.alt="Channel logo";img.onerror=()=>img.remove();panel.append(img)}
  const meta=document.createElement("p");meta.textContent="🔴 Live TV · "+(c.countryName||c.country||"Worldwide")+" · "+sullyLanguageDisplay(c);panel.append(meta);
  const genres=document.createElement("p");genres.textContent="Categories: "+((c.categories||[]).join(", ")||"Not specified");panel.append(genres);
- const schedule=document.createElement("div");schedule.className="panel";schedule.textContent="Now playing: Program details aren't available for this channel yet. Sully TV won't guess the show or episode.";panel.append(schedule);
+ const schedule=document.createElement("div");schedule.className="panel";schedule.textContent="Now playing: Program details aren't available for this channel yet. Flicktown won't guess the show or episode.";panel.append(schedule);
  const controls=document.createElement("div");controls.className="sullyServiceActions";
  const watch=document.createElement("button");watch.textContent="▶ Watch Channel";watch.onclick=()=>{overlay.remove();watchChannel(c)};controls.append(watch);
  const search=document.createElement("button");search.textContent="🔎 Search Channel";search.onclick=()=>{overlay.remove();$("search").value=c.name;sullyTitleSearch(c.name);jumpToCategory()};controls.append(search);
@@ -2291,7 +2295,7 @@ function sullyFanLive(){
 function sullyNetflixStandup(){
  const root=$("content"),panel=document.createElement("section");panel.className="sullyFanHub";
  const h=document.createElement("h2");h.textContent="🎤 Stand-Up on Netflix";panel.append(h);
- const p=document.createElement("p");p.textContent="Already have Netflix? Browse stand-up specials there using your own subscription. Netflix plays in its own app or website, not inside Sully TV. Titles and availability can change.";panel.append(p);
+ const p=document.createElement("p");p.textContent="Already have Netflix? Browse stand-up specials there using your own subscription. Netflix plays in its own app or website, not inside Flicktown. Titles and availability can change.";panel.append(p);
  const picks=[
  ["All Stand-Up Comedy","Stand-Up Comedy"],
  ["Matt Rife","Matt Rife"],
@@ -2541,7 +2545,7 @@ const sullyKidsOfficialLive=[
 ];
 function sullyKidsExternalLive(root){
  const heading=document.createElement("h2");heading.className="sullyKidsOutsideHeading";heading.textContent=sullyKidsLanguage==="es"?"📡 Televisión infantil gratis":"📡 More free kids' live TV";
- const note=document.createElement("p");note.className="sullyKidsLiveStatus";note.textContent=sullyKidsLanguage==="es"?"Canales infantiles en sitios oficiales. Se abren fuera de Sully TV.":"Official live-TV providers. These open their own players; availability may vary.";
+ const note=document.createElement("p");note.className="sullyKidsLiveStatus";note.textContent=sullyKidsLanguage==="es"?"Canales infantiles en sitios oficiales. Se abren fuera de Flicktown.":"Official live-TV providers. These open their own players; availability may vary.";
  const grid=document.createElement("div");grid.className="sullyKidsGrid";
  sullyKidsOfficialLive.filter(x=>x.lang===sullyKidsLanguage).forEach(x=>{
   const link=document.createElement("a");link.className="sullyKidsShow sullyKidsOfficialLive";link.href=x.url;link.target="_blank";link.rel="noopener noreferrer";
@@ -2876,7 +2880,7 @@ function sullySurpriseTryNext(){
  session.attempted.add(next.id);
  session.activeId=next.id;
  watchChannel(next);
- setNotice("🎲 Surprise Me · Trying "+next.name+" from "+session.region.country+". If unavailable, Sully TV will try another related regional channel.");
+ setNotice("🎲 Surprise Me · Trying "+next.name+" from "+session.region.country+". If unavailable, Flicktown will try another related regional channel.");
 }
 function surpriseMe(){
  const region=sullyViewerRegion();
@@ -2904,18 +2908,18 @@ function setSullySleep(minutes){
  if(sullySleepTimeout)clearTimeout(sullySleepTimeout);
  sullySleepTimeout=null;sullySleepEndsAt=0;
  if(minutes){sullySleepEndsAt=Date.now()+minutes*60000;sullySleepTimeout=setTimeout(()=>{sullySleepTimeout=null;sullySleepEndsAt=0;player.pause();if(typeof hls!=="undefined"&&hls){hls.destroy();hls=null}player.removeAttribute("src");player.load();setNotice("🌙 Sleep timer finished. Playback stopped.");closeSullyPanel()},minutes*60000)}
- showSullyPanel('<strong>🌙 Sleep Timer</strong><p>'+(minutes?'Set for '+minutes+' minutes. Keep Sully TV open for the timer to work.':'Timer canceled.')+'</p><button onclick="closeSullyPanel()">Close</button>');
+ showSullyPanel('<strong>🌙 Sleep Timer</strong><p>'+(minutes?'Set for '+minutes+' minutes. Keep Flicktown open for the timer to work.':'Timer canceled.')+'</p><button onclick="closeSullyPanel()">Close</button>');
 }
 function shareSullyTV(){
  const url="https://mblackketter1976-bit.github.io/Sully-tv/";
- if(navigator.share){navigator.share({title:"Sully TV",text:"Watch free channels on Sully TV!",url}).catch(()=>{});return;}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>setNotice("Sully TV link copied! Share it with friends.")).catch(()=>showSullyShareLink(url));return;}
+ if(navigator.share){navigator.share({title:"Flicktown",text:"Watch free channels on Flicktown!",url}).catch(()=>{});return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>setNotice("Flicktown link copied! Share it with friends.")).catch(()=>showSullyShareLink(url));return;}
  showSullyShareLink(url);
 }
-function showSullyShareLink(url){showSullyPanel('<strong>📤 Share Sully TV</strong><p>Copy this link and send it to friends:</p><input readonly aria-label="Sully TV website link" value="'+url+'" onclick="this.select()" style="width:100%;max-width:440px"><p>Sharing sends the website link; it does not cast to a television.</p><button onclick="closeSullyPanel()">Close</button>');}
+function showSullyShareLink(url){showSullyPanel('<strong>📤 Share Flicktown</strong><p>Copy this link and send it to friends:</p><input readonly aria-label="Flicktown website link" value="'+url+'" onclick="this.select()" style="width:100%;max-width:440px"><p>Sharing sends the website link; it does not cast to a television.</p><button onclick="closeSullyPanel()">Close</button>');}
 const sullyThemeOptions=[
 ["christmas","🎄 Christmas","Christmas magic"],["halloween","🎃 Halloween","Spooky nights"],["thanksgiving","🦃 Thanksgiving","Autumn harvest"],["easter","🐰 Easter","Springtime"],["valentine","💝 Valentine's Day","Hearts & roses"],["newyear","🎆 New Year's","Midnight sparkle"],["july4","🇺🇸 Fourth of July","Fireworks"],["stpatrick","☘️ St. Patrick's Day","Emerald celebration"],["mothersday","💐 Mother's Day","Flowers & love"],["fathersday","👔 Father's Day","Family celebration"],["memorial","🕯️ Memorial Day","Remembrance"],["labor","🛠️ Labor Day","End of summer"],["veterans","🎖️ Veterans Day","Honor & service"],["hanukkah","🕎 Hanukkah","Festival of lights"],["diwali","🪔 Diwali","Festival of lights"],["lunarnewyear","🧧 Lunar New Year","Lanterns & celebration"],
- ["classic","📺 Original","Classic Sully TV"],["space","🚀 Space","Stars & galaxies"],["rain","🌧️ Rainy Night","Stormy blue"],["snow","❄️ Snowfall","Winter sky"],["sunshine","☀️ Sunshine","Golden sunset"],["ocean","🌊 Ocean","Deep sea"],["forest","🌲 Forest","Evergreen"],["retro","🕹️ Retro","Vintage arcade"],["campfire","🔥 Campfire","Fireside nights"],["waterfall","💦 Waterfall","Cascading nature"],["kitty","🎀 Hello Kitty","Pink & playful"],["anime","🌸 Anime","Animated worlds"],["southpark","🏔️ South Park","Snowy cartoon town"],["familyguy","🏡 Family Guy","Suburban sitcom"],["dutton","🐎 Dutton Ranch","Western landscapes"],["1883","🌾 1883","Frontier journey"],["1923","🤠 1923","Western heritage"]
+ ["classic","📺 Original","Classic Flicktown"],["space","🚀 Space","Stars & galaxies"],["rain","🌧️ Rainy Night","Stormy blue"],["snow","❄️ Snowfall","Winter sky"],["sunshine","☀️ Sunshine","Golden sunset"],["ocean","🌊 Ocean","Deep sea"],["forest","🌲 Forest","Evergreen"],["retro","🕹️ Retro","Vintage arcade"],["campfire","🔥 Campfire","Fireside nights"],["waterfall","💦 Waterfall","Cascading nature"],["kitty","🎀 Hello Kitty","Pink & playful"],["anime","🌸 Anime","Animated worlds"],["southpark","🏔️ South Park","Snowy cartoon town"],["familyguy","🏡 Family Guy","Suburban sitcom"],["dutton","🐎 Dutton Ranch","Western landscapes"],["1883","🌾 1883","Frontier journey"],["1923","🤠 1923","Western heritage"]
 ];
 const sullySceneCanvas=document.getElementById("sullyAtmosphereCanvas");
 const sullySceneContext=sullySceneCanvas.getContext("2d",{alpha:false});
@@ -3096,7 +3100,7 @@ function sullyShowThemeExit(){
 function openSullyThemes(){
  const p=$("sullyQuickPanel");p.style.removeProperty("display");p.hidden=false;p.dataset.panel="sullyThemes";p.replaceChildren();sullyShowThemeExit();
  const head=document.createElement("div");head.className="sullyThemeHeader";
- const title=document.createElement("strong");title.textContent="🎨 Choose Your Sully TV Look";
+ const title=document.createElement("strong");title.textContent="🎨 Choose Your Flicktown Look";
  const hint=document.createElement("small");hint.textContent="Choose a category, then a scene";
  head.append(title,hint);
  const grid=document.createElement("div");grid.className="sullyThemeChooser";
@@ -3132,7 +3136,7 @@ function openSullyThemes(){
 try{sullyApplyTheme(localStorage.getItem("sully-appearance-theme")||"classic")}catch(e){sullyApplyTheme("classic")}
 function openSullySettings(){
  const saved=localStorage.getItem("sully-compact-cards")==="yes";
- showSullyPanel('<strong>⚙️ Sully TV Settings</strong><p>Display preferences are saved on this device.</p><button onclick="setSullyCompact('+(!saved)+')">'+(saved?'Turn off compact cards':'Use compact channel cards')+'</button><button onclick="closeSullyPanel()">Close</button>');
+ showSullyPanel('<strong>⚙️ Flicktown Settings</strong><p>Display preferences are saved on this device.</p><button onclick="setSullyCompact('+(!saved)+')">'+(saved?'Turn off compact cards':'Use compact channel cards')+'</button><button onclick="closeSullyPanel()">Close</button>');
 }
 function setSullyCompact(enabled){localStorage.setItem("sully-compact-cards",enabled?"yes":"no");document.body.classList.toggle("sullyCompactCards",enabled);openSullySettings();}
 document.body.classList.toggle("sullyCompactCards",localStorage.getItem("sully-compact-cards")==="yes");
@@ -3412,7 +3416,7 @@ if(sourceIndex<sourceList.length){
 setNotice("This stream is slow. Trying another source ("+(sourceIndex+1)+" of "+sourceList.length+")…");
 playSource();
 }else{
-console.warn("[Sully TV] All stream sources failed",{channel:current?.name,id:current?.id,sourceCount:sourceList.length});
+console.warn("[Flicktown] All stream sources failed",{channel:current?.name,id:current?.id,sourceCount:sourceList.length});
 $("now").textContent="Playback unavailable: "+(current?.name||"this channel")+".";
 const failedChannel=current;
 sullyFailure(failedChannel?.id);render();
@@ -3430,7 +3434,7 @@ setNotice("All "+sourceList.length+" listed source(s) failed for "+current.name+
 player.onplaying=()=>{if(token!==playbackToken)return;clearTimeout(playbackTimer);if(sullySurpriseSession&&sullySurpriseSession.activeId===current?.id)sullySurpriseSession=null;sullySuccess(current?.id);$("now").textContent="🔴 Watching "+current.name;setNotice("");};
 player.onloadeddata=()=>{if(token!==playbackToken)return;clearTimeout(playbackTimer);};
 $("now").textContent="⏳ Connecting to "+current.name+" ("+(sourceIndex+1)+"/"+sourceList.length+")";
-if(sourceIndex===0)setNotice("Connecting to live TV… If this stream is slow, Sully TV will try another source automatically.");
+if(sourceIndex===0)setNotice("Connecting to live TV… If this stream is slow, Flicktown will try another source automatically.");
 playbackTimer=setTimeout(()=>{
 if(token===playbackToken&&player.readyState<3)fallback();
 },15000);
@@ -3678,7 +3682,7 @@ async function sullyLibraryThumbnail(item,img){
 }
 async function renderLibrary(){
  const root=$("content");
- const heading=document.createElement("h2");heading.textContent="📚 Sully TV Library";root.append(heading);
+ const heading=document.createElement("h2");heading.textContent="📚 Flicktown Library";root.append(heading);
  const intro=document.createElement("p");intro.className="muted";intro.textContent="Browse the playable collection alphabetically. Titles beginning with A or The are filed under the next word (The Adventures → A).";root.append(intro);
  const inventory=document.createElement("div");inventory.className="sullyInventoryCounter";inventory.setAttribute("aria-live","polite");inventory.textContent="Checking current inventory…";root.append(inventory);
  const alphabet=document.createElement("div");alphabet.className="sullyAlphabet";root.append(alphabet);
@@ -3856,7 +3860,7 @@ recorder=new MediaRecorder(stream,{mimeType:mime});
 chunks=[];
 recordStart=Date.now();
 
-const title=current.name||"Sully TV Recording";
+const title=current.name||"Flicktown Recording";
 let failed=false;
 
 recorder.ondataavailable=e=>{
@@ -3963,7 +3967,7 @@ blob
 try{
 await database("readwrite",s=>s.put(entry));
 }catch(e){
-downloadBlob(blob,"Sully-TV-Recording.webm");
+downloadBlob(blob,"Flicktown-Recording.webm");
 setNotice("Storage unavailable. Recording downloaded instead.");
 }
 
@@ -4051,7 +4055,7 @@ download.textContent="⬇ Download";
 download.onclick=()=>{
 downloadBlob(
 item.blob,
-"Sully-TV-"+item.id+
+"Flicktown-"+item.id+
 (item.blob.type.includes("mp4")?".mp4":".webm")
 );
 };
@@ -4165,11 +4169,11 @@ render();
 window.addEventListener("beforeinstallprompt",e=>{
 e.preventDefault();
 deferredInstall=e;
-$("installBtn").textContent="📲 Install Sully TV";
+$("installBtn").textContent="📲 Install Flicktown";
 });
 
 window.addEventListener("appinstalled",()=>{
-$("installHelp").textContent="Sully TV was added to your device.";
+$("installHelp").textContent="Flicktown was added to your device.";
 deferredInstall=null;
 });
 
@@ -4187,22 +4191,22 @@ window.matchMedia("(display-mode: standalone)").matches||
 navigator.standalone===true;
 
 if(standalone){
-$("installHelp").textContent="Sully TV is already running from your Home Screen.";
+$("installHelp").textContent="Flicktown is already running from your Home Screen.";
 return;
 }
 
 if(ios){
 $("installHelp").textContent=
-"On iPhone or iPad: open Sully TV in Safari, tap Share, then Add to Home Screen.";
+"On iPhone or iPad: open Flicktown in Safari, tap Share, then Add to Home Screen.";
 }else if(android){
 $("installHelp").textContent=
-"On Android: open Sully TV in Chrome, tap the three-dot menu, then Install app or Create shortcut.";
+"On Android: open Flicktown in Chrome, tap the three-dot menu, then Install app or Create shortcut.";
 }else{
 $("installHelp").textContent=
 "Open your browser menu and look for Install app, Create shortcut, or Add to Home Screen.";
 }
 
-showSullyPanel("<strong>Install Sully TV</strong><p>"+$("installHelp").textContent+"</p><button onclick=\"closeSullyPanel()\">Close</button>");
+showSullyPanel("<strong>Install Flicktown</strong><p>"+$("installHelp").textContent+"</p><button onclick=\"closeSullyPanel()\">Close</button>");
 }
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
@@ -4257,7 +4261,7 @@ window.addEventListener("error",function(event){
  const target=document.activeElement;
  if(!target||!target.matches||!target.matches("button,[role=button]"))return;
  const notice=document.getElementById("notice");
- if(notice){notice.textContent="That control encountered an error. Please try again or refresh Sully TV.";notice.setAttribute("role","alert")}
+ if(notice){notice.textContent="That control encountered an error. Please try again or refresh Flicktown.";notice.setAttribute("role","alert")}
 });
 document.addEventListener("click",function(event){
  const button=event.target.closest&&event.target.closest("button");
