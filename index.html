@@ -1145,6 +1145,36 @@ body:not(.sullyKidsMode) .sullyShelf-live .sullyShelfTrack>.card{flex:0 0 clamp(
  body:not(.sullyKidsMode) .sullyShelfControls{gap:2px}
  body:not(.sullyKidsMode) .sullyShelfControls .sullyShelfArrow{min-width:28px!important}
 }
+
+/* Channel tiles: clean streaming artwork, one primary play target, quiet secondary controls. */
+body:not(.sullyKidsMode) .card.sullyPolishedChannel{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;min-width:0!important;display:flex!important;flex-direction:column!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .art.sullyChannelArtwork{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;position:relative!important;display:block!important;overflow:hidden!important;padding:0!important;border:0!important;border-radius:10px!important;background:#24262c!important;box-shadow:none!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel button.watch.sullyChannelPlay{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;padding:0!important;border-radius:10px!important;background:linear-gradient(145deg,#393d48,#18191e)!important;box-shadow:none!important;text-shadow:none!important;transition:background .15s ease!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelBrand{display:flex!important;align-items:center!important;justify-content:center!important;width:72%!important;height:60%!important;max-width:180px!important;padding:6px!important;background:#aeb2bc!important;border:0!important;border-radius:7px!important;overflow:hidden!important;box-shadow:0 4px 16px #0003!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelBrand img{max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;filter:none!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelBrand.sullyBrandFallback{background:transparent!important;box-shadow:none!important;color:#f9f9fb!important;font-size:clamp(15px,1.6vw,20px)!important;font-weight:750!important;text-align:center!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelPlayGlyph{position:absolute!important;right:8px!important;bottom:8px!important;width:30px!important;height:30px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#15161bcc!important;color:#fff!important;font-size:13px!important;box-shadow:0 2px 8px #0005!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .livePill{display:none!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .info{background:transparent!important;padding:8px 2px 3px!important;border:0!important;box-shadow:none!important;min-height:0!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .info h3{min-height:0!important;margin:0!important;color:#f3f3f5!important;line-height:1.25!important;font-size:14px!important;font-weight:650!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .actions.sullyChannelQuickActions{position:absolute!important;z-index:3!important;top:3px!important;right:3px!important;display:flex!important;flex-wrap:nowrap!important;gap:2px!important;margin:0!important;padding:0!important;opacity:0!important;pointer-events:none!important;transition:opacity .15s ease!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel:hover .actions.sullyChannelQuickActions,body:not(.sullyKidsMode) .card.sullyPolishedChannel:focus-within .actions.sullyChannelQuickActions{opacity:1!important;pointer-events:auto!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .actions.sullyChannelQuickActions button{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;padding:0!important;margin:0!important;flex:none!important;border:0!important;border-radius:50%!important;background:#15161be6!important;color:#eee!important;font-size:19px!important;line-height:1!important;box-shadow:0 1px 6px #0005!important;text-shadow:none!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .actions.sullyChannelQuickActions .sullyInfoBtn::before{content:none!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .actions.sullyChannelQuickActions button[aria-pressed="true"]{color:#ff6579!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelPlay:focus-visible,body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelQuickActions button:focus-visible{outline:2px solid #fff!important;outline-offset:-3px!important}
+body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelPlay:hover{box-shadow:inset 0 0 0 2px #858b98!important}
+@media(hover:none),(pointer:coarse){
+ body:not(.sullyKidsMode) .card.sullyPolishedChannel .actions.sullyChannelQuickActions{opacity:1!important;pointer-events:auto!important}
+ body:not(.sullyKidsMode) .card.sullyPolishedChannel .actions.sullyChannelQuickActions button{height:40px!important;width:40px!important;min-height:40px!important;min-width:40px!important;max-width:40px!important}
+ body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelBrand{height:50%!important;transform:translateY(7px)}
+}
+/* Keep the simpler channel tiles on the child-friendly theme functional too. */
+body.sullyKidsMode .sullyPolishedChannel .sullyChannelArtwork{position:relative}
+body.sullyKidsMode .sullyPolishedChannel .sullyChannelPlay{width:100%;height:100%;display:grid;place-items:center;background:transparent;color:inherit;padding:6px}
+body.sullyKidsMode .sullyPolishedChannel .sullyChannelBrand{display:grid;place-items:center}
+body.sullyKidsMode .sullyPolishedChannel .sullyChannelPlayGlyph{position:absolute;right:5px;bottom:5px}
+body.sullyKidsMode .sullyPolishedChannel .sullyChannelQuickActions{position:absolute;top:2px;right:2px;margin:0}
 </style>
 </head>
 <body>
@@ -2145,7 +2175,7 @@ function sullyChannelInfo(c){
  const close=document.createElement("button");close.className="sullyInfoClose";close.textContent="✕ Close";close.onclick=()=>overlay.remove();panel.append(close);
  const h=document.createElement("h2");h.textContent="ⓘ "+c.name;panel.append(h);
  const logo=logos.get(c.id);if(logo){const img=document.createElement("img");img.className="sullyInfoLogo";img.src=logo;img.alt="Channel logo";img.onerror=()=>img.remove();panel.append(img)}
- const meta=document.createElement("p");meta.textContent="🔴 Live TV · "+(c.countryName||c.country||"Worldwide");panel.append(meta);
+ const meta=document.createElement("p");meta.textContent="🔴 Live TV · "+(c.countryName||c.country||"Worldwide")+" · "+sullyLanguageDisplay(c);panel.append(meta);
  const genres=document.createElement("p");genres.textContent="Categories: "+((c.categories||[]).join(", ")||"Not specified");panel.append(genres);
  const schedule=document.createElement("div");schedule.className="panel";schedule.textContent="Now playing: Program details aren't available for this channel yet. Sully TV won't guess the show or episode.";panel.append(schedule);
  const controls=document.createElement("div");controls.className="sullyServiceActions";
@@ -2158,57 +2188,32 @@ function sullyChannelInfo(c){
 
 function card(c){
 const el=document.createElement("div");
-el.className="card";
-
+el.className="card sullyPolishedChannel";
 const art=document.createElement("div");
-art.className="art";
-const live=document.createElement("span");
-live.className="livePill";
-live.textContent="● LIVE";
-art.append(live);
-
-if(logos.has(c.id)){
-const img=document.createElement("img");
-img.src=logos.get(c.id);
-img.loading="lazy";
-img.onerror=()=>{img.remove();const fallback=document.createElement("span");fallback.textContent="📺";art.append(fallback)};
-art.append(img);
-}else{
-const fallback=document.createElement("span");fallback.textContent="📺";art.append(fallback);
-}
-
-const info=document.createElement("div");
-info.className="info";
-
-const title=document.createElement("h3");
-title.textContent=c.name;
-
-const sub=document.createElement("small");
-sub.textContent=(c.countryName||c.country||"Live TV")+" · "+sullyLanguageDisplay(c);
-
-const actions=document.createElement("div");
-actions.className="actions";
-
+art.className="art sullyChannelArtwork";
 const play=document.createElement("button");
-play.className="watch";
-play.textContent="▶ Watch";
+play.className="watch sullyChannelPlay";
+play.type="button";play.setAttribute("aria-label","Watch "+c.name);play.title="Watch "+c.name;
 play.onclick=()=>watchChannel(c);
-
-const save=document.createElement("button");
-save.className="save";
-save.textContent=favorites.has(c.id)?"❤️":"♡";
-save.onclick=()=>{
-if(favorites.has(c.id))favorites.delete(c.id);
-else favorites.add(c.id);
-saveState();
-render();
-};
-
-const about=document.createElement("button");about.className="sullyInfoBtn";about.textContent="ⓘ Info";about.setAttribute("aria-label","Information about "+c.name);about.onclick=()=>sullyChannelInfo(c);
-actions.append(play,about,save);
-info.append(title,sub,actions);
-el.append(art,info);
-return el;
+const live=document.createElement("span");
+live.className="livePill";live.textContent="LIVE";live.setAttribute("aria-hidden","true");
+const brand=document.createElement("span");brand.className="sullyChannelBrand";
+const fallback=()=>{brand.classList.add("sullyBrandFallback");brand.textContent=c.name};
+if(logos.has(c.id)){
+ const img=document.createElement("img");img.src=logos.get(c.id);img.alt="";img.loading="lazy";
+ img.onerror=()=>{img.remove();fallback()};brand.append(img);
+}else fallback();
+const glyph=document.createElement("span");glyph.className="sullyChannelPlayGlyph";glyph.textContent="▶";glyph.setAttribute("aria-hidden","true");
+play.append(brand,glyph,live);
+art.append(play);
+const controls=document.createElement("div");controls.className="actions sullyChannelQuickActions";
+const about=document.createElement("button");about.type="button";about.className="sullyInfoBtn";about.textContent="ⓘ";about.title="Channel information";about.setAttribute("aria-label","Information about "+c.name);about.onclick=()=>sullyChannelInfo(c);
+const save=document.createElement("button");save.type="button";save.className="save";save.textContent=favorites.has(c.id)?"♥":"♡";save.title=favorites.has(c.id)?"Remove from My List":"Add to My List";save.setAttribute("aria-label",save.title+": "+c.name);save.setAttribute("aria-pressed",String(favorites.has(c.id)));
+save.onclick=()=>{if(favorites.has(c.id))favorites.delete(c.id);else favorites.add(c.id);saveState();render()};
+controls.append(about,save);art.append(controls);
+const info=document.createElement("div");info.className="info";
+const title=document.createElement("h3");title.textContent=c.name;title.title=c.name;info.append(title);
+el.append(art,info);return el;
 }
 
 
