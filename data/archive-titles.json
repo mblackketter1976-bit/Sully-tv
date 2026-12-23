@@ -1280,6 +1280,259 @@
       "access": "Archive source · rights claim requires review",
       "url": "https://archive.org/details/he-who-gets-slapped-1924-corrected-frame-rate",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-helena-1924",
+      "title": "Helena (1924)",
+      "year": "1924",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/helena-1924",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-hellbound-train-1930",
+      "title": "Hell-bound Train (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/hellbound-train-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-hells-heroes-1929",
+      "title": "Hell's Heroes (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Western"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/hells-heroes-1929",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-hells-hinges-1916_202507",
+      "title": "Hell's Hinges (1916)",
+      "year": "1916",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "Western",
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/hells-hinges-1916_202507",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-her-painted-hero-1915-directed-by-f.-richard-jones",
+      "title": "Her Painted Hero (1915) Directed By F. Richard Jones",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [
+        "Comedy"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/her-painted-hero-1915-directed-by-f.-richard-jones",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-high-up-1928",
+      "title": "High Up (1928)",
+      "year": "1928",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/high-up-1928",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-high-voltage-1929_202506",
+      "title": "High Voltage (1929)",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [
+        "Action",
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/high-voltage-1929_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-favorite-pasttime-1914",
+      "title": "His Favorite Pasttime (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [
+        "Comedy"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-favorite-pasttime-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-first-command",
+      "title": "His First Command (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-first-command",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-first-flame-1927",
+      "title": "His First Flame (1927 )",
+      "year": "1927",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-first-flame-1927",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-new-job-1915_202304",
+      "title": "His New Job (1915)",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-new-job-1915_202304",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-new-profession-1914",
+      "title": "His New Profession (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-new-profession-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-prehistoric-past-1914_202304",
+      "title": "His Prehistoric Past (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-prehistoric-past-1914_202304",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-royal-slyness-1920-directed-by-alfred-j.-goulding-hal-roach",
+      "title": "HIs Royal Slyness (1920) Directed By Alfred J. Goulding, Hal Roach",
+      "year": "1920",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-royal-slyness-1920-directed-by-alfred-j.-goulding-hal-roach",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-his-trysting-place-1914",
+      "title": "His Trysting Place (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/his-trysting-place-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-hold-anything-1930",
+      "title": "Hold Anything (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/hold-anything-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-homeless-homer-1929_202502",
+      "title": "Homeless Homer (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/homeless-homer-1929_202502",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-honolulu-wiles-1930",
+      "title": "Honolulu Wiles (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Music"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/honolulu-wiles-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-hook-line",
+      "title": "Hook, Line and Sinker (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/hook-line",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   ]
 }
