@@ -1,6 +1,6 @@
 {
-  "name": "Sully TV",
-  "short_name": "Sully TV",
+  "name": "Flicktown",
+  "short_name": "Flicktown",
   "description": "Watch free live television and discover movies and shows.",
   "start_url": "./",
   "scope": "./",
