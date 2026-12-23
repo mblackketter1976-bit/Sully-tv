@@ -25,10 +25,13 @@ const {chromium}=require('playwright');
      if(file==='channels.json')data=[
        {id:'CNN.us',name:'CNN',country:'US',categories:['news'],is_nsfw:false,closed:null},
        {id:'Local.us',name:'Local News',country:'US',categories:['news']},
+       {id:'ABC.us',name:'ABC News Live',country:'US',categories:['news']},
+       {id:'ABC1.us',name:'ABC News Live 1',country:'US',categories:['news']},
+       {id:'ABC2.us',name:'ABC News Live 2',country:'US',categories:['news']},
        {id:'Spanish.us',name:'Noticias Español',country:'US',categories:['news']},
        {id:'BBC.uk',name:'BBC',country:'GB',categories:['news']},
        {id:'Mexico.mx',name:'Mexico TV',country:'MX',categories:['news']}];
-     if(file==='streams.json')data=['CNN.us','Local.us','Spanish.us','BBC.uk','Mexico.mx'].map(channel=>({channel,url:'https://fixture.invalid/'+channel+'.m3u8'}));
+     if(file==='streams.json')data=['CNN.us','Local.us','ABC.us','ABC1.us','ABC2.us','Spanish.us','BBC.uk','Mexico.mx'].map(channel=>({channel,url:'https://fixture.invalid/'+channel+'.m3u8'}));
      if(file==='countries.json')data=[{code:'US',name:'United States'},{code:'GB',name:'United Kingdom'},{code:'MX',name:'Mexico'}];
      if(file==='feeds.json')data=[{channel:'CNN.us',languages:['eng']},{channel:'Spanish.us',languages:['spa']},{channel:'BBC.uk',languages:['eng']},{channel:'Mexico.mx',languages:['spa']}];
      return route.fulfill({json:data});
@@ -36,10 +39,22 @@ const {chromium}=require('playwright');
     return route.abort();
    });
    await page.goto(origin,{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===5);
-   assert(await page.getByRole('heading',{name:'What are we watching?'}).isVisible(),'Home must render on first visit');
+   await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===8);
+   assert(await page.getByRole('heading',{name:'Cosmic Dawn'}).isVisible(),'Home must render on first visit');
    assert.equal(await page.getByText(/Luna on the Streets/i).count(),0,'No branding from the removed channel');
    assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'Flicktown','New brand on header');
+   assert.equal(await page.getByRole('link',{name:'▶ Watch free on NASA+'}).getAttribute('href'),'https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/');
+   await page.getByRole('button',{name:'ⓘ Details',exact:true}).first().click();
+   assert(await page.getByRole('dialog',{name:'Title details'}).isVisible());
+   await page.getByRole('dialog',{name:'Title details'}).getByRole('button',{name:/Close/}).click();
+   const grouped=page.locator('.sullyShelf-live').first().locator('.sullyPolishedChannel[data-feed-count="3"]');
+   assert.equal(await grouped.count(),1,'ABC variants should occupy only one tile');
+   const details=grouped.getByRole('button',{name:'Information about ABC News Live'});
+   await details.focus();await details.click();
+   const groupDialog=page.getByRole('dialog',{name:'Channel information'});
+   assert.equal(await groupDialog.getByRole('button',{name:/Watch feed ABC News Live/}).count(),3,'Every original feed remains available');
+   await groupDialog.getByRole('button',{name:/Close/}).click();
+
    assert.match(await page.title(),/^Flicktown/);
    const firstChannel=page.locator('.sullyHomeShelf .sullyPolishedChannel').first();
    await firstChannel.waitFor();
@@ -129,7 +144,7 @@ const {chromium}=require('playwright');
    assert.equal(names.length,5);
    await page.locator('#sullyLive').click();
    const us=await page.evaluate(()=>filtered().map(c=>c.id).sort());
-   assert.deepEqual(us,['CNN.us','Local.us'],'Default Live must exclude non-US and Spanish channels');
+   assert.deepEqual(us,['ABC.us','ABC1.us','ABC2.us','CNN.us','Local.us'],'Default Live must exclude non-US and Spanish channels');
    await page.getByRole('button',{name:'Foreign',exact:true}).click();
    const foreign=await page.evaluate(()=>filtered().map(c=>c.id).sort());
    assert.deepEqual(foreign,['BBC.uk','Mexico.mx','Spanish.us'],'Foreign category preserves international and non-English channels');
