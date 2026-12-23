@@ -1025,6 +1025,107 @@ footer{border:none!important;background:none!important;color:#9daabd!important}
 @media(min-width:760px){header .top{flex-wrap:nowrap!important;align-items:center!important}header .top>div:first-child{flex:0 0 auto!important;width:auto!important;margin-right:auto!important}#sullySearchForm{flex:1 1 430px!important}header .logo{font-size:24px!important}}
 @media(max-width:759px){header .top>div:first-child{flex:1 1 100%!important;width:100%!important;justify-content:flex-start!important}header .top{row-gap:8px!important}}
 </style>
+<style id="sullyStreamlinedCinema">
+/* Visual-only redesign: keep navigation, player, catalog and filters intact. */
+:root{--sully-dock-height:64px}
+body:not(.sullyKidsMode){font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+body[data-sully-theme="classic"]:not(.sullyKidsMode){background:#101012!important;color:#f4f4f5!important;--station-bg:#101012;--station-card:#18181b;--station-header:#101012;--station-border:#333337;--station-accent:#efefef}
+body:not(.sullyKidsMode) header{background:#111113fa!important;border-bottom:1px solid #28282c!important;box-shadow:none!important;padding:10px 24px!important}
+body:not(.sullyKidsMode) header .top{max-width:1320px!important;gap:14px!important}
+body:not(.sullyKidsMode) header .logo{letter-spacing:-1px!important;font-weight:850!important;font-size:22px!important;gap:6px!important}
+body:not(.sullyKidsMode) header .logo .sullyBrandMark{width:26px!important;height:26px!important;border-radius:50%!important;font-size:12px!important;background:#efc16b!important}
+body:not(.sullyKidsMode) header .logo .sullyBrandTv{margin-left:1px!important}
+body:not(.sullyKidsMode) #sullySearchForm{max-width:390px!important;gap:4px!important;align-items:center!important}
+body:not(.sullyKidsMode) #sullySearchForm #search{border-radius:24px!important;background:#202024!important;border:1px solid #303036!important;padding:9px 14px!important;height:42px!important;min-height:42px!important}
+body:not(.sullyKidsMode) header #sullySearchGo,body:not(.sullyKidsMode) #sullyBack{border:0!important;background:transparent!important;color:#c8c8cc!important;box-shadow:none!important;font-size:13px!important;padding:6px 10px!important;min-height:44px!important}
+body:not(.sullyKidsMode) #sullyBack{font-size:28px!important;width:44px!important}
+body:not(.sullyKidsMode) #sullyNavigationDock{background:#111113f7!important;border-top:1px solid #29292d!important;gap:0!important;padding:3px max(4px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))!important;box-shadow:none!important}
+body:not(.sullyKidsMode) #sullyNavigationDock button{min-height:48px!important;background:transparent!important;border:0!important;border-radius:0!important;color:#9e9ea5!important;padding:4px 2px!important;gap:3px!important;font:600 11px/1.05 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+body:not(.sullyKidsMode) #sullyNavigationDock button span{font-size:19px!important;font-weight:500!important}
+body:not(.sullyKidsMode) #sullyNavigationDock button.active{background:transparent!important;color:#fff!important}
+body:not(.sullyKidsMode) #sullyNavigationDock button.active span{color:#efc16b!important}
+body:not(.sullyKidsMode) main{max-width:1320px!important;padding:20px 24px 32px!important}
+body:not(.sullyKidsMode) .sullyCleanHero{position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:0!important;margin:0 0 20px!important;min-height:250px;padding:32px 0 24px!important;background:transparent!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+body:not(.sullyKidsMode) .sullyCleanHero::before{content:"";position:absolute;z-index:-2;inset:0 0 0 38%;background:var(--sully-hero-art,linear-gradient(125deg,#25201a,#111113 70%)) center 42%/cover no-repeat;opacity:.8}
+body:not(.sullyKidsMode) .sullyCleanHero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101012 28%,#101012ec 42%,#10101235 73%,#10101212),linear-gradient(0deg,#101012,transparent 28%,transparent 85%,#10101245)}
+body:not(.sullyKidsMode) .sullyCleanHero h1{font-size:clamp(30px,5vw,58px)!important;letter-spacing:-.055em;max-width:550px;line-height:1.03!important;margin:12px 0!important}
+body:not(.sullyKidsMode) .sullyCleanHero p{max-width:360px;color:#d2d2d5!important;font-size:15px;line-height:1.5;margin:0}
+body:not(.sullyKidsMode) .sullyEyebrow{font-size:10px!important;color:#efc16b!important;letter-spacing:.14em!important}
+body:not(.sullyKidsMode) .sullyCleanActions{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;margin:10px 0 14px!important}
+body:not(.sullyKidsMode) .sullyCleanHero .sullyCleanActions{margin:18px 0 0!important;display:flex!important}
+body:not(.sullyKidsMode) .sullyPrimary,body:not(.sullyKidsMode) .sullyCleanButton,body:not(.sullyKidsMode) .sullyTextButton{min-height:44px!important;width:auto!important;padding:8px 14px!important;border:0!important;border-radius:22px!important;font-size:13px!important;font-weight:650!important;background:transparent!important;color:#e2e2e5!important}
+body:not(.sullyKidsMode) .sullyPrimary{background:#f4f4f5!important;color:#141416!important}
+body:not(.sullyKidsMode) .sullyTextButton{color:#b8b8bd!important;padding:5px 4px!important}
+body:not(.sullyKidsMode) .sullySectionTitle{margin:22px 0 10px!important}
+body:not(.sullyKidsMode) .sullySectionTitle h2{font-size:20px!important;color:#f5f5f5!important;letter-spacing:-.025em;font-weight:700!important}
+body:not(.sullyKidsMode) .sullyBrowseGrid{display:flex!important;flex-wrap:wrap;gap:5px 20px!important;padding:0 0 14px!important;border-bottom:1px solid #2b2b31}
+body:not(.sullyKidsMode) .sullyBrowseCard{display:flex!important;align-items:center;min-height:44px!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 2px!important;font-size:14px!important;white-space:nowrap;color:#d7d7db!important;font-weight:550!important}
+body:not(.sullyKidsMode) .sullyBrowseCard:hover,body:not(.sullyKidsMode) .sullyTextButton:hover{color:#efc16b!important}
+body:not(.sullyKidsMode) .sullyRoomHeading h1{font-size:30px!important;letter-spacing:-.04em}
+body:not(.sullyKidsMode) .sullyMovieGenres,body:not(.sullyKidsMode) .sullyDirectoryControls{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:6px 0!important;margin:8px 0 12px!important}
+body:not(.sullyKidsMode) .sullyMovieGenres strong{color:#dcdcdf!important;font-size:14px!important}
+body:not(.sullyKidsMode) .sullyMovieGenreButtons,body:not(.sullyKidsMode) .sullyDemandTabs{gap:8px!important}
+body:not(.sullyKidsMode) .sullyMovieGenreButtons button,body:not(.sullyKidsMode) .sullyDemandChip{min-height:44px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#bcbcc2!important;padding:9px 12px!important;font-size:14px!important;box-shadow:none!important;border-bottom:2px solid transparent!important}
+body:not(.sullyKidsMode) .sullyMovieGenreButtons button.selected,body:not(.sullyKidsMode) .sullyDemandChip.selected{color:#fff!important;border-bottom-color:#efc16b!important;background:transparent!important}
+body:not(.sullyKidsMode) .sullyDemandTabs{border-bottom:1px solid #2d2d33;padding-bottom:0!important}
+body:not(.sullyKidsMode) #filters select,body:not(.sullyKidsMode) .sullyDirectoryFilters select{background:#1b1b1f!important;border:1px solid #303036!important;border-radius:8px!important;font-size:13px!important;padding:7px 11px!important;color:#ddd!important;min-height:44px!important}
+body:not(.sullyKidsMode) .sullyCleanProgramGrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px!important}
+body:not(.sullyKidsMode) .sullyCleanProgram{background:transparent!important;border:0!important;border-radius:0!important;gap:6px;padding:0!important}
+body:not(.sullyKidsMode) .sullyProgramArt{border-radius:8px!important;min-height:0!important;aspect-ratio:3/4;display:flex;justify-content:flex-end;padding:14px!important;isolation:isolate;background:linear-gradient(145deg,#4c4037,#1d1b21)!important;box-shadow:none!important}
+body:not(.sullyKidsMode) .sullyProgramArt.show{background:linear-gradient(145deg,#414957,#191b20)!important}
+body:not(.sullyKidsMode) .sullyProgramArt.documentary{background:linear-gradient(145deg,#374f48,#1b1e1b)!important}
+body:not(.sullyKidsMode) .sullyProgramArt:has(img)::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,#09090be8,transparent 50%)}
+body:not(.sullyKidsMode) .sullyProgramArt img{opacity:1!important;object-fit:cover!important;z-index:-1}
+body:not(.sullyKidsMode) .sullyProgramKind{font-size:9px!important;color:#eee!important;letter-spacing:.1em;align-self:flex-start;text-shadow:0 1px 5px #000}
+body:not(.sullyKidsMode) .sullyProgramArt strong{font-size:16px!important;font-weight:680!important;letter-spacing:-.02em;text-shadow:0 1px 5px #000;line-height:1.18}
+body:not(.sullyKidsMode) .sullyCleanProgram small{padding:0 2px!important;font-size:11px!important;color:#a9a9ae!important;min-height:0!important;line-height:1.35}
+body:not(.sullyKidsMode) .sullyCleanWatch{border:0!important;border-radius:0!important;background:transparent!important;color:#f0f0f3!important;margin:0!important;justify-content:flex-start!important;padding:4px 2px!important;min-height:44px!important;font-weight:650!important;font-size:12px!important;text-align:left!important}
+body:not(.sullyKidsMode) .sullyCleanWatch:hover{color:#efc16b!important}
+body:not(.sullyKidsMode) .sullyHomePrograms .sullyCleanProgramGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail{gap:16px!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card,body:not(.sullyKidsMode) .sullyHomeRail .card{border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .art,body:not(.sullyKidsMode) .sullyHomeRail .card .art{background:#e8e8e9!important;border:0!important;border-radius:8px!important;aspect-ratio:16/9!important;overflow:hidden!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .info,body:not(.sullyKidsMode) .sullyHomeRail .card .info{padding:9px 0 0!important;background:transparent!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .info h3,body:not(.sullyKidsMode) .sullyHomeRail .card .info h3{min-height:0!important;margin:0 0 4px!important;color:#f0f0f3!important;font-size:14px!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .info small,body:not(.sullyKidsMode) .sullyHomeRail .card .info small{min-height:0!important;color:#a3a3a8!important;font-size:11px!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions,body:not(.sullyKidsMode) .sullyHomeRail .card .actions{display:flex!important;align-items:center!important;gap:1px!important;margin-top:4px!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions button,body:not(.sullyKidsMode) .sullyHomeRail .card .actions button{min-width:0!important;min-height:44px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#d7d7dc!important;padding:3px 5px!important;box-shadow:none!important;text-shadow:none!important;white-space:nowrap;font-size:12px!important;font-weight:600!important;flex:none!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions .watch,body:not(.sullyKidsMode) .sullyHomeRail .card .actions .watch{color:#fff!important;flex:1!important;text-align:left!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions .save,body:not(.sullyKidsMode) .sullyHomeRail .card .actions .save{width:44px!important;font-size:20px!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions .sullyInfoBtn,body:not(.sullyKidsMode) .sullyHomeRail .card .actions .sullyInfoBtn{width:44px!important;font-size:0!important}
+body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions .sullyInfoBtn::before,body:not(.sullyKidsMode) .sullyHomeRail .card .actions .sullyInfoBtn::before{content:"ⓘ";font-size:19px!important}
+body:not(.sullyKidsMode) #sullyMenu{background:#18181b!important;border:1px solid #35353a!important;border-radius:16px!important}
+body:not(.sullyKidsMode) #sullyMenu .sullyMenuChoice{background:transparent!important;color:#ddd!important;border:0!important;box-shadow:none!important;padding:8px 9px!important}
+body:not(.sullyKidsMode) #sullyMenu .sullyMenuChoice.selected{background:#303035!important;color:#fff!important}
+body:not(.sullyKidsMode) #sullyMenu .sullyMenuGroup{border-bottom:1px solid #333338!important;color:#afafb5!important}
+body:not(.sullyKidsMode) .sullyAdvanced{border:0!important;border-top:1px solid #333338!important;background:transparent!important;border-radius:0!important;padding:5px 0!important}
+body:not(.sullyKidsMode) button:focus-visible,body:not(.sullyKidsMode) a:focus-visible{outline:2px solid #efc16b!important;outline-offset:2px!important}
+@media(max-width:759px){
+ body:not(.sullyKidsMode) header{padding:8px 14px!important}
+ body:not(.sullyKidsMode) header .top{gap:6px!important}
+ body:not(.sullyKidsMode) main{padding:12px 16px 24px!important}
+ body:not(.sullyKidsMode) .sullyCleanHero{min-height:195px;padding:16px 0 12px!important;margin-bottom:8px!important}
+ body:not(.sullyKidsMode) .sullyCleanHero::before{inset:0 0 0 35%;opacity:.65}
+ body:not(.sullyKidsMode) .sullyCleanHero::after{background:linear-gradient(90deg,#101012 8%,#101012cf 40%,#10101225 100%),linear-gradient(0deg,#101012,transparent 25%)}
+ body:not(.sullyKidsMode) .sullyCleanHero p{max-width:220px;font-size:13px!important}
+ body:not(.sullyKidsMode) .sullyCleanHero h1{max-width:250px;font-size:34px!important;margin:8px 0!important}
+ body:not(.sullyKidsMode) .sullyCleanHero .sullyCleanActions{gap:5px!important;margin-top:10px!important}
+ body:not(.sullyKidsMode) .sullyPrimary,body:not(.sullyKidsMode) .sullyCleanButton{padding:8px 11px!important;font-size:12px!important}
+ body:not(.sullyKidsMode) .sullyBrowseGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 9px!important}
+ body:not(.sullyKidsMode) .sullyBrowseCard{white-space:normal;font-size:12px!important;line-height:1.25;text-align:left!important}
+ body:not(.sullyKidsMode) .sullyHomePrograms .sullyCleanProgramGrid{display:flex!important;overflow:auto;scroll-snap-type:x proximity;gap:12px!important;padding-bottom:4px;scrollbar-width:none}
+ body:not(.sullyKidsMode) .sullyHomePrograms .sullyCleanProgram{flex:0 0 43%;scroll-snap-align:start}
+ body:not(.sullyKidsMode) .sullyCleanProgramGrid,body:not(.sullyKidsMode) .sullyRoomChannelRail{gap:12px!important}
+ body:not(.sullyKidsMode) .sullyProgramArt{padding:10px!important}
+ body:not(.sullyKidsMode) .sullyProgramArt strong{font-size:14px!important}
+}
+@media(max-width:350px){
+ body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions .save,body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions .sullyInfoBtn{width:36px!important}
+ body:not(.sullyKidsMode) .sullyRoomChannelRail .card .actions button{font-size:11px!important;padding:3px 2px!important}
+ body:not(.sullyKidsMode) .sullyCleanHero h1{font-size:30px!important}
+}
+@media(min-width:760px){body:not(.sullyKidsMode) #sullyNavigationDock{grid-template-columns:repeat(5,minmax(0,110px))!important}body:not(.sullyKidsMode) #sullyNavigationDock button{flex-direction:row!important;gap:6px!important;font-size:13px!important;min-height:48px!important}body:not(.sullyKidsMode) #sullyNavigationDock button span{font-size:17px!important}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -1628,7 +1729,7 @@ function nav(){
 function sullyAction(label,fn,cls="sullyCleanButton"){const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.onclick=fn;return b}
 function sullyRowTitle(root,title,actionLabel,action){const row=document.createElement("div");row.className="sullySectionTitle";const h=document.createElement("h2");h.textContent=title;row.append(h);if(action)row.append(sullyAction(actionLabel,action,"sullyTextButton"));root.append(row)}
 function sullyHomeScreen(root){
- const hero=document.createElement("section");hero.className="sullyCleanHero";
+ const hero=document.createElement("section");hero.className="sullyCleanHero";hero.style.setProperty("--sully-hero-art",'url("https://upload.wikimedia.org/wikipedia/commons/5/5d/IS%26EB_building_facade_in_Safety_Last%21.jpg")');
  const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="FREE TO EXPLORE · US & ENGLISH";
  const h=document.createElement("h1");h.textContent="What are we watching?";
  const p=document.createElement("p");p.textContent="Find live television, movies and your favorite shows in one place.";
@@ -3580,10 +3681,20 @@ async function renderLibrary(){
 }
 
 let sullyDemandKind="all",sullyDemandLimit=36;
+// Public-domain original film publicity images; source pages retained for provenance.
+const sullyPosterArt={
+ "Safety Last (1923)":["https://upload.wikimedia.org/wikipedia/commons/5/5e/Safety_last_poster.jpg","https://commons.wikimedia.org/wiki/File:Safety_last_poster.jpg"],
+ "Three Ages (1923)":["https://upload.wikimedia.org/wikipedia/commons/c/c4/3_Ages_%281923%29_Poster.jpg","https://commons.wikimedia.org/wiki/File:3_Ages_(1923)_Poster.jpg"],
+ "Souls For Sale (1923)":["https://upload.wikimedia.org/wikipedia/commons/3/32/Souls_for_Sale_%281923%29_film_poster.jpg","https://commons.wikimedia.org/wiki/File:Souls_for_Sale_(1923)_film_poster.jpg"],
+ "Silent Witnesses (1914)":["https://upload.wikimedia.org/wikipedia/commons/5/5f/Nemyesvideteli.jpg","https://commons.wikimedia.org/wiki/File:Nemyesvideteli.jpg"],
+ "Das Wachsfigurenkabinett (1924)":["https://upload.wikimedia.org/wikipedia/commons/d/d0/Waxworks%2C_German_release_poster%2C_1924.jpg","https://commons.wikimedia.org/wiki/File:Waxworks,_German_release_poster,_1924.jpg"],
+ "The Wolf Song (1929)":["https://upload.wikimedia.org/wikipedia/commons/0/08/The_Wolf_Song_1929_Poster.jpg","https://commons.wikimedia.org/wiki/File:The_Wolf_Song_1929_Poster.jpg"]
+};
+
 function sullyProgramCard(item,provider=false){
  const card=document.createElement("article");card.className="sullyCleanProgram";
  const art=document.createElement("div");art.className="sullyProgramArt "+(item.kind||"other");const badge=document.createElement("span");badge.className="sullyProgramKind";badge.textContent=item.kind==="movie"?"MOVIE":item.kind==="show"?"SHOW":item.kind==="documentary"?"DOCUMENTARY":item.kind==="archive"?"ARCHIVE SOURCE":"VIDEO";art.append(badge);
- if(item.poster&&item.poster.startsWith("https://")){const img=document.createElement("img");img.src=item.poster;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();art.append(img)}
+ const artwork=sullyPosterArt[item.title];const poster=artwork?.[0]||item.poster;if(poster&&poster.startsWith("https://")){const img=document.createElement("img");img.src=poster;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();art.append(img)}
  const label=document.createElement("strong");label.textContent=item.title;art.append(label);card.append(art);
  const meta=document.createElement("small");meta.textContent=provider?[item.provider,item.access].filter(Boolean).join(" · "):[Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",item.rights?.basis||"Licensed source"].filter(Boolean).join(" · ");card.append(meta);
  if(provider){const a=document.createElement("a");a.className="sullyCleanWatch";a.textContent=item.kind==="archive"?"Open source":"Watch on provider";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
