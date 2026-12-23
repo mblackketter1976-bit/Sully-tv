@@ -1233,6 +1233,38 @@ body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramSave[aria-pressed=t
 @media(max-width:520px){.sullySearchGuideResults{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .sullyFavoriteNowLabel{display:block;font-size:11px!important;color:#ddd!important;line-height:1.3;padding:0 2px 5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+/* Theater player: video gets the viewport; controls and title use only two slim bars. */
+#viewer.sullyTheaterPlayer[hidden]{display:none!important}
+body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!important;z-index:10000!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important;border:0!important;border-radius:0!important;background:#08090c!important;box-shadow:none!important;overflow:hidden!important;box-sizing:border-box!important}
+#viewer .sullyPlayerTop{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:6px clamp(12px,2vw,28px);min-height:48px;background:#101114;flex:0 0 auto}
+#viewer #now{flex:1;min-width:0;color:#f0f0f2!important;font-size:clamp(14px,2vw,19px)!important;font-weight:650!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0!important;margin:0!important}
+#viewer .sullyPlayerTop button,#viewer .sullyPlayerBar button,#viewer .sullyPlayerBar summary{color:#efeff1!important;background:#22242a!important;border:0!important;border-radius:20px!important;box-shadow:none!important;text-shadow:none!important;font-size:13px!important;font-weight:600!important;padding:8px 13px!important;min-height:42px!important;min-width:42px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px;white-space:nowrap;cursor:pointer!important}
+#viewer .sullyPlayerTop button{font-size:20px!important;line-height:1!important;width:42px!important;padding:0!important;background:transparent!important}
+#viewer .sullyVideoStage{min-height:0!important;flex:1 1 auto!important;width:100%!important;display:flex!important;justify-content:center!important;align-items:center!important;background:#000!important;overflow:hidden!important}
+#viewer #player{width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;display:block!important;background:#000!important;margin:0!important;border:0!important;border-radius:0!important}
+#viewer #notice{flex:0 0 auto!important;max-height:3.2em!important;overflow:auto!important;background:#101114!important;color:#e2bd74!important;font-size:12px!important;line-height:1.3!important;padding:5px 18px!important;margin:0!important}
+#viewer #notice:empty{display:none!important}
+#viewer .sullyPlayerBar{flex:0 0 auto!important;min-height:58px!important;padding:7px 12px max(7px,env(safe-area-inset-bottom))!important;background:#101114!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;position:relative!important}
+#viewer .sullyPlayerChannelButtons{display:flex!important;gap:7px!important;align-items:center!important;touch-action:pan-y}
+#viewer #sullyPlayerFavorite[aria-pressed=true]{color:#ff687d!important}
+#viewer .sullyPlayerMore{position:relative;margin:0!important;padding:0!important;background:none!important;border:0!important}
+#viewer .sullyPlayerMore summary{list-style:none!important;font-size:22px!important;line-height:1!important;padding:0!important}
+#viewer .sullyPlayerMore summary::-webkit-details-marker{display:none!important}
+#viewer .sullyPlayerMoreMenu{position:absolute;bottom:calc(100% + 12px);right:0;width:175px;background:#1b1c21;border:1px solid #414248;padding:6px;border-radius:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 22px #000a;z-index:5}
+#viewer .sullyPlayerMoreMenu button{justify-content:flex-start!important;min-height:38px!important;border-radius:6px!important;background:transparent!important}
+#viewer .sullyPlayerMore:not([open]) .sullyPlayerMoreMenu{display:none!important}
+@media(max-width:600px){#viewer .sullyPlayerTop{min-height:44px!important;padding:4px 10px!important}#viewer .sullyPlayerBar{justify-content:center!important;gap:4px!important;padding-left:5px!important;padding-right:5px!important}#viewer .sullyPlayerBar button,#viewer .sullyPlayerBar summary{min-width:36px!important;min-height:42px!important;padding:6px 8px!important;font-size:12px!important}#viewer .sullyPlayerChannelButtons{gap:3px!important}#viewer .sullyPlayerBar button span{display:none!important}#viewer .sullyPlayerMoreMenu{right:0}}
+.sullyInfoOverlay:has(.sullyPlaybackPanel){position:fixed!important;inset:0!important;z-index:10001!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;background:#08090c!important;padding:0!important;overflow:hidden!important}
+.sullyInfoOverlay .sullyPlaybackPanel{width:100%!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;padding:8px clamp(10px,2vw,28px)!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;border:0!important;border-radius:0!important;background:#101114!important;box-shadow:none!important;overflow:hidden!important}
+.sullyPlaybackPanel>h3{font-size:clamp(15px,2vw,20px)!important;line-height:1.2!important;margin:0 0 2px!important;color:#fff!important}
+.sullyPlaybackPanel>.sullyInfoClose{align-self:flex-end!important;width:auto!important;min-height:40px!important;background:transparent!important;border:0!important;padding:5px 10px!important;box-shadow:none!important}
+.sullyPlaybackPanel>video{flex:1 1 auto!important;min-height:0!important;width:100%!important;height:0!important;max-height:none!important;background:#000!important;object-fit:contain!important;aspect-ratio:auto!important}
+.sullyPlaybackPanel>p{font-size:12px!important;line-height:1.25!important;margin:0!important;padding:2px 0!important}
+.sullyPlaybackPanel>.sullyServiceActions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin:0!important}
+.sullyPlaybackPanel .sullyServiceActions button,.sullyPlaybackPanel .sullyServiceActions a{background:#22242a!important;border:0!important;color:#f3f3f3!important;box-shadow:none!important;border-radius:20px!important;min-height:40px!important;display:inline-flex!important;align-items:center!important;font-size:12px!important;padding:8px 13px!important;text-decoration:none!important}
+
+#viewer [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1251,32 +1283,7 @@ body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramSave[aria-pressed=t
 </section>
 <small>Your world. Your channels.</small>
 </div>
-<section class="hero" id="viewer" hidden>
-<div class="welcome">
-<small>● FREE LIVE TV & ON DEMAND</small>
-<h1>Welcome to Flicktown</h1>
-<p>Watch live television, discover free movies and shows, save favorites, and record compatible streams.</p>
-<button class="watch" onclick="jumpToCategory()">Explore Channels ↓</button>
-</div>
-<div>
-<video id="player" controls playsinline preload="none"></video>
-<div class="controls">
-<div id="now">Choose something to watch.</div>
-<button onclick="skip(-10)">↶ 10s</button>
-<button onclick="changeChannel(-1)">⏮ Channel</button>
-<button onclick="lastChannel()" title="Return to previously watched live channel">↩ Last Channel</button>
-<button onclick="togglePlay()">⏯ Play/Pause</button>
-<button onclick="changeChannel(1)">Channel ⏭</button>
-<button onclick="favoriteCurrent()">♡ Favorite</button>
-<button onclick="openGuide()">📋 Guide</button>
-<button onclick="skip(10)">10s ↷</button>
-<button id="record" hidden onclick="toggleRecord()">🔴 Record</button>
-<button onclick="sullyPiP()">▣ Mini Player</button><button onclick="fullscreen()">⛶ Fullscreen</button>
-<button onclick="stopVideo()">■ Stop</button>
-</div>
-<div id="notice"></div><div id="sullySwipe" class="sullySwipe"><button onclick="changeChannel(-1)">◀ Previous</button><span>Swipe to change channel</span><button onclick="changeChannel(1)">Next ▶</button></div>
-</div>
-</section>
+
 <button id="sullyBack" onclick="sullyGoBack()" aria-label="Go back to previous screen" title="Back" disabled>‹</button><form id="sullySearchForm" class="sullySearchForm" role="search" onsubmit="sullySubmitSearch(event)"><input id="search" type="search" enterkeyhint="search" placeholder="Search movies, shows, channels" aria-label="Search channels"><button type="submit" id="sullySearchGo" aria-label="Show matching channels">Search</button><button type="button" id="sullyLibraryShortcut" onclick="sullyCategory('📚 Library')" aria-label="Open playable library" title="Library">📚 Library</button><button type="button" id="sullyStreamingShortcut" onclick="sullyCategory('📱 Streaming Platforms')" aria-label="Open streaming platforms" title="Streaming Platforms">📱 Streaming</button><div id="sullySuggestions" class="sullySuggestions" role="listbox" aria-label="Suggested channels" hidden></div></form>
 </div>
 
@@ -1318,6 +1325,21 @@ body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramSave[aria-pressed=t
 
 <button id="more" class="more" hidden>Show More</button>
 </main>
+<section id="viewer" class="sullyTheaterPlayer" role="dialog" aria-modal="true" aria-label="Live TV player" tabindex="-1" hidden>
+ <div class="sullyPlayerTop"><div id="now" role="status">Choose something to watch.</div><button id="sullyPlayerClose" type="button" aria-label="Close live player" onclick="stopVideo()">✕</button></div>
+ <div class="sullyVideoStage"><video id="player" controls playsinline preload="none"></video></div>
+ <div id="notice" role="status"></div>
+ <div class="sullyPlayerBar">
+  <div id="sullySwipe" class="sullyPlayerChannelButtons"><button onclick="changeChannel(-1)" aria-label="Previous channel" title="Previous channel">◀ <span>Prev</span></button><button onclick="changeChannel(1)" aria-label="Next channel" title="Next channel"><span>Next</span> ▶</button></div>
+  <button onclick="sullyPlayerGuide()" title="TV Guide">▤ Guide</button>
+  <button id="sullyPlayerFavorite" onclick="favoriteCurrent();sullyUpdatePlayerFavorite()" aria-label="Favorite current channel" title="Favorite current channel">♡ <span>Save</span></button>
+  <button onclick="fullscreen()" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+  <details id="sullyPlayerMore" class="sullyPlayerMore"><summary aria-label="More player controls">⋯</summary><div class="sullyPlayerMoreMenu">
+    <button onclick="lastChannel()">↩ Last channel</button><button onclick="togglePlay()">Play / pause</button><button onclick="skip(-10)">↶ 10 seconds</button><button onclick="skip(10)">10 seconds ↷</button><button id="record" hidden onclick="toggleRecord()">🔴 Record</button><button onclick="sullyPiP()">▣ Mini player</button><button onclick="stopVideo()">Stop playback</button>
+  </div></details>
+ </div>
+</section>
+
 
 <footer>
 Flicktown · Free public streaming directory<br>
@@ -1812,6 +1834,7 @@ function sullyMenu(){
 }
 function sullySearch(){const m=$("sullyMenu");m.hidden=true;const el=$("search");window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-90),behavior:"instant"});el.focus({preventScroll:true});el.select()}
 async function sullyPiP(){try{if(document.pictureInPictureElement){await document.exitPictureInPicture();return}if(!document.pictureInPictureEnabled||!player.requestPictureInPicture||player.readyState<2)throw Error("unsupported");await player.requestPictureInPicture()}catch(e){setNotice("Mini Player is unavailable for this stream or browser.")}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("viewer").hidden&&!document.fullscreenElement){e.preventDefault();stopVideo()}});
 let sullyTouch=null;
 $("sullySwipe").addEventListener("touchstart",e=>{if(e.target.closest("button"))return;const t=e.changedTouches[0];sullyTouch=[t.clientX,t.clientY]},{passive:true});
 $("sullySwipe").addEventListener("touchend",e=>{if(!sullyTouch||e.target.closest("button"))return;const t=e.changedTouches[0],dx=t.clientX-sullyTouch[0],dy=t.clientY-sullyTouch[1];sullyTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)changeChannel(dx<0?1:-1)},{passive:true});
@@ -3536,12 +3559,15 @@ activeBlobUrl=null;
 }
 }
 
+function sullyUpdatePlayerFavorite(){const b=$("sullyPlayerFavorite");if(b){const saved=!!current&&favorites.has(current.id);b.setAttribute("aria-pressed",String(saved));b.innerHTML=saved?"♥ <span>Saved</span>":"♡ <span>Save</span>"}}
+function sullyPlayerGuide(){openGuide();$("viewer").hidden=true;try{player.pause()}catch(e){}}
 function watchChannel(c){
 if($("viewer").hidden)sullyRememberScreen();
 if(current&&streams.has(current.id)&&current.id!==c.id)previousChannelId=current.id;
 clearPlayer();
 current=c;
 $("viewer").hidden=false;
+$("sullyPlayerMore").open=false;sullyUpdatePlayerFavorite();$("sullyPlayerClose").focus();
 remember(c);
 sourceList=streams.get(c.id)||[];
 sourceIndex=0;
@@ -3550,7 +3576,7 @@ $("now").textContent="Loading "+c.name;
 setNotice("");
 playSource();
 render();
-$("viewer").scrollIntoView({behavior:"smooth",block:"start"});
+
 }
 
 function playSource(){
@@ -3655,6 +3681,7 @@ sullySurpriseSession=null;
 clearPlayer();
 current=null;
 $("viewer").hidden=true;
+$("sullyPlayerMore").open=false;
 $("now").textContent="Playback stopped.";
 setNotice("");
 }
