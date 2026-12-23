@@ -1125,6 +1125,26 @@ body:not(.sullyKidsMode) button:focus-visible,body:not(.sullyKidsMode) a:focus-v
  body:not(.sullyKidsMode) .sullyCleanHero h1{font-size:30px!important}
 }
 @media(min-width:760px){body:not(.sullyKidsMode) #sullyNavigationDock{grid-template-columns:repeat(5,minmax(0,110px))!important}body:not(.sullyKidsMode) #sullyNavigationDock button{flex-direction:row!important;gap:6px!important;font-size:13px!important;min-height:48px!important}body:not(.sullyKidsMode) #sullyNavigationDock button span{font-size:17px!important}}
+
+/* Home category shelves: independently scrollable at every viewport. */
+body:not(.sullyKidsMode) .sullyHomePrograms,body:not(.sullyKidsMode) .sullyHomeLiveShelves{min-width:0;max-width:100%}
+body:not(.sullyKidsMode) .sullyHomeShelf{min-width:0;max-width:100%;margin:25px 0 30px}
+body:not(.sullyKidsMode) .sullyHomeShelf .sullyShelfHeading{margin-bottom:9px;gap:8px}
+body:not(.sullyKidsMode) .sullyShelfHeading h2{min-width:0}
+body:not(.sullyKidsMode) .sullyShelfControls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+body:not(.sullyKidsMode) .sullyShelfControls .sullyShelfArrow{background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;border-radius:50%!important;font-size:24px!important;line-height:1!important;min-height:36px!important;min-width:36px!important;padding:0!important}
+body:not(.sullyKidsMode) .sullyShelfControls .sullyShelfArrow:disabled{opacity:.28!important;cursor:default}
+body:not(.sullyKidsMode) .sullyHomeShelf .sullyShelfTrack{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;min-width:0;max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#54545b transparent;padding:2px 2px 10px!important;margin:0!important;overscroll-behavior-x:contain}
+body:not(.sullyKidsMode) .sullyShelf-program .sullyShelfTrack>.sullyCleanProgram{flex:0 0 clamp(156px,calc((100% - 62px)/4.15),265px)!important;min-width:0;scroll-snap-align:start}
+body:not(.sullyKidsMode) .sullyShelf-live .sullyShelfTrack>.card{flex:0 0 clamp(168px,calc((100% - 78px)/5.15),250px)!important;min-width:0;scroll-snap-align:start}
+@media(max-width:600px){
+ body:not(.sullyKidsMode) .sullyHomeShelf{margin:20px 0 25px}
+ body:not(.sullyKidsMode) .sullyHomeShelf .sullyShelfTrack{gap:12px!important}
+ body:not(.sullyKidsMode) .sullyShelf-program .sullyShelfTrack>.sullyCleanProgram{flex-basis:clamp(128px,44%,220px)!important}
+ body:not(.sullyKidsMode) .sullyShelf-live .sullyShelfTrack>.card{flex-basis:clamp(145px,46%,220px)!important}
+ body:not(.sullyKidsMode) .sullyShelfControls{gap:2px}
+ body:not(.sullyKidsMode) .sullyShelfControls .sullyShelfArrow{min-width:28px!important}
+}
 </style>
 </head>
 <body>
@@ -1728,6 +1748,25 @@ function nav(){
 }
 function sullyAction(label,fn,cls="sullyCleanButton"){const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=label;b.onclick=fn;return b}
 function sullyRowTitle(root,title,actionLabel,action){const row=document.createElement("div");row.className="sullySectionTitle";const h=document.createElement("h2");h.textContent=title;row.append(h);if(action)row.append(sullyAction(actionLabel,action,"sullyTextButton"));root.append(row)}
+function sullyHomeShelf(root,title,items,makeCard,onSeeAll,kind){
+ if(!items.length)return;
+ const shelf=document.createElement("section");shelf.className="sullyHomeShelf sullyShelf-"+kind;
+ const heading=document.createElement("div");heading.className="sullySectionTitle sullyShelfHeading";
+ const h=document.createElement("h2");h.textContent=title;heading.append(h);
+ const controls=document.createElement("div");controls.className="sullyShelfControls";
+ const track=document.createElement("div");track.className="sullyShelfTrack "+(kind==="live"?"sullyHomeRail":"sullyCleanProgramGrid");
+ track.tabIndex=0;track.setAttribute("role","region");track.setAttribute("aria-label",title+" — scroll horizontally");
+ const shift=dir=>track.scrollBy({left:dir*Math.max(130,Math.floor(track.clientWidth*.86)),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ const prev=sullyAction("‹",()=>shift(-1),"sullyShelfArrow"),next=sullyAction("›",()=>shift(1),"sullyShelfArrow");
+ prev.setAttribute("aria-label","Previous "+title);next.setAttribute("aria-label","More "+title);
+ const update=()=>{prev.disabled=track.scrollLeft<3;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-3};
+ controls.append(prev,next,sullyAction("See all",onSeeAll,"sullyTextButton"));heading.append(controls);
+ items.slice(0,24).forEach(item=>track.append(makeCard(item)));shelf.append(heading,track);root.append(shelf);
+ track.addEventListener("scroll",update,{passive:true});
+ track.addEventListener("keydown",e=>{if(e.target===track&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();e.stopPropagation();shift(e.key==="ArrowRight"?1:-1)}});
+ if("ResizeObserver" in window){const observer=new ResizeObserver(()=>{if(!track.isConnected){observer.disconnect();return}update()});observer.observe(track)}
+ requestAnimationFrame(update);
+}
 function sullyHomeScreen(root){
  const hero=document.createElement("section");hero.className="sullyCleanHero";hero.style.setProperty("--sully-hero-art",'url("https://upload.wikimedia.org/wikipedia/commons/5/5d/IS%26EB_building_facade_in_Safety_Last%21.jpg")');
  const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="FREE TO EXPLORE · US & ENGLISH";
@@ -1747,13 +1786,37 @@ function sullyHomeScreen(root){
  }
  root.append(browse);
  const feature=document.createElement("section");feature.className="sullyHomePrograms";root.append(feature);
- sullyGetPlayable().then(items=>{
+ const live=document.createElement("section");live.className="sullyHomeLiveShelves";root.append(live);
+ const domestic=channels.filter(c=>sullyDomestic(c)&&!unavailable.has(c.id)&&!sullyFailed(c.id));
+ const byRoom=(room)=>domestic.filter(c=>categoryMatch(c,room));
+ const tagged=(...tags)=>domestic.filter(c=>tags.some(t=>(c.sullyTags||[]).includes(t))||(c.categories||[]).some(t=>tags.includes(t)));
+ const liveShelf=(name,items,dest)=>sullyHomeShelf(live,name,items,card,()=>sullyCategory(dest),"live");
+ liveShelf("Live TV",domestic,"🇺🇸 USA");
+ liveShelf("Movie channels",byRoom("🎬 Movies"),"🎬 Movies");
+ liveShelf("Sports",byRoom("🏆 Sports"),"🏆 Sports");
+ liveShelf("Local news",byRoom("📍 Local News"),"📍 Local News");
+ liveShelf("Kids & family",domestic.filter(c=>(c.categories||[]).some(t=>["kids","animation","family"].includes(t))||/kids|cartoon|children/.test(String(c.name||"").toLowerCase())),"🧸 Kids TV (2–8)");
+ liveShelf("Documentary channels",byRoom("🧠 Documentaries"),"🧠 Documentaries");
+ liveShelf("Reality TV",byRoom("⭐ Reality"),"⭐ Reality");
+ liveShelf("Comedy",tagged("Comedy","comedy"),"🎤 Mike's Standup");
+ liveShelf("Crime & mystery",byRoom("🔎 Michele's Murder Mystery Channel"),"🔎 Michele's Murder Mystery Channel");
+ liveShelf("Horror",byRoom("👻 Robinson's Horror Channel"),"👻 Robinson's Horror Channel");
+ liveShelf("Anime",byRoom("🍥 Summy's Anime"),"🍥 Summy's Anime");
+ liveShelf("Lifestyle",byRoom("💖 Nicol's Station"),"💖 Nicol's Station");
+ Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([items,links])=>{
   if(!feature.isConnected||tab!=="🏠 Home")return;
-  const chosen=items.filter(i=>i.kind==="movie"&&(sullyDetectLanguage(i).codes.length===0||sullyDetectLanguage(i).codes.includes("en")||/silent film/i.test(i.description||""))).slice(0,4);
-  if(!chosen.length)return;
-  sullyRowTitle(feature,"Free movies","See all",()=>sullyCategory("🍿 On Demand"));
-  const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";chosen.forEach(i=>grid.append(sullyProgramCard(i)));feature.append(grid)
+  const english=i=>{const c=sullyDetectLanguage(i).codes;return /silent film|no dialogue/i.test(i.description||"")||!c.length||c.every(x=>x==="en")};
+  const direct=items.filter(english).map(i=>({...i,_direct:true}));
+  const providers=links.filter(i=>i.kind!=="archive"&&/^Free\b/i.test(i.access||"")&&english(i));
+  const titles=direct.concat(providers);
+  const program=i=>sullyProgramCard(i,!i._direct);
+  const demandShelf=(name,kind,entries=titles.filter(i=>i.kind===kind))=>sullyHomeShelf(feature,name,entries,program,()=>{sullyDemandKind=kind;sullyDemandLimit=36;sullyCategory("🍿 On Demand")},"program");
+  demandShelf("Free movies","movie",direct.filter(i=>i.kind==="movie"));
+  demandShelf("Free TV shows","show");
+  demandShelf("Documentaries","documentary");
+  demandShelf("Short films","short");
  }).catch(()=>{});
+
 }
 function sullyLiveHeader(root){
  const row=document.createElement("div");row.className="sullyCleanActions";
@@ -1816,20 +1879,21 @@ function sullyOfficialAnime(){
  wrap.append(grid);return wrap;
 }
 
-function categoryMatch(c){
+function categoryMatch(c,room){
+ const activeRoom=room===undefined?tab:room;
  const name=String(c.name||"").toLowerCase();
  const categories=(c.categories||[]).map(x=>String(x).toLowerCase());
  const text=name+" "+categories.join(" ");
  // Use explicit channel identity or provider category, never incidental program descriptions.
- if(tab.includes("Nicol"))return /shopping|jewel|fashion|beauty|qvc|hsn|country|western|ranch|cowboy|rodeo|family|romance|romantic|drama|lifetime|lifestyle|reality|talent|competition|dating|home|classic|movie|film|music/.test(text);
- if(tab.includes("Horror"))return /horror|ghost|paranormal|thriller|scary|suspense|monster|haunt|fright/.test(text);
- if(tab.includes("Michele"))return /true.crime|crime|criminal|murder|unsolved|cold.case|detective|investigat|police|\\bcops?\\b|forensic|court|justice|law.and.order|mystery|wanted|prison|jail|sheriff|bodycam|interrogation|serial.killer|missing.person/.test(text);
- if(tab.includes("Local News"))return categories.includes("news")||/news|local|regional/.test(name);
- if(tab.includes("Sports"))return categories.includes("sports")||/sport|football|soccer|basketball|baseball|golf|racing|tennis|boxing/.test(name);
- if(tab.includes("Documentaries"))return categories.includes("documentary")||/documentary|history|science|nature|space|education|travel/.test(name);
- if(tab.includes("Movies"))return categories.includes("movies")||/movie|film|cinema|classic/.test(name);
- if(tab==="🍥 Summy's Anime")return /anime|manga|otaku|japanese.cartoon|crunchyroll|retrocrush|animax|aniplus/.test(text)||categories.includes("animation");
- if(tab.includes("Reality"))return categories.includes("reality")||/reality|competition|talent|game.show|unscripted/.test(name);
+ if(activeRoom.includes("Nicol"))return /shopping|jewel|fashion|beauty|qvc|hsn|country|western|ranch|cowboy|rodeo|family|romance|romantic|drama|lifetime|lifestyle|reality|talent|competition|dating|home|classic|movie|film|music/.test(text);
+ if(activeRoom.includes("Horror"))return /horror|ghost|paranormal|thriller|scary|suspense|monster|haunt|fright/.test(text);
+ if(activeRoom.includes("Michele"))return /true.crime|crime|criminal|murder|unsolved|cold.case|detective|investigat|police|\\bcops?\\b|forensic|court|justice|law.and.order|mystery|wanted|prison|jail|sheriff|bodycam|interrogation|serial.killer|missing.person/.test(text);
+ if(activeRoom.includes("Local News"))return categories.includes("news")||/news|local|regional/.test(name);
+ if(activeRoom.includes("Sports"))return categories.includes("sports")||/sport|football|soccer|basketball|baseball|golf|racing|tennis|boxing/.test(name);
+ if(activeRoom.includes("Documentaries"))return categories.includes("documentary")||/documentary|history|science|nature|space|education|travel/.test(name);
+ if(activeRoom.includes("Movies"))return categories.includes("movies")||/movie|film|cinema|classic/.test(name);
+ if(activeRoom==="🍥 Summy's Anime")return /anime|manga|otaku|japanese.cartoon|crunchyroll|retrocrush|animax|aniplus/.test(text)||categories.includes("animation");
+ if(activeRoom.includes("Reality"))return categories.includes("reality")||/reality|competition|talent|game.show|unscripted/.test(name);
  return true;
 }
 
