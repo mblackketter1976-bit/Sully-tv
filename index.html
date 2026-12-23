@@ -1266,6 +1266,23 @@ body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!i
 
 #viewer [hidden]{display:none!important}
 </style>
+
+<style id="flicktown-house-promos">
+.sullyHousePromos{margin:24px 0 22px!important}
+.sullyHousePromos>h2{margin:0 0 10px!important;font-size:clamp(14px,1.15vw,18px)!important;font-weight:600;letter-spacing:.01em;color:#dfe1e6}
+.sullyHousePromoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sullyHousePromo{display:flex!important;align-items:center;gap:14px;min-height:90px;box-sizing:border-box;padding:15px 17px!important;border:1px solid #ffffff18;border-radius:13px;text-decoration:none!important;color:#fafafa!important;overflow:hidden;transition:background .15s,border-color .15s}
+.sullyHousePromo:hover,.sullyHousePromo:focus-visible{border-color:#ffffff7a;filter:brightness(1.12)}
+.sullyHousePromo:first-child{background:linear-gradient(118deg,#172c4e,#242031)}
+.sullyHousePromo:last-child{background:linear-gradient(118deg,#322219,#241d28)}
+.sullyHousePromoMark{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;background:#ffffff15;font-size:19px;color:#fff}
+.sullyHousePromoCopy{display:grid;gap:3px;min-width:0;flex:1}
+.sullyHousePromoCopy small{font-size:10px;color:#d5d5dc;text-transform:uppercase;letter-spacing:.12em}
+.sullyHousePromoCopy strong{font-size:clamp(15px,1.1vw,19px);font-weight:680;line-height:1.2}
+.sullyHousePromoCopy span{font-size:12px;color:#c9cad1;line-height:1.35}
+.sullyHousePromoArrow{font-size:19px;color:#f3f4f8;flex:0 0 auto}
+@media(max-width:560px){.sullyHousePromoGrid{grid-template-columns:1fr;gap:8px}.sullyHousePromo{min-height:76px;padding:11px 13px!important;gap:11px}.sullyHousePromoMark{flex-basis:36px;height:36px}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -1926,6 +1943,22 @@ function sullyGroupChannels(list){
 }
 function sullyGroupCard(g){return card(g.primary,g.members)}
 function sullyFavoriteNowCard(g){const el=sullyGroupCard(g);const {now,minutesLeft}=sullyGuideNowNext(g.primary);if(now){const label=document.createElement("small");label.className="sullyFavoriteNowLabel";label.textContent=now.title+" · "+minutesLeft+" min left";el.append(label)}return el}
+function sullyHousePromos(root){
+ const promo=document.createElement("section");promo.className="sullyHousePromos";promo.setAttribute("aria-label","Promotions from Flicktown");
+ const heading=document.createElement("h2");heading.textContent="From our creators";promo.append(heading);
+ const grid=document.createElement("div");grid.className="sullyHousePromoGrid";
+ for(const [mark,label,title,caption,url] of [
+  ["▶","House promotion · YouTube","Luna on the Streets","Meet Luna, the little dog with the big welcome.","https://www.youtube.com/@mblackketter"],
+  ["✦","House promotion · Shop","Old Sac Shirts & Gifts","Custom shirts, unique souvenirs and gifts in Old Sacramento.","https://linktr.ee/oldsacshirtsandgifts"]
+ ]){
+  const link=document.createElement("a");link.className="sullyHousePromo";link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",title+" — open "+(label.endsWith("YouTube")?"YouTube":"shop links")+" in a new tab");
+  const badge=document.createElement("span");badge.className="sullyHousePromoMark";badge.textContent=mark;badge.setAttribute("aria-hidden","true");
+  const copy=document.createElement("span");copy.className="sullyHousePromoCopy";
+  const small=document.createElement("small");small.textContent=label;const name=document.createElement("strong");name.textContent=title;const detail=document.createElement("span");detail.textContent=caption;copy.append(small,name,detail);
+  const arrow=document.createElement("span");arrow.className="sullyHousePromoArrow";arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");link.append(badge,copy,arrow);grid.append(link);
+ }
+ promo.append(grid);root.append(promo);
+}
 function sullyHomeScreen(root){
  const hero=document.createElement("section");hero.className="sullyCleanHero sullyFeaturedHero";hero.style.setProperty("--sully-hero-art",'url("https://plus.nasa.gov/wp-content/uploads/2025/03/cosmic-dawn-thumbnail-horizontal-hero-16-9-without-title-e1743099539966.png?w=1400")');
  const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="FLICKTOWN FEATURED · FREE DOCUMENTARY";
@@ -1951,6 +1984,7 @@ function sullyHomeScreen(root){
   const b=sullyAction(icon+"  "+label,()=>sullyCategory(dest),"sullyBrowseCard");browse.append(b)
  }
  root.append(browse);
+ sullyHousePromos(root);
  const feature=document.createElement("section");feature.className="sullyHomePrograms";root.append(feature);
  const live=document.createElement("section");live.className="sullyHomeLiveShelves";root.append(live);
  const domestic=channels.filter(c=>sullyDomestic(c)&&!unavailable.has(c.id)&&!sullyFailed(c.id));
