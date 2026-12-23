@@ -1283,6 +1283,7 @@ body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!i
 .sullyHousePromoArrow{font-size:19px;color:#f3f4f8;flex:0 0 auto}
 @media(max-width:560px){.sullyHousePromoGrid{grid-template-columns:1fr;gap:8px}.sullyHousePromo{min-height:76px;padding:11px 13px!important;gap:11px}.sullyHousePromoMark{flex-basis:36px;height:36px}}
 </style>
+<link rel="stylesheet" href="house-ads.css">
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -4558,6 +4559,37 @@ document.addEventListener("click",function(event){
  measure();if(window.ResizeObserver)new ResizeObserver(measure).observe(dock);else window.addEventListener("resize",measure);
  new MutationObserver(()=>categories.setAttribute("aria-expanded",String(!menu.hidden))).observe(menu,{attributes:true,attributeFilter:["hidden"]});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!menu.hidden){menu.hidden=true;categories.focus()}});
+})();
+</script>
+<script src="house-ads.js"></script>
+<script>
+(function(){
+ const ads=window.FlicktownHouseAds;if(!ads)return;
+ let permissions=[],showing=null,last=performance.now();
+ const timer=ads.clock({intervalMs:20*60*1000});
+ // Default deny. No third-party live feed is eligible unless explicit, source-specific permission is documented.
+ fetch("./data/house-ad-permissions.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(data&&Array.isArray(data.channels))permissions=data.channels}).catch(()=>{});
+ setInterval(()=>{
+  const now=performance.now(),delta=now-last;last=now;
+  const source=sourceList[sourceIndex],isOpen=!$("viewer").hidden;
+  if(showing){
+   if(!isOpen||!current||showing.token!==playbackToken||document.fullscreenElement)showing.handle.finish("cancelled");
+   return;
+  }
+  const approved=!!current&&!!source&&ads.eligible(permissions,current.id,source.url);
+  const active=approved&&isOpen&&!document.hidden&&!document.fullscreenElement&&!player.paused&&!player.ended&&player.readyState>=3&&!(recorder&&recorder.state==="recording");
+  const spot=timer.tick(delta,active);if(!spot)return;
+  const playingToken=playbackToken;player.pause();
+  let handle;
+  try{
+   handle=ads.show(spot,{onFinish(reason){
+    showing=null;timer.done();
+    if(reason==="closed"&&playingToken===playbackToken){stopVideo();return}
+    if(reason==="completed"&&playingToken===playbackToken&&!$("viewer").hidden)player.play().catch(()=>{setNotice("Commercial ended. Select Play to resume.")});
+   }});
+   showing={token:playingToken,handle};
+  }catch(e){timer.done();if(playingToken===playbackToken&&!$("viewer").hidden)player.play().catch(()=>{})}
+ },1000);
 })();
 </script>
 </body>

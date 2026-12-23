@@ -1,0 +1,4 @@
+{
+  "description": "Default deny: explicit written permission for Flicktown to insert its own mid-roll ads in this exact live feed required. Do not infer from free-to-watch or public stream listings. Every entry requires channelId, sourceUrl, midroll:true, evidence HTTPS URL, verifiedDate YYYY-MM-DD. No approved feeds verified yet.",
+  "channels": []
+}

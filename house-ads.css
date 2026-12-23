@@ -1,0 +1,23 @@
+.ftHouseAd{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;margin:0!important;padding:clamp(18px,3vw,48px)!important;box-sizing:border-box!important;overflow:hidden!important;color:#fff!important;background:#131b30!important;font-family:Arial,Helvetica,sans-serif!important;isolation:isolate}
+.ftHouseAd.ftAd-luna{background:radial-gradient(ellipse at 85% 30%,#59629b,#202a50 48%,#12182d 92%)!important}
+.ftHouseAd.ftAd-shop{background:radial-gradient(ellipse at 85% 30%,#986c31,#3c2925 48%,#20191b 92%)!important}
+.ftHouseAd.ftAd-flicktown{background:radial-gradient(ellipse at 85% 30%,#9d2948,#3c192a 48%,#17151f 92%)!important}
+.ftHouseAd>.ftAdTop,.ftHouseAd>.ftAdBottom{display:flex!important;align-items:center;justify-content:space-between;gap:12px;z-index:1;flex:0 0 auto}
+.ftAdTop span{font-size:clamp(10px,1.4vw,15px)!important;letter-spacing:.18em;font-weight:700;color:#e5e5eb}
+.ftAdCount{font-variant-numeric:tabular-nums}
+.ftAdArt{position:relative;min-height:0;display:flex;align-items:center;justify-content:flex-start;flex:1;padding:2vw 3vw}
+.ftAdMark{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:clamp(130px,28vw,450px);line-height:1;color:#fff2;opacity:.50;filter:grayscale(1);animation:ftAdPulse 8s ease-in-out infinite alternate;z-index:-1;pointer-events:none}
+.ftAdMessage{max-width:min(78%,1100px);z-index:1;text-align:left}
+.ftAdBrand{font-size:clamp(13px,1.4vw,20px)!important;text-transform:uppercase;letter-spacing:.17em;color:#f3d693;font-weight:700}
+.ftHouseAd .ftAdMessage h2{font-size:clamp(32px,6.5vw,92px)!important;line-height:1.04!important;margin:14px 0!important;font-weight:800!important;text-wrap:balance;color:#fff!important}
+.ftHouseAd .ftAdMessage p{font-size:clamp(17px,2.3vw,32px)!important;line-height:1.35!important;margin:0!important;max-width:750px;color:#dfdfe9!important}
+.ftAdEnter{animation:ftAdEnter .6s ease-out both}
+.ftHouseAd .ftAdBottom .ftAdCta,.ftHouseAd .ftAdBottom .ftAdClose{display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none!important;min-height:44px!important;padding:9px 16px!important;border-radius:24px!important;font-size:clamp(12px,1.5vw,16px)!important;font-weight:650!important}
+.ftHouseAd .ftAdCta{background:#fff!important;color:#161a27!important;border:0!important}
+.ftHouseAd .ftAdClose{color:white!important;background:#ffffff12!important;border:1px solid #ffffff55!important;cursor:pointer}
+.ftAdProgress{height:3px;position:absolute;bottom:0;left:0;right:0;background:#ffffff25}
+.ftAdProgress span{height:100%;display:block;background:#f5d595}
+@keyframes ftAdEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ftAdPulse{from{transform:translateY(-50%) scale(.94)}to{transform:translateY(-50%) scale(1.03)}}
+@media(max-width:500px){.ftAdMessage{max-width:100%}.ftAdMark{right:0;opacity:.24}.ftAdArt{padding:2vw}.ftAdBottom{flex-wrap:wrap}.ftHouseAd .ftAdBottom .ftAdCta,.ftHouseAd .ftAdBottom .ftAdClose{min-height:44px!important}}
+@media(prefers-reduced-motion:reduce){.ftAdEnter,.ftAdMark{animation:none}}
