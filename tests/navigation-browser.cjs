@@ -49,6 +49,11 @@ const {chromium}=require('playwright');
     return route.abort();
    });
    await page.goto(origin,{waitUntil:'domcontentloaded'});
+   assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://mblackketter1976-bit.github.io/Sully-tv/');
+   assert((await page.locator('head meta[name="description"]').getAttribute('content')).includes('discover free movies'));
+   const schema=JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent());assert.equal(schema.name,'Flicktown');assert.equal(schema.url,'https://mblackketter1976-bit.github.io/Sully-tv/');
+   const sitemap=await page.request.get(origin+'/sitemap.xml');assert(sitemap.ok());assert((await sitemap.text()).includes('<loc>https://mblackketter1976-bit.github.io/Sully-tv/</loc>'));
+
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===8);
    assert(await page.getByRole('heading',{name:'Cosmic Dawn'}).isVisible(),'Home must render on first visit');
    assert.equal(await page.locator('header').getByText(/Luna on the Streets/i).count(),0,'Keep Luna out of the main service brand');
