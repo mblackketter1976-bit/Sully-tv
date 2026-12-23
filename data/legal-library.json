@@ -4221,7 +4221,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:164230058",
@@ -4549,7 +4550,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:149639821",
@@ -4571,7 +4573,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:149937184",
@@ -4593,7 +4596,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:153536119",
@@ -4615,7 +4619,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:158639344",
@@ -7571,7 +7576,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:144947280",
@@ -7906,7 +7912,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-10-31"
+      "metadataChecked": "2026-10-31",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:163900269",
@@ -8813,10 +8820,15 @@
         "source": "https://commons.wikimedia.org/wiki/File:The_Color_of_Space_-_A_NASA_Documentary_Showcasing_the_Stories_of_Black_Astronauts.webm",
         "licenseUrl": "",
         "attribution": "NASA",
-        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution",
+        "verifiedAt": "2026-12-23"
       },
-      "status": "pending-playback",
-      "metadataChecked": "2026-11-10"
+      "status": "verified",
+      "metadataChecked": "2026-11-10",
+      "verificationAttempt": "2026-12-23",
+      "durationSeconds": 3007,
+      "lastChecked": "2026-12-23",
+      "playbackCheck": "Initial video frame decoded; source duration confirmed"
     },
     {
       "id": "commons:159317936",
@@ -9548,7 +9560,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-11-27"
+      "metadataChecked": "2026-11-27",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:204312244",
@@ -9734,7 +9747,8 @@
         "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
       },
       "status": "pending-playback",
-      "metadataChecked": "2026-12-10"
+      "metadataChecked": "2026-12-10",
+      "verificationAttempt": "2026-12-23"
     },
     {
       "id": "commons:84586847",
