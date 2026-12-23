@@ -19,6 +19,8 @@ const {chromium}=require('playwright');
    page.on('pageerror',e=>errors.push(e.message));
    await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.origin===origin&&url.pathname==='/data/legal-library.json')return route.fulfill({json:{items:[{id:'fixture-movie',title:'Fixture Movie',kind:'movie',language:'en',genres:['Comedy'],durationSeconds:20,status:'verified',playback:{url:origin+'/fixture.webm'},rights:{source:origin+'/fixture-info',basis:'fixture test media'}}]}});
+    if(url.origin===origin&&url.pathname==='/fixture.webm')return route.fulfill({contentType:'video/webm',body:Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAWgEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggWK7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhA04gAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WIaWGX1dF9rA6cgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QdzWUA4JCwgSC6gSCagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WIaWGX1dF9rA5nyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjIwLjAwMDAwMDAwMAAfQ7Z1QSjngQCjvYEAAIDQAgCdASogACAAAEcIhYWIhYSIAgICdaoD+AIIIQg9AP7/TRL//FhX8WFfxYV/8WFf/PzO7cX85gCjlYEB9ACxAQABEBAAGAAYWC/0AAhwAKOVgQPoALEBAAEQEAAYABhYL/QACHAAo5WBBdwAsQEAARAQABgAGFgv9AAIcACjlYEH0ACxAQABEBAAGAAYWC/0AAhwAKOVgQnEALEBAAEQEAAYABhYL/QACHAAo5WBC7gAsQEAARAQABgAGFgv9AAIcACjlYENrACxAQABEBAUYABhYL/QACHAAKOVgQ+gALEBAAEQEAAYABhYL/QACHAAo5WBEZQAsQEAARAQABgAGFgv9AAIcACjlYETiACxAQABEBAAGAAYWC/0AAhwAB9DtnVBAeeCFXyjlYEAAACxAQABEBAAGAAYWC/0AAhwAKOVgQH0ALEBAAEQEAAYABhYL/QACHAAo5WBA+gAsQEAARAQABgAGFgv9AAIcACjlYEF3ACxAQABEBAAGAAYWC/0AAhwAKOVgQfQALEBAAEQEAAYABhYL/QACHAAo5WBCcQAsQEAARAQABgAGFgv9AAIcACjlYELuACxAQABEBAAGAAYWC/0AAhwAKOVgQ2sALEBAAEQEBRgAGFgv9AAIcAAo5WBD6AAsQEAARAQABgAGFgv9AAIcACjlYERlACxAQABEBAAGAAYWC/0AAhwAKOVgROIALEBAAEQEAAYABhYL/QACHAAH0O2dUEB54Iq+KOVgQAAALEBAAEQEAAYABhYL/QACHAAo5WBAfQAsQEAARAQABgAGFgv9AAIcACjlYED6ACxAQABEBAAGAAYWC/0AAhwAKOVgQXcALEBAAEQEAAYABhYL/QACHAAo5WBB9AAsQEAARAQABgAGFgv9AAIcACjlYEJxACxAQABEBAAGAAYWC/0AAhwAKOVgQu4ALEBAAEQEAAYABhYL/QACHAAo5WBDawAsQEAARAQFGAAYWC/0AAhwACjlYEPoACxAQABEBAAGAAYWC/0AAhwAKOVgRGUALEBAAEQEAAYABhYL/QACHAAo5WBE4gAsQEAARAQABgAGFgv9AAIcAAfQ7Z1QKXngkB0o5WBAAAAsQEAARAQABgAGFgv9AAIcACjlYEB9ACxAQABEBAAGAAYWC/0AAhwAKOVgQPoALEBAAEQEAAYABhYL/QACHAAo5WBBdwAsQEAARAQABgAGFgv9AAIcACjlYEH0ACxAQABEBAAGAAYWC/0AAhwAKOVgQnEALEBAAEQEAAYABhYL/QACHAAo5WBC7gAsQEAARAQABgAGFgv9AAIcAAcU7trkbuPs4EAt4r3gQHxggGj8IED','base64')});
     if(url.origin===origin&&url.pathname==='/data/tv-guide.json'){
      const now=Date.now(),p={title:'Fixture News Now',start:new Date(now-60*60*1000).toISOString(),end:new Date(now+60*60*1000).toISOString()},next={title:'Fixture News Next',start:p.end,end:new Date(now+120*60*1000).toISOString()};
      return route.fulfill({json:{updated:new Date(now).toISOString(),channels:{'CNN.us':[p,next],'ABC.us':[p,next]}}});
@@ -47,6 +49,27 @@ const {chromium}=require('playwright');
    assert(await page.getByRole('heading',{name:'Cosmic Dawn'}).isVisible(),'Home must render on first visit');
    assert.equal(await page.getByText(/Luna on the Streets/i).count(),0,'No branding from the removed channel');
    assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'Flicktown','New brand on header');
+   const movie=page.getByRole('button',{name:'Watch Fixture Movie',exact:true});
+   await movie.waitFor();await movie.click();
+   const player=page.getByRole('dialog',{name:'Video player'});await player.locator('video').waitFor();
+   await page.waitForFunction(()=>document.querySelector('[aria-label="Video player"] video')?.readyState>=1);
+   await player.locator('video').evaluate(v=>{v.pause();v.currentTime=8});
+   await page.waitForFunction(()=>document.querySelector('[aria-label="Video player"] video')?.currentTime>=7.5);
+   await player.getByRole('button',{name:/Close/}).click();
+   await page.getByRole('heading',{name:'Continue watching',exact:true}).waitFor();
+   await page.locator('.sullyHomeShelf').filter({has:page.getByRole('heading',{name:'Continue watching',exact:true})}).getByRole('button',{name:'Resume Fixture Movie'}).click();
+   await page.waitForFunction(()=>document.querySelector('[aria-label="Video player"] video')?.currentTime>=7.5);
+   await player.getByRole('button',{name:'Save to My List: Fixture Movie'}).click();
+   await player.getByRole('button',{name:/Close/}).click();
+   await page.locator('#sullySaved').click();
+   await page.getByRole('heading',{name:'Saved movies & shows'}).waitFor();
+   await page.getByRole('button',{name:'Remove from My List: Fixture Movie'}).click();
+   await page.locator('#sullyHome').click();
+   await page.locator('#search').fill('Fixture News');await page.locator('#sullySearchGo').click();
+   await page.getByRole('heading',{name:'On now & coming up'}).waitFor();
+   assert(await page.getByText('Fixture News Now',{exact:true}).first().isVisible());
+   await page.locator('#sullyHome').click();
+
    assert.equal(await page.getByRole('link',{name:'▶ Watch free on NASA+'}).getAttribute('href'),'https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/');
    await page.getByRole('button',{name:'ⓘ Details',exact:true}).first().click();
    assert(await page.getByRole('dialog',{name:'Title details'}).isVisible());
