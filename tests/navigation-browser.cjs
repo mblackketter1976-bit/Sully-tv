@@ -53,7 +53,11 @@ const {chromium}=require('playwright');
    assert.equal(await page.evaluate(()=>document.body.dataset.sullyTheme),'classic','Existing wallpaper users should enter cinema mode by default');
    assert.equal(await page.evaluate(()=>localStorage.getItem('flicktown-previous-wallpaper')),'halloween','Preserve previous wallpaper preference');
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===8);
-   assert(await page.getByRole('heading',{name:'Cosmic Dawn'}).isVisible(),'Home must render on first visit');
+   assert(await page.getByRole('heading',{name:'His Girl Friday'}).isVisible(),'Home must feature a real movie on first visit');
+   const movieShelf=page.getByRole('region',{name:'Free movies — scroll horizontally',exact:true});await movieShelf.waitFor();
+   assert(await page.locator('#sullyLive').isVisible(),'Live TV must stay visible in the primary navigation');
+   assert.equal(await page.locator('#content .sullyShelf-live').count(),0,'Live stations belong on dedicated Live TV page, not movie home');
+   assert(await page.locator('.flicktownLiveBonus').evaluate(e=>document.querySelector('.sullyHomePrograms').compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING),'Live bonus follows movie shelves');
    assert.equal(await page.locator('header').getByText(/Luna on the Streets/i).count(),0,'Keep Luna out of the main service brand');
    const promo=page.getByRole('region',{name:'Promotions from Flicktown'});await promo.waitFor();
    assert.equal(await promo.getByRole('link').count(),3);
@@ -89,11 +93,12 @@ const {chromium}=require('playwright');
    assert(await page.getByText('Fixture News Now',{exact:true}).first().isVisible());
    await page.locator('#sullyHome').click();
 
-   assert.equal(await page.getByRole('link',{name:'▶ Watch free on NASA+'}).getAttribute('href'),'https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/');
+   assert.equal(await page.getByRole('link',{name:'▶ Watch free on Tubi'}).getAttribute('href'),'https://tubitv.com/movies/100024092/his-girl-friday');
    await page.getByRole('button',{name:'ⓘ Details',exact:true}).first().click();
    assert(await page.getByRole('dialog',{name:'Title details'}).isVisible());
    await page.getByRole('dialog',{name:'Title details'}).getByRole('button',{name:/Close/}).click();
-   const grouped=page.locator('.sullyShelf-live').first().locator('.sullyPolishedChannel[data-feed-count="3"]');
+   await page.locator('#sullyLive').click();
+   const grouped=page.getByRole('region',{name:'Local news — scroll horizontally',exact:true}).locator('.sullyPolishedChannel[data-feed-count="3"]');
    assert.equal(await grouped.count(),1,'ABC variants should occupy only one tile');
    const details=grouped.getByRole('button',{name:'Information about ABC News Live'});
    await details.focus();await details.click();
@@ -102,7 +107,7 @@ const {chromium}=require('playwright');
    await groupDialog.getByRole('button',{name:/Close/}).click();
 
    assert.match(await page.title(),/^Flicktown/);
-   const firstChannel=page.locator('.sullyHomeShelf .sullyPolishedChannel').first();
+   const firstChannel=page.locator('.sullyRoomChannelRail .sullyPolishedChannel').first();
    await firstChannel.waitFor();
    assert.equal(await firstChannel.locator('.info small').count(),0,'Redundant channel metadata belongs in details');
    assert.equal(await firstChannel.locator('.watch.sullyChannelPlay').count(),1,'Artwork is the main play control');
@@ -120,6 +125,7 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el,'::before').display),'none','No oversized header artwork');
    assert((await page.locator('link[rel=apple-touch-icon]').getAttribute('href')).includes('sully-brand'));
 
+   await page.locator('#sullyHome').click();
    for(const theme of ['classic','space','christmas']){
     await page.evaluate(theme=>sullyApplyTheme(theme),theme);
     for(const position of ['top','bottom']){

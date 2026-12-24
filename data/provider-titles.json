@@ -712,6 +712,400 @@
       "url": "https://science.nasa.gov/svs/the-arctic-and-the-antarctic-respond-in-opposite-ways/",
       "description": "Official alternate edition without music; local download and playback verification pending.",
       "rightsStatus": "approved"
+    },
+    {
+      "id": "tubi-his-girl-friday-1940",
+      "title": "His Girl Friday",
+      "year": 1940,
+      "kind": "movie",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/100024092/his-girl-friday",
+      "durationSeconds": 5520,
+      "rating": "TV-PG",
+      "description": "A newspaper editor tries to win back his former wife and star reporter before she remarries.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-hitch-hiker-1953",
+      "title": "The Hitch-Hiker",
+      "year": 1953,
+      "kind": "movie",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/697506/the-hitch-hiker",
+      "durationSeconds": 4260,
+      "rating": "TV-PG",
+      "description": "Two friends on a fishing trip pick up a dangerous stranger.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-charade-1963",
+      "title": "Charade",
+      "year": 1963,
+      "kind": "movie",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Mystery",
+        "Thriller"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/682992/charade",
+      "durationSeconds": 6840,
+      "rating": "TV-PG",
+      "description": "A widow in Paris finds herself pursued by strangers after her husband's death.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-little-shop-1960",
+      "title": "The Little Shop of Horrors",
+      "year": 1960,
+      "kind": "movie",
+      "genres": [
+        "Comedy",
+        "Horror",
+        "Fantasy"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/382527/the-little-shop-of-horrors",
+      "durationSeconds": 4380,
+      "rating": "TV-PG",
+      "description": "An unlucky florist discovers that his unusual new plant has a sinister appetite.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-night-living-dead-1968",
+      "title": "Night of the Living Dead",
+      "year": 1968,
+      "kind": "movie",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/675222/night-of-the-living-dead",
+      "durationSeconds": 5760,
+      "rating": "TV-MA",
+      "description": "Strangers barricade themselves in a farmhouse during a terrifying outbreak.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-last-man-earth-1964",
+      "title": "The Last Man on Earth",
+      "year": 1964,
+      "kind": "movie",
+      "genres": [
+        "Horror",
+        "Sci-Fi"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/100048164/the-last-man-on-earth",
+      "durationSeconds": 5280,
+      "rating": "TV-14",
+      "description": "A plague survivor searches for others while fighting off the infected.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-stranger-1946",
+      "title": "The Stranger",
+      "year": 1946,
+      "kind": "movie",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/630842/the-stranger",
+      "durationSeconds": 5700,
+      "rating": "TV-PG",
+      "description": "An investigator pursues a fugitive who has hidden his identity in a small town.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-magnificent-seven-1960",
+      "title": "The Magnificent Seven (1960)",
+      "year": 1960,
+      "kind": "movie",
+      "genres": [
+        "Western",
+        "Action"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/375599/the-magnificent-seven",
+      "durationSeconds": 7740,
+      "rating": "TV-PG",
+      "description": "Seven gunfighters help villagers defend their home.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-mclintock-1963",
+      "title": "McLintock!",
+      "year": 1963,
+      "kind": "movie",
+      "genres": [
+        "Western",
+        "Comedy"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/601252/mclintock",
+      "durationSeconds": 7860,
+      "rating": "TV-PG",
+      "description": "A rancher navigates family troubles and conflict in his town.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-robin-hood-1938",
+      "title": "The Adventures of Robin Hood",
+      "year": 1938,
+      "kind": "movie",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/100012238/the-adventures-of-robin-hood",
+      "durationSeconds": 6120,
+      "rating": "PG",
+      "description": "The legendary outlaw defies Prince John in this swashbuckling adventure.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-hunger-games-2012",
+      "title": "The Hunger Games",
+      "year": 2012,
+      "kind": "movie",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/550824/the-hunger-games",
+      "durationSeconds": 8580,
+      "rating": "PG-13",
+      "description": "A teenager volunteers to take her sister's place in a deadly dystopian contest.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-magnificent-seven-2016",
+      "title": "The Magnificent Seven (2016)",
+      "year": 2016,
+      "kind": "movie",
+      "genres": [
+        "Western",
+        "Action",
+        "Drama"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/100057731/the-magnificent-seven",
+      "durationSeconds": 7980,
+      "rating": "PG-13",
+      "description": "Seven outlaws unite against an industrialist threatening a small town.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-mockingjay-part-one-2014",
+      "title": "The Hunger Games: Mockingjay – Part 1",
+      "year": 2014,
+      "kind": "movie",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/551255/the-hunger-games-mockingjay-part-1",
+      "durationSeconds": 7380,
+      "rating": "PG-13",
+      "description": "Katniss becomes the face of the rebellion against the Capitol.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-little-princess-1939",
+      "title": "The Little Princess",
+      "year": 1939,
+      "kind": "movie",
+      "genres": [
+        "Drama",
+        "Family"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/262779/the-little-princess",
+      "durationSeconds": 5580,
+      "rating": "G",
+      "description": "A young girl endures a harsh boarding school while hoping to find her father.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-anastasia-2020",
+      "title": "Anastasia: Once Upon a Time",
+      "year": 2020,
+      "kind": "movie",
+      "genres": [
+        "Family",
+        "Adventure",
+        "Fantasy"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/672267/anastasia-once-upon-a-time",
+      "durationSeconds": 5400,
+      "rating": "PG",
+      "description": "A princess travels through a magical portal into 1988.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-animal-adventures-2024",
+      "title": "Animal Adventures: Save the Forest",
+      "year": 2024,
+      "kind": "movie",
+      "genres": [
+        "Family",
+        "Animation",
+        "Adventure"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/100018122/animal-adventures-save-the-forest",
+      "durationSeconds": 4800,
+      "rating": "TV-PG",
+      "description": "Forest friends work together to protect their home.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-toy-kids-2024",
+      "title": "Toy Kids: The Movie",
+      "year": 2024,
+      "kind": "movie",
+      "genres": [
+        "Family",
+        "Animation",
+        "Comedy",
+        "Adventure"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/100030073/toy-kids-the-movie",
+      "durationSeconds": 3900,
+      "rating": "TV-G",
+      "description": "Playful toys explore their home when people are away.",
+      "languageEvidence": "US provider title page located; exact audio track not independently verified",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "tubi-mclintock-es-1963",
+      "title": "El gran McLintock (Doblado)",
+      "year": 1963,
+      "kind": "movie",
+      "genres": [
+        "Western",
+        "Comedy"
+      ],
+      "provider": "Tubi",
+      "access": "Free · official provider",
+      "url": "https://tubitv.com/movies/532639/el-gran-mclintock-doblado",
+      "durationSeconds": 7620,
+      "rating": "TV-PG",
+      "description": "Spanish-dubbed edition of the classic western comedy.",
+      "language": "es",
+      "languageEvidence": "Official title specifies Spanish dubbed edition",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+    },
+    {
+      "id": "plex-the-general-1926",
+      "title": "The General",
+      "year": 1926,
+      "kind": "movie",
+      "genres": [
+        "Comedy",
+        "Action",
+        "History"
+      ],
+      "provider": "Plex",
+      "access": "Free · official provider",
+      "url": "https://watch.plex.tv/movie/the-general-1926",
+      "durationSeconds": 4440,
+      "language": "zxx",
+      "description": "Buster Keaton races to rescue a stolen locomotive in this silent-era adventure.",
+      "sourceChecked": "2026-12-23",
+      "rightsStatus": "provider-link-only",
+      "notes": "Silent film; provider may include a soundtrack. No download or redistribution rights inferred."
     }
   ]
 }
