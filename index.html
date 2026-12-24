@@ -1693,6 +1693,38 @@ html body:not(.sullyKidsMode) .flicktownChartChoice strong{font-size:11px!import
 html body:not(.sullyKidsMode) .flicktownChartRankBadge b{font-size:20px!important}
 }
 </style>
+<style id="flicktown-guide-style">
+#flicktownGuideApp{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));z-index:1095;display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:none;font-family:var(--flick-ui,Arial,sans-serif)}
+#flicktownGuideApp button,#flicktownGuidePanel,#flicktownGuideApp a{pointer-events:auto;touch-action:manipulation}
+html body #flicktownGuideLaunch{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:44px!important;min-width:44px!important;padding:7px 12px!important;margin-left:auto!important;border:1px solid #edce91!important;border-radius:999px!important;color:#291b0b!important;background:linear-gradient(135deg,#fff1ca,#d9aa55)!important;font-weight:800!important;font-size:13px!important;box-shadow:0 3px 12px #0005,0 0 8px #efc97f33!important;white-space:nowrap!important;cursor:pointer}
+html body #flicktownGuideLaunch:focus-visible{outline:3px solid #ffd88d;outline-offset:2px}
+@media(min-width:760px){html body #flicktownGuideLaunch{margin-left:0!important}}
+#flicktownGuideLaunch span{font-size:20px;line-height:1}
+#flicktownGuidePanel{display:flex;flex-direction:column;width:min(420px,calc(100vw - 20px));max-height:min(640px,calc(100dvh - 102px));min-height:0;overflow:hidden;border:1px solid #806b4c;border-radius:16px;background:#101722;color:#f6f7fa;box-shadow:0 16px 50px #000b}
+#flicktownGuidePanel[hidden]{display:none!important}
+.flicktownGuideHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;padding:13px 14px;background:linear-gradient(115deg,#262a37,#171d29);border-bottom:1px solid #b28a4e44}
+.flicktownGuideHeader strong{font-size:18px;letter-spacing:-.02em;color:#ffe5af}.flicktownGuideHeader small{display:block;color:#b9c5d8;font-size:11px;margin-top:2px}
+.flicktownGuideClose,.flicktownGuideClear{flex:none;min-width:40px;min-height:40px;border:1px solid #44546b;border-radius:8px;background:#293447;color:#fff;font-weight:700}
+.flicktownGuideLog{min-height:70px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px;display:flex;flex-direction:column;gap:12px}
+.flicktownGuideBubble{max-width:100%;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:11px;overflow-wrap:anywhere;white-space:normal}
+.flicktownGuideBubble.assistant{background:#1b2636;border:1px solid #364359;align-self:stretch;color:#ebeff7}
+.flicktownGuideBubble.user{background:#47361f;color:#fff0d1;align-self:flex-end;max-width:88%}
+.flicktownGuideBubble p{font-size:13px;line-height:1.45;color:#cdd6e4;margin:5px 0 9px}
+.flicktownGuideBubble h3{color:#f4d59a;font-size:13px;margin:12px 0 5px;font-weight:800}
+.flicktownGuideResults{display:grid;gap:7px}.flicktownGuideResult{background:#121c2b;border:1px solid #39465b;border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.flicktownGuideResult strong{font-size:14px;line-height:1.3;color:white}.flicktownGuideResult small{font-size:11px;color:#b9c6d7;line-height:1.35}
+.flicktownGuideActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#flicktownGuidePanel .flicktownGuideAction{min-height:40px;border-radius:7px;padding:8px 10px;font-size:12px;font-weight:700;background:#33435a;border:1px solid #51647b;color:#fff!important;display:inline-flex;align-items:center;text-align:left;white-space:normal;text-decoration:none!important;overflow-wrap:anywhere}
+#flicktownGuidePanel .flicktownGuideAction.primary{background:#e6bd71;border-color:#f7dba1;color:#20180d!important}
+.flicktownGuideHint{font-size:11px;color:#b4c0d0;padding:2px 12px 9px;line-height:1.35;flex-shrink:0}
+.flicktownGuideForm{display:flex;align-items:center;padding:10px 12px 5px;gap:7px;border-top:1px solid #344156;flex-shrink:0}
+#flicktownGuideInput{flex:1;min-width:0;width:100%;height:44px;border:1px solid #52647b;border-radius:9px;padding:8px 11px;background:#182337;color:#fff;font-size:16px}
+#flicktownGuideSend{min-width:54px;min-height:44px;border-radius:8px;padding:7px;background:#e1b66a;color:#17110a;font-weight:800}
+#flicktownGuideApp :focus-visible{outline:3px solid #ffd88d;outline-offset:2px}
+html body:has(#viewer:not([hidden])) #flicktownGuideApp,html body:has(.sullyInfoOverlay) #flicktownGuideApp,html body:has(#sullyMenu:not([hidden])) #flicktownGuideApp,html body:has(#viewer:not([hidden])) #flicktownGuideLaunch,html body:has(.sullyInfoOverlay) #flicktownGuideLaunch,html body:has(#sullyMenu:not([hidden])) #flicktownGuideLaunch{display:none!important}
+@media(min-width:1440px){html body:not(.sullyKidsMode) #flicktownGuideApp{bottom:18px}}
+@media(max-width:480px){#flicktownGuidePanel{border-radius:12px;max-height:calc(100dvh - 102px)}#flicktownGuideLaunch{font-size:13px;min-height:44px;padding:8px 12px}.flicktownGuideLog{padding:10px}.flicktownGuideHeader{padding:9px 10px}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -1709,6 +1741,7 @@ html body:not(.sullyKidsMode) .flicktownChartRankBadge b{font-size:20px!importan
 <p class="hint" id="installHelp">Free shortcut for Android, iPhone and tablets.</p>
 </section>
 <small>Your world. Your channels.</small>
+ <button id="flicktownGuideLaunch" type="button" aria-label="Open Flicktown Guide" aria-expanded="false" aria-controls="flicktownGuidePanel"><span aria-hidden="true">✦</span> Guide</button>
 </div>
 
 <button id="sullyBack" onclick="sullyGoBack()" aria-label="Go back to previous screen" title="Back" disabled>‹</button><form id="sullySearchForm" class="sullySearchForm" role="search" onsubmit="sullySubmitSearch(event)"><input id="search" type="search" enterkeyhint="search" placeholder="Search movies, shows, channels" aria-label="Search channels"><button type="submit" id="sullySearchGo" aria-label="Show matching channels">Search</button><button type="button" id="sullyLibraryShortcut" onclick="sullyCategory('📚 Library')" aria-label="Open playable library" title="Library">📚 Library</button><button type="button" id="sullyStreamingShortcut" onclick="sullyCategory('📱 Streaming Platforms')" aria-label="Open streaming platforms" title="Streaming Platforms">📱 Streaming</button><div id="sullySuggestions" class="sullySuggestions" role="listbox" aria-label="Suggested channels" hidden></div></form>
@@ -5363,6 +5396,119 @@ document.addEventListener("click",function(event){
    showing={token:playingToken,handle};
   }catch(e){timer.done();if(playingToken===playbackToken&&!$("viewer").hidden)player.play().catch(()=>{})}
  },1000);
+})();
+</script>
+<div id="flicktownGuideApp">
+ <section id="flicktownGuidePanel" role="dialog" aria-label="Flicktown Guide" hidden>
+  <div class="flicktownGuideHeader"><div><strong>✦ Flicktown Guide</strong><small>Catalog-powered smart search · not a live AI model</small></div><button type="button" class="flicktownGuideClose" aria-label="Close Flicktown Guide">✕</button></div>
+  <div class="flicktownGuideLog" role="log" aria-label="Guide conversation" aria-live="polite" aria-relevant="additions"></div>
+  <form class="flicktownGuideForm"><input id="flicktownGuideInput" type="search" maxlength="160" placeholder="Ask about a title or section…" aria-label="Ask Flicktown Guide" autocomplete="off"><button id="flicktownGuideSend" type="submit">Ask</button></form>
+  <div class="flicktownGuideHint">Questions stay in this tab. External search links send your query only when you open them. <button type="button" class="flicktownGuideClear" aria-label="Clear guide conversation" style="min-height:26px;min-width:0;padding:3px 7px;font-size:11px">Clear chat</button></div>
+ </section>
+
+</div>
+<script>
+(function(){
+ const app=document.getElementById("flicktownGuideApp"),panel=document.getElementById("flicktownGuidePanel"),launch=document.getElementById("flicktownGuideLaunch"),input=document.getElementById("flicktownGuideInput"),log=panel.querySelector(".flicktownGuideLog"),form=panel.querySelector("form");
+ let request=0;
+ const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x};
+ const scroll=()=>{log.scrollTop=log.scrollHeight};
+ const bubble=(kind,text)=>{const b=el("div","flicktownGuideBubble "+kind,text);log.append(b);scroll();return b};
+ const say=(b,text)=>b.append(el("p","",text));
+ const actions=b=>{const row=el("div","flicktownGuideActions");b.append(row);return row};
+ function close(restore=true){panel.hidden=true;launch.setAttribute("aria-expanded","false");if(restore)launch.focus({preventScroll:true})}
+ function open(){panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus({preventScroll:true});scroll()}
+ function act(row,label,fn,primary=false){const b=el("button","flicktownGuideAction"+(primary?" primary":""),label);b.type="button";b.onclick=fn;row.append(b);return b}
+ function link(row,label,url,primary=false){if(!flicktownHttps(url))return;const a=el("a","flicktownGuideAction"+(primary?" primary":""),label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";row.append(a);return a}
+ function navigate(fn){close(false);fn();requestAnimationFrame(()=>{if(document.querySelector(".sullyInfoOverlay"))return;const h=document.querySelector("#content h1,#content h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}else launch.focus({preventScroll:true})})}
+ function browse(kind="all",collection=null){sullyDemandKind=kind;sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess=sullyDemandLanguage="all";sullyDemandLimit=36;sullyFamilyAge="all";sullyCategory("🍿 On Demand",collection)}
+ function searchSite(q){sullyCategory("🍿 On Demand");document.getElementById("search").value=q;sullySubmitSearch()}
+ const dest={
+  home:["Home","🏠 Home"],live:["Live TV","🇺🇸 USA"],guide:["TV Guide","📋 TV Guide"],saved:["My List","❤️ Favorites"],resume:["Continue Watching","▶ Continue Watching"],foreign:["Foreign channels","🌎 Foreign"],sports:["Sports","🏆 Sports"],news:["Local News","📍 Local News"],movies:["Browse movies",null],shows:["Browse TV shows",null],demand:["Browse all movies and shows",null],viral:["Top 100 videos",null],topmovies:["Top 50 free movies",null],topshows:["Top 50 free shows",null],kids:["Kids & Family","🧸 Kids TV (2–8)"]
+ };
+ const genres={comedy:["Comedies","comedy"],comedies:["Comedies","comedy"],action:["Action & adventure","action"],adventure:["Action & adventure","action"],horror:["Horror & thrillers","horror"],thriller:["Horror & thrillers","horror"],thrillers:["Horror & thrillers","horror"],crime:["Crime & mystery","crime"],mystery:["Crime & mystery","crime"],drama:["Drama & romance","drama"],dramas:["Drama & romance","drama"],romance:["Drama & romance","drama"],western:["Westerns","western"],westerns:["Westerns","western"],family:["Family movies & shows","family"],"family movies":["Family movies & shows","family"],animation:["Animation & family","family"],classics:["Silent classics","classic"],"silent films":["Silent classics","classic"],documentary:["Documentaries",null],documentaries:["Documentaries",null],space:["Space & science","space"],nature:["Nature & environment","nature"],history:["History & biographies","history"]};
+ function parse(text){
+  const q=text.trim(),lower=q.toLowerCase().replace(/[?!.,]+$/g,"").trim(),simple=lower.replace(/^(?:please\s+)?(?:show(?: me)?|find(?: me)?|browse|open|go to|take me to|navigate to|how (?:do i|to) (?:get to|find|open)|where (?:is|are))\s+/,"").trim();
+  if(/^(?:kids?|children|family)\b/.test(simple)&&(/\bage(?:s)?\b/.test(simple)||/\d/.test(simple))){
+   const m=simple.match(/(?:ages?\s*)?(\d{1,2})(?:\s*(?:[-–—]|to)\s*(\d{1,2}))?\s*(?:\+)?/);if(m){const n=Number(m[1]),end=m[2]===undefined?n:Number(m[2]);const band=n>=13?"13+":n>=8?"8-12":n>=4?"4-7":"0-3";return {type:"nav",key:"kids",age:band,ageText:band.replace("-", "–"),rangeSpans:end>(band==="0-3"?3:band==="4-7"?7:band==="8-12"?12:17)}}
+  }
+  if(/^(?:help|what can you do|how (?:do i|to) use (?:this|flicktown|the website)|how does this work)$/.test(lower))return {type:"help"};
+  const nav=[[/^(?:the )?home(?: page| screen)?$/,"home"],[/^(?:the )?(?:live tv\s*(?:\/|or|and)?\s*)?(?:tv guide|guide|schedule)$/,"guide"],[/^(?:the )?live (?:tv|channels)$/,"live"],[/^(?:my list|my favorites|favorites|saved titles|saved movies)$/,"saved"],[/^(?:continue watching|my watch history|resume watching)$/,"resume"],[/^(?:foreign|international)(?: channels| tv)?$/,"foreign"],[/^(?:sports|sports channels)$/,"sports"],[/^(?:local news|news channels)$/,"news"],[/^(?:top ?100(?: (?:videos|today|viral))?|viral videos|trending videos)$/,"viral"],[/^(?:top ?50(?: free)? movies|popular free movies)$/,"topmovies"],[/^(?:top ?50(?: free)? (?:tv )?shows|popular free (?:tv )?shows)$/,"topshows"],[/^(?:kids|kids tv|kids & family|kids and family|children)$/,"kids"],[/^(?:movies|free movies|all movies)$/,"movies"],[/^(?:shows|tv shows|free shows|free tv shows)$/,"shows"],[/^(?:on demand|browse all|all titles|movie library|free library)$/,"demand"]];
+  for(const [rx,key] of nav)if(rx.test(simple))return {type:"nav",key};
+  const genre=simple.replace(/^(?:free|some)\s+/,"").replace(/\s+(?:movies|films|shows|tv shows)$/,"");if(genres[simple]||genres[genre])return {type:"genre",value:genres[simple]||genres[genre]};
+  const title=q.replace(/^(?:please\s+)?(?:where\s+(?:can|could|do|would)\s+i\s+(?:watch|stream|find|see)|how\s+(?:can|do)\s+i\s+(?:watch|stream|find)|can\s+i\s+(?:watch|stream|find)|do\s+you\s+have|is\s+there|i(?:'d| would)\s+like\s+to\s+(?:watch|stream)|i\s+want\s+to\s+(?:watch|stream)|show\s+me|find\s+me|find|watch|stream)\s+/i,"").replace(/\s+(?:on flicktown|on here|here|online|for free|free online)\s*[?!]?$/i,"").replace(/^[“"']+|[”"']+[?!]*$|[?!]+$/g,"").trim();
+  const cleaned=title.replace(/\s+for free$/i,"").trim();
+  return {type:"title",query:cleaned||q};
+ }
+ function navigation(b,result){
+  if(result.type==="help"){say(b,"I can find movie or show titles in the catalog, offer unverified legal provider searches, and take you to sections of the site.");const row=actions(b);for(const [label,q] of [["Browse movies","movies"],["Find comedies","find comedies"],["Kids ages 4–7","kids ages 4-7"],["TV Guide","how to get to the TV guide"],["My List","show my list"]])act(row,label,()=>submit(q));return}
+  if(result.type==="genre"){const [label,key]=result.value;say(b,"I can open "+label+" in our on-demand library.");act(actions(b),"Browse "+label,()=>navigate(()=>browse(key===null?"documentary":"all",key)),true);return}
+  const [label,tabName]=dest[result.key];
+  say(b,result.age?"Open Kids & Family with ages "+result.ageText+" selected. Age labels reflect provider guidance, not a safety lock."+(result.rangeSpans?" The requested range spans more than one band; choose another band as needed.":""):"I can take you directly to "+label+".");
+  act(actions(b),"Open "+label+(result.age?" · "+result.ageText:""),()=>navigate(()=>{
+   if(result.key==="kids"){sullyKidsAge=result.age||"all";sullyCategory(tabName)}
+   else if(result.key==="movies")browse("movie");
+   else if(result.key==="shows")browse("show");
+   else if(result.key==="demand")browse();
+   else if(["viral","topmovies","topshows"].includes(result.key))sullyOpenChart(result.key==="viral"?"viral":result.key==="topmovies"?"movies":"shows");
+   else sullyCategory(tabName)
+  }),true)
+ }
+ const normal=v=>String(v||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
+ function classified(item,direct){
+  if(direct)return "direct";
+  if(item.kind==="archive"||!flicktownHttps(item.url))return null;
+  // A generic browse/search route cannot establish a title's availability.
+  const u=new URL(item.url);if(u.pathname==="/"||/^\/(?:search|browse|watch\/live-tv\/category)(?:\/|$)/i.test(u.pathname))return "uncertain";
+  if(/^free\b/i.test(item.access||"")&&item.rightsStatus!=="pending")return "free";
+  if(/\b(?:subscription|rent|buy|purchase|paid)\b/i.test(item.access||""))return "paid";
+  return "uncertain"
+ }
+ function formatResult(item,type,row){
+  const r=el("div","flicktownGuideResult");r.append(el("strong","",item.title+(item.year?" ("+item.year+")":"")));
+  const label=type==="direct"?"Rights-documented playable catalog":type==="free"?"Free source listed · check availability on provider":type==="paid"?"Paid/subscription listing · check current terms":"Provider listing · access/availability unconfirmed";
+  r.append(el("small","",[item.provider,label,type!=="direct"?item.access:null].filter(Boolean).join(" · ")));
+  const a=actions(r);
+  if(type==="direct"){act(a,"▶ Play here",()=>navigate(()=>sullyOpenProgram(item)),true);act(a,"Details",()=>navigate(()=>sullyOpenProgramDetails(item,false)))}
+  else{link(a,"Open "+(item.provider||"source")+" ↗",item.url,true);act(a,"Details",()=>navigate(()=>sullyOpenProgramDetails(item,true)))}
+  row.append(r)
+ }
+ function fallback(b,q){
+  say(b,"Check these legal services yourself. These are search links, not verified availability or free-streaming results.");
+  const row=actions(b);link(row,"Search JustWatch (US) ↗","https://www.justwatch.com/us/search?q="+encodeURIComponent(q),true);link(row,"Search Tubi ↗","https://tubitv.com/search/"+encodeURIComponent(q));link(row,"Search Plex ↗","https://watch.plex.tv/search?query="+encodeURIComponent(q));act(row,"Search Flicktown & TV schedule",()=>navigate(()=>searchSite(q)));
+ }
+ async function answer(b,result,id){
+  if(result.type!=="title"){navigation(b,result);return}
+  const raw=result.query.slice(0,160),yearMatch=raw.match(/^(.+?)\s+\(?(\d{4})\)?$/),year=yearMatch?Number(yearMatch[2]):null,q=yearMatch?yearMatch[1]:raw,n=normal(q);
+  if(!n){say(b,"Enter a movie or show title, or ask me to open a section.");return}
+  say(b,"Checking the catalog for “"+raw+"”…");
+  const [direct,provider]=await Promise.allSettled([sullyGetPlayable(),sullyGetProviderTitles()]);
+  if(!b.isConnected)return;if(id!==request){b.replaceChildren();say(b,"Search superseded by a newer question.");return}
+  b.replaceChildren();
+  const items=[],seen=new Set();
+  for(const [data,kind] of [[direct,true],[provider,false]])if(data.status==="fulfilled")for(const item of data.value){
+   const type=classified(item,kind);if(!type||!item.title)continue;
+   const titles=[item.title,...(Array.isArray(item.aliases)?item.aliases:[])],exact=titles.some(t=>normal(t)===n)&&(!year||Number(item.year)===year);
+   const score=Math.max(...titles.map(t=>sullySearchScore(t,q)));
+   if(!exact&&(n.length<4||score<75||(year&&item.year&&Number(item.year)!==year)))continue;
+   const key=type+":"+(kind?sullyProgramId(item):item.url);if(seen.has(key))continue;seen.add(key);items.push({item,type,exact,score})
+  }
+  const exact=items.filter(x=>x.exact),similar=items.filter(x=>!x.exact).sort((a,b)=>b.score-a.score);
+  if(exact.length){say(b,"I found "+exact.length+" matching catalog listing"+(exact.length===1?"":"s")+". External availability can change by region, day or subscription.")}
+  else {say(b,"I couldn't find an exact catalog match for “"+raw+"”."+(direct.status!=="fulfilled"||provider.status!=="fulfilled"?" Some catalog data could not be loaded.":""))}
+  const groups=[["direct","Watch here"],["free","Free sources listed"],["paid","Paid or subscription services"],["uncertain","Other provider listings (unconfirmed)"]];
+  for(const [type,label] of groups){const matches=exact.filter(x=>x.type===type).slice(0,5);if(!matches.length)continue;b.append(el("h3","",label));const row=el("div","flicktownGuideResults");matches.forEach(x=>formatResult(x.item,type,row));b.append(row)}
+  if(similar.length&&!exact.length){b.append(el("h3","","Similar titles — check the name and year"));const row=el("div","flicktownGuideResults");similar.slice(0,4).forEach(x=>formatResult(x.item,x.type,row));b.append(row)}
+  fallback(b,raw);scroll()
+ }
+ function intro(){const b=bubble("assistant","Hi! I'm Flicktown Guide, a catalog-powered helper. Ask me where to watch a title, or how to get around.");const a=actions(b);for(const [label,q] of [["Find comedies","find comedies"],["Kids ages 4–7","kids ages 4-7"],["My List","show my list"],["TV guide","how to get to the TV guide"]])act(a,label,()=>submit(q))}
+ function submit(raw){const q=String(raw||"").trim().slice(0,160);if(!q)return;input.value="";const id=++request;bubble("user",q);const b=bubble("assistant","");Promise.resolve(answer(b,parse(q),id)).catch(()=>{if(id===request&&b.isConnected){b.replaceChildren();say(b,"I couldn't check the catalog right now.");fallback(b,q)}});scroll()}
+ form.addEventListener("submit",e=>{e.preventDefault();submit(input.value);input.focus({preventScroll:true})});
+ launch.addEventListener("click",()=>panel.hidden?open():close());
+ panel.querySelector(".flicktownGuideClose").addEventListener("click",()=>close());
+ panel.querySelector(".flicktownGuideClear").addEventListener("click",()=>{request++;log.replaceChildren();intro();input.focus({preventScroll:true})});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden&&app.getClientRects().length){e.preventDefault();close()}});
+ intro()
 })();
 </script>
 </body>
