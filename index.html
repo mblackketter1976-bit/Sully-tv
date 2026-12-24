@@ -1672,9 +1672,11 @@ html body:not(.sullyKidsMode) .card.sullyPolishedChannel .art.sullyChannelArtwor
 <style id="flicktown-guide-style">
 #flicktownGuideApp{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));z-index:1095;display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:none;font-family:var(--flick-ui,Arial,sans-serif)}
 #flicktownGuideApp button,#flicktownGuidePanel,#flicktownGuideApp a{pointer-events:auto;touch-action:manipulation}
-#flicktownGuideLaunch{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:9px 14px;border:1px solid #edce91;border-radius:999px;color:#291b0b;background:linear-gradient(135deg,#fff1ca,#d9aa55);font-weight:800;font-size:14px;box-shadow:0 4px 22px #0007,0 0 12px #efc97f33}
+html body #flicktownGuideLaunch{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:44px!important;min-width:44px!important;padding:7px 12px!important;margin-left:auto!important;border:1px solid #edce91!important;border-radius:999px!important;color:#291b0b!important;background:linear-gradient(135deg,#fff1ca,#d9aa55)!important;font-weight:800!important;font-size:13px!important;box-shadow:0 3px 12px #0005,0 0 8px #efc97f33!important;white-space:nowrap!important;cursor:pointer}
+html body #flicktownGuideLaunch:focus-visible{outline:3px solid #ffd88d;outline-offset:2px}
+@media(min-width:760px){html body #flicktownGuideLaunch{margin-left:0!important}}
 #flicktownGuideLaunch span{font-size:20px;line-height:1}
-#flicktownGuidePanel{display:flex;flex-direction:column;width:min(420px,calc(100vw - 20px));max-height:min(640px,calc(100dvh - 142px));min-height:0;overflow:hidden;border:1px solid #806b4c;border-radius:16px;background:#101722;color:#f6f7fa;box-shadow:0 16px 50px #000b}
+#flicktownGuidePanel{display:flex;flex-direction:column;width:min(420px,calc(100vw - 20px));max-height:min(640px,calc(100dvh - 102px));min-height:0;overflow:hidden;border:1px solid #806b4c;border-radius:16px;background:#101722;color:#f6f7fa;box-shadow:0 16px 50px #000b}
 #flicktownGuidePanel[hidden]{display:none!important}
 .flicktownGuideHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;padding:13px 14px;background:linear-gradient(115deg,#262a37,#171d29);border-bottom:1px solid #b28a4e44}
 .flicktownGuideHeader strong{font-size:18px;letter-spacing:-.02em;color:#ffe5af}.flicktownGuideHeader small{display:block;color:#b9c5d8;font-size:11px;margin-top:2px}
@@ -1695,9 +1697,9 @@ html body:not(.sullyKidsMode) .card.sullyPolishedChannel .art.sullyChannelArtwor
 #flicktownGuideInput{flex:1;min-width:0;width:100%;height:44px;border:1px solid #52647b;border-radius:9px;padding:8px 11px;background:#182337;color:#fff;font-size:16px}
 #flicktownGuideSend{min-width:54px;min-height:44px;border-radius:8px;padding:7px;background:#e1b66a;color:#17110a;font-weight:800}
 #flicktownGuideApp :focus-visible{outline:3px solid #ffd88d;outline-offset:2px}
-body:has(#viewer:not([hidden])) #flicktownGuideApp,body:has(.sullyInfoOverlay) #flicktownGuideApp,body:has(#sullyMenu:not([hidden])) #flicktownGuideApp{display:none!important}
+html body:has(#viewer:not([hidden])) #flicktownGuideApp,html body:has(.sullyInfoOverlay) #flicktownGuideApp,html body:has(#sullyMenu:not([hidden])) #flicktownGuideApp,html body:has(#viewer:not([hidden])) #flicktownGuideLaunch,html body:has(.sullyInfoOverlay) #flicktownGuideLaunch,html body:has(#sullyMenu:not([hidden])) #flicktownGuideLaunch{display:none!important}
 @media(min-width:1440px){html body:not(.sullyKidsMode) #flicktownGuideApp{bottom:18px}}
-@media(max-width:480px){#flicktownGuidePanel{border-radius:12px;max-height:calc(100dvh - 137px)}#flicktownGuideLaunch{font-size:13px;min-height:44px;padding:8px 12px}.flicktownGuideLog{padding:10px}.flicktownGuideHeader{padding:9px 10px}}
+@media(max-width:480px){#flicktownGuidePanel{border-radius:12px;max-height:calc(100dvh - 102px)}#flicktownGuideLaunch{font-size:13px;min-height:44px;padding:8px 12px}.flicktownGuideLog{padding:10px}.flicktownGuideHeader{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -1715,6 +1717,7 @@ body:has(#viewer:not([hidden])) #flicktownGuideApp,body:has(.sullyInfoOverlay) #
 <p class="hint" id="installHelp">Free shortcut for Android, iPhone and tablets.</p>
 </section>
 <small>Your world. Your channels.</small>
+ <button id="flicktownGuideLaunch" type="button" aria-label="Open Flicktown Guide" aria-expanded="false" aria-controls="flicktownGuidePanel"><span aria-hidden="true">✦</span> Guide</button>
 </div>
 
 <button id="sullyBack" onclick="sullyGoBack()" aria-label="Go back to previous screen" title="Back" disabled>‹</button><form id="sullySearchForm" class="sullySearchForm" role="search" onsubmit="sullySubmitSearch(event)"><input id="search" type="search" enterkeyhint="search" placeholder="Search movies, shows, channels" aria-label="Search channels"><button type="submit" id="sullySearchGo" aria-label="Show matching channels">Search</button><button type="button" id="sullyLibraryShortcut" onclick="sullyCategory('📚 Library')" aria-label="Open playable library" title="Library">📚 Library</button><button type="button" id="sullyStreamingShortcut" onclick="sullyCategory('📱 Streaming Platforms')" aria-label="Open streaming platforms" title="Streaming Platforms">📱 Streaming</button><div id="sullySuggestions" class="sullySuggestions" role="listbox" aria-label="Suggested channels" hidden></div></form>
@@ -5378,7 +5381,7 @@ document.addEventListener("click",function(event){
   <form class="flicktownGuideForm"><input id="flicktownGuideInput" type="search" maxlength="160" placeholder="Ask about a title or section…" aria-label="Ask Flicktown Guide" autocomplete="off"><button id="flicktownGuideSend" type="submit">Ask</button></form>
   <div class="flicktownGuideHint">Questions stay in this tab. External search links send your query only when you open them. <button type="button" class="flicktownGuideClear" aria-label="Clear guide conversation" style="min-height:26px;min-width:0;padding:3px 7px;font-size:11px">Clear chat</button></div>
  </section>
- <button id="flicktownGuideLaunch" type="button" aria-label="Open Flicktown Guide" aria-expanded="false" aria-controls="flicktownGuidePanel"><span aria-hidden="true">✦</span> Guide</button>
+
 </div>
 <script>
 (function(){
