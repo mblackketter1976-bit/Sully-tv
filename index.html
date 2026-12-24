@@ -3223,7 +3223,7 @@ function flicktownTrendCard(item,rank){
  a.append(art,title,meta);return a
 }
 let flicktownChartMode="viral";
-const flicktownCharts=[["viral","⚡ Viral videos","Top 100 videos"],["movies","🎬 Free movies","Top 100 movies"],["shows","📺 Free TV shows","Top 100 shows"]];
+const flicktownCharts=[["viral","⚡ Viral videos","Top 100 videos"],["movies","🎬 Free movies","Top 50 movies"],["shows","📺 Free TV shows","Top 50 shows"]];
 function sullyOpenChart(mode){if(mode&&flicktownCharts.some(c=>c[0]===mode))flicktownChartMode=mode;sullyCategory("🔥 Trending")}
 function flicktownChartChoices(active=true){
  const group=document.createElement("div");group.className="flicktownChartChoices";group.setAttribute("role","group");group.setAttribute("aria-label","Choose Top 100 chart");
@@ -3309,7 +3309,7 @@ function flicktownChartCover(item,mode,tvData,rank){
 function renderFlicktownScreenChart(root,mode){
  const name=mode==="movies"?"Movies":"TV shows",kind=mode==="movies"?"movie":"show";
  const hero=document.createElement("section");hero.className="flicktownTrendHero";
- const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="TOP 100 · FREE TO WATCH";
+ const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="TOP 50 · FREE TO WATCH";
  const h=document.createElement("h2");h.textContent="Popular free "+name.toLowerCase();
  const copy=document.createElement("p");copy.textContent="Only titles with a free viewing source. Ranked by recent Wikipedia interest across our catalogue, not streaming views. External providers may show ads, rotate free episodes, or restrict by region.";
  hero.append(cap,h,copy);root.append(hero);
@@ -3335,7 +3335,7 @@ function renderFlicktownScreenChart(root,mode){
   const displayed=ranked.filter(match),unranked=more.filter(match);
   grid.replaceChildren(...displayed.map(card));
   if(unranked.length){const title=document.createElement("h3");title.style.gridColumn="1 / -1";title.textContent="More free titles · not yet ranked";grid.append(title,...unranked.map(card))}
-  status.textContent=displayed.length+" of "+ranked.length+" ranked "+name.toLowerCase()+(ranked.length<100?" · growing toward 100":"")+(data.end?" · through "+data.end:" · ranking unavailable");
+  status.textContent=displayed.length+" of "+ranked.length+" ranked "+name.toLowerCase()+(ranked.length<50?" · growing toward 50":"")+(data.end?" · through "+data.end:" · ranking unavailable");
   if(!displayed.length&&!unranked.length){const p=document.createElement("p");p.className="muted";p.textContent="No free titles match your search.";grid.append(p)}
  };
  search.oninput=paint;
@@ -3343,8 +3343,8 @@ function renderFlicktownScreenChart(root,mode){
   if(!section.isConnected)return;
   data=d;
   const available=flicktownFreeEntries(a,b,d).filter(i=>i.kind===kind);
-  ranked=available.filter(i=>i._popularity!==null).slice(0,100).map((i,n)=>({...i,rank:n+1}));
-  more=available.filter(i=>i._popularity===null).slice(0,Math.max(0,100-ranked.length));
+  ranked=available.filter(i=>i._popularity!==null).slice(0,50).map((i,n)=>({...i,rank:n+1}));
+  more=available.filter(i=>i._popularity===null).slice(0,Math.max(0,50-ranked.length));
   const source=document.createElement("a");source.href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Wikimedia page-view data (CC0)";
   credit.append(document.createTextNode("Popularity proxy: English Wikipedia article views over 28 days"+(d.start&&d.end?" ("+d.start+" to "+d.end+")":"")+". This is not audience or streaming data. Source: "),source,document.createTextNode(". No paid titles, previews or unavailable releases are included."));
   if(mode==="shows"){const t=document.createElement("a");t.href="https://www.tvmaze.com/api";t.target="_blank";t.rel="noopener noreferrer";t.textContent="TVmaze poster links";credit.append(document.createTextNode(" · "),t,document.createTextNode(" (API data CC BY-SA 4.0; image rights remain with owners)."))}

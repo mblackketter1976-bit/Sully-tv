@@ -11,7 +11,7 @@ article pageviews, with a two-day lag, from PageViewInfo (Wikimedia analytics da
 CC0, https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html).
 These are attention, not streams, viewers, ratings or a global top chart. Article
 identity mappings are exact to the film/series, not actors or generic subjects.
-Only mapped records with complete data are assigned contiguous ranks, up to 100.
+Only mapped records with complete data are assigned contiguous ranks, up to 50.
 Unmapped free titles appear separately; we never fill a ranking with guessed
 scores. Home genres use the same metric; unranked entries follow.
 
