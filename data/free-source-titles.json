@@ -1476,7 +1476,11 @@
       "url": "https://www.pbs.org/show/frontline/",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603947.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/1837/frontline",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt0133302"
     },
     {
       "id": "pbs-series-nova",
@@ -1495,7 +1499,11 @@
       "url": "https://www.pbs.org/show/nova/",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/513/1284742.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/3321/nova",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt0206501"
     },
     {
       "id": "pbs-series-nature",
@@ -1513,7 +1521,11 @@
       "url": "https://www.pbs.org/show/nature/",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/614/1537388.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/3330/nature",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt0083452"
     },
     {
       "id": "pbs-series-american-experience",
@@ -1531,7 +1543,11 @@
       "url": "https://www.pbs.org/show/american-experience/",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/614/1536238.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/3509/american-experience",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt0094416"
     },
     {
       "id": "pbs-series-antiques-roadshow",
@@ -1549,7 +1565,11 @@
       "url": "https://www.pbs.org/show/antiques-roadshow/",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603948.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/2457/antiques-roadshow",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt0159847"
     },
     {
       "id": "pbs-series-finding-your-roots",
@@ -1631,7 +1651,11 @@
       "availabilityChecked": "2026-12-23",
       "ageMin": 2,
       "ageMax": 4,
-      "ageSource": "https://parents.prod.pbskids.org/parents/shows/daniel"
+      "ageSource": "https://parents.prod.pbskids.org/parents/shows/daniel",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/5/14968.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/691/daniel-tigers-neighborhood",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt2014553"
     },
     {
       "id": "pbs-series-curious-george",
@@ -1650,7 +1674,11 @@
       "url": "https://pbskids.org/videos/curious-george",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/58/147224.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/17447/curious-george",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt0449545"
     },
     {
       "id": "pbs-series-molly-of-denali",
@@ -1669,7 +1697,11 @@
       "url": "https://pbskids.org/videos/playlist/molly-denali-full-episodes/1385817",
       "source_url": "https://help.pbs.org/support/solutions/articles/12000090583-how-to-watch-pbs-without-cable",
       "description": "Official series page with selected free full episodes. Episode availability can rotate; some PBS programming requires Passport.",
-      "availabilityChecked": "2026-12-23"
+      "availabilityChecked": "2026-12-23",
+      "poster": "https://static.tvmaze.com/uploads/images/medium_portrait/429/1074370.jpg",
+      "posterSource": "https://www.tvmaze.com/shows/36955/molly-of-denali",
+      "posterProvider": "TVmaze",
+      "imdb_id": "tt8651594"
     }
   ],
   "article_map": {

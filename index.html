@@ -861,6 +861,20 @@ body.sullyKidsMode .sullyKidsShow:hover .sullyKidsPlay,body.sullyKidsMode .sully
 body.sullyKidsMode .sullyKidsPlay{transition:transform .16s,background .16s}
 body.sullyKidsMode .sullyKidsAgeButton:hover{transform:translateY(-3px)}
 body.sullyKidsMode .sullyKidsAgeButton{transition:transform .15s}
+body.sullyKidsMode .sullyKidsAgeButton{min-height:44px!important;padding:9px 13px!important;font-size:15px!important;margin:0!important}
+body.sullyKidsMode .sullyKidsAges{display:flex!important;flex-wrap:wrap!important;gap:7px!important;justify-content:center!important}
+.flicktownFamilyAge{margin:8px 0 14px;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.flicktownFamilyAge label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#b7c2d1}
+.flicktownFamilyAge select{min-height:44px;border:1px solid #45556b;border-radius:8px;background:#192536;color:#fff;padding:8px;max-width:100%;font:inherit;font-size:14px}
+.flicktownFamilyAge[hidden],.flicktownKidsLiveSection[hidden],.sullyRoomChannelRail[hidden],.sullyCinemaSectionHeading[hidden]{display:none!important}
+.flicktownAgeNote{font-size:12px;line-height:1.5;color:#c1ccda;flex:1 1 250px;max-width:100%;margin:6px 0}
+.flicktownAgeNote a{color:#f3d88f;text-decoration:underline}
+body.sullyKidsMode .flicktownAgeNote{color:#214262;padding:8px;background:#ffffffc7;border-radius:9px}
+body.sullyKidsMode .flicktownAgeNote a{color:#194f7b}
+.flicktownAgeBadge{display:block;padding:5px 8px;color:#c5d4e5;font-size:11px;line-height:1.2}
+body.sullyKidsMode .flicktownAgeBadge{color:#214262;background:#eaf6ff;border-radius:5px;padding:5px;margin:3px;white-space:normal}
+body.sullyKidsMode .flicktownAgeSources a{color:#194f7b}
+
 body.sullyKidsMode .sullyKidsLiveHeading::after{content:" ✨";font-size:.8em}
 body.sullyKidsMode .sullyKidsOutsideHeading::after{content:" 🎈";font-size:.8em}
 @keyframes sullyKidsTwinkle{0%,100%{transform:rotate(-10deg) scale(.85)}50%{transform:rotate(10deg) scale(1.13)}}
@@ -2104,7 +2118,7 @@ function sullyMenu(){
  ];
  for(const [label,items] of groups){
   const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent=label;m.append(h);
-  items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=({"🔥 Trending":"🔥 Top 100","🌎 Foreign":"🌎 Foreign channels","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[t]||t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
+  items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=({"🧸 Kids TV (2–8)":"🧸 Kids & Family","🔥 Trending":"🔥 Top 100","🌎 Foreign":"🌎 Foreign channels","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[t]||t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
  }
  const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent="Settings and tools";m.append(h);
  const actions=[["Settings",openSullySettings],["Themes",openSullyThemes],["Sleep timer",openSleepTimer],["Surprise me",surpriseMe],["Share Flicktown",shareSullyTV],["Install app",installApp],["Back to top",()=>window.scrollTo({top:0,behavior:"smooth"})]];
@@ -2436,6 +2450,7 @@ function sullyRoomTitleMatch(item,room,subtitle,moviesOnly){
   if(!rx.test(title+" "+tags))return false;
  }else if(!["Movies","Library","Featured","Recently Added","Worldwide"].includes(name))return false;
  if(!chosen)return true;
+ if(chosen==="Family")return sullyCollectionMatch(item,"family");
  const rule=(moviesOnly?sullyMovieGenres:sullySubcategories[room]||[]).find(x=>x[0]===chosen)?.[1];
  return Boolean(rule&&rule.test(tags));
 }
@@ -2446,9 +2461,12 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
   if(!wrap.isConnected||roomKey!==sullyActiveDiscoveryKey())return;
   const english=item=>sullyTitleAudioLanguages(item).some(c=>["en","silent","unknown"].includes(c));
   const all=direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>/^Free\b/i.test(i.access||"")&&i.kind!=="archive")).filter(i=>english(i)&&sullyLanguageMatches(i)&&sullyRoomTitleMatch(i,room,subtitle,moviesOnly));
-  const seen=new Set(),items=all.filter(i=>{const key=sullyProgramId(i);if(seen.has(key))return false;seen.add(key);return true});
+  const familyScope=subtitle==="Family";
+  if(familyScope&&!moviesOnly)wrap.append(flicktownFamilyAgeControl(()=>{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}))}));
+  const seen=new Set(),items=all.filter(i=>{const key=sullyProgramId(i);if(seen.has(key))return false;seen.add(key);return !familyScope||flicktownAgeMatches(flicktownAgeInfo(i),sullyFamilyAge)});
+  const cardFor=i=>{const card=sullyProgramCard(i,!i._direct);if(familyScope){const age=document.createElement("span");age.className="flicktownAgeBadge";age.textContent=flicktownAgeInfo(i).label;card.append(age)}return card};
   items.sort((a,b)=>Number(sullyIsSilent(a))-Number(sullyIsSilent(b))||Number(b.year||0)-Number(a.year||0));
-  if(!items.length){wrap.remove();return}
+  if(!items.length){if(familyScope){const p=document.createElement("p");p.className="muted";p.textContent="No family titles with this age guidance in our catalog yet. Try All ages or Age not verified.";wrap.append(p)}else wrap.remove();return}
   const title=document.createElement("div");title.className="flicktownRoomTitleIntro";
   const copy=document.createElement("div"),eyebrow=document.createElement("span"),h=document.createElement("h2");eyebrow.textContent="ON DEMAND";h.textContent=subtitle&&!/^All /i.test(subtitle)?subtitle+" to watch":"Watch on demand";copy.append(eyebrow,h);
   const note=document.createElement("p");note.textContent="Choose a title to watch here or on its official free service.";copy.append(note);title.append(copy,sullyAction("Browse all movies & shows",()=>{sullyDemandKind="all";sullyDemandLanguage="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand")},"sullyTextButton"));wrap.append(title);
@@ -2458,11 +2476,11 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
     const box=[...wrap.querySelectorAll(".sullyHomeShelf")].find(x=>x.querySelector("h2")?.textContent===label);
     if(!box)return;const track=box.querySelector(".sullyShelfTrack");
     if(!track)return;
-    if(box.classList.toggle("flicktownRoomExpanded")){track.replaceChildren(...entries.map(i=>sullyProgramCard(i,!i._direct)));track.scrollLeft=0}
-    else track.replaceChildren(...entries.slice(0,24).map(i=>sullyProgramCard(i,!i._direct)));
+    if(box.classList.toggle("flicktownRoomExpanded")){track.replaceChildren(...entries.map(cardFor));track.scrollLeft=0}
+    else track.replaceChildren(...entries.slice(0,24).map(cardFor));
     const button=box.querySelector(".sullyTextButton");if(button)button.textContent=box.classList.contains("flicktownRoomExpanded")?"Show less":"See all";
    };
-   sullyHomeShelf(wrap,label,entries,i=>sullyProgramCard(i,!i._direct),onSeeAll,"program");
+   sullyHomeShelf(wrap,label,entries,cardFor,onSeeAll,"program");
   };
   shelf("Movies",items.filter(i=>i.kind==="movie"));
   shelf("TV shows",items.filter(i=>i.kind==="show"&&!sullyIsDocumentaryItem(i)));
@@ -2490,7 +2508,7 @@ function sullyMovieGenreBar(){
   buttons.append(btn);
  });
  wrap.append(buttons);
- const note=document.createElement("p");note.textContent="Choose a genre to browse movie sources and matching live channels.";wrap.append(note);
+ const note=document.createElement("p");note.textContent="Choose a genre to browse movie sources and matching live channels.";wrap.append(note);if(sullyMovieGenre==="Family")wrap.append(flicktownFamilyAgeControl(()=>{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}))}));
  return wrap;
 }
 
@@ -2932,6 +2950,56 @@ function sullyStreamingRoom(){
  }
  search.addEventListener("input",draw);draw();
 }
+// Age browsing is a guide, never a child-safety certification. Provider evidence only.
+const flicktownAgeBands=[["all","All ages","Todas las edades"],["0-3","0–3","0–3"],["4-7","4–7","4–7"],["8-12","8–12","8–12"],["13+","13+","13+"],["unknown","Age not verified","Edad sin verificar"]];
+const flicktownAgeRanges={"0-3":[0,3],"4-7":[4,7],"8-12":[8,12],"13+":[13,17]};
+let sullyFamilyAge="all",sullyKidsAge="all";
+const flicktownRatingEvidence="https://www.tvguidelines.org/faqs.html";
+const flicktownSeriesAge={
+ "Bluey":{min:0,max:17,label:"TV-Y / TV-G · general audience",source:"https://www.disneyplus.com/browse/entity-fa6973b9-e7cf-49fb-81a2-d4908e4bf694",general:true},
+ "PAW Patrol":{min:2,max:6,label:"TV-Y · designed for ages 2–6",source:"https://www.paramountplus.com/shows/paw-patrol/"},
+ "SpongeBob SquarePants":{min:7,max:17,label:"TV-Y7 · ages 7+",source:"https://www.paramountplus.com/shows/spongebob-squarepants/"},
+ "Peppa Pig":{min:2,max:6,label:"TV-Y · designed for ages 2–6",source:"https://www.paramountplus.com/shows/peppa-pig/"},
+ "Gabby's Dollhouse":{min:2,max:6,label:"TV-Y · designed for ages 2–6",source:"https://www.netflix.com/title/81009946"},
+ "Sesame Street":{min:2,max:5,label:"Provider audience: ages 2–5",source:"https://www.pbs.org/parents/thrive/practice-mindfulness-with-pbs-kids-shows-and-games"},
+ "Ms. Rachel":{min:0,max:3,label:"Provider audience: babies & toddlers",source:"https://www.msrachel.com/pages/team"},
+ "CoComelon":{min:2,max:6,label:"TV-Y · designed for ages 2–6",source:"https://www.netflix.com/title/81273085"},
+ "Numberblocks":{min:2,max:6,label:"TV-Y · designed for ages 2–6",source:"https://www.netflix.com/title/81272431/"},
+ "Super Simple Songs":{min:1,max:5,label:"Provider audience: toddlers & preschoolers",source:"https://supersimple.com/about-us/"},
+ "Daniel Tiger's Neighborhood":{min:2,max:4,label:"Provider audience: ages 2–4",source:"https://www.pbs.org/parents/shows/daniel/about"},
+ "Wild Kratts":{min:4,max:8,label:"Provider audience: ages 4–8",source:"https://www.pbs.org/parents/shows/wild-kratts"}
+};
+function flicktownAgeInfo(i){
+ const providerAge=flicktownHttps(i.ageSource,["parents.prod.pbskids.org","www.pbs.org","pbskids.org"]);
+ if(providerAge&&Number.isInteger(i.ageMin)&&Number.isInteger(i.ageMax)&&i.ageMin>=0&&i.ageMax>=i.ageMin&&i.ageMax<=17)return {min:i.ageMin,max:i.ageMax,label:"Provider guidance · ages "+i.ageMin+"–"+i.ageMax,source:providerAge};
+ const source=i.ratingSource||(i.sourceChecked&&i.url)||null;
+ if(typeof source!=="string"||!/^https:\/\//i.test(source)||!i.rating)return {unknown:true,label:"Age guidance not verified"};
+ const raw=String(i.rating).toUpperCase().replace(/\s/g,"");
+ if(raw==="TV-Y")return {min:2,max:6,label:"TV-Y · ages 2–6",source};
+ if(/^TV-Y7(?:-?FV)?$/.test(raw))return {min:7,max:17,label:raw+" · ages 7+",source};
+ if(["G","TV-G"].includes(raw))return {min:0,max:17,label:raw+" · general audience",source,general:true};
+ if(raw==="PG-13")return {min:13,max:17,label:"PG-13 · parental caution",source};
+ if(/^TV-14(?:[-DLVS]+)?$/.test(raw))return {min:14,max:17,label:raw+" · ages 14+, parental caution",source};
+ if(["R","NC-17","TV-MA"].includes(raw)||/^TV-MA[-DLVS]+$/.test(raw))return {restricted:true,label:raw+" · not assigned to child age bands",source};
+ return {unknown:true,label:raw+" · no specific age guidance",source};
+}
+function flicktownAgeMatches(info,band){
+ if(band==="all")return true;
+ if(band==="unknown")return !!info.unknown;
+ const interval=flicktownAgeRanges[band];
+ return !!interval&&!info.unknown&&!info.restricted&&Number.isFinite(info.min)&&Number.isFinite(info.max)&&info.min<=interval[1]&&info.max>=interval[0];
+}
+function flicktownAgeNote(es=false){
+ const p=document.createElement("p");p.className="flicktownAgeNote";
+ p.append(document.createTextNode(es?"Guía de audiencia y clasificación, no control parental. Los rangos se cruzan (consulte cada edad). Los canales en vivo y los anuncios pueden cambiar; supervise a los niños. ":"Age bands overlap the stated audience or rating. General-audience ratings are not toddler-specific. This is not a parental control. Live programs, ads and external recommendations can change; grown-up supervision recommended. "));
+ const a=document.createElement("a");a.href=flicktownRatingEvidence;a.target="_blank";a.rel="noopener noreferrer";a.textContent=es?"Clasificaciones de TV":"TV rating guide";p.append(a);
+ const guidance=document.createElement("a");guidance.href="https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx";guidance.target="_blank";guidance.rel="noopener noreferrer";guidance.textContent=es?"Guía familiar de pantallas":"Family screen-time guidance";p.append(document.createTextNode(" · "),guidance);return p;
+}
+function flicktownFamilyAgeControl(onChange){
+ const wrap=document.createElement("div");wrap.className="flicktownFamilyAge";const label=document.createElement("label");label.textContent="Family age";const sel=document.createElement("select");sel.setAttribute("aria-label","Family age");
+ for(const [value,name] of flicktownAgeBands){const o=document.createElement("option");o.value=value;o.textContent=name;sel.append(o)}
+ sel.value=sullyFamilyAge;sel.onchange=()=>{sullyFamilyAge=sel.value;onChange()};label.append(sel);wrap.append(label,flicktownAgeNote());return wrap;
+}
 const sullyKidsShows=[
  ["Bluey","2–8","https://www.youtube.com/@BlueyOfficial","Most-watched kids' streaming show"],
  ["PAW Patrol","2–8","https://www.youtube.com/results?search_query=PAW+Patrol+official+full+episodes","Popular rescue adventures"],
@@ -3096,23 +3164,26 @@ function sullyKidsRoom(){
  const liveGrid=document.createElement("div");liveGrid.className="sullyKidsGrid";
  const outsideHeading=document.createElement("h2");outsideHeading.className="sullyKidsOutsideHeading";outsideHeading.textContent=sullyKidsLanguage==="es"?"🌟 Más programas favoritos":"🌟 More favorite shows";
  const grid=document.createElement("div");grid.className="sullyKidsGrid";
- const groups=[["🌟 All / Todos",0],["🧸 2–4",4],["🎒 5–8",8]];
- let selected=0;
+ const groups=flicktownAgeBands,liveSection=document.createElement("section");liveSection.className="flicktownKidsLiveSection";liveSection.setAttribute("aria-label","Live TV — age not verified");let liveStarted=false;
+ agebar.setAttribute("role","group");agebar.setAttribute("aria-label",sullyKidsLanguage==="es"?"Filtrar por edad":"Kids age filter");
  function paint(){
   grid.replaceChildren();
-  const picks=sullyKidsShows.filter(([name,ages])=>{if(!selected)return true;const numbers=ages.match(/\\d+/g).map(Number);return selected===4?numbers[0]<=4:numbers[1]>=5});
+  const showLive=sullyKidsAge==="all"||sullyKidsAge==="unknown";liveSection.hidden=!showLive;
+  if(showLive&&!liveStarted){liveStarted=true;sullyKidsLoadLive(liveGrid,liveStatus)}
+  const picks=sullyKidsShows.filter(([name])=>flicktownAgeMatches(flicktownSeriesAge[name]||{unknown:true},sullyKidsAge));
   picks.forEach(([name,ages,url],index)=>{
    const a=document.createElement("a");a.className="sullyKidsShow";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Watch "+name+" on its official video page");
    const img=document.createElement("img");img.className="sullyKidsArt";img.alt="";img.hidden=true;img.loading="lazy";
    const fallback=document.createElement("span");fallback.className="sullyKidsFallback";fallback.textContent=({"Bluey":"🐶","PAW Patrol":"🐕","SpongeBob SquarePants":"🧽","Peppa Pig":"🐷","Gabby's Dollhouse":"🐱","Sesame Street":"🧸","Ms. Rachel":"🎵","CoComelon":"🍉","Numberblocks":"🔢","Super Simple Songs":"🎶","Daniel Tiger's Neighborhood":"🐯","Wild Kratts":"🦁"})[name]||"🌟";
    const title=document.createElement("strong");title.textContent=name;
    const play=document.createElement("span");play.className="sullyKidsPlay";play.textContent=sullyKidsLanguage==="es"?"↗ Videos oficiales":"↗ Official videos";
-   a.append(img,fallback,title,play);grid.append(a);sullyKidsArt(name,img);
+   const info=flicktownSeriesAge[name]||{unknown:true,label:"Age guidance not verified"};const age=document.createElement("small");age.className="flicktownAgeBadge";age.textContent=info.label;age.title="Series audience or rating, not a rating for every external video";a.append(img,fallback,title,age,play);grid.append(a);sullyKidsArt(name,img);
   });
+  if(!picks.length){const p=document.createElement("p");p.className="sullyKidsParentNote";p.textContent=sullyKidsLanguage==="es"?"No hay programas con guía de edad en este grupo.":"No shows with this age guidance are currently listed. Try All ages or browse family movies.";grid.append(p)}
  }
- groups.forEach(([label,value])=>{
-  const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.className="sullyKidsAgeButton";btn.setAttribute("aria-pressed",String(value===selected));
-  btn.onclick=()=>{selected=value;agebar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));paint()};
+ groups.forEach(([value,en,es])=>{
+  const btn=document.createElement("button");btn.type="button";btn.textContent=sullyKidsLanguage==="es"?es:en;btn.className="sullyKidsAgeButton";btn.setAttribute("aria-pressed",String(value===sullyKidsAge));
+  btn.onclick=()=>{sullyKidsAge=value;agebar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));paint()};
   agebar.append(btn);
  });
  const dinos=document.createElement("div");dinos.className="sullyKidsDinoParade";dinos.setAttribute("aria-hidden","true");
@@ -3123,10 +3194,12 @@ function sullyKidsRoom(){
   const symbol=document.createElement("span");symbol.textContent=emoji;symbol.setAttribute("aria-hidden","true");
   const label=document.createElement("small");label.textContent=name;item.append(symbol,label);favorites.append(item);
  });
- hero.append(heading,languageButton,dinos,favorites,agebar);root.append(hero,liveHeading,liveStatus,liveGrid);
- sullyKidsExternalLive(root);
- root.append(outsideHeading,grid);
- sullyKidsLoadLive(liveGrid,liveStatus);
+ hero.append(heading,languageButton,dinos,favorites,agebar,flicktownAgeNote(sullyKidsLanguage==="es"));root.append(hero);
+ const liveAgeNote=document.createElement("p");liveAgeNote.className="sullyKidsLiveStatus";liveAgeNote.textContent=sullyKidsLanguage==="es"?"Programación en vivo sin edad verificada.":"Live schedules vary; ages not independently verified.";
+ liveSection.append(liveHeading,liveAgeNote,liveStatus,liveGrid);sullyKidsExternalLive(liveSection);root.append(liveSection,outsideHeading,grid);
+ const sourceDetails=document.createElement("details");sourceDetails.className="flicktownAgeSources";const summary=document.createElement("summary");summary.textContent=sullyKidsLanguage==="es"?"Fuentes de edad":"Series age & rating sources";sourceDetails.append(summary);
+ for(const [name,info] of Object.entries(flicktownSeriesAge)){const p=document.createElement("p"),a=document.createElement("a");a.href=info.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=name+" — "+info.label+" ↗";p.append(a);sourceDetails.append(p)}
+ root.append(sourceDetails);
  const note=document.createElement("p");note.className="sullyKidsParentNote";note.textContent="For grown-ups: Live channels appear only after a browser playback test succeeds. External show links open another website; availability and recommendations are controlled by that website. Adult supervision recommended.";root.append(note);
  paint();
 }
@@ -3187,6 +3260,10 @@ const flicktownChartIllustrations={"tt21357150":{"title":"Avengers: Doomsday","y
 const flicktownChartHistoricPosters={"tt0038650":{"title":"It's a Wonderful Life","year":1946,"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/It%27s_a_Wonderful_Life_%281946_poster%29.jpeg/500px-It%27s_a_Wonderful_Life_%281946_poster%29.jpeg","source_url":"https://commons.wikimedia.org/wiki/File:It%27s_a_Wonderful_Life_(1946_poster).jpeg","basis":"1946 theatrical poster; United States public domain, poster copyright not renewed; film rights are separate."}};
 function flicktownChartExact(item,art){return !!art&&typeof item.title==="string"&&item.title===art.title&&Number.isInteger(item.year)&&item.year===art.year}
 function flicktownChartVisual(item,mode,tvData){
+ if(mode==="shows"&&item.posterProvider==="TVmaze"&&/^tt\d+$/.test(item.imdb_id||"")){
+  const url=flicktownHttps(item.poster,["static.tvmaze.com"]),source=flicktownHttps(item.posterSource,["www.tvmaze.com","tvmaze.com"]);
+  if(url&&source&&/^\/uploads\/images\/medium_portrait\/\d+\/\d+\.(jpg|jpeg|png|webp)$/i.test(new URL(url).pathname)&&/^\/shows\/\d+\//.test(new URL(source).pathname))return {kind:"tvmaze",url,source,label:"Poster via TVmaze",basis:"Direct TVmaze CDN image; image rights remain with owners."};
+ }
  if(item.posterSource&&item.posterLicense&&/public domain|^CC0$|^PDM$/i.test(item.posterLicense)){
   const url=flicktownHttps(item.poster,["upload.wikimedia.org"]),source=flicktownHttps(item.posterSource,["commons.wikimedia.org"]);
   if(url&&source)return {kind:"historic",url,source,label:"Public-domain artwork",basis:item.posterLicense+" · source file"};
@@ -3270,6 +3347,7 @@ function renderFlicktownScreenChart(root,mode){
   more=available.filter(i=>i._popularity===null).slice(0,Math.max(0,100-ranked.length));
   const source=document.createElement("a");source.href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Wikimedia page-view data (CC0)";
   credit.append(document.createTextNode("Popularity proxy: English Wikipedia article views over 28 days"+(d.start&&d.end?" ("+d.start+" to "+d.end+")":"")+". This is not audience or streaming data. Source: "),source,document.createTextNode(". No paid titles, previews or unavailable releases are included."));
+  if(mode==="shows"){const t=document.createElement("a");t.href="https://www.tvmaze.com/api";t.target="_blank";t.rel="noopener noreferrer";t.textContent="TVmaze poster links";credit.append(document.createTextNode(" · "),t,document.createTextNode(" (API data CC BY-SA 4.0; image rights remain with owners)."))}
   paint()
  }).catch(()=>{if(section.isConnected)status.textContent="The free-title chart is temporarily unavailable."});
 }
@@ -3351,7 +3429,7 @@ const sportsWasOpen=tab==="📋 TV Guide"&&Boolean(root.querySelector("details.s
 root.innerHTML="";
 if(tab!=="🏠 Home"){
  const room=document.createElement("section");room.className="sullyRoomHeading";
- const heading=document.createElement("h1");const labels={"🔥 Trending":"Top 100","🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"};
+ const heading=document.createElement("h1");const labels={"🧸 Kids TV (2–8)":"Kids & Family","🔥 Trending":"Top 100","🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"};
  heading.textContent=labels[tab]||tab.replace(/^[^\p{L}]+/u,"").trim();room.append(heading);root.append(room);
  if(tab==="🌎 Foreign")sullyRoomLanguageControls(root);
  if(tab==="❤️ Favorites"||tab==="▶ Continue Watching")root.append(sullyAction("Foreign channels",()=>sullyCategory("🌎 Foreign")));
@@ -3442,10 +3520,10 @@ root.append(panel);
 const heading=document.createElement("h2");
 const selectedSub=sullySubcategories[tab]?(sullySubSelection[tab]||sullySubcategories[tab][0][0]):"";
 heading.textContent=tab==="🎬 Movies"?(sullyMovieGenre==="All Movies"?"Live movie channels":"Live "+sullyMovieGenre+" channels"):"Live channels"+(selectedSub&&!selectedSub.startsWith("All ")?" · "+selectedSub:"");heading.className="sullyCinemaSectionHeading";const roomCount=document.createElement("small");roomCount.className="sullyCinemaChannelCount";roomCount.textContent=groups.length+" channels";heading.append(roomCount);
-root.append(heading);
+const familyLiveRoom=(tab==="🎬 Movies"&&sullyMovieGenre==="Family")||selectedSub==="Family";const hideFamilyLive=familyLiveRoom&&sullyFamilyAge!=="all"&&sullyFamilyAge!=="unknown";if(familyLiveRoom){roomCount.textContent=groups.length+" channels · age not verified";heading.hidden=hideFamilyLive}root.append(heading);
 
 const rail=document.createElement("div");
-rail.className="rail sullyRoomChannelRail";
+rail.className="rail sullyRoomChannelRail";rail.hidden=hideFamilyLive;
 
 // Keep the first two rows visible; tuck remaining live feeds into a disclosure.
 // Use the same four-column mobile grid as the visible room layout.
@@ -3464,7 +3542,7 @@ if(!list.length&&tab!=="🎬 Movies"&&tab!=="❤️ Favorites"&&tab!=="▶ Conti
 
 if(tab==="🍥 Summy's Anime")root.append(sullyOfficialAnime());
 
-if(groups.length>(page+1)*24){
+if(!hideFamilyLive&&groups.length>(page+1)*24){
 $("more").hidden=false;
 $("more").onclick=()=>{
 page++;
@@ -4560,7 +4638,7 @@ function sullyOpenProgramDetails(item,provider=false){
  if(item.description){const p=document.createElement("p");p.textContent=item.description;panel.append(p)}
  const artwork=sullyPosterArt[item.title],illustration=sullyIllustrativeArt[item.title];
  if(artwork?.[1]){const credit=document.createElement("p");credit.className="flicktownArtworkCredit";credit.textContent=(artwork[2]||"Artwork source")+" · ";const source=document.createElement("a");source.href=artwork[1];source.target="_blank";source.rel="noopener noreferrer";source.textContent="Image provenance";credit.append(source);if(artwork[3]){const p=document.createElement("a");p.href=artwork[3];p.target="_blank";p.rel="noopener noreferrer";p.textContent="Original poster (U.S. public domain)";credit.append(document.createTextNode(" · "),p)}panel.append(credit)}else if(illustration){const credit=document.createElement("p");credit.className="flicktownArtworkCredit";credit.textContent="Original Flicktown editorial illustration, AI-generated; not an official poster or a scene from this film.";panel.append(credit)}
- if(item.posterSource&&flicktownHttps(item.posterSource,["commons.wikimedia.org"])){const p=document.createElement("p");p.className="flicktownArtworkCredit";const a=document.createElement("a");a.href=item.posterSource;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Image provenance";p.append(document.createTextNode("Source artwork · "),a);panel.append(p)}
+ if(item.posterSource&&flicktownHttps(item.posterSource,["commons.wikimedia.org","www.tvmaze.com","tvmaze.com"])){const p=document.createElement("p");p.className="flicktownArtworkCredit";const a=document.createElement("a");a.href=item.posterSource;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Image provenance";p.append(document.createTextNode("Source artwork · "),a);panel.append(p)}
  const controls=document.createElement("div");controls.className="sullyServiceActions";
  if(provider){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="▶ Open "+(item.provider||"provider");controls.append(a)}
  else{controls.append(sullyAction("▶ Play",()=>{dismiss();sullyOpenProgram(item)},"sullyPrimary"));const link=document.createElement("a");link.href=item.rights.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Source and license";controls.append(link)}
@@ -4609,8 +4687,9 @@ function renderDemand(){
  const filters=document.createElement("div");filters.className="flicktownBrowseFilters";filters.setAttribute("role","group");filters.setAttribute("aria-label","Browse All filters");
  function select(label,change){const wrapper=document.createElement("label");wrapper.append(document.createTextNode(label));const el=document.createElement("select");el.setAttribute("aria-label",label);el.onchange=()=>{change(el.value);sullyDemandLimit=36;draw()};wrapper.append(el);filters.append(wrapper);return el}
  const genreSelect=select("Genre",v=>sullyDemandGenre=v),yearSelect=select("Year / decade",v=>sullyDemandYear=v),runtimeSelect=select("Runtime",v=>sullyDemandRuntime=v),accessSelect=select("Availability",v=>sullyDemandAccess=v);
+ const familyAge=flicktownFamilyAgeControl(()=>{sullyDemandLimit=36;draw()});familyAge.hidden=true;
  const hideLabel=document.createElement("label");hideLabel.className="flicktownHideWatched";const hide=document.createElement("input");hide.type="checkbox";hide.checked=sullyHideWatched;hide.onchange=()=>{sullyHideWatched=hide.checked;try{localStorage.setItem(sullyHideWatchedKey,String(sullyHideWatched))}catch(e){}sullyDemandLimit=36;draw()};hideLabel.append(hide,document.createTextNode("Hide watched"));filters.append(hideLabel);
- const reset=sullyAction("Clear filters",()=>{sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess=sullyDemandLanguage="all";sullyDemandCollection=null;sullyHideWatched=false;hide.checked=false;try{localStorage.setItem(sullyHideWatchedKey,"false")}catch(e){}sullyDemandLimit=36;draw()},"sullyTextButton");filters.append(reset);
+ const reset=sullyAction("Clear filters",()=>{sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess=sullyDemandLanguage="all";sullyDemandCollection=null;sullyFamilyAge="all";familyAge.querySelector("select").value="all";sullyHideWatched=false;hide.checked=false;try{localStorage.setItem(sullyHideWatchedKey,"false")}catch(e){}sullyDemandLimit=36;draw()},"sullyTextButton");filters.append(reset);
  function options(select,choices,current){select.replaceChildren();for(const [key,label] of choices){const opt=document.createElement("option");opt.value=key;opt.textContent=label;select.append(opt)}if(!choices.some(([k])=>k===current)){const opt=document.createElement("option");opt.value=current;opt.textContent=current+" (no matches)";select.append(opt)}select.value=current}
  const languageBar=document.createElement("div");languageBar.className="sullyDemandTabs sullyDemandLanguageTabs";languageBar.setAttribute("role","group");languageBar.setAttribute("aria-label","On-demand library language");
  const languageOptions=[["all","All languages"],["en","English"],["es","Español"],["foreign","Other languages"],["silent","No dialogue"],["unknown","Language pending"]];
@@ -4619,7 +4698,7 @@ function renderDemand(){
  const more=sullyAction("Show more",()=>{sullyDemandLimit+=36;draw()},"sullyCleanButton");more.hidden=true;
  const footer=document.createElement("details");footer.className="sullyAdvanced";const summary=document.createElement("summary");summary.textContent="More streaming services";footer.append(summary);
  const providers=document.createElement("div");providers.className="grid";providers.append(providerCard("Tubi","Free movies and television","https://tubitv.com/","🎬"),providerCard("Pluto TV","Free live and on-demand TV","https://pluto.tv/","📺"),providerCard("Plex","Free movies and shows","https://watch.plex.tv/","🍿"),providerCard("NASA+","Free documentaries and series","https://plus.nasa.gov/","★"));footer.append(providers);
- root.append(toolbar,languageBar,filters,status,grid,more,footer);status.textContent="Loading titles…";
+ root.append(toolbar,languageBar,filters,familyAge,status,grid,more,footer);status.textContent="Loading titles…";
  let direct=[],links=[];
  const draw=()=>{
   if(!root.isConnected||tab!=="🍿 On Demand")return;
@@ -4634,10 +4713,11 @@ function renderDemand(){
   options(yearSelect,[["all","Any year"],...decades.map(d=>["decade:"+d,d+"s"]),...yrs.map(y=>[String(y),String(y)]),["unknown","Year unknown"]],sullyDemandYear);
   options(runtimeSelect,[["all","Any length"],["short","Under 30 min"],["medium","30–89 min"],["feature","90–119 min"],["long","120+ min"],["unknown","Length unknown"]],sullyDemandRuntime);
   options(accessSelect,[["all","All availability"],["direct","Play here"],["provider","Provider/source links"]],sullyDemandAccess);
-  const filtered=all.filter(sullyMatchesBrowse);
+  const familyScope=sullyDemandCollection==="family"||["family","children","kids","animation"].includes(sullyDemandGenre);familyAge.hidden=!familyScope;
+  const filtered=all.filter(sullyMatchesBrowse).filter(i=>!familyScope||flicktownAgeMatches(flicktownAgeInfo(i),sullyFamilyAge));
   languageBar.replaceChildren();for(const [key,label] of languageOptions){const n=filtered.filter(i=>sullyTitleLanguageMatches(i,key)).length;const chip=sullyAction(label,()=>{sullyDemandLanguage=key;sullyDemandLimit=36;draw()},"sullyDemandChip");chip.setAttribute("aria-pressed",String(sullyDemandLanguage===key));chip.classList.toggle("selected",sullyDemandLanguage===key);const badge=document.createElement("small");badge.textContent=" "+n;badge.setAttribute("aria-hidden","true");chip.append(badge);chip.title=n+" matching titles";languageBar.append(chip)}
   const entries=filtered.filter(x=>sullyTitleLanguageMatches(x,sullyDemandLanguage)).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));
-  grid.replaceChildren();entries.slice(0,sullyDemandLimit).forEach(x=>grid.append(sullyProgramCard(x,!x._direct)));
+  grid.replaceChildren();entries.slice(0,sullyDemandLimit).forEach(x=>{const card=sullyProgramCard(x,!x._direct);if(familyScope){const age=document.createElement("span");age.className="flicktownAgeBadge";age.textContent=flicktownAgeInfo(x).label;card.append(age)}grid.append(card)});
   if(!entries.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No titles match these filters. Clear filters or choose different options.";grid.append(empty)}
   const here=entries.filter(x=>x._direct).length;status.textContent=(sullyDemandCollection?sullyCollectionNames[sullyDemandCollection]+" · ":"")+entries.length+" title"+(entries.length===1?"":"s")+" · "+here+" play here · "+(entries.length-here)+" provider or source links"+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
  };
