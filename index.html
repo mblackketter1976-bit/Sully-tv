@@ -1285,6 +1285,33 @@ body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!i
 </style>
 <link rel="stylesheet" href="house-ads.css">
 <style>.sullyHouseInterview{display:flex!important;align-items:center;gap:9px;margin-top:9px;width:fit-content;max-width:100%;color:#e8e9ee!important;text-decoration:none!important;font-size:13px;line-height:1.35;background:#ffffff09;border:1px solid #ffffff20;padding:9px 13px;border-radius:22px;min-height:44px}.sullyHouseInterview:hover,.sullyHouseInterview:focus-visible{border-color:#ffffff80}.sullyHouseInterview span:first-child{color:#f1d195}.sullyHouseInterview small{color:#c5c5cb;font-size:11px}@media(max-width:440px){.sullyHouseInterview{flex-wrap:wrap;gap:5px 8px;border-radius:12px}.sullyHouseInterview small{margin-left:18px;flex-basis:100%}}</style>
+<style id="flicktownGuideClean20261223">
+.sullyRoomHeading:has(.sullyGuideScope){display:flex!important;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px!important}
+.sullyGuideScope{color:#a7a7b0;font-size:13px;font-weight:500;white-space:nowrap}
+.sullyGuideToolbar{display:flex!important;align-items:center;justify-content:space-between;gap:12px!important;flex-wrap:wrap;padding:0!important;margin:6px 0 12px!important;background:transparent!important;border:0!important;border-radius:0!important}
+.sullyGuideFilters,.sullyGuideTiming{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;max-width:100%}
+.sullyGuideFilters{flex:1 1 320px}
+.sullyGuideSearchWrap{position:relative;display:flex;align-items:center;min-width:0;flex:1 1 195px;max-width:330px}
+.sullyGuideSearchIcon{position:absolute;left:14px;top:14px;width:13px;height:13px;border:1.8px solid #b4b4bb;border-radius:50%;pointer-events:none;z-index:1}
+.sullyGuideSearchIcon:after{content:"";position:absolute;left:9px;top:9px;width:7px;height:2px;background:#b4b4bb;transform:rotate(45deg);transform-origin:left center;border-radius:1px}
+.sullyGuideToolbar input,.sullyGuideToolbar select{background:#222329!important;color:#f6f6f7!important;border:1px solid #363742!important;border-radius:22px!important;min-height:44px!important;padding:9px 14px!important;max-width:100%!important;font-size:14px!important;box-shadow:none!important}
+.sullyGuideToolbar input{width:100%!important;padding-left:37px!important}
+.sullyGuideToolbar select{width:auto!important;min-width:0;max-width:200px!important}
+.sullyGuideToolbar select:focus,.sullyGuideToolbar input:focus{border-color:#edc16d!important}
+.sullyGuideToolbar input::placeholder{color:#a8a8b1}
+.sullyGuideTiming{flex:0 1 auto;gap:12px}
+.sullyGuideClock{color:#e7e7ed!important;font-weight:600!important;font-size:13px!important;white-space:normal;line-height:1.4}
+.sullyGuideTimeButtons{display:flex;align-items:center;gap:3px;background:#222329;border:1px solid #34353e;border-radius:24px;padding:2px;flex-shrink:0}
+.sullyGuideTimeButtons button{display:flex;align-items:center;justify-content:center;min-width:42px;min-height:40px!important;border:0!important;border-radius:21px!important;background:transparent!important;color:#e6e6eb!important;box-shadow:none!important;padding:3px 9px!important;font-size:22px!important;line-height:1}
+.sullyGuideTimeButtons button[aria-label="Now"]{font-size:13px!important;padding:3px 12px!important;font-weight:700}
+.sullyGuideTimeButtons button[aria-pressed=true]{background:#edc16d!important;color:#181818!important}
+.sullyGuideResultCount{display:block;color:#acadb4;margin:4px 0 6px;font-size:13px}
+.sullyGuideMessage{color:#edc16d;font-size:13px;margin:6px 0 12px}
+.sullyGuideMore{min-height:44px;background:#26262d!important;color:white!important;border-radius:24px!important;padding:10px 22px!important;display:block;margin:16px auto}
+.sullyGuideSourceInfo{margin:14px 0;color:#a8a9b1;font-size:12px}.sullyGuideSourceInfo summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}.sullyGuideSourceInfo summary:before{content:"ⓘ"}.sullyGuideSourceInfo p{margin:0 0 12px;line-height:1.5}
+.sullyRetroGuideScroll{border:1px solid #383940!important;border-radius:10px!important}
+@media(max-width:640px){.sullyGuideToolbar{gap:8px!important}.sullyGuideFilters{width:100%;flex:1 1 100%;gap:7px}.sullyGuideSearchWrap{flex:1 1 150px;max-width:none}.sullyGuideToolbar select{max-width:43%!important}.sullyGuideTiming{justify-content:space-between;width:100%;flex:1 0 100%;gap:5px}.sullyGuideClock{font-size:12px!important}.sullyGuideTimeButtons button{min-width:37px}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -3360,8 +3387,8 @@ let sullyGuideData=null;
 let sullyGuideLoading=null,sullyGuideFetchedAt=0;
 function sullyLoadGuideData(){if(sullyGuideData&&Date.now()-sullyGuideFetchedAt<5*60*1000)return Promise.resolve(sullyGuideData);if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;sullyGuideFetchedAt=Date.now();return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
 function renderGuide(sportsWasOpen=false){
- const root=$("content");$("status").textContent="TV Guide · Live channel lineup";
- const title=document.createElement("p");title.textContent=sullyGuideForeign?"Foreign channel schedules":"US & English channel schedules";title.className="muted";root.append(title);
+ const root=$("content");$("status").textContent="";
+ const scope=document.createElement("span");scope.className="sullyGuideScope";scope.textContent=sullyGuideForeign?"International channels":"US & English";root.querySelector(".sullyRoomHeading")?.append(scope);
  
   const sportsPanel=document.createElement("section");sportsPanel.className="sullySportsDiscovery";sportsPanel.setAttribute("aria-labelledby","sullySportsTitle");
  const sportsTitle=document.createElement("h3");sportsTitle.id="sullySportsTitle";sportsTitle.textContent="Sports & Local";sportsPanel.append(sportsTitle);
@@ -3402,10 +3429,11 @@ function renderGuide(sportsWasOpen=false){
  if(sportsTeams.some(x=>x.region===regionSelect.value&&x.id===savedSports.team)){teamSelect.value=savedSports.team;drawSportsDiscovery()}
  function saveSportsPreference(){try{localStorage.setItem(sportsPreferenceKey,JSON.stringify({region:regionSelect.value,team:teamSelect.value}))}catch(e){}}
  regionSelect.addEventListener("change",()=>{drawSportsDiscovery();saveSportsPreference()});
- teamSelect.addEventListener("change",()=>{drawSportsDiscovery();saveSportsPreference()});const sportsDetails=document.createElement("details");sportsDetails.className="sullyAdvanced sullySportsDetails";sportsDetails.open=sportsWasOpen;const sportsSummary=document.createElement("summary");sportsSummary.textContent="Sports & local schedules";sportsDetails.append(sportsSummary,sportsPanel);root.append(sportsDetails);
- const guideStatus=document.createElement("p");guideStatus.className="muted";guideStatus.setAttribute("role","status");root.append(guideStatus);
+ teamSelect.addEventListener("change",()=>{drawSportsDiscovery();saveSportsPreference()});const sportsDetails=document.createElement("details");sportsDetails.className="sullyAdvanced sullySportsDetails";sportsDetails.open=sportsWasOpen;const sportsSummary=document.createElement("summary");sportsSummary.textContent="Sports & local schedules";sportsDetails.append(sportsSummary,sportsPanel);
+ const guideStatus=document.createElement("p");guideStatus.className="sullyGuideMessage";guideStatus.setAttribute("role","status");guideStatus.hidden=true;
+ const guideInfo=document.createElement("details");guideInfo.className="sullyGuideSourceInfo";const guideInfoSummary=document.createElement("summary");guideInfoSummary.textContent="About the listings";const sourceText=document.createElement("p");guideInfo.append(guideInfoSummary,sourceText);
  const toolbar=document.createElement("div");toolbar.className="sullyGuideToolbar";
- const search=document.createElement("input");search.type="search";search.placeholder="Find a station…";search.setAttribute("aria-label","Search stations");
+ const search=document.createElement("input");search.type="search";search.placeholder="Search channels";search.setAttribute("aria-label","Search stations");
  const genre=document.createElement("select");genre.setAttribute("aria-label","Channel genre");
  ["All Categories","News","Sports","Movies","Entertainment","Kids","Music","Documentaries","Comedy","Other"].forEach(x=>genre.add(new Option(x,x)));
  const country=document.createElement("select");country.setAttribute("aria-label","Channel country");country.add(new Option("All Countries",""));
@@ -3417,16 +3445,20 @@ function renderGuide(sportsWasOpen=false){
  function updateEnglishButton(){const active=language.value==="en";englishOnly.textContent="🇺🇸 English Only"+(active?" ✓":"");englishOnly.setAttribute("aria-pressed",String(active));englishOnly.classList.toggle("selected",active)}
  englishOnly.onclick=()=>{language.value=language.value==="en"?"all":"en";limit=36;updateEnglishButton();draw()};
  updateEnglishButton();
- const back=document.createElement("button");back.textContent="◀ Earlier";back.type="button";
- const now=document.createElement("button");now.textContent="NOW";now.type="button";
- const forward=document.createElement("button");forward.textContent="Later ▶";forward.type="button";
- const clock=document.createElement("span");clock.className="sullyGuideClock";
- const count=document.createElement("span");count.className="muted";
- toolbar.append(search,genre);if(sullyGuideForeign)toolbar.append(country,englishOnly,language);toolbar.append(back,now,forward,clock,count);root.append(toolbar);
+ const back=document.createElement("button");back.textContent="‹";back.type="button";back.setAttribute("aria-label","Earlier");back.title="Earlier";
+ const now=document.createElement("button");now.textContent="Now";now.type="button";now.setAttribute("aria-label","Now");
+ const forward=document.createElement("button");forward.textContent="›";forward.type="button";forward.setAttribute("aria-label","Later");forward.title="Later";
+ const clock=document.createElement("span");clock.className="sullyGuideClock";clock.setAttribute("aria-live","polite");
+ const count=document.createElement("span");count.className="sullyGuideResultCount";count.setAttribute("role","status");count.hidden=true;
+ const filters=document.createElement("div");filters.className="sullyGuideFilters";
+ const searchWrap=document.createElement("label");searchWrap.className="sullyGuideSearchWrap";const icon=document.createElement("span");icon.className="sullyGuideSearchIcon";icon.setAttribute("aria-hidden","true");searchWrap.append(icon,search);filters.append(searchWrap,genre);
+ if(sullyGuideForeign)filters.append(country,englishOnly,language);
+ const timing=document.createElement("div");timing.className="sullyGuideTiming";const transport=document.createElement("div");transport.className="sullyGuideTimeButtons";transport.append(back,now,forward);timing.append(clock,transport);
+ toolbar.append(filters,timing);root.append(toolbar,count,guideStatus);
  const views=document.createElement("div");views.className="sullyGuideViewTabs";root.append(views);
  const onNow=document.createElement("section");onNow.className="sullyGuideOnNow";root.append(onNow);
  const scroller=document.createElement("div");scroller.className="sullyRetroGuideScroll";root.append(scroller);
- const more=document.createElement("button");more.className="watch";more.textContent="Show more stations";root.append(more);
+ const more=document.createElement("button");more.className="sullyGuideMore";more.textContent="More channels";root.append(more,sportsDetails,guideInfo);
  let offset=0,limit=36;
  function group(c){
   const t=[c.name,...(c.categories||[])].join(" ").toLowerCase();
@@ -3449,7 +3481,7 @@ function renderGuide(sportsWasOpen=false){
   const base=new Date();base.setMinutes(Math.floor(base.getMinutes()/30)*30,0,0);base.setMinutes(base.getMinutes()+offset*30);
   const slots=Array.from({length:6},(_,i)=>new Date(base.getTime()+i*1800000));
   const endTime=new Date(base.getTime()+slots.length*1800000);
-  clock.textContent=base.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+" · "+fmt(base)+"–"+fmt(endTime);
+  const today=new Date();const sameDay=base.toDateString()===today.toDateString();clock.textContent=(sameDay?"Today":base.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))+" · "+fmt(base)+"–"+fmt(endTime);now.setAttribute("aria-pressed",String(offset===0));
   const matches=channels.filter(c=>{
    if(unavailable.has(c.id)||sullyFailed(c.id)||!streams.has(c.id))return false;
    if(sullyGuideForeign?sullyDomestic(c):!sullyDomestic(c))return false;
@@ -3476,12 +3508,12 @@ function renderGuide(sportsWasOpen=false){
     live.forEach(g=>{const c=g.primary,{now,minutesLeft}=sullyGuideNowNext(c);if(!now)return;const b=sullyAction("",()=>watchChannel(c),"sullyGuideNowCard");b.setAttribute("aria-label","Watch "+now.title+" on "+c.name);const label=document.createElement("strong");label.textContent=now.title;
      const meta=document.createElement("span");meta.textContent=c.name+" · "+minutesLeft+" min left";const bar=document.createElement("span");bar.className="sullyGuideProgress";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,100*(Date.now()-Date.parse(now.start))/(Date.parse(now.end)-Date.parse(now.start))))+"%";bar.append(fill);b.append(label,meta,bar);rail.append(b)});onNow.append(rail)}
   }
-  const shown=scheduled.slice(0,limit);count.textContent=shown.length+" / "+scheduled.length+" scheduled channels";
-
-  guideStatus.textContent=fresh?"Verified program listings updated "+updated.toLocaleString()+" · Only channels with actual scheduled shows appear":"Waiting for fresh verified program listings · No unscheduled channels shown";
+  const shown=scheduled.slice(0,limit);count.hidden=!(search.value.trim()||genre.value!=="All Categories"||sullyGuideView!=="all");count.textContent=scheduled.length+" matching "+(scheduled.length===1?"channel":"channels");
+  guideStatus.hidden=Boolean(fresh);guideStatus.textContent=fresh?"":"Listings are temporarily unavailable. Please try again later.";
+  sourceText.textContent=fresh?"Schedules last updated "+updated.toLocaleString()+". Channels appear when a schedule is available. Actual broadcast times may change.":"The guide is waiting for a schedule update.";
   const table=document.createElement("div");table.className="sullyRetroGuideTable";table.setAttribute("role","table");table.setAttribute("aria-label","Live television time grid");
   const header=document.createElement("div");header.className="sullyRetroGuideRow sullyRetroGuideHead";header.setAttribute("role","row");
-  const stationHead=document.createElement("div");stationHead.className="sullyRetroGuideStation";stationHead.textContent="CH · STATION";header.append(stationHead);
+  const stationHead=document.createElement("div");stationHead.className="sullyRetroGuideStation";stationHead.textContent="CHANNEL";header.append(stationHead);
   slots.forEach(d=>{const el=document.createElement("div");el.className="sullyRetroGuideTime";el.textContent=fmt(d);header.append(el)});table.append(header);
   shown.forEach((c,i)=>{
    const row=document.createElement("div");row.className="sullyRetroGuideRow";row.setAttribute("role","row");
@@ -3506,7 +3538,7 @@ function renderGuide(sportsWasOpen=false){
   });
   scroller.append(table);
   if(!shown.length){const empty=document.createElement("p");empty.className="muted";empty.textContent=fresh?"No verified programs are scheduled in this time window. Try Earlier or Later.":"No current program schedules have been verified yet. The guide will populate automatically when the source update succeeds.";scroller.append(empty)}
-  more.hidden=shown.length>=scheduled.length;more.textContent="Show more stations ("+(scheduled.length-shown.length)+" remaining)";
+  more.hidden=shown.length>=scheduled.length;more.textContent="More channels";
  }
  back.onclick=()=>{offset-=6;draw()};forward.onclick=()=>{offset+=6;draw()};now.onclick=()=>{offset=0;draw()};
  more.onclick=()=>{limit+=36;draw()};
