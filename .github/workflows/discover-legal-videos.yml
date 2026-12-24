@@ -1,8 +1,6 @@
 name: Discover legally reusable videos
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 10 * * *'
 permissions:
   contents: write
 concurrency:
@@ -26,6 +24,7 @@ jobs:
           git add data/legal-library.json
           if ! git diff --cached --quiet; then
             git commit -m "Automatically discover openly licensed video catalog entries"
+            git pull --rebase
             git push
           fi
 
