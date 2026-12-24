@@ -48,7 +48,10 @@ const {chromium}=require('playwright');
     }
     return route.abort();
    });
+   await page.addInitScript(()=>{if(!localStorage.getItem('flicktown-display-v2'))localStorage.setItem('sully-appearance-theme','halloween')});
    await page.goto(origin,{waitUntil:'domcontentloaded'});
+   assert.equal(await page.evaluate(()=>document.body.dataset.sullyTheme),'classic','Existing wallpaper users should enter cinema mode by default');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('flicktown-previous-wallpaper')),'halloween','Preserve previous wallpaper preference');
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===8);
    assert(await page.getByRole('heading',{name:'Cosmic Dawn'}).isVisible(),'Home must render on first visit');
    assert.equal(await page.locator('header').getByText(/Luna on the Streets/i).count(),0,'Keep Luna out of the main service brand');
@@ -124,20 +127,21 @@ const {chromium}=require('playwright');
      await page.waitForTimeout(80);
      const layout=await page.locator('#sullyNavigationDock').evaluate(dock=>{
       const rect=dock.getBoundingClientRect(),buttons=[...dock.querySelectorAll('button')],boxes=buttons.map(b=>b.getBoundingClientRect());
-      return {fixed:getComputedStyle(dock).position,bottom:rect.bottom,height:rect.height,viewport:innerHeight,
+      const logo=document.querySelector('header .logo').getBoundingClientRect(),search=document.getElementById('sullySearchForm').getBoundingClientRect();
+      return {fixed:getComputedStyle(dock).position,top:rect.top,bottom:rect.bottom,height:rect.height,viewport:innerHeight,desktopClear:rect.left>=logo.right&&rect.right<=search.left,
        hits:buttons.every((b,i)=>{const r=boxes[i];return r.height>=44&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b}),
        overlap:boxes.some((a,i)=>boxes.some((b,j)=>i<j&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)),
        overflow:document.documentElement.scrollWidth>innerWidth,
        reserved:parseFloat(getComputedStyle(document.body).paddingBottom)>=rect.height};
      });
-     assert.equal(layout.fixed,'fixed');assert(Math.abs(layout.bottom-layout.viewport)<1,JSON.stringify(layout));
+     assert.equal(layout.fixed,'fixed');if(width>=1440){assert(layout.top>=0&&layout.top<20&&layout.desktopClear,JSON.stringify(layout))}else assert(Math.abs(layout.bottom-layout.viewport)<1,JSON.stringify(layout));
      if(layout.overflow){console.log('OVERFLOW',width,theme,await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).map(el=>({tag:el.tagName,id:el.id,cls:el.className,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})).slice(0,20)));await page.screenshot({path:'navigation-'+width+'.png',fullPage:true})}
      assert(layout.hits,JSON.stringify(layout));assert(!layout.overlap);assert(!layout.overflow);assert(layout.reserved);
     }
     await page.locator('#sullyCategories').click();
     assert.equal(await page.locator('#sullyCategories').getAttribute('aria-expanded'),'true');
     const menu=await page.locator('#sullyMenu').boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox();
-    assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Category menu must stay above navigation');
+    if(width>=1440)assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop More menu must stay below top navigation');else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
     await page.keyboard.press('Escape');assert.equal(await page.locator('#sullyMenu').isVisible(),false);
     await page.locator('#search').click();
     assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
@@ -212,6 +216,12 @@ const {chromium}=require('playwright');
     await page.evaluate(()=>{scrollTo(0,document.documentElement.scrollHeight)});
     if(theme==='space')await page.screenshot({path:'navigation-'+width+'.png',fullPage:true});
    }
+   await page.evaluate(()=>sullyCategory("💖 Nicol's Station"));
+   assert(await page.getByRole('heading',{name:'Lifestyle & Reality',exact:true}).isVisible());
+   assert(await page.getByRole('button',{name:'All Lifestyle',exact:true}).isVisible());
+   assert.equal(await page.getByText(/Filters match channel names and categories/).count(),0);
+   assert.deepEqual(await page.evaluate(()=>[categoryMatch({name:'24 Hour Free Movies',categories:['movies']},"💖 Nicol's Station"),categoryMatch({name:'Hallmark Movies',categories:['movies']},"💖 Nicol's Station"),categoryMatch({name:'Reality TV',categories:['reality']},"💖 Nicol's Station")]),[false,true,true]);
+   await page.locator('#sullyHome').click();
    const names=await page.locator('#sullyNavigationDock button').allTextContents();
    assert.equal(names.length,5);
    await page.locator('#sullyLive').click();

@@ -1313,6 +1313,45 @@ body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!i
 .sullyRetroGuideScroll{border:1px solid #383940!important;border-radius:10px!important}
 @media(max-width:640px){.sullyGuideToolbar{gap:8px!important}.sullyGuideFilters{width:100%;flex:1 1 100%;gap:7px}.sullyGuideSearchWrap{flex:1 1 150px;max-width:none}.sullyGuideToolbar select{max-width:43%!important}.sullyGuideTiming{justify-content:space-between;width:100%;flex:1 0 100%;gap:5px}.sullyGuideClock{font-size:12px!important}.sullyGuideTimeButtons button{min-width:37px}}
 </style>
+<style id="flicktownCinemaSystem20261223">
+/* A quiet, editorial default. The appearance picker still offers decorative themes. */
+html body[data-sully-theme="classic"]:not(.sullyKidsMode){background:#101012!important;background-image:none!important;color:#f5f5f7!important;--station-accent:#efc16b;--station-bg:#101012;--station-card:#202126;--station-header:#151518;--station-border:#33343b}
+html body[data-sully-theme="classic"]:not(.sullyKidsMode) header{background:#141416!important;background-image:none!important;box-shadow:none!important;border-bottom:1px solid #29292d!important}
+html body[data-sully-theme="classic"]:not(.sullyKidsMode) .sullyRoomHeading{background:transparent!important;border:0!important;box-shadow:none!important;padding:7px 0 12px!important}
+html body:not(.sullyKidsMode) .sullyRoomHeading h1{color:#f4f4f6!important;font-size:clamp(25px,2.15vw,36px)!important;font-weight:760!important;letter-spacing:-.045em!important;line-height:1.15!important}
+html body:not(.sullyKidsMode) .sullyCinemaSectionHeading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:space-between;font-size:22px!important;font-weight:720!important;letter-spacing:-.02em;color:#f2f2f5!important;margin:20px 0 14px!important}
+.sullyCinemaChannelCount{font-size:12px!important;color:#aaaab0!important;font-weight:500;letter-spacing:0}
+html body:not(.sullyKidsMode) .sullyMovieGenres{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:4px 0 14px!important}
+html body:not(.sullyKidsMode) .sullyMovieGenreButtons{background:transparent!important;border:0!important;gap:7px!important;scrollbar-width:none!important;overflow-x:auto!important;padding:4px 1px!important}
+html body:not(.sullyKidsMode) .sullyMovieGenreButtons::-webkit-scrollbar{display:none}
+html body:not(.sullyKidsMode) .sullyMovieGenreButtons button{border:1px solid #33343c!important;border-radius:22px!important;padding:8px 15px!important;background:#202126!important;box-shadow:none!important;min-height:42px!important;color:#d9d9df!important;font-size:13px!important;text-shadow:none!important;font-weight:600!important;white-space:nowrap!important}
+html body:not(.sullyKidsMode) .sullyMovieGenreButtons button.selected{background:#efc16b!important;color:#201b12!important;border-color:#efc16b!important;font-weight:750!important}
+html body:not(.sullyKidsMode) #filters{display:flex!important;gap:8px!important;justify-content:flex-end!important;align-items:center!important;margin:0 0 4px!important;background:transparent!important;border:0!important;padding:0!important}
+html body:not(.sullyKidsMode) #filters[hidden]{display:none!important}
+html body:not(.sullyKidsMode) #filters select{flex:0 1 auto!important;width:auto!important;max-width:175px!important;min-height:40px!important;border-radius:20px!important;background:#202126!important;border:1px solid #34343c!important;color:#dddde2!important;padding:7px 12px!important}
+html body:not(.sullyKidsMode) .sullyRoomChannelRail{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:22px 16px!important;margin:0 0 22px!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .art.sullyChannelArtwork{background:#2c2e36!important;border:0!important;box-shadow:none!important;border-radius:12px!important;overflow:hidden!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel button.watch.sullyChannelPlay{background:linear-gradient(140deg,#34363e,#282a31)!important;border:0!important;box-shadow:none!important;border-radius:12px!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelBrand{width:76%!important;height:64%!important;max-width:220px!important;background:#b9bbc2!important;border-radius:9px!important;box-shadow:none!important;padding:8px!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelBrand.sullyBrandFallback{background:transparent!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelPlayGlyph{background:#141418d9!important;right:9px!important;bottom:9px!important;width:31px!important;height:31px!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .info{background:transparent!important;padding:9px 1px 1px!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .info h3{font-size:14px!important;font-weight:620!important;color:#f1f1f3!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel:hover .art.sullyChannelArtwork{outline:2px solid #e5c083!important;outline-offset:2px}
+html body:not(.sullyKidsMode) .sullyHomeShelf h2{font-size:23px!important;font-weight:730!important;letter-spacing:-.03em!important}
+@media(min-width:1440px){
+ html body:not(.sullyKidsMode) main{max-width:1600px!important; padding:28px 32px 36px!important}
+ html body:not(.sullyKidsMode) header .top{max-width:1540px!important}
+ html body:not(.sullyKidsMode) #sullyNavigationDock{position:fixed!important;inset:4px auto auto 50%!important;transform:translateX(-50%)!important;width:550px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;gap:3px!important}
+ html body:not(.sullyKidsMode) #sullyNavigationDock button{font-size:14px!important;min-height:48px!important;border-radius:8px!important;gap:7px!important}
+ html body:not(.sullyKidsMode) #sullyMenu{inset:64px max(20px,calc((100vw - 1540px)/2)) auto auto!important;max-height:calc(100dvh - 84px)!important}
+ html body:not(.sullyKidsMode) .sullyRoomChannelRail{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important}
+ html body:not(.sullyKidsMode) .sullyMovieGenreButtons{flex-wrap:wrap!important}
+}
+@media(max-width:760px){html body:not(.sullyKidsMode) .sullyRoomChannelRail{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px 9px!important}html body:not(.sullyKidsMode) #filters select{max-width:48%!important;font-size:12px!important}html body:not(.sullyKidsMode) .sullyCinemaSectionHeading{font-size:19px!important}}
+@media(max-width:470px){html body:not(.sullyKidsMode) .sullyRoomChannelRail{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body:not(.sullyKidsMode) .sullyMovieGenreButtons button{font-size:12px!important;padding:7px 12px!important}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -2119,7 +2158,7 @@ function categoryMatch(c,room){
  const categories=(c.categories||[]).map(x=>String(x).toLowerCase());
  const text=name+" "+categories.join(" ");
  // Use explicit channel identity or provider category, never incidental program descriptions.
- if(activeRoom.includes("Nicol"))return /shopping|jewel|fashion|beauty|qvc|hsn|country|western|ranch|cowboy|rodeo|family|romance|romantic|drama|lifetime|lifestyle|reality|talent|competition|dating|home|classic|movie|film|music/.test(text);
+ if(activeRoom.includes("Nicol")){if(activeRoom===tab&&sullySubSelection[tab]==="Music")return /music|concert|talent|sing/.test(text);return /shopping|jewel|fashion|beauty|qvc|hsn|country.music|western|ranch|cowboy|rodeo|romance|romantic|lifetime|hallmark|lifestyle|reality|talent|competition|dating|home|garden|cooking|family.movie|heartwarming|love.story|housewives|game.show/.test(text)||categories.includes("lifestyle")||categories.includes("reality")}
  if(activeRoom.includes("Horror"))return /horror|ghost|paranormal|thriller|scary|suspense|monster|haunt|fright/.test(text);
  if(activeRoom.includes("Michele"))return /true.crime|crime|criminal|murder|unsolved|cold.case|detective|investigat|police|\\bcops?\\b|forensic|court|justice|law.and.order|mystery|wanted|prison|jail|sheriff|bodycam|interrogation|serial.killer|missing.person/.test(text);
  if(activeRoom.includes("Local News"))return categories.includes("news")||/news|local|regional/.test(name);
@@ -2287,12 +2326,11 @@ function sullySubMatch(c){
 function sullySubBar(){
  const options=sullySubcategories[tab];if(!options)return null;
  const wrap=document.createElement("section");wrap.className="sullyMovieGenres";
- const title=document.createElement("strong");title.textContent="Explore "+tab.replace(/^[^\p{L}]+/u,"").trim();wrap.append(title);
- const buttons=document.createElement("div");buttons.className="sullyMovieGenreButtons";
+ const buttons=document.createElement("div");buttons.className="sullyMovieGenreButtons";buttons.setAttribute("role","group");buttons.setAttribute("aria-label","Browse channel categories");
  const selected=sullySubSelection[tab]||options[0][0];
- options.forEach(([name])=>{const b=document.createElement("button");b.textContent=name;b.className=name===selected?"selected":"";b.onclick=()=>{sullySubSelection[tab]=name;page=0;render();jumpToCategory()};buttons.append(b)});
+ options.forEach(([name])=>{const b=document.createElement("button");b.textContent=name==="All Nicol\'s"?"All Lifestyle":name;b.className=name===selected?"selected":"";b.setAttribute("aria-pressed",String(name===selected));b.onclick=()=>{sullySubSelection[tab]=name;page=0;render();jumpToCategory()};buttons.append(b)});
  wrap.append(buttons);
- const note=document.createElement("p");note.textContent="Filters match channel names and categories; individual program schedules may differ.";wrap.append(note);
+
  return wrap;
 }
 
@@ -2960,7 +2998,7 @@ else if(sullySubcategories[tab])root.append(sullySubBar());
 
 const list=filtered();
 const groups=tab==="❤️ Favorites"||tab==="▶ Continue Watching"?list.map(c=>({primary:c,members:[c]})):sullyGroupChannels(list);
-$("status").textContent=groups.length.toLocaleString()+" channels"+(groups.length<list.length?" · "+list.length.toLocaleString()+" feeds":"");
+$("status").textContent="";
 
 if(tab==="🏠 Home"){
 if(history.length){
@@ -2992,7 +3030,7 @@ root.append(panel);
 
 const heading=document.createElement("h2");
 const selectedSub=sullySubcategories[tab]?(sullySubSelection[tab]||sullySubcategories[tab][0][0]):"";
-heading.textContent=tab==="🎬 Movies"?(sullyMovieGenre==="All Movies"?"📡 Live movie channels — All Genres":"📡 Live "+sullyMovieGenre+" movie channels"):"📡 Live channels"+(selectedSub?" — "+selectedSub:"");
+heading.textContent=tab==="🎬 Movies"?(sullyMovieGenre==="All Movies"?"Live movie channels":"Live "+sullyMovieGenre+" channels"):"Live channels"+(selectedSub&&!selectedSub.startsWith("All ")?" · "+selectedSub:"");heading.className="sullyCinemaSectionHeading";const roomCount=document.createElement("small");roomCount.className="sullyCinemaChannelCount";roomCount.textContent=groups.length+" channels";heading.append(roomCount);
 root.append(heading);
 
 const rail=document.createElement("div");
@@ -3338,7 +3376,7 @@ function openSullyThemes(){
   b.style.setProperty("--sully-theme-preview",sullyThemePreviews[id]);
   const label=document.createElement("strong");label.textContent=name;
   const sub=document.createElement("small");sub.textContent=detail;b.append(label,sub);
-  b.addEventListener("click",e=>{e.preventDefault();sullyApplyTheme(id);grid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateVariants()});
+  b.addEventListener("click",e=>{e.preventDefault();try{localStorage.setItem("flicktown-display-v2",id==="classic"?"cinema":"decorative")}catch(e){}sullyApplyTheme(id);grid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateVariants()});
   grid.append(b);
  });
  footer.append(status);p.append(head,grid,variants,footer);
@@ -3346,7 +3384,7 @@ function openSullyThemes(){
  if(workingExit)footer.append(workingExit);
  updateVariants();
 }
-try{sullyApplyTheme(localStorage.getItem("sully-appearance-theme")||"classic")}catch(e){sullyApplyTheme("classic")}
+try{const previous=localStorage.getItem("sully-appearance-theme")||"classic";const chosen=localStorage.getItem("flicktown-display-v2");if(!chosen&&previous!=="classic")localStorage.setItem("flicktown-previous-wallpaper",previous);sullyApplyTheme(chosen==="decorative"?previous:"classic");if(!chosen)localStorage.setItem("flicktown-display-v2","cinema")}catch(e){sullyApplyTheme("classic")}
 function openSullySettings(){
  const saved=localStorage.getItem("sully-compact-cards")==="yes";
  showSullyPanel('<strong>⚙️ Flicktown Settings</strong><p>Display preferences are saved on this device.</p><button onclick="setSullyCompact('+(!saved)+')">'+(saved?'Turn off compact cards':'Use compact channel cards')+'</button><button onclick="closeSullyPanel()">Close</button>');
