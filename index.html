@@ -2423,7 +2423,7 @@ function sullyHomeScreen(root){
  const chartStrip=document.createElement("section");chartStrip.className="flicktownHomeChartStrip";chartStrip.setAttribute("aria-label","Top 100 charts");chartStrip.append(flicktownChartChoices(false));root.append(chartStrip);
  sullySavedOrResumeSection(root,true);
  const feature=document.createElement("section");feature.className="sullyHomePrograms";root.append(feature);
- const intro=document.createElement("div");intro.className="flicktownMovieIntro";const copy=document.createElement("div");const tag=document.createElement("span");tag.textContent="THE COLLECTION";const title=document.createElement("h2");title.textContent="Find your next favorite.";const line=document.createElement("p");line.className="flicktownCollectionNote";line.textContent="Most popular first, based on recent Wikipedia interest. Watch here or open an official free source.";copy.append(tag,title,line);intro.append(copy,sullyAction("All movies",()=>{sullyDemandKind="movie";sullyDemandLanguage="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand")},"sullyTextButton"));feature.append(intro);
+ const intro=document.createElement("div");intro.className="flicktownMovieIntro";const copy=document.createElement("div");const tag=document.createElement("span");tag.textContent="THE COLLECTION";const title=document.createElement("h2");title.textContent="Find your next favorite.";const line=document.createElement("p");line.className="flicktownCollectionNote";line.textContent="Most popular first, based on recent Wikipedia interest. Watch here or open an official free source.";copy.append(tag,title,line);intro.append(copy,sullyAction("All movies",()=>{sullyDemandKind="movie";sullyDemandLanguage="all";sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess="all";sullyFamilyAge="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand")},"sullyTextButton"));feature.append(intro);
  const shelves=document.createElement("div");shelves.className="flicktownMovieShelves";feature.append(shelves);
  const bonus=document.createElement("section");bonus.className="flicktownLiveBonus";const bl=document.createElement("div");const small=document.createElement("span");small.className="sullyEyebrow";small.textContent="ALSO ON FLICKTOWN";const bh=document.createElement("h2");bh.textContent="Live TV, whenever you want it.";const bp=document.createElement("p");bp.textContent="News, sports, classic movie channels, entertainment and more. Browse the live lineup or open today's guide.";bl.append(small,bh,bp);const ba=document.createElement("div");ba.className="sullyCleanActions";ba.append(sullyAction("▶ Live TV",()=>sullyCategory("🇺🇸 USA"),"sullyPrimary"),sullyAction("TV Guide",()=>openGuide(),"sullyCleanButton"),sullyAction("Foreign TV",()=>sullyCategory("🌎 Foreign"),"sullyCleanButton"));bonus.append(bl,ba);root.append(bonus);
  sullyHousePromos(root);
@@ -2434,13 +2434,13 @@ function sullyHomeScreen(root){
   const movies=titles.filter(i=>i.kind==="movie");
   line.textContent=popularity.end?"Most popular first · 28-day Wikipedia interest, not streams. Unranked titles follow.":"Free titles · popularity data temporarily unavailable; catalogue order.";
   const program=i=>sullyProgramCard(i,!i._direct);
-  const demandShelf=(name,kind,entries=titles.filter(i=>i.kind===kind),key=null)=>sullyHomeShelf(shelves,name,entries,program,()=>{sullyDemandKind=kind;sullyDemandLanguage="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand",key)},"program");
+  const demandShelf=(name,kind,entries=titles.filter(i=>i.kind===kind),key=null)=>sullyHomeShelf(shelves,name,entries,program,()=>{sullyDemandKind=kind;sullyDemandLanguage="all";sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess="all";sullyFamilyAge="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand",key)},"program");
   demandShelf("Free movies","movie",movies);
-  for(const [key,label] of [["action","Action & adventure"],["comedy","Comedy"],["crime","Crime & mystery"],["horror","Horror & thrillers"],["western","Westerns"],["drama","Drama & romance"],["family","Family movies"],["classic","Silent classics"]]){const entries=movies.filter(i=>sullyCollectionMatch(i,key));if(entries.length>=2)demandShelf(label,"movie",entries,key)}
+  for(const [key,label] of [["action","Action & adventure"],["comedy","Comedy"],["crime","Crime & mystery"],["horror","Horror & thrillers"],["scifi","Sci-fi & fantasy"],["western","Westerns"],["drama","Drama & romance"],["family","Family movies"],["classic","Silent classics"]]){const entries=movies.filter(i=>sullyCollectionMatch(i,key));if(entries.length)demandShelf(label,"movie",entries,key)}
   demandShelf("Free TV shows","show");
   demandShelf("Documentaries","documentary",titles.filter(sullyIsDocumentaryItem));
   demandShelf("Short films","short");
-  for(const [key,label] of [["space","Space & science"],["history","History & biographies"],["nature","Nature & environment"]]){const entries=titles.filter(i=>i.kind==="documentary"||i.kind==="show").filter(i=>sullyCollectionMatch(i,key));if(entries.length>=2)demandShelf(label,"documentary",entries,key)}
+  for(const [key,label] of [["space","Space & science"],["history","History & biographies"],["nature","Nature & environment"]]){const entries=titles.filter(sullyIsDocumentaryItem).filter(i=>sullyCollectionMatch(i,key));if(entries.length)demandShelf(label,"documentary",entries,key)}
  }).catch(()=>{if(shelves.isConnected){const status=document.createElement("p");status.className="muted";status.textContent="The movie library is temporarily unavailable. Please try again.";shelves.append(status)}});
 }
 function sullyLiveCollections(root,domestic){
@@ -3416,13 +3416,24 @@ function flicktownGetPopularity(){
  return flicktownFreePopularityCache;
 }
 function flicktownFreeEntries(direct,links,popularity){
- const entries=[],seen=new Set(),scores=popularity?.scores||{};
+ const entries=[],groups=new Map(),scores=popularity?.scores||{};
+ const labels=i=>sullyTitleAudioLanguages(i).filter(v=>v!=="unknown");
  for(const x of direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>i.kind!=="archive"&&/^Free\b/i.test(i.access||"")&&flicktownHttps(i.url)).map(i=>({...i,_direct:false})))){
   if(!x.title)continue;
   const score=scores[x.id],value=Number.isInteger(score?.views)&&score.views>=0?score.views:null;
-  const identity=score?.article?"wiki:"+score.article.toLowerCase():x.wikiArticle?"wiki:"+x.wikiArticle.toLowerCase():x.kind+":"+flicktownNormalizeTitle(x.title)+":"+String(x.year||"");
-  if(seen.has(identity))continue;seen.add(identity);
-  entries.push({...x,_popularity:value,_popArticle:score?.article||x.wikiArticle||null});
+  const article=score?.article||x.wikiArticle||null;
+  const identity=article?"wiki:"+article.toLowerCase():x.kind+":"+flicktownNormalizeTitle(x.title)+":"+String(x.year||"");
+  const candidates=groups.get(identity)||[];
+  const lang=labels(x);
+  const match=candidates.find(y=>{const yl=labels(y);return !lang.length||!yl.length||lang.some(code=>yl.includes(code))});
+  if(match){
+   // Metadata is work-level, but license, URL, runtime and dialogue remain edition-specific.
+   match.genres=[...new Set([...(match.genres||[]),...(x.genres||[])])];
+   if((value??-1)>(match._popularity??-1)){match._popularity=value;match._popArticle=article}
+   continue;
+  }
+  const entry={...x,_popularity:value,_popArticle:article};
+  entries.push(entry);candidates.push(entry);groups.set(identity,candidates);
  }
  return entries.sort((a,b)=>(b._popularity??-1)-(a._popularity??-1)||(a._popularity!==null&&b._popularity!==null?String(a.title).localeCompare(String(b.title)):0));
 }
@@ -4719,11 +4730,11 @@ function sullyCollectionMatch(i,collection){
  if(collection==="space")return tags.some(x=>["space","science","astronomy","nature"].includes(x))&&["documentary","show","short"].includes(i.kind);
  if(collection==="quick")return Number.isFinite(i.durationSeconds)&&i.durationSeconds>0&&i.durationSeconds<=20*60&&["short","documentary","show"].includes(i.kind);
  if(collection==="classic")return i.kind==="movie"&&sullyIsSilent(i);
- const genres={comedy:["comedy"],drama:["drama","romance"],action:["action","adventure"],horror:["horror","thriller"],crime:["crime","mystery","true crime"],history:["history","historical","biography"],nature:["nature","wildlife","environment"],family:["family","children","kids","animation"],western:["western"],business:["business","technology"],sports:["sports"]};
+ const genres={comedy:["comedy"],drama:["drama","romance"],action:["action","adventure"],horror:["horror","thriller"],crime:["crime","mystery","true crime"],history:["history","historical","biography"],nature:["nature","wildlife","environment"],family:["family","children","kids","animation"],western:["western"],scifi:["sci-fi","science fiction","science-fiction","fantasy"],business:["business","technology"],sports:["sports"]};
  if(genres[collection])return ["movie","show","documentary","short"].includes(i.kind)&&tags.some(t=>genres[collection].includes(t));
  return true;
 }
-const sullyCollectionNames={space:"Space & science",quick:"Quick watches",classic:"Silent classics",comedy:"On-demand comedy",drama:"Drama & romance",action:"Action & adventure",horror:"Horror & thrillers",crime:"Crime & mystery stories",history:"History & biographies",nature:"Nature & environment",family:"Animation & family",western:"Westerns",business:"Business & technology",sports:"Sports stories"};
+const sullyCollectionNames={space:"Space & science",quick:"Quick watches",classic:"Silent classics",comedy:"On-demand comedy",drama:"Drama & romance",action:"Action & adventure",horror:"Horror & thrillers",crime:"Crime & mystery stories",history:"History & biographies",nature:"Nature & environment",family:"Animation & family",western:"Westerns",scifi:"Sci-fi & fantasy",business:"Business & technology",sports:"Sports stories"};
 
 // Public-domain original film publicity images; source pages retained for provenance.
 const sullyPosterArt={
@@ -4870,14 +4881,14 @@ function renderDemand(){
  const footer=document.createElement("details");footer.className="sullyAdvanced";const summary=document.createElement("summary");summary.textContent="More streaming services";footer.append(summary);
  const providers=document.createElement("div");providers.className="grid";providers.append(providerCard("Tubi","Free movies and television","https://tubitv.com/","🎬"),providerCard("Pluto TV","Free live and on-demand TV","https://pluto.tv/","📺"),providerCard("Plex","Free movies and shows","https://watch.plex.tv/","🍿"),providerCard("NASA+","Free documentaries and series","https://plus.nasa.gov/","★"));footer.append(providers);
  root.append(toolbar,languageBar,filters,familyAge,status,grid,more,footer);status.textContent="Loading titles…";
- let direct=[],links=[];
+ let direct=[],links=[],free=[];
  const draw=()=>{
   if(!root.isConnected||tab!=="🍿 On Demand")return;
   toolbar.replaceChildren();for(const [kind,label] of kinds){const b=sullyAction(label,()=>{sullyDemandCollection=null;sullyDemandKind=kind;sullyDemandLimit=36;draw()},"sullyDemandChip");b.classList.toggle("selected",sullyDemandKind===kind);b.setAttribute("aria-pressed",String(sullyDemandKind===kind));toolbar.append(b)}
   const q=$("search").value.trim().toLowerCase();const matches=item=>!q||[item.title,...(item.genres||[])].join(" ").toLowerCase().includes(q);
   const allowed=item=>sullyDemandKind==="all"||sullyDemandKind==="sources"||(sullyDemandKind==="documentary"?sullyIsDocumentaryItem(item):item.kind===sullyDemandKind);
   const rank={movie:0,show:1,documentary:2,short:3,other:4};
-  const all=(sullyDemandKind==="sources"?links:direct.map(x=>({...x,_direct:true})).concat(links.filter(x=>x.kind!=="archive"&&/^Free\b/i.test(x.access||"")))).filter(x=>allowed(x)&&matches(x)&&sullyCollectionMatch(x,sullyDemandCollection));
+  const all=(sullyDemandKind==="sources"?links:free).filter(x=>allowed(x)&&matches(x)&&sullyCollectionMatch(x,sullyDemandCollection));
   const genreMap=new Map();for(const i of all)for(const g of sullyGenreTags(i))genreMap.set(g.toLowerCase(),g);
   const yrs=[...new Set(all.map(sullyKnownYear).filter(y=>y!==null))].sort((a,b)=>b-a),decades=[...new Set(yrs.map(y=>Math.floor(y/10)*10))];
   options(genreSelect,[["all","All genres"],...[...genreMap].sort((a,b)=>a[1].localeCompare(b[1])),["unknown","Genre unknown"]],sullyDemandGenre);
@@ -4893,7 +4904,7 @@ function renderDemand(){
   const here=entries.filter(x=>x._direct).length;status.textContent=(sullyDemandCollection?sullyCollectionNames[sullyDemandCollection]+" · ":"")+entries.length+" title"+(entries.length===1?"":"s")+" · "+here+" play here · "+(entries.length-here)+" provider or source links"+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
  };
  sullyDemandRedraw=()=>{if(!grid.isConnected)return;const y=window.scrollY;draw();window.scrollTo({top:y,behavior:"instant"})};
- Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([a,b])=>{if(!grid.isConnected)return;direct=a;links=b;draw()}).catch(()=>{if(grid.isConnected)status.textContent="Library temporarily unavailable. Please try again."})
+ Promise.all([sullyGetPlayable(),sullyGetProviderTitles(),flicktownGetPopularity()]).then(([a,b,popularity])=>{if(!grid.isConnected)return;direct=a;links=b;free=flicktownFreeEntries(direct,links,popularity);draw()}).catch(()=>{if(grid.isConnected)status.textContent="Library temporarily unavailable. Please try again."})
 }
 
 async function loadDemand(append=false){
