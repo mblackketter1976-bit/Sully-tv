@@ -18,8 +18,16 @@ const {chromium}=require('playwright');
    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    const trendNow=new Date().toISOString(),trendOld=new Date(Date.now()-86400000).toISOString();
+   let deniedMediaRequests=0;
    await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.pathname.includes('denied-media')||url.pathname.includes('Denied.us')){deniedMediaRequests++;return route.abort()}
+    if(url.origin===origin&&url.pathname==='/data/playback-permissions.json'){
+      const common={rightsStatus:'approved',streamingAllowed:true,commercialAllowed:true,territory:'worldwide',musicStatus:'none',licensor:'Fixture owner',attribution:'Fixture test media',licenseUrl:'https://example.test/license',evidenceUrls:['https://example.test/rights'],reviewedAt:'2026-12-23'};
+      const live=['CNN.us','Local.us','ABC.us','ABC1.us','ABC2.us','Spanish.us','BBC.uk','Mexico.mx'].map(id=>({...common,kind:'live',id,sourceUrl:'https://fixture.invalid/'+id+'.m3u8'}));
+      const titles=['fixture-movie','fixture-spanish','fixture-french','fixture-silent','fixture-unknown'].map(id=>({...common,kind:'on-demand',id,sourceUrl:origin+'/fixture.webm'}));
+      return route.fulfill({json:{version:1,mode:'default-deny',direct:[...live,...titles],externalChannels:[{id:'OfficialFixture.us',linkType:'official-watch-page',watchUrl:'https://fixture.invalid/official-watch',evidenceUrls:['https://fixture.invalid/official-watch'],reviewedAt:'2026-12-23'}]}});
+    }
     // No provider media is fetched; deterministic archived rank and fresh metadata.
     const trendIds=Array.from({length:100},(_,i)=>'xtest'+String(i).padStart(3,'0'));
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-links.json'))return route.fulfill({json:{source:'Dailymotion',ids:trendIds,generatedAt:trendNow}});
@@ -62,8 +70,8 @@ const {chromium}=require('playwright');
        {id:'ABC2.us',name:'ABC News Live 2',country:'US',categories:['news']},
        {id:'Spanish.us',name:'Noticias Español',country:'US',categories:['news']},
        {id:'BBC.uk',name:'BBC',country:'GB',categories:['news']},
-       {id:'Mexico.mx',name:'Mexico TV',country:'MX',categories:['news']}];
-     if(file==='streams.json')data=['CNN.us','Local.us','ABC.us','ABC1.us','ABC2.us','Spanish.us','BBC.uk','Mexico.mx'].map(channel=>({channel,url:'https://fixture.invalid/'+channel+'.m3u8'}));
+       {id:'Mexico.mx',name:'Mexico TV',country:'MX',categories:['news']},{id:'Denied.us',name:'Denied channel fixture',country:'US',categories:['news']}];
+     if(file==='streams.json')data=['CNN.us','Local.us','ABC.us','ABC1.us','ABC2.us','Spanish.us','BBC.uk','Mexico.mx','Denied.us'].map(channel=>({channel,url:'https://fixture.invalid/'+channel+'.m3u8'}));
      if(file==='countries.json')data=[{code:'US',name:'United States'},{code:'GB',name:'United Kingdom'},{code:'MX',name:'Mexico'}];
      if(file==='feeds.json')data=[{channel:'CNN.us',languages:['eng']},{channel:'Spanish.us',languages:['spa']},{channel:'BBC.uk',languages:['eng']},{channel:'Mexico.mx',languages:['spa']}];
      return route.fulfill({json:data});
@@ -72,6 +80,11 @@ const {chromium}=require('playwright');
    });
    await page.addInitScript(()=>{if(!localStorage.getItem('flicktown-display-v2'))localStorage.setItem('sully-appearance-theme','halloween')});
    await page.goto(origin,{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>typeof sullyRightsData!=='undefined'&&sullyRightsData.direct.length>0&&channels.length>0);
+   assert(!await page.evaluate(()=>channels.some(c=>c.id==='Denied.us')),'Unapproved live stream excluded');
+   await page.evaluate(async()=>{watchChannel({id:'Denied.us',name:'Denied channel fixture'});sullyOpenProgram({id:'fixture-denied',title:'Denied title',status:'verified',rights:{source:'https://example.test/rights'},playback:{url:location.origin+'/denied-media.webm'}});await sullyProbeStream('https://fixture.invalid/Denied.us.m3u8');await sullyKidsTestPlayback({url:'https://fixture.invalid/Denied.us.m3u8'});});
+   assert.equal(deniedMediaRequests,0,'Unapproved source was never requested, including hidden preflight/decoder');
+   assert.deepEqual(await page.evaluate(()=>[!!sullySourceGrant('live','CNN.us','https://fixture.invalid/CNN.us.m3u8'),!!sullySourceGrant('live','CNN.us','https://fixture.invalid/CNN.us.m3u8','record'),!!sullySourceGrant('live','CNN.us','https://fixture.invalid/CNN.us.m3u8','midroll'),!!sullySourceGrant('live','CNN.us','https://fixture.invalid/Denied.us.m3u8'),!!sullyExternalChannel('OfficialFixture.us')]),[true,false,false,false,true],'Separate explicit scoped playback/record/ad permissions and exact URL');
    assert.equal(await page.evaluate(()=>document.body.dataset.sullyTheme),'classic','Existing wallpaper users should enter cinema mode by default');
    assert.match(await page.evaluate(()=>getComputedStyle(document.body).backgroundImage),/flicktown-midnight\.webp/,'Cinema mode loads the original atmospheric background');
    assert.equal(await page.evaluate(()=>localStorage.getItem('flicktown-previous-wallpaper')),'halloween','Preserve previous wallpaper preference');
