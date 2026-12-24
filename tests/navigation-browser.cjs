@@ -290,7 +290,7 @@ const {chromium}=require('playwright');
    assert.deepEqual(await page.evaluate(()=>[categoryMatch({name:'24 Hour Free Movies',categories:['movies']},"💖 Nicol's Station"),categoryMatch({name:'Hallmark Movies',categories:['movies']},"💖 Nicol's Station"),categoryMatch({name:'Reality TV',categories:['reality']},"💖 Nicol's Station")]),[false,true,true]);
    await page.locator('#sullyHome').click();
    const names=await page.locator('#sullyNavigationDock button').allTextContents();
-   assert.equal(names.length,5);
+   assert.equal(names.length,6);assert.match(names[2],/Top 100/,'Top 100 occupies a central primary navigation slot');
    await page.locator('#sullyLive').click();
    const us=await page.evaluate(()=>filtered().map(c=>c.id).sort());
    assert.deepEqual(us,['ABC.us','ABC1.us','ABC2.us','CNN.us','Local.us'],'Default Live must exclude non-US and Spanish channels');
