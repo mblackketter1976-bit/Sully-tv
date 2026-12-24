@@ -1741,7 +1741,7 @@ html body:not(.sullyKidsMode) #sullyNavigationDock #sullyCategories[aria-expande
 html body #sullyNavigationDock #sullyCategories span{font-size:17px!important;transition:none!important}
 html body #sullyNavigationDock #sullyCategories[aria-expanded="true"] span{transform:rotate(180deg)}
 @media(min-width:1440px){html body:not(.sullyKidsMode) #sullyMenu{inset:var(--flick-categories-top,64px) auto auto var(--flick-categories-left,55%)!important;max-height:calc(100dvh - var(--flick-categories-top,64px) - 12px)!important;width:min(390px,calc(100vw - 16px))!important}}
-@media(max-width:1439px){html body:not(.sullyKidsMode) #sullyMenu{inset:auto 8px calc(var(--sully-dock-height,58px) + 8px) auto!important;max-height:calc(100dvh - var(--sully-dock-height,58px) - 24px)!important}}
+@media(max-width:1439px){html body #sullyMenu{inset:auto 8px calc(var(--sully-dock-height,58px) + 8px) auto!important;max-height:min(68dvh,calc(100dvh - var(--sully-dock-height,58px) - 110px))!important}}
 @media(max-width:759px){html body:not(.sullyKidsMode) #sullyNavigationDock{grid-template-columns:1fr 1fr 1.4fr 1fr 1fr 1.18fr!important}html body #sullyNavigationDock #sullyCategories{flex-direction:column-reverse!important}}
 @media(max-width:380px){html body #sullyNavigationDock #sullyCategories{font-size:10px!important;letter-spacing:-.35px!important;padding-left:0!important;padding-right:0!important}html body:not(.sullyKidsMode) #sullyMenu .sullyMenuChoice{font-size:12px!important}}
 </style>
