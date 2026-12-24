@@ -71,7 +71,7 @@ const {chromium}=require('playwright');
    assert.equal(await docShelf.getByRole('link',{name:/Open Planetary Defenders on NASA/}).getAttribute('href'),'https://plus.nasa.gov/video/planetary-defenders/');
    assert.equal(await docShelf.getByRole('link',{name:/Open In the Age of AI on PBS FRONTLINE/}).getAttribute('href'),'https://www.pbs.org/wgbh/frontline/documentary/in-the-age-of-ai/');
    assert.equal(await docShelf.getByRole('link',{name:/Open Our Alien Earth: Iceland on NASA/}).count(),1);
-   const movie=page.getByRole('button',{name:'Watch Fixture Movie',exact:true});
+   const movie=movieShelf.getByRole('button',{name:'Watch Fixture Movie',exact:true});
    await movie.waitFor();await movie.click();
    const player=page.getByRole('dialog',{name:'Video player'});await player.locator('video').waitFor();
    await page.waitForFunction(()=>document.querySelector('[aria-label="Video player"] video')?.readyState>=1);
