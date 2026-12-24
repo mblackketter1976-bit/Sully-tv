@@ -3353,6 +3353,132 @@
       "metadataEvidence": "https://www.loc.gov/item/mbrs00046435/?fo=json",
       "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/",
       "originalReleaseEvidence": "https://www.loc.gov/item/2024600507/"
+    },
+    {
+      "id": "pbs-series-rick-steves-europe",
+      "title": "Rick Steves' Europe",
+      "kind": "show",
+      "genres": [
+        "Lifestyle",
+        "Travel",
+        "History"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/rick-steves-europe/",
+      "source_url": "https://www.pbs.org/video/rick-steves-europe-prague/",
+      "description": "Cultural travel and practical sightseeing with Rick Steves. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "wikiArticle": "Rick Steves' Europe"
+    },
+    {
+      "id": "pbs-series-secrets-of-the-dead",
+      "title": "Secrets of the Dead",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "History",
+        "Mystery"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/secrets-of-the-dead/",
+      "source_url": "https://www.pbs.org/video/secrets-of-spanish-florida-ccf003/",
+      "description": "Historical mysteries investigated through archaeology and scientific evidence. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "wikiArticle": "Secrets of the Dead"
+    },
+    {
+      "id": "pbs-series-craft-in-america",
+      "title": "Craft in America",
+      "kind": "show",
+      "genres": [
+        "Documentary",
+        "Lifestyle",
+        "Arts"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/craft-in-america/",
+      "source_url": "https://www.pbs.org/video/craft-america-celebration-episode/",
+      "description": "American makers, handmade arts, and cultural traditions. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "year": 2007
+    },
+    {
+      "id": "pbs-series-pbs-news-hour",
+      "title": "PBS News Hour",
+      "kind": "show",
+      "genres": [
+        "News",
+        "Current Affairs"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/newshour/",
+      "source_url": "https://www.pbs.org/video/december-4-2026-pbs-news-hour-full-episode-1796360401/",
+      "description": "Daily reporting and analysis of national and world news. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "alternateEvidence": "https://pr.pbs.org/video/december-23-2026-pbs-news-hour-full-episode-1798002001/",
+      "wikiArticle": "PBS News Hour"
+    },
+    {
+      "id": "pbs-series-washington-week",
+      "title": "Washington Week with The Atlantic",
+      "kind": "show",
+      "genres": [
+        "News",
+        "Current Affairs"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/washington-week/",
+      "source_url": "https://www.pbs.org/video/washington-week-with-the-atlantic-full-episode-112026-cPfULV/",
+      "description": "Weekly journalists' roundtable on public affairs. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "alternateEvidence": "https://pr.pbs.org/video/washington-week-with-the-atlantic-full-episode-121826-M591LS/",
+      "wikiArticle": "Washington Week",
+      "year": 1967
+    },
+    {
+      "id": "pbs-series-samantha-browns-places-to-love",
+      "title": "Samantha Brown's Places to Love",
+      "kind": "show",
+      "genres": [
+        "Lifestyle",
+        "Travel",
+        "Cooking"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/samantha-browns-places-love/",
+      "source_url": "https://www.pbs.org/video/the-food-special-part-3-iuac3F/",
+      "description": "Travel destinations, local food, and the people behind them. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
     }
   ],
   "article_map": {
