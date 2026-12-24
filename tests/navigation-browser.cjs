@@ -97,6 +97,11 @@ const {chromium}=require('playwright');
    assert.equal(await promo.getByRole('link',{name:/Old Sac Shirts/}).getAttribute('href'),'https://linktr.ee/oldsacshirtsandgifts');
    assert.equal(await promo.locator('iframe,video').count(),0,'No forced or hidden YouTube playback');
    assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'Flicktown','New brand on header');
+   const lunaHeader=page.getByRole('link',{name:'Luna on YouTube',exact:true});await lunaHeader.waitFor();assert.equal(await lunaHeader.getAttribute('href'),'https://www.youtube.com/@mblackketter');assert.equal(await lunaHeader.getAttribute('target'),'_blank');assert.match(await lunaHeader.getAttribute('rel'),/noopener noreferrer/);
+   async function assertHeaderLuna(){const layout=await page.evaluate(()=>{const selectors=['header .logo','#flicktownGuideLaunch','#flicktownLunaLink','#sullySearchForm','#sullyNavigationDock'],nodes=selectors.map(s=>document.querySelector(s)),rs=nodes.map(el=>el.getBoundingClientRect()),a=rs[2];return {viewport:innerWidth,boxes:rs.map(r=>[r.x,r.y,r.width,r.height]),overlap:rs.some((r,i)=>rs.some((q,j)=>i<j&&r.left<q.right-1&&r.right>q.left+1&&r.top<q.bottom-1&&r.bottom>q.top+1)),within:a.left>=0&&a.right<=innerWidth&&a.height>=44,hit:document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)?.closest('a')===nodes[2],overflow:document.documentElement.scrollWidth>innerWidth}});assert(!layout.overlap&&layout.within&&layout.hit&&!layout.overflow,'Luna link/header must remain accessible: '+JSON.stringify(layout))}
+   await assertHeaderLuna();
+   await page.context().route('https://www.youtube.com/@mblackketter',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture Luna channel</title>'}));const lunaPopupPromise=page.waitForEvent('popup');await lunaHeader.click();const lunaPopup=await lunaPopupPromise;await lunaPopup.waitForURL('https://www.youtube.com/@mblackketter');await lunaPopup.close();
+   if(width===1920){for(const w of [1440,1900]){await page.setViewportSize({width:w,height:900});await page.waitForTimeout(80);await assertHeaderLuna()}await page.setViewportSize({width:1920,height:900});await page.waitForTimeout(80)}
    const marquee=await page.locator('header .logo .sullyBrandWord').evaluate(e=>({text:e.textContent.trim(),family:getComputedStyle(e).fontFamily,italic:getComputedStyle(e.querySelector('.sullyBrandTv')).fontStyle}));
    assert.equal(marquee.text,'Flicktown');assert.match(marquee.family,/Georgia/);assert.equal(marquee.italic,'italic');
    assert.match(await page.locator('.sullySectionTitle h2').first().evaluate(e=>getComputedStyle(e).fontFamily),/Georgia/,'Movie shelf typography uses the cinema display face');
@@ -278,13 +283,28 @@ const {chromium}=require('playwright');
      if(layout.overflow){console.log('OVERFLOW',width,theme,await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).map(el=>({tag:el.tagName,id:el.id,cls:el.className,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})).slice(0,20)));await page.screenshot({path:'navigation-'+width+'.png',fullPage:true})}
      assert(layout.hits,JSON.stringify(layout));assert(!layout.overlap);assert(!layout.overflow);assert(layout.reserved);
     }
-    await page.locator('#sullyCategories').click();
-    assert.equal(await page.locator('#sullyCategories').getAttribute('aria-expanded'),'true');
-    const menu=await page.locator('#sullyMenu').boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox();
-    if(width>=1440)assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop More menu must stay below top navigation');else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
-    await page.keyboard.press('Escape');assert.equal(await page.locator('#sullyMenu').isVisible(),false);
-    await page.locator('#search').click();
+    const categoryTrigger=page.getByRole('button',{name:'Categories',exact:true});await categoryTrigger.click();
+    assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'true');
+    const dropdown=page.getByRole('region',{name:'Categories and tools'});await dropdown.waitFor();
+    assert(await dropdown.getByRole('button',{name:'All movies',exact:true}).evaluate(el=>el===document.activeElement),'First category receives focus');
+    const menu=await dropdown.boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox(),triggerBox=await categoryTrigger.boundingBox();
+    if(width>=1440){assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop Categories menu must stay below top navigation');assert(Math.abs(menu.x+menu.width-triggerBox.x-triggerBox.width)<=3,'Desktop dropdown is anchored to Categories, not right edge')}else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
+    await page.keyboard.press('Escape');assert.equal(await dropdown.isVisible(),false);assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'false');assert(await categoryTrigger.evaluate(el=>el===document.activeElement),'Escape restores trigger focus');
+    await categoryTrigger.click();await page.locator('#search').click();assert.equal(await dropdown.isVisible(),false,'Click outside closes category dropdown');
     assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
+    if(theme==='classic'){
+     // Explicit dropdown navigation clears unrelated filters and opens actual catalog slices.
+     await page.evaluate(()=>{sullyDemandGenre='comedy';sullyDemandYear='1932';sullyDemandRuntime='short';sullyDemandAccess='direct';sullyDemandLanguage='es';sullyFamilyAge='0-3';sullyDemandLimit=72});
+     await categoryTrigger.click();assert(await dropdown.getByRole('button',{name:'Westerns',exact:true}).isVisible());
+     await dropdown.getByRole('button',{name:'Westerns',exact:true}).click();assert.equal(await dropdown.isVisible(),false);assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'false');
+     await page.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/}).waitFor();assert.match(await page.locator('#content > p.muted').first().innerText(),/Westerns/);
+     assert.equal(await page.getByRole('link',{name:'Open The Hunger Games on Tubi',exact:true}).count(),0);
+     assert.deepEqual(await page.evaluate(()=>[sullyDemandKind,sullyDemandCollection,sullyDemandGenre,sullyDemandYear,sullyDemandRuntime,sullyDemandAccess,sullyDemandLanguage,sullyFamilyAge,sullyDemandLimit]),['movie','western','all','all','all','all','all','all',36]);
+     await categoryTrigger.click();await dropdown.getByRole('button',{name:'Sci-fi & fantasy',exact:true}).click();
+     await page.getByRole('link',{name:'Open The Hunger Games on Tubi',exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/}).count(),0);assert.equal(await page.evaluate(()=>sullyDemandCollection),'scifi');
+     await categoryTrigger.click();assert(await dropdown.getByRole('button',{name:'Settings',exact:true}).count()===1);assert(await dropdown.getByRole('button',{name:'🧸 Kids & Family',exact:true}).count()===1);await dropdown.getByRole('button',{name:'Close categories'}).click();
+     await page.locator('#sullyHome').click();
+    }
     // Use the exact registered category to preserve spelling and existing routing.
     await page.evaluate(()=>sullyCategory(tabs.find(t=>t.includes('Murder Mystery'))));
     assert.equal(await page.locator('#sullyBack').isEnabled(),true);
