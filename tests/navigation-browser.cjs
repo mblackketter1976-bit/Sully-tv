@@ -24,6 +24,15 @@ const {chromium}=require('playwright');
     const trendIds=Array.from({length:100},(_,i)=>'xtest'+String(i).padStart(3,'0'));
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-links.json'))return route.fulfill({json:{source:'Dailymotion',ids:trendIds,generatedAt:trendNow}});
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-archive.json'))return route.fulfill({json:{source:'Dailymotion',snapshots:[{generatedAt:trendOld,ids:[trendIds[2],trendIds[0]]},{generatedAt:trendNow,ids:trendIds}]}});
+    if(url.origin===origin&&url.pathname==='/data/free-source-titles.json')return route.fulfill({json:{items:[
+      {id:'free-show-a',title:'Fixture Free Show',kind:'show',year:2024,language:'en',genres:['Drama'],provider:'Official provider',access:'Free episodes · official provider',url:'https://fixture.invalid/show-a'},
+      {id:'free-show-b',title:'Fixture Free Show B',kind:'show',year:2023,language:'en',provider:'Official provider',access:'Free · official provider',url:'https://fixture.invalid/show-b'},
+      {id:'paid-show',title:'Fixture Paid Show',kind:'show',year:2026,provider:'Official provider',access:'Subscription',url:'https://fixture.invalid/paid'},
+      {id:'unsafe-show',title:'Fixture Unsafe Show',kind:'show',year:2026,provider:'Official provider',access:'Free · official provider',url:'javascript:alert(1)'}
+    ]}});
+    if(url.origin===origin&&url.pathname==='/data/free-popularity.json')return route.fulfill({json:{source:'Wikimedia PageViewInfo',start:'2026-11-25',end:'2026-12-22',scores:{
+      'tubi-hunger-games-2012':{article:'The Hunger Games (film)',views:600},'tubi-magnificent-seven-2016':{article:'The Magnificent Seven (2016 film)',views:500},'tubi-charade-1963':{article:'Charade (1963 film)',views:400},'fixture-movie':{article:'Fixture Movie (1932 film)',views:300},'tubi-his-girl-friday-1940':{article:'His Girl Friday',views:200},'free-show-a':{article:'Fixture Free Show',views:99},'free-show-b':{article:'Fixture Free Show B',views:88},'paid-show':{article:'Fixture Paid Show',views:999},'unsafe-show':{article:'Fixture Unsafe Show',views:999}
+    }}});
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-pulse.json'))return route.fulfill({json:{source:'W2TCH Pulse',source_url:'https://w2tch.com/press/',license:'CC BY 4.0',license_url:'https://creativecommons.org/licenses/by/4.0/',dataset_url:'https://huggingface.co/datasets/w2tch/daily-pulse',note:'Includes upcoming titles. Adapted to the first 100 titles.',metric:'W2TCH Pulse popularity score (not streaming views)',date:trendNow.slice(0,10),updated_at:trendNow,movies:[{rank:1,title:'Upcoming Fixture',year:2027,score:110,url:'https://w2tch.com/movies/upcoming-fixture/'},{rank:2,title:'Fixture Movie',year:1932,score:99,url:'https://w2tch.com/movies/fixture-movie/'},{rank:3,title:'Fixture Movie',year:2010,score:88,url:'javascript:alert(1)'},{rank:4,title:'His Girl Friday',year:1940,score:77,url:'https://w2tch.com/movies/his-girl-friday/'},{rank:5,title:'Avengers: Doomsday',year:2026,imdb_id:'tt21357150',score:75,url:'https://w2tch.com/movies/avengers-doomsday/'},{rank:6,title:"It's a Wonderful Life",year:1946,imdb_id:'tt0038650',score:72,url:'https://w2tch.com/movies/its-a-wonderful-life/'},...Array.from({length:94},(_,i)=>({rank:i+7,title:'Fixture chart '+(i+7),year:2026,score:20,url:'https://w2tch.com/movies/fixture-chart-'+(i+7)+'/'}))],shows:[{rank:1,title:'Fixture Show',year:2026,imdb_id:'tt0000001',score:77,url:'https://w2tch.com/shows/fixture-show/'},{rank:2,title:'Fixture Show 2',year:2024,imdb_id:'tt0000002',score:44}]}});
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-tvmaze-artwork.json'))return route.fulfill({json:{source:'TVmaze',artwork:{tt0000001:{imdb_id:'tt0000001',title:'Fixture Show',year:2026,url:'https://static.tvmaze.com/uploads/images/medium_portrait/1/1.jpg',source_url:'https://www.tvmaze.com/shows/1234/fixture-show',source_id:1234},tt0000002:{imdb_id:'tt0000002',title:'Fixture Show 2',year:1990,url:'https://static.tvmaze.com/uploads/images/medium_portrait/2/2.jpg',source_url:'https://www.tvmaze.com/shows/4321/wrong-show',source_id:4321}}}});
     if(url.hostname==='static.tvmaze.com'||url.hostname==='thumb.wikimedia.org')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#36557d"/></svg>'});
@@ -68,6 +77,9 @@ const {chromium}=require('playwright');
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===8);
    assert(await page.getByRole('heading',{name:'His Girl Friday'}).isVisible(),'Home must feature a real movie on first visit');
    const movieShelf=page.getByRole('region',{name:'Free movies — scroll horizontally',exact:true});await movieShelf.waitFor();
+   assert.match(await movieShelf.locator('.sullyCinematicProgram').first().innerText(),/The Hunger Games/,'Home sorts measured popularity first');
+   const comedyShelf=page.getByRole('region',{name:'Comedy — scroll horizontally',exact:true});await comedyShelf.waitFor();
+   assert.match(await comedyShelf.locator('.sullyCinematicProgram').first().innerText(),/Charade/,'Genre shelf uses the same popularity order');
    const illustrated=movieShelf.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/});await illustrated.waitFor();
    assert.equal(await illustrated.getAttribute('data-cover-kind'),'illustration','Recent films without verified poster rights use original editorial art');
    assert.match(await illustrated.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/flicktown-illustrations-20261223\.png/,'Actual editorial image asset is used');
@@ -113,28 +125,23 @@ const {chromium}=require('playwright');
    const chartChoices=page.getByRole('group',{name:'Choose Top 100 chart'});
    await chartChoices.getByRole('button',{name:'Top 100 movies',exact:true}).click();
    const movieChart=page.getByRole('region',{name:'Movies popularity chart'});await movieChart.waitFor();
-   await movieChart.getByText('100 of 100 ranked movies',{exact:false}).waitFor();
+   await movieChart.getByText('5 of 5 ranked movies',{exact:false}).waitFor();
    assert.equal(await chartChoices.getByRole('button',{name:'Top 100 movies',exact:true}).getAttribute('aria-pressed'),'true');
-   assert.equal(await movieChart.locator('.flicktownPulseCard').count(),100);
-   assert.equal(await movieChart.locator('.flicktownPulseCover').count(),100,'every movie has artwork');
-   const chartIllustration=movieChart.locator('.flicktownPulseCover[data-art-kind="illustration"]');assert.equal(await chartIllustration.count(),1);assert.match(await chartIllustration.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/flicktown-chart-illustrations-a\.webp/);assert(await chartIllustration.getByText('Original illustration',{exact:true}).isVisible());
-   assert.equal(await movieChart.locator('.flicktownPulseCover[data-art-kind="historic"]').count(),1);assert(await movieChart.getByRole('link',{name:/Historic poster provenance for It's a Wonderful Life/}).isVisible());
-   assert.equal(await movieChart.locator('.flicktownPulseCover[data-art-kind="title"]').count(),98);
-   const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('Upcoming Fixture',{exact:true}).isVisible());assert.equal(await firstRank.getByRole('button',{name:'▶ Play here'}).count(),0);
-   assert.equal(await firstRank.getByRole('link',{name:'Title details for Upcoming Fixture'}).getAttribute('href'),'https://w2tch.com/movies/upcoming-fixture/');
-   const exact=movieChart.locator('.flicktownPulseCard').nth(1),wrong=movieChart.locator('.flicktownPulseCard').nth(2),external=movieChart.locator('.flicktownPulseCard').nth(3);
-   assert(await exact.getByRole('button',{name:'▶ Play here'}).isVisible());assert(await wrong.getByText('No exact free catalog match yet').isVisible());assert.equal(await wrong.getByRole('link',{name:'Chart source for Fixture Movie'}).getAttribute('href'),'https://w2tch.com/press/');
-   assert.equal(await external.getByRole('link',{name:'Open Tubi ↗'}).getAttribute('href'),'https://tubitv.com/movies/100024092/his-girl-friday');
-   assert(await movieChart.getByText(/not streaming views/).isVisible());assert.equal(await movieChart.getByRole('link',{name:'Original dataset'}).getAttribute('href'),'https://huggingface.co/datasets/w2tch/daily-pulse');assert(await movieChart.getByText(/Includes upcoming titles/).isVisible());assert.equal(await movieChart.locator('iframe,video,audio').count(),0);
-   await movieChart.getByRole('searchbox',{name:'Search popular movies'}).fill('Upcoming');assert.equal(await movieChart.locator('.flicktownPulseCard').count(),1);
+   const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('The Hunger Games',{exact:true}).isVisible());assert.match(await firstRank.getByRole('link',{name:'Watch on Tubi ↗'}).getAttribute('href'),/tubitv.com/);
+   assert.equal(await movieChart.locator('.flicktownPulseCard').filter({hasText:'Upcoming Fixture'}).count(),0,'No unavailable upcoming title from old W2TCH chart');
+   const direct=movieChart.locator('.flicktownPulseCard').filter({has:page.getByText('Fixture Movie',{exact:true})});assert(await direct.getByRole('button',{name:'▶ Play here'}).isVisible());
+   assert.equal(await movieChart.locator('.flicktownPulseCard').filter({hasText:'Murder Mystery'}).count(),0,'Paid title never enters chart');
+   assert.equal(await movieChart.locator('.flicktownPulseCover[data-art-kind="catalog-illustration"]').count()>=1,true,'Reuse editorial cover art for free titles');
+   assert(await movieChart.getByText(/This is not audience or streaming data/).isVisible());assert.equal(await movieChart.locator('iframe,video,audio').count(),0);
+   await movieChart.getByRole('searchbox',{name:'Search popular movies'}).fill('Upcoming');assert.equal(await movieChart.locator('.flicktownPulseCard').count(),0);
    await chartChoices.getByRole('button',{name:'Top 100 shows',exact:true}).click();
    const showChart=page.getByRole('region',{name:'TV shows popularity chart'});await showChart.getByText('2 of 2 ranked tv shows',{exact:false}).waitFor();
-   assert.equal(await showChart.locator('.flicktownPulseCard').count(),2);
-   assert.equal(await showChart.locator('.flicktownPulseCover[data-art-kind="tvmaze"]').count(),1,'exact title + year TVmaze match');assert.equal(await showChart.locator('.flicktownPulseCover[data-art-kind="title"]').count(),1,'year mismatch uses original fallback');
-   assert.equal(await showChart.getByRole('link',{name:'TVmaze poster source for Fixture Show',exact:true}).getAttribute('href'),'https://www.tvmaze.com/shows/1234/fixture-show');assert(await showChart.getByText(/image rights remain with their owners/).isVisible());
+   assert(await showChart.locator('.flicktownPulseCard').first().getByText('Fixture Free Show',{exact:true}).isVisible());
+   assert.equal(await showChart.locator('.flicktownPulseCard').filter({hasText:/Fixture Paid Show|Fixture Unsafe Show/}).count(),0);
+   assert.equal(await showChart.locator('iframe,video,audio').count(),0);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chart grid fits viewport');
    await page.locator('#sullyHome').click();
-   const homeChart=page.getByRole('region',{name:'Top 100 charts'});await homeChart.getByRole('button',{name:'Top 100 movies',exact:true}).click();await movieChart.getByText('100 of 100 ranked movies',{exact:false}).waitFor();
+   const homeChart=page.getByRole('region',{name:'Top 100 charts'});await homeChart.getByRole('button',{name:'Top 100 movies',exact:true}).click();await movieChart.getByText('5 of 5 ranked movies',{exact:false}).waitFor();
    await chartChoices.getByRole('button',{name:'Top 100 videos',exact:true}).click();await trending.getByRole('link',{name:'Watch Trend video xtest099 on Dailymotion'}).waitFor();
    await page.locator('#sullyHome').click();
    const docShelf=page.getByRole('region',{name:'Documentaries — scroll horizontally',exact:true});await docShelf.waitFor();

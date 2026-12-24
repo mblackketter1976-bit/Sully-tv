@@ -1,0 +1,430 @@
+{
+  "source": "Wikimedia PageViewInfo",
+  "source_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+  "license": "CC0 1.0",
+  "metric": "English Wikipedia article page views (28 days; interest proxy, not streams)",
+  "start": "2026-11-25",
+  "end": "2026-12-22",
+  "scores": {
+    "tubi-his-girl-friday-1940": {
+      "article": "His Girl Friday",
+      "views": 11308
+    },
+    "tubi-hitch-hiker-1953": {
+      "article": "The Hitch-Hiker",
+      "views": 2692
+    },
+    "tubi-charade-1963": {
+      "article": "Charade (1963 film)",
+      "views": 21505
+    },
+    "tubi-little-shop-1960": {
+      "article": "The Little Shop of Horrors",
+      "views": 14900
+    },
+    "tubi-night-living-dead-1968": {
+      "article": "Night of the Living Dead",
+      "views": 23999
+    },
+    "tubi-last-man-earth-1964": {
+      "article": "The Last Man on Earth (1964 film)",
+      "views": 7582
+    },
+    "tubi-stranger-1946": {
+      "article": "The Stranger (1946 film)",
+      "views": 5986
+    },
+    "tubi-magnificent-seven-1960": {
+      "article": "The Magnificent Seven",
+      "views": 30426
+    },
+    "tubi-mclintock-1963": {
+      "article": "McLintock!",
+      "views": 10110
+    },
+    "tubi-robin-hood-1938": {
+      "article": "The Adventures of Robin Hood",
+      "views": 8066
+    },
+    "tubi-hunger-games-2012": {
+      "article": "The Hunger Games (film)",
+      "views": 375569
+    },
+    "tubi-magnificent-seven-2016": {
+      "article": "The Magnificent Seven (2016 film)",
+      "views": 29036
+    },
+    "tubi-mockingjay-part-one-2014": {
+      "article": "The Hunger Games: Mockingjay – Part 1",
+      "views": 213311
+    },
+    "tubi-little-princess-1939": {
+      "article": "The Little Princess (1939 film)",
+      "views": 3832
+    },
+    "tubi-anastasia-2020": {
+      "article": "Anastasia: Once Upon a Time",
+      "views": 1820
+    },
+    "plex-the-general-1926": {
+      "article": "The General (1926 film)",
+      "views": 7331
+    },
+    "commons:75489164": {
+      "article": "Safety Last!",
+      "views": 2616
+    },
+    "commons:75596372": {
+      "article": "Three Ages",
+      "views": 635
+    },
+    "commons:132157193": {
+      "article": "Souls for Sale",
+      "views": 363
+    },
+    "commons:144947280": {
+      "article": "Waxworks (1924 film)",
+      "views": 360
+    },
+    "commons:158109089": {
+      "article": "Wolf Song",
+      "views": 202
+    },
+    "source-paywall-business-of-scholarship-2018": {
+      "article": "Paywall: The Business of Scholarship",
+      "views": 50
+    },
+    "source-blender-tears-of-steel-2012": {
+      "article": "Tears of Steel",
+      "views": 792
+    },
+    "source-blender-sintel-2010": {
+      "article": "Sintel",
+      "views": 1483
+    },
+    "source-blender-spring-2019": {
+      "article": "Spring (2019 film)",
+      "views": 470
+    },
+    "source-blender-elephants-dream-2006": {
+      "article": "Elephants Dream",
+      "views": 1370
+    },
+    "source-blender-big-buck-bunny-2008": {
+      "article": "Big Buck Bunny",
+      "views": 8652
+    },
+    "wikiflix-Q272599": {
+      "article": "All Quiet on the Western Front (1930 film)",
+      "views": 16072
+    },
+    "wikiflix-Q151895": {
+      "article": "Nosferatu",
+      "views": 43688
+    },
+    "wikiflix-Q214723": {
+      "article": "The Gold Rush",
+      "views": 5511
+    },
+    "wikiflix-Q374172": {
+      "article": "The Kid (1921 film)",
+      "views": 6602
+    },
+    "wikiflix-Q272036": {
+      "article": "Wings (1927 film)",
+      "views": 10058
+    },
+    "wikiflix-Q463620": {
+      "article": "The Broadway Melody",
+      "views": 3211
+    },
+    "wikiflix-Q465087": {
+      "article": "The Jazz Singer",
+      "views": 14252
+    },
+    "wikiflix-Q669929": {
+      "article": "The Circus (1928 film)",
+      "views": 3017
+    },
+    "wikiflix-Q153886": {
+      "article": "The Cabinet of Dr. Caligari",
+      "views": 14796
+    },
+    "wikiflix-Q2452327": {
+      "article": "Blood and Sand (1922 film)",
+      "views": 606
+    },
+    "wikiflix-Q3228140": {
+      "article": "Women of Ryazan",
+      "views": 112
+    },
+    "wikiflix-Q1948270": {
+      "article": "Where Are My Children?",
+      "views": 384
+    },
+    "wikiflix-Q2590533": {
+      "article": "Tillie's Punctured Romance (1914 film)",
+      "views": 620
+    },
+    "wikiflix-Q2138984": {
+      "article": "The Cameraman",
+      "views": 1273
+    },
+    "wikiflix-Q1257198": {
+      "article": "Three Ages",
+      "views": 635
+    },
+    "wikiflix-Q2439201": {
+      "article": "It (1927 film)",
+      "views": 2329
+    },
+    "wikiflix-Q1188131": {
+      "article": "Seven Chances",
+      "views": 907
+    },
+    "wikiflix-Q4000773": {
+      "article": "Girl Shy",
+      "views": 408
+    },
+    "wikiflix-Q1366541": {
+      "article": "Show People",
+      "views": 563
+    },
+    "wikiflix-Q3201653": {
+      "article": "The Eagle (1925 film)",
+      "views": 443
+    },
+    "wikiflix-Q2567265": {
+      "article": "Whoopee! (film)",
+      "views": 777
+    },
+    "wikiflix-Q1251713": {
+      "article": "Untamed (1929 film)",
+      "views": 335
+    },
+    "wikiflix-Q2434554": {
+      "article": "A Sailor-Made Man",
+      "views": 192
+    },
+    "wikiflix-Q1580597": {
+      "article": "Holiday (1930 film)",
+      "views": 1432
+    },
+    "wikiflix-Q1547717": {
+      "article": "The Plastic Age (film)",
+      "views": 365
+    },
+    "wikiflix-Q192206": {
+      "article": "Intolerance (film)",
+      "views": 9839
+    },
+    "wikiflix-Q151177": {
+      "article": "Strike (1925 film)",
+      "views": 1291
+    },
+    "wikiflix-Q1214957": {
+      "article": "Mother (1926 film)",
+      "views": 498
+    },
+    "wikiflix-Q1807931": {
+      "article": "Storm over Asia (1928 film)",
+      "views": 289
+    },
+    "wikiflix-Q2662754": {
+      "article": "The Battle of the Somme (film)",
+      "views": 843
+    },
+    "wikiflix-Q3212859": {
+      "article": "A Sixth Part of the World",
+      "views": 240
+    },
+    "wikiflix-Q431093": {
+      "article": "Sunrise: A Song of Two Humans",
+      "views": 6376
+    },
+    "wikiflix-Q850159": {
+      "article": "The General (1926 film)",
+      "views": 7331
+    },
+    "wikiflix-Q368451": {
+      "article": "7th Heaven (1927 film)",
+      "views": 2282
+    },
+    "wikiflix-Q927919": {
+      "article": "The Phantom of the Opera (1925 film)",
+      "views": 6220
+    },
+    "wikiflix-Q672480": {
+      "article": "Faust (1926 film)",
+      "views": 4503
+    },
+    "wikiflix-Q1068328": {
+      "article": "Hell's Angels (film)",
+      "views": 16166
+    },
+    "wikiflix-Q151183": {
+      "article": "The Loves of Pharaoh",
+      "views": 159
+    },
+    "wikiflix-Q460138": {
+      "article": "The Dawn Patrol (1930 film)",
+      "views": 1045
+    },
+    "wikiflix-Q566863": {
+      "article": "Waxworks (1924 film)",
+      "views": 360
+    },
+    "wikiflix-Q480109": {
+      "article": "Madame Dubarry (1919 film)",
+      "views": 419
+    },
+    "wikiflix-Q320814": {
+      "article": "The Haunted Castle (1921 film)",
+      "views": 390
+    },
+    "wikiflix-Q684471": {
+      "article": "The Hands of Orlac (1924 film)",
+      "views": 938
+    },
+    "wikiflix-Q152447": {
+      "article": "The Wildcat (1921 film)",
+      "views": 191
+    },
+    "wikiflix-Q1170907": {
+      "article": "The Mark of Zorro (1920 film)",
+      "views": 2516
+    },
+    "wikiflix-Q2159851": {
+      "article": "Douglas Fairbanks in Robin Hood",
+      "views": 1120
+    },
+    "wikiflix-Q1218112": {
+      "article": "The Three Musketeers (1921 film)",
+      "views": 899
+    },
+    "wikiflix-Q2377258": {
+      "article": "The Black Pirate",
+      "views": 1342
+    },
+    "wikiflix-Q179554": {
+      "article": "The Prisoner of Zenda (1922 film)",
+      "views": 259
+    },
+    "wikiflix-Q3201642": {
+      "article": "The Sea Hawk (1924 film)",
+      "views": 388
+    },
+    "wikiflix-Q738056": {
+      "article": "The Iron Mask",
+      "views": 521
+    },
+    "wikiflix-Q1987496": {
+      "article": "Ivanhoe (1913 American film)",
+      "views": 236
+    },
+    "wikiflix-Q3205564": {
+      "article": "The Three Must-Get-Theres",
+      "views": 111
+    },
+    "wikiflix-Q1192504": {
+      "article": "The Beloved Rogue",
+      "views": 230
+    },
+    "wikiflix-Q3567730": {
+      "article": "Where the North Begins",
+      "views": 226
+    },
+    "wikiflix-Q19760820": {
+      "article": "Opium (1919 film)",
+      "views": 93
+    },
+    "wikiflix-Q15804639": {
+      "article": "The Eskimo Baby",
+      "views": 30
+    },
+    "wikiflix-Q1537132": {
+      "article": "Peter Pan (1924 film)",
+      "views": 1585
+    },
+    "wikiflix-Q3703151": {
+      "article": "David Copperfield (1922 film)",
+      "views": 57
+    },
+    "wikiflix-Q12331107": {
+      "article": "Pax aeterna",
+      "views": 64
+    },
+    "wikiflix-Q1193228": {
+      "article": "Towards the Light (1919 film)",
+      "views": 28
+    },
+    "wikiflix-Q829250": {
+      "article": "Man with a Movie Camera",
+      "views": 6565
+    },
+    "wikiflix-Q1418179": {
+      "article": "From Morn to Midnight",
+      "views": 480
+    },
+    "wikiflix-Q1214408": {
+      "article": "Prem Sanyas",
+      "views": 306
+    },
+    "wikiflix-Q1603098": {
+      "article": "A Throw of Dice",
+      "views": 395
+    },
+    "wikiflix-Q4897071": {
+      "article": "Bestia (1917 film)",
+      "views": 84
+    },
+    "wikiflix-Q30590845": {
+      "article": "Ludzie bez jutra",
+      "views": 44
+    },
+    "pbs-series-frontline": {
+      "article": "Frontline (American TV program)",
+      "views": 2473
+    },
+    "pbs-series-nova": {
+      "article": "Nova (American TV program)",
+      "views": 3179
+    },
+    "pbs-series-nature": {
+      "article": "Nature (TV program)",
+      "views": 1288
+    },
+    "pbs-series-american-experience": {
+      "article": "American Experience",
+      "views": 2842
+    },
+    "pbs-series-antiques-roadshow": {
+      "article": "Antiques Roadshow (American TV program)",
+      "views": 2088
+    },
+    "pbs-series-finding-your-roots": {
+      "article": "Finding Your Roots",
+      "views": 9043
+    },
+    "pbs-series-sesame-street": {
+      "article": "Sesame Street",
+      "views": 54829
+    },
+    "pbs-series-wild-kratts": {
+      "article": "Wild Kratts",
+      "views": 16565
+    },
+    "pbs-series-daniel-tiger": {
+      "article": "Daniel Tiger's Neighborhood",
+      "views": 14815
+    },
+    "pbs-series-curious-george": {
+      "article": "Curious George (TV series)",
+      "views": 9852
+    },
+    "pbs-series-molly-of-denali": {
+      "article": "Molly of Denali",
+      "views": 5376
+    }
+  }
+}
