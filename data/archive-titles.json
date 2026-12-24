@@ -3406,6 +3406,358 @@
       "runtimeEvidence": "",
       "rightsStatus": "needs-review",
       "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-americas-secret-database-07-02-2026",
+      "title": "America's S*cret Database",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-americas-secret-database-07-02-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-and-i-feel-fine-06-23-2026",
+      "title": "“and I feel fine.”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-and-i-feel-fine-06-23-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-angolan-civil-war-1975",
+      "title": "Angolan Civil War (1975)",
+      "year": "1975",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-angolan-civil-war-1975",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-antoni-gaudi-1852-1926",
+      "title": "Antoni Gaudí (1852-1926)",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-antoni-gaudi-1852-1926",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-artificial-general-intelligence-agi-09-13-2026",
+      "title": "Artificial General Intelligence (AGI)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-artificial-general-intelligence-agi-09-13-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-automatic-content-recognition-04-16-2026",
+      "title": "Automatic Content Recognition",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-automatic-content-recognition-04-16-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-big-techs-stalkerware-09-10-2026",
+      "title": "Big Tech's Stalkerware",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-big-techs-stalkerware-09-10-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-billionaire-retreats-05-06-2026",
+      "title": "Billionaire Retreats",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-billionaire-retreats-05-06-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-breaking-world-records-11-09-2026",
+      "title": "Breaking World Records",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-breaking-world-records-11-09-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-brexit-ten-years-later-06-27-2026",
+      "title": "Brexit: Ten Years Later",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-brexit-ten-years-later-06-27-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-bulgarias-gen-z-protests-12-12-2025",
+      "title": "Bulgaria’s Gen Z Protests",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-bulgarias-gen-z-protests-12-12-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-cambodian-thai-border-clash-07-24-2025",
+      "title": "Cambodian-Thai Border Clash (2025)",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-cambodian-thai-border-clash-07-24-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-cameras-perverts-democracy-10-25-2026",
+      "title": "Cameras, Perverts & Democracy",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-cameras-perverts-democracy-10-25-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-catholics-trump-10-01-2026",
+      "title": "Catholics & Trump",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Documentary",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-catholics-trump-10-01-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-civil-disobedience-12-03-2021",
+      "title": "Civil Disobedience",
+      "year": "2021",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-civil-disobedience-12-03-2021",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-civil-war-in-myanmar-08-22-2026",
+      "title": "Civil War in Myanmar (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-civil-war-in-myanmar-08-22-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-climate-extremes-2024",
+      "title": "Climate Extremes (2024)",
+      "year": "2024",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-climate-extremes-2024",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-climate-extremes-2026",
+      "title": "Climate Extremes (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-climate-extremes-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-climate-tipping-points-10-02-2024",
+      "title": "Climate Tipping Points (2024)",
+      "year": "2024",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-climate-tipping-points-10-02-2024",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-climate-tipping-points-10-23-2025",
+      "title": "Climate Tipping Points (2025)",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-climate-tipping-points-10-23-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
   ],
   "discoveryState": {
@@ -3415,7 +3767,7 @@
       "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 3,
       "mediatype:movies AND collection:feature_films AND language:spa AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND collection:feature_films AND (language:fre OR language:ger OR language:por OR language:ita) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
-      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 2
+      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 3
     }
   }
 }
