@@ -1413,6 +1413,17 @@ html body[data-sully-theme="classic"]:not(.sullyKidsMode) .flicktownLiveBonus{ba
 @media(min-width:1440px){html body[data-sully-theme="classic"]:not(.sullyKidsMode) #sullyNavigationDock{background:transparent!important;backdrop-filter:none!important}html body:not(.sullyKidsMode) .sullyRoomChannelRail{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))!important}}
 @media(max-width:760px){html body[data-sully-theme="classic"]:not(.sullyKidsMode){background-position:20% center!important}html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt:not(:has(img)) strong{font-size:19px!important}html body:not(.sullyKidsMode) .card.sullyPolishedChannel .info h3{font-size:13px!important}}
 </style>
+<style id="flicktownCategoryCinema20261223">
+html body:not(.sullyKidsMode) .flicktownRoomTitles{margin:42px 0 32px;padding:0;background:transparent;border:0;min-width:0}
+html body:not(.sullyKidsMode) .flicktownRoomTitleIntro{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:24px 0 16px;margin:0 0 4px;background:linear-gradient(95deg,rgba(42,74,109,.25),transparent 65%);border:0;border-radius:0}
+html body:not(.sullyKidsMode) .flicktownRoomTitleIntro>div{padding-left:clamp(6px,2vw,24px)}
+html body:not(.sullyKidsMode) .flicktownRoomTitleIntro span{font-size:10px;font-weight:800;letter-spacing:.19em;color:#dbb67a}
+html body:not(.sullyKidsMode) .flicktownRoomTitleIntro h2{font-size:clamp(24px,3.2vw,40px)!important;letter-spacing:-.035em;line-height:1.12;margin:7px 0;color:#faf9f7!important;font-weight:750}
+html body:not(.sullyKidsMode) .flicktownRoomTitleIntro p{font-size:13px;color:#c4c6d0;margin:5px 0 0}
+html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfTrack{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));overflow:visible!important}
+html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfArrow{display:none!important}
+@media(max-width:600px){html body:not(.sullyKidsMode) .flicktownRoomTitleIntro{display:block;padding:15px 0}html body:not(.sullyKidsMode) .flicktownRoomTitleIntro>.sullyTextButton{margin:8px 0 0 5px}html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfTrack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -2013,9 +2024,9 @@ function sullyTile(t,kind){
  const palettes={"📺 Live TV":"tileLive","🎬 Movies":"tileMovies","🏆 Sports":"tileSports","🎤 Mike's Standup":"tileComedy","🎀 Hello Kitty":"tileKids","☰ More Channels":"tileMore"};
  b.className=(t===tab?"active ":"")+theme+" "+(kind||"")+" "+(palettes[t]||"");
  const icon=document.createElement("span");icon.className="tileIcon";icon.textContent=t.split(" ")[0];
- const label=document.createElement("span");label.className="tileLabel";label.textContent=t.replace(/^[^\p{L}]+/u,"").trim();
+ const label=document.createElement("span");label.className="tileLabel";label.textContent=sullyPublicRoomName(t);
  b.append(icon,label);
- b.setAttribute("aria-label",t);
+ b.setAttribute("aria-label",sullyPublicRoomName(t));
  b.onclick=()=>{if(t==="📺 Live TV"){sullyCategory("🇺🇸 USA");return}if(t==="☰ More Channels"){sullyCategory(t);return}sullyCategory(t)};
  return b;
 }
@@ -2269,61 +2280,75 @@ function sullyGetProviderTitles(){
  if(!sullyProviderTitlesCache)sullyProviderTitlesCache=Promise.all(["./data/provider-titles.json","./data/archive-titles.json"].map(url=>fetch(url+"?revision=multilib-20261223-"+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():{items:[]}).then(d=>d.items||[]).catch(()=>[]))).then(groups=>groups.flat()).catch(()=>{sullyProviderTitlesCache=null;return []});
  return sullyProviderTitlesCache;
 }
+// Stable internal room IDs preserve existing bookmarks; never expose family names publicly.
+function sullyPublicRoomName(room){
+ return ({"💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[room]||String(room).replace(/^[^\p{L}]+/u,"").trim();
+}
+function sullyRoomTitleMatch(item,room,subtitle,moviesOnly){
+ if(item.kind==="archive")return false;
+ const kind=String(item.kind||"").toLowerCase();
+ const genre=(item.genres||[]).map(g=>String(g).toLowerCase());
+ const tags=genre.join(" ");
+ const title=String(item.title||"").toLowerCase();
+ const matches=rx=>rx.test(tags);
+ const chosen=subtitle&&!/^All /i.test(subtitle)?subtitle:"";
+ const awards=chosen.match(/(Oscar|Emmy|Golden Globe) (Winners|Nominees)/);
+ if(awards)return (item.awards||[]).some(a=>a.name===awards[1]&&a.status===(awards[2]==="Winners"?"winner":"nominee"));
+ if(moviesOnly&&kind!=="movie")return false;
+ const name=sullyPublicRoomName(room);
+ const filter={
+  "Lifestyle & Reality":/\b(lifestyle|reality|romance|romantic|western|cooking|fashion|beauty|shopping|home|garden|competition|dating|ranch|food|music)\b/,
+  "Reality":/\b(reality|competition|cooking|lifestyle|dating|unscripted|game show)\b/,
+  "Crime & Mystery":/\b(crime|mystery|detective|police|investigation|courtroom|forensic)\b/,
+  "Horror":/\b(horror|thriller|paranormal|ghost|slasher)\b/,
+  "Anime":/\b(anime|manga)\b/,
+  "Sports":/\b(sport|sports|football|basketball|baseball|soccer|racing|golf|tennis|boxing)\b/,
+  "Local News":/\b(news|weather|politics|current affairs)\b/,
+  "Documentaries":/\b(documentary|history|science|nature|wildlife|space|travel|biography|education)\b/,
+  "Stand-Up Comedy":/\b(stand.up|standup|comedy special)\b/
+ }[name];
+ if(name==="Documentaries"){
+  if(!sullyIsDocumentaryItem(item))return false;
+ }else if(filter){
+  if(!matches(filter)&&!(name==="Lifestyle & Reality"&&(item.rooms||[]).includes("Nicol's Station")))return false;
+ }else if(["Disney","Marvel","DC","Hello Kitty"].includes(name)){
+  const rx={"Disney":/\b(disney|pixar|mickey mouse)\b/,"Marvel":/\b(marvel|avengers|spider.man|x.men)\b/,"DC":/\b(dc comics|batman|superman|justice league|wonder woman)\b/,"Hello Kitty":/\b(hello kitty|sanrio)\b/}[name];
+  if(!rx.test(title+" "+tags))return false;
+ }else if(!["Movies","Library","Featured","Recently Added","Worldwide"].includes(name))return false;
+ if(!chosen)return true;
+ const rule=(moviesOnly?sullyMovieGenres:sullySubcategories[room]||[]).find(x=>x[0]===chosen)?.[1];
+ return Boolean(rule&&rule.test(tags));
+}
 function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
- const wrap=document.createElement("section");wrap.className="sullyMovieDiscovery";
- const h=document.createElement("h2");h.textContent="🎞️ "+(subtitle||category)+" — titles to watch";wrap.append(h);
- const status=document.createElement("p");status.className="muted";status.textContent="Looking for directly accessible titles…";wrap.append(status);
- const grid=document.createElement("div");grid.className="sullyLibraryResults";wrap.append(grid);
- root.append(wrap);
- const roomKey=sullyActiveDiscoveryKey();
- sullyGetProviderTitles().then(items=>{
+ const room=tab, roomKey=sullyActiveDiscoveryKey();
+ const wrap=document.createElement("section");wrap.className="flicktownRoomTitles";wrap.setAttribute("aria-label","On-demand titles in "+sullyPublicRoomName(room));root.append(wrap);
+ Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([direct,links])=>{
   if(!wrap.isConnected||roomKey!==sullyActiveDiscoveryKey())return;
-  const term=(subtitle&&!/^All /i.test(subtitle)?subtitle:category).toLowerCase();
-  const tokens=term.split(/[^a-z0-9]+/).filter(t=>t.length>3&&!["movies","movie","channel","station","featured","worldwide","demand","library"].includes(t));
-  const awardChoice=/Oscar Winners|Oscar Nominees|Emmy Winners|Emmy Nominees|Golden Globe Winners|Golden Globe Nominees/.test(subtitle||"");
-  const awardName=(subtitle||"").includes("Oscar")?"Oscar":(subtitle||"").includes("Emmy")?"Emmy":"Golden Globe";
-  const awardStatus=(subtitle||"").includes("Winners")?"winner":"nominee";
-  const matches=items.filter(item=>{
-   if(moviesOnly&&item.kind!=="movie"&&!awardChoice)return false;
-   if(awardChoice)return (item.awards||[]).some(a=>a.name===awardName&&a.status===awardStatus);
-   if((item.rooms||[]).some(room=>category.toLowerCase().includes(room.toLowerCase())))return true;
-   return !tokens.length||tokens.some(t=>[item.title,...(item.genres||[]),item.kind].join(" ").toLowerCase().includes(t));
-  });
-  if(!matches.length)return;
-  const label=document.createElement("p");label.className="muted";label.textContent=matches.length+" provider and archive source link(s)";wrap.insertBefore(label,grid);
-  matches.forEach(item=>{
-   const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
-   const name=document.createElement("strong");name.textContent="▶ "+item.title+" ("+item.year+")";
-   const info=document.createElement("small");info.textContent=item.provider+" · "+item.access;
-   a.append(name,info);grid.append(a);
-  });
- });
-
- sullyGetPlayable().then(items=>{
-  if(!wrap.isConnected||roomKey!==sullyActiveDiscoveryKey())return;
-  const filter=(subtitle&&!/^All /i.test(subtitle)?subtitle:category).toLowerCase().replace(/documentary films/g,"documentary");
-  const tokens=filter.split(/[^a-z0-9]+/).filter(t=>t.length>3&&!["movies","movie","channel","station","featured","worldwide","demand","library"].includes(t));
-  const found=items.filter(item=>{
-   const kind=String(item.kind||"").toLowerCase();
-   if(moviesOnly&&!["movie","short","documentary"].includes(kind))return false;
-   if(/Oscar Winners|Oscar Nominees|Emmy Winners|Emmy Nominees|Golden Globe Winners|Golden Globe Nominees/.test(subtitle||"")){
-    const name=subtitle.includes("Oscar")?"Oscar":subtitle.includes("Emmy")?"Emmy":"Golden Globe";
-    const status=subtitle.includes("Winners")?"winner":"nominee";
-    return (item.awards||[]).some(a=>a.name===name&&a.status===status);
-   }
-   if(!sullyLanguageMatches(item))return false;
-   const hay=[item.title,item.kind,...(item.genres||[])].join(" ").toLowerCase();
-   return !tokens.length||tokens.some(t=>hay.includes(t));
-  });
-  if(!found.length){status.remove();if(!grid.children.length){setTimeout(()=>{if(wrap.isConnected&&!grid.children.length)wrap.remove()},400)}return;}
-  status.textContent=found.length+" available title(s) — tap one to watch directly";
-  found.sort((a,b)=>({movie:0,show:1,documentary:2,short:3}[a.kind]??4)-({movie:0,show:1,documentary:2,short:3}[b.kind]??4)).slice(0,80).forEach(item=>{
-   const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.playback.url;a.target="_blank";a.rel="noopener noreferrer";
-   const title=document.createElement("strong");title.textContent="▶ "+item.title;
-   const meta=document.createElement("small");meta.textContent=(item.kind||"Video")+" · Direct video";
-   a.append(title,meta);grid.append(a);
-  });
- }).catch(()=>{if(wrap.isConnected)status.textContent="Title catalog temporarily unavailable."});
+  const english=item=>sullyTitleAudioLanguages(item).some(c=>["en","silent","unknown"].includes(c));
+  const all=direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>/^Free\b/i.test(i.access||"")&&i.kind!=="archive")).filter(i=>english(i)&&sullyLanguageMatches(i)&&sullyRoomTitleMatch(i,room,subtitle,moviesOnly));
+  const seen=new Set(),items=all.filter(i=>{const key=sullyProgramId(i);if(seen.has(key))return false;seen.add(key);return true});
+  items.sort((a,b)=>Number(sullyIsSilent(a))-Number(sullyIsSilent(b))||Number(b.year||0)-Number(a.year||0));
+  if(!items.length){wrap.remove();return}
+  const title=document.createElement("div");title.className="flicktownRoomTitleIntro";
+  const copy=document.createElement("div"),eyebrow=document.createElement("span"),h=document.createElement("h2");eyebrow.textContent="ON DEMAND";h.textContent=subtitle&&!/^All /i.test(subtitle)?subtitle+" to watch":"Watch on demand";copy.append(eyebrow,h);
+  const note=document.createElement("p");note.textContent="Choose a title to watch here or on its official free service.";copy.append(note);title.append(copy,sullyAction("Browse all movies & shows",()=>{sullyDemandKind="all";sullyDemandLanguage="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand")},"sullyTextButton"));wrap.append(title);
+  const shelf=(label,entries)=>{
+   if(!entries.length)return;
+   const onSeeAll=()=>{
+    const box=[...wrap.querySelectorAll(".sullyHomeShelf")].find(x=>x.querySelector("h2")?.textContent===label);
+    if(!box)return;const track=box.querySelector(".sullyShelfTrack");
+    if(!track)return;
+    if(box.classList.toggle("flicktownRoomExpanded")){track.replaceChildren(...entries.map(i=>sullyProgramCard(i,!i._direct)));track.scrollLeft=0}
+    else track.replaceChildren(...entries.slice(0,24).map(i=>sullyProgramCard(i,!i._direct)));
+    const button=box.querySelector(".sullyTextButton");if(button)button.textContent=box.classList.contains("flicktownRoomExpanded")?"Show less":"See all";
+   };
+   sullyHomeShelf(wrap,label,entries,i=>sullyProgramCard(i,!i._direct),onSeeAll,"program");
+  };
+  shelf("Movies",items.filter(i=>i.kind==="movie"));
+  shelf("TV shows",items.filter(i=>i.kind==="show"&&!sullyIsDocumentaryItem(i)));
+  shelf("Documentaries",items.filter(sullyIsDocumentaryItem));
+  shelf("Short films & other videos",items.filter(i=>!["movie","show","documentary"].includes(i.kind)));
+ }).catch(()=>{if(wrap.isConnected)wrap.remove()});
  return wrap;
 }
 function sullyRoomOnDemandBrowse(){
@@ -2359,7 +2384,7 @@ const sullySubcategories={
  "📍 Local News":[["All News",null],["Local",/local|regional|city|county/],["Weather",/weather|forecast|meteorolog/],["Politics",/politic|government|capitol|congress/],["Business",/business|finance|market|econom/],["World",/world|global|international/]],
  "👻 Robinson's Horror Channel":[["All Horror",null],["Paranormal",/paranormal|ghost|haunt|spirit/],["Monsters",/monster|creature|vampire|zombie/],["Thrillers",/thriller|suspense|mystery/],["Classic Horror",/classic|vintage|retro|old.horror/]],
  "🔎 Michele's Murder Mystery Channel":[["All Mysteries",null],["Unsolved",/unsolved|cold.case|missing/],["Police",/police|cops|sheriff|bodycam|body.cam/],["Investigations",/investigat|detective|forensic|evidence/],["Courtroom",/court|trial|justice|law/],["Serial Killers",/serial.killer|murder|homicide/]],
- "💖 Nicol's Station":[["All Nicol's",null],["Reality Shows",/reality|competition|talent|survivor|housewives|dating|unscripted|game.show/],["Ranch & Western",/ranch|western|cowboy|country|yellowstone|dutton|rodeo/],["Lifetime-Style Movies",/lifetime|romance|romantic|drama|family.movie|women|heartwarming|love.stor/],["Romantic Dramas",/romance|romantic|drama|love.stor/],["Competition Shows",/competition|contest|talent|voice|survivor|game.show/],["Shopping",/shopping|qvc|hsn|retail/],["Fashion & Beauty",/fashion|beauty|jewel|style/],["Home & Lifestyle",/home|lifestyle|family|garden/],["Music",/music|concert|talent|sing/]],
+ "💖 Nicol's Station":[["All Lifestyle",null],["Reality Shows",/reality|competition|talent|survivor|housewives|dating|unscripted|game.show/],["Ranch & Western",/ranch|western|cowboy|country|yellowstone|dutton|rodeo/],["Lifetime-Style Movies",/lifetime|romance|romantic|drama|family.movie|women|heartwarming|love.stor/],["Romantic Dramas",/romance|romantic|drama|love.stor/],["Competition Shows",/competition|contest|talent|voice|survivor|game.show/],["Shopping",/shopping|qvc|hsn|retail/],["Fashion & Beauty",/fashion|beauty|jewel|style/],["Home & Lifestyle",/home|lifestyle|family|garden/],["Music",/music|concert|talent|sing/]],
  "🌎 Worldwide":[["All Worldwide",null],["News",/news|world|international/],["Music",/music|radio|concert/],["Sports",/sport|football|soccer|basketball/],["Movies",/movie|film|cinema/],["Culture",/culture|travel|heritage|history/]],
  "🇺🇸 USA":[["All USA",null],["News",/news|weather/],["Sports",/sport|football|baseball|basketball/],["Movies",/movie|film|cinema/],["Music",/music|concert|radio/],["Kids",/kids|children|cartoon|family/]],
  "⭐ Featured":[["All Featured",null],["Movies",/movie|film|cinema/],["Sports",/sport|football|basketball/],["News",/news|weather/],["Entertainment",/entertainment|music|reality|comedy/]]
@@ -2375,7 +2400,7 @@ function sullySubBar(){
  const wrap=document.createElement("section");wrap.className="sullyMovieGenres";
  const buttons=document.createElement("div");buttons.className="sullyMovieGenreButtons";buttons.setAttribute("role","group");buttons.setAttribute("aria-label","Browse channel categories");
  const selected=sullySubSelection[tab]||options[0][0];
- options.forEach(([name])=>{const b=document.createElement("button");b.textContent=name==="All Nicol\'s"?"All Lifestyle":name;b.className=name===selected?"selected":"";b.setAttribute("aria-pressed",String(name===selected));b.onclick=()=>{sullySubSelection[tab]=name;page=0;render();jumpToCategory()};buttons.append(b)});
+ options.forEach(([name])=>{const b=document.createElement("button");b.textContent=name;b.className=name===selected?"selected":"";b.setAttribute("aria-pressed",String(name===selected));b.onclick=()=>{sullySubSelection[tab]=name;page=0;render();jumpToCategory()};buttons.append(b)});
  wrap.append(buttons);
 
  return wrap;
@@ -3071,7 +3096,7 @@ if(tab.includes("Michele")){
 const panel=document.createElement("div");
 panel.className="panel";
 panel.innerHTML=
-"<h2>🔎 Welcome to Michele's Murder Mystery Channel</h2>"+
+"<h2>Crime & Mystery</h2>"+
 "<p>True crime, police investigations, cold cases, unsolved mysteries, and detective programming. Channel selection depends on available public live streams.</p>";
 root.append(panel);
 }
@@ -3091,10 +3116,6 @@ groups.slice(0,initialLiveCount).forEach(g=>rail.append(sullyGroupCard(g)));root
 
 if(tab==="🎬 Movies")root.append(sullyMovieOnDemandBrowse());
 else if(tab!=="🇺🇸 USA"&&tab!=="❤️ Favorites"&&tab!=="▶ Continue Watching")sullyRoomOnDemandBrowse();
-if(tab==="🎬 Movies"||sullySubcategories[tab]){
- const genre=tab==="🎬 Movies"?(sullyMovieGenre==="All Movies"?"":sullyMovieGenre):sullySubcategories[tab]?((sullySubSelection[tab]||tab).replace(/^All /,"")):"";
- sullyPlayableGenre(root,genre,tab==="🎬 Movies"?"movie":tab==="🇺🇸 USA"?"usa":tab==="🌎 Worldwide"?"all":"genre");
-}
 
 if(!list.length&&tab!=="🎬 Movies"&&tab!=="❤️ Favorites"&&tab!=="▶ Continue Watching"){
  const p=document.createElement("div");p.className="panel";

@@ -128,6 +128,25 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el,'::before').display),'none','No oversized header artwork');
    assert((await page.locator('link[rel=apple-touch-icon]').getAttribute('href')).includes('sully-brand'));
 
+   // Regression: personal room IDs stay internal; curated titles are relevant, free and visual.
+   await page.evaluate(()=>sullyCategory(tabs.find(t=>t.includes("Nicol's Station"))));
+   await page.getByRole('heading',{name:'Lifestyle & Reality',exact:true}).waitFor();
+   const roomTitles=page.locator('.flicktownRoomTitles');
+   await roomTitles.getByRole('heading',{name:'Watch on demand',exact:true}).waitFor();
+   await roomTitles.getByRole('region',{name:'Movies — scroll horizontally',exact:true}).waitFor();
+   assert.equal(await page.locator('#content').getByText(/Nicol's/).count(),0,'No personal names in public category');
+   assert.equal(await page.locator('#content .sullyMovieDiscovery,#content .sullyLegalLibrary,#content .sullyProgramButton').count(),0,'No duplicate legacy button catalog');
+   assert.equal(await roomTitles.getByText(/Our Alien Earth|Cosmic Dawn|Sweet Magnolias|Dutton Ranch|Fixture Movie/).count(),0,'Unrelated and paid titles never enter Lifestyle recommendations');
+   assert(await roomTitles.getByRole('link',{name:/Open His Girl Friday on Tubi/}).count()===1);
+   assert(await roomTitles.getByRole('link',{name:/Open The Magnificent Seven/}).count()>=1);
+   await roomTitles.getByRole('button',{name:'See all',exact:true}).first().click();
+   assert.equal(await roomTitles.locator('.flicktownRoomExpanded').count(),1);
+   await roomTitles.getByRole('button',{name:'Show less',exact:true}).first().click();
+   assert.equal(await roomTitles.locator('.flicktownRoomExpanded').count(),0);
+   await page.getByRole('button',{name:'Ranch & Western',exact:true}).click();
+   await roomTitles.getByRole('heading',{name:'Ranch & Western to watch',exact:true}).waitFor();
+   assert.equal(await roomTitles.getByRole('link',{name:/Open His Girl Friday/}).count(),0);
+   assert(await roomTitles.getByRole('link',{name:/Open The Magnificent Seven/}).count()>=1);
    await page.locator('#sullyHome').click();
    for(const theme of ['classic','space','christmas']){
     await page.evaluate(theme=>sullyApplyTheme(theme),theme);
