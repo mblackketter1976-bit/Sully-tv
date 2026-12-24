@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import subprocess
 import urllib.parse
 import urllib.request
 
@@ -18,7 +19,7 @@ EXTENSIONS = {".mp4", ".webm", ".ogv", ".mkv", ".mov"}
 FLAGS = ("downloadAllowed", "redistributionAllowed", "commercialAllowed", "soundtrackCleared")
 KINDS = {"movie", "show", "documentary", "short"}
 LICENSES = {"cc0", "public-domain", "cc-by-4.0", "cc-by-3.0",
-            "cc-by-sa-4.0", "cc-by-sa-3.0", "written-permission"}
+            "cc-by-sa-4.0", "cc-by-sa-3.0", "cc-by-2.5", "written-permission"}
 
 
 def https(value):
@@ -97,13 +98,69 @@ def digest(path):
 
 def folder(item):
     langs=item["languages"]
-    return "english" if "en" in langs else "spanish" if "es" in langs else "foreign" if "silent" not in langs else "silent"
+    return "english" if "en" in langs else "spanish" if "es" in langs else "silent" if set(langs) <= {"silent","zxx"} else "foreign"
 
 
-def acquire(item, root, file_cap, run_remaining, reserve):
+def local_media_bytes(root):
+    """Conservatively count all media and partial files, even interrupted copies."""
+    total=0
+    if not root.exists():
+        return 0
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            continue
+        if path.is_file() and (path.suffix.lower() in EXTENSIONS or path.suffix.lower()==".part"):
+            total+=path.stat().st_size
+    return total
+
+
+def verify_local(item, root):
+    """Local-only full decode. Keep the immutable acquisition note and write a separate result."""
+    ext=Path(urllib.parse.unquote(urllib.parse.urlsplit(item["downloadUrl"]).path)).suffix.lower()
+    directory=root/folder(item)
+    if directory.is_symlink() or directory.resolve().parent!=root:
+        raise ValueError("media folder must not redirect outside storage")
+    final=directory/(item["id"]+ext)
+    note=directory/(item["id"]+".json")
+    result=directory/(item["id"]+".verification.json")
+    if result.exists():
+        print("SKIP verification already recorded:",item["id"]);return
+    if not final.is_file() or not note.is_file() or final.is_symlink() or note.is_symlink():
+        print("SKIP local edition missing:",item["id"]);return
+    record=json.loads(note.read_text(encoding="utf-8"))
+    if (record.get("id")!=item["id"] or record.get("downloadUrl")!=item["downloadUrl"]
+            or record.get("bytes")!=final.stat().st_size or record.get("sha256")!=digest(final)):
+        raise ValueError("local edition differs from acquisition note")
+    # Only local absolute paths and file protocol; no embedded remote references.
+    probed=subprocess.run(["ffprobe","-v","error","-protocol_whitelist","file,crypto,data",
+                           "-show_format","-show_streams","-of","json",str(final)],
+                           capture_output=True,text=True,timeout=120,check=True)
+    info=json.loads(probed.stdout)
+    video=[s for s in info.get("streams",[]) if s.get("codec_type")=="video"]
+    audio=[s for s in info.get("streams",[]) if s.get("codec_type")=="audio"]
+    duration=float(info.get("format",{}).get("duration",0))
+    tolerance=max(10,float(item["durationSeconds"])*0.02)
+    if (not video or abs(duration-float(item["durationSeconds"]))>tolerance):
+        raise ValueError("local stream missing video or duration differs from approved edition")
+    if set(item["languages"])-{"silent","zxx"} and not audio:
+        raise ValueError("spoken-language edition has no audio stream")
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-protocol_whitelist","file,crypto,data",
+                    "-i",str(final),"-map","0:v:0","-map","0:a?","-f","null","-"],
+                    capture_output=True,timeout=1800,check=True)
+    with result.open("x",encoding="utf-8") as f:
+        json.dump({"id":item["id"],"sha256":record["sha256"],"playbackStatus":"full-decode-passed",
+                   "durationSeconds":duration,"audioStreams":len(audio),"videoStreams":len(video),
+                   "verifiedAt":dt.datetime.now(dt.timezone.utc).isoformat()},f,indent=2)
+        f.write("\n")
+    print("VERIFIED LOCAL",item["id"])
+
+
+def acquire(item, root, file_cap, run_remaining, reserve, library_cap):
     """Publish a complete copy atomically without overwrite. No unreviewed redirect."""
     dest=root/folder(item)
     dest.mkdir(parents=True,exist_ok=True)
+    if dest.is_symlink() or dest.resolve().parent!=root:
+        raise ValueError("media folder must not redirect outside storage")
     ext=Path(urllib.parse.unquote(urllib.parse.urlsplit(item["downloadUrl"]).path)).suffix.lower()
     final=dest/(item["id"]+ext)
     part=dest/(item["id"]+ext+".part")
@@ -124,7 +181,7 @@ def acquire(item, root, file_cap, run_remaining, reserve):
         if not (content_type.startswith("video/") or content_type in {"application/octet-stream","application/ogg","application/x-matroska"}):
             raise ValueError("not a media response")
         size=int(response.headers.get("Content-Length","0"))
-        cap=min(file_cap, run_remaining, shutil.disk_usage(dest).free-reserve)
+        cap=min(file_cap, run_remaining, shutil.disk_usage(dest).free-reserve, library_cap-local_media_bytes(root))
         if size<=0 or size>cap:
             raise ValueError("missing content length or size exceeds per-file/run/disk cap")
         # Exclusive mode, never overwrite. Incomplete partial is preserved for diagnosis.
@@ -133,7 +190,8 @@ def acquire(item, root, file_cap, run_remaining, reserve):
             while True:
                 chunk=response.read(CHUNK)
                 if not chunk:break
-                if written+len(chunk)>size or shutil.disk_usage(dest).free-len(chunk)<reserve:
+                if (written+len(chunk)>size or shutil.disk_usage(dest).free-len(chunk)<reserve
+                        or local_media_bytes(root)+len(chunk)>library_cap):
                     raise OSError("byte/disk limit reached")
                 stream.write(chunk);written+=len(chunk)
             stream.flush();os.fsync(stream.fileno())
@@ -147,7 +205,7 @@ def acquire(item, root, file_cap, run_remaining, reserve):
         # No fallback overwrite. Unsupported filesystems fail safely.
         os.link(part,final)
         metadata={**item,"downloadedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-                  "fileName":final.name,"bytes":written,"sha256":checksum}
+                  "fileName":final.name,"bytes":written,"sha256":checksum,"playbackStatus":"pending-full-decode"}
         with note.open("x",encoding="utf-8") as f:
             json.dump(metadata,f,ensure_ascii=False,indent=2);f.write("\n")
         # Only remove our own redundant staging name, not user content.
@@ -160,12 +218,15 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--manifest",default="data/acquisition-manifest.json")
     p.add_argument("--storage",required=True,help="Owner-selected local folder OUTSIDE repository")
-    p.add_argument("--download",action="store_true",help="Explicitly enable media transfer; default is dry run")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--download",action="store_true",help="Explicitly enable media transfer; default is dry run")
+    mode.add_argument("--verify-local",action="store_true",help="Verify locally stored editions only with FFmpeg/FFprobe (no network)")
     p.add_argument("--max-file-gib",type=float,default=2)
     p.add_argument("--max-run-gib",type=float,default=4)
-    p.add_argument("--reserve-gib",type=float,default=10)
+    p.add_argument("--reserve-gib",type=float,default=20)
+    p.add_argument("--max-library-gib",type=float,default=30)
     args=p.parse_args(argv)
-    if any(not 0<v<=10000 for v in (args.max_file_gib,args.max_run_gib,args.reserve_gib)):
+    if any(not 0<v<=10000 for v in (args.max_file_gib,args.max_run_gib,args.reserve_gib,args.max_library_gib)):
         p.error("limits must be positive and finite")
     root=Path(args.storage).resolve()
     repo=Path(__file__).resolve().parent.parent
@@ -176,6 +237,21 @@ def main(argv=None):
     raw=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     if raw.get("version")!=1 or not isinstance(raw.get("items"),list):
         p.error("unsupported manifest; expected version 1 with items")
+    lock=None
+    if args.download:
+        root.mkdir(parents=True,exist_ok=True)
+        lock=root/".flicktown-acquisition.lock"
+        try:
+            with lock.open("x") as f: f.write(str(os.getpid())+"\n")
+        except FileExistsError:
+            p.error("acquisition lock exists; another job may be running or ended unexpectedly")
+    try:
+        return process(raw,args,root)
+    finally:
+        if lock is not None: lock.unlink()
+
+
+def process(raw,args,root):
     seen=set();urls=set();remaining=int(args.max_run_gib*GIB);errors=0
     for item in raw["items"]:
         reason=review(item)
@@ -185,13 +261,22 @@ def main(argv=None):
         if ident.casefold() in seen or item["downloadUrl"] in urls:
             print("HOLD",ident,"duplicate edition ID or media URL");continue
         seen.add(ident.casefold());urls.add(item["downloadUrl"])
+        if args.verify_local:
+            try:
+                verify_local(item,root)
+            except Exception as exc:
+                errors+=1
+                print("LOCAL VERIFICATION FAILED",ident,str(exc),file=sys.stderr)
+            continue
         if not args.download:
             print("ELIGIBLE (dry run; no network)",ident,folder(item),item["title"])
             continue
         if remaining<=0:
             print("STOP run transfer limit reached");break
+        if local_media_bytes(root)>=int(args.max_library_gib*GIB):
+            print("STOP persistent library cap reached");break
         try:
-            remaining-=acquire(item,root,int(args.max_file_gib*GIB),remaining,int(args.reserve_gib*GIB))
+            remaining-=acquire(item,root,int(args.max_file_gib*GIB),remaining,int(args.reserve_gib*GIB),int(args.max_library_gib*GIB))
         except Exception as exc:
             errors+=1
             print("FAILED",ident,str(exc),file=sys.stderr)
