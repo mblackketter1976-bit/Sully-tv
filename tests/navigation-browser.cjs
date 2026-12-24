@@ -278,13 +278,28 @@ const {chromium}=require('playwright');
      if(layout.overflow){console.log('OVERFLOW',width,theme,await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).map(el=>({tag:el.tagName,id:el.id,cls:el.className,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})).slice(0,20)));await page.screenshot({path:'navigation-'+width+'.png',fullPage:true})}
      assert(layout.hits,JSON.stringify(layout));assert(!layout.overlap);assert(!layout.overflow);assert(layout.reserved);
     }
-    await page.locator('#sullyCategories').click();
-    assert.equal(await page.locator('#sullyCategories').getAttribute('aria-expanded'),'true');
-    const menu=await page.locator('#sullyMenu').boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox();
-    if(width>=1440)assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop More menu must stay below top navigation');else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
-    await page.keyboard.press('Escape');assert.equal(await page.locator('#sullyMenu').isVisible(),false);
-    await page.locator('#search').click();
+    const categoryTrigger=page.getByRole('button',{name:'Categories',exact:true});await categoryTrigger.click();
+    assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'true');
+    const dropdown=page.getByRole('region',{name:'Categories and tools'});await dropdown.waitFor();
+    assert(await dropdown.getByRole('button',{name:'All movies',exact:true}).evaluate(el=>el===document.activeElement),'First category receives focus');
+    const menu=await dropdown.boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox(),triggerBox=await categoryTrigger.boundingBox();
+    if(width>=1440){assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop Categories menu must stay below top navigation');assert(Math.abs(menu.x+menu.width-triggerBox.x-triggerBox.width)<=3,'Desktop dropdown is anchored to Categories, not right edge')}else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
+    await page.keyboard.press('Escape');assert.equal(await dropdown.isVisible(),false);assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'false');assert(await categoryTrigger.evaluate(el=>el===document.activeElement),'Escape restores trigger focus');
+    await categoryTrigger.click();await page.locator('#search').click();assert.equal(await dropdown.isVisible(),false,'Click outside closes category dropdown');
     assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
+    if(theme==='classic'){
+     // Explicit dropdown navigation clears unrelated filters and opens actual catalog slices.
+     await page.evaluate(()=>{sullyDemandGenre='comedy';sullyDemandYear='1932';sullyDemandRuntime='short';sullyDemandAccess='direct';sullyDemandLanguage='es';sullyFamilyAge='0-3';sullyDemandLimit=72});
+     await categoryTrigger.click();assert(await dropdown.getByRole('button',{name:'Westerns',exact:true}).isVisible());
+     await dropdown.getByRole('button',{name:'Westerns',exact:true}).click();assert.equal(await dropdown.isVisible(),false);assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'false');
+     await page.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/}).waitFor();assert.match(await page.locator('#content > p.muted').first().innerText(),/Westerns/);
+     assert.equal(await page.getByRole('link',{name:'Open The Hunger Games on Tubi',exact:true}).count(),0);
+     assert.deepEqual(await page.evaluate(()=>[sullyDemandKind,sullyDemandCollection,sullyDemandGenre,sullyDemandYear,sullyDemandRuntime,sullyDemandAccess,sullyDemandLanguage,sullyFamilyAge,sullyDemandLimit]),['movie','western','all','all','all','all','all','all',36]);
+     await categoryTrigger.click();await dropdown.getByRole('button',{name:'Sci-fi & fantasy',exact:true}).click();
+     await page.getByRole('link',{name:'Open The Hunger Games on Tubi',exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/}).count(),0);assert.equal(await page.evaluate(()=>sullyDemandCollection),'scifi');
+     await categoryTrigger.click();assert(await dropdown.getByRole('button',{name:'Settings',exact:true}).count()===1);assert(await dropdown.getByRole('button',{name:'🧸 Kids & Family',exact:true}).count()===1);await dropdown.getByRole('button',{name:'Close categories'}).click();
+     await page.locator('#sullyHome').click();
+    }
     // Use the exact registered category to preserve spelling and existing routing.
     await page.evaluate(()=>sullyCategory(tabs.find(t=>t.includes('Murder Mystery'))));
     assert.equal(await page.locator('#sullyBack').isEnabled(),true);
