@@ -4828,9 +4828,11 @@
       "id": "commons:75489164",
       "title": "Safety Last (1923)",
       "kind": "movie",
-      "year": "",
+      "year": 1923,
       "genres": [
-        "History"
+        "History",
+        "Comedy",
+        "Romance"
       ],
       "description": "Safety Last! is an American silent film by Fred C. Newmeyer starring Harold Lloyd.",
       "poster": "",
@@ -4853,7 +4855,8 @@
       "lastChecked": "2026-12-22",
       "playbackCheck": "Initial video frame decoded; source duration confirmed",
       "language": "zxx",
-      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Safety_Last_(1923).webm"
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Safety_Last_(1923).webm",
+      "genreEvidence": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/"
     },
     {
       "id": "commons:98951889",
@@ -10475,11 +10478,14 @@
       "id": "commons:158109089",
       "title": "The Wolf Song (1929)",
       "kind": "movie",
-      "year": "",
+      "year": 1929,
       "genres": [
-        "History"
+        "History",
+        "Western",
+        "Romance",
+        "Silent"
       ],
-      "description": "The Wolf Song is a 1929 silent film starring Gary Cooper, Lupe Vélez.",
+      "description": "The Wolf Song is a 1929 silent film starring Gary Cooper, Lupe Vélez. This copy runs approximately 65 minutes; the original is documented at a longer runtime. No audio stream listed.",
       "poster": "",
       "playback": {
         "type": "direct",
@@ -10500,7 +10506,8 @@
       "lastChecked": "2026-12-22",
       "playbackCheck": "Initial video frame decoded; source duration confirmed",
       "language": "zxx",
-      "languageEvidence": "https://commons.wikimedia.org/wiki/File:The_Wolf_Song_(1929).webm"
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:The_Wolf_Song_(1929).webm",
+      "genreEvidence": "https://commons.wikimedia.org/wiki/Category:Western_film_videos"
     },
     {
       "id": "commons:148163633",
