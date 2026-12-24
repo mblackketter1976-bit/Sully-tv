@@ -103,6 +103,8 @@ const {chromium}=require('playwright');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Marquee typography fits the home viewport');
    const chartPaint=await page.locator('.flicktownHomeChartStrip .flicktownChartChoice').evaluateAll(all=>all.map(e=>getComputedStyle(e).backgroundImage));
    assert.equal(chartPaint.length,3);assert.equal(new Set(chartPaint).size,3,'Each chart has distinct cinematic color treatment');assert(chartPaint.every(p=>p.includes('radial-gradient')));
+   const badges=await page.locator('.flicktownHomeChartStrip .flicktownChartChoice').evaluateAll(all=>all.map(e=>{const label=e.querySelector('strong'),badge=e.querySelector('.flicktownChartRankBadge'),num=badge.querySelector('b'),a=label.getBoundingClientRect(),b=badge.getBoundingClientRect(),r=e.getBoundingClientRect();return {name:e.getAttribute('aria-label'),rank:num.textContent,side:b.left>=a.right-1,inside:b.right<=r.right+1&&a.left>=r.left-1,big:parseFloat(getComputedStyle(num).fontSize)>parseFloat(getComputedStyle(label).fontSize),watermark:getComputedStyle(e,'::after').display,hidden:badge.getAttribute('aria-hidden')}}));
+   assert.deepEqual(badges.map(x=>[x.name,x.rank]),[['Top 100 videos','100'],['Top 50 movies','50'],['Top 50 shows','50']]);assert(badges.every(x=>x.side&&x.inside&&x.big&&x.watermark==='none'&&x.hidden==='true'),JSON.stringify(badges));
    await page.screenshot({path:'navigation-marquee-'+width+'.png'});
    await page.locator('.flicktownHomeChartStrip').screenshot({path:'navigation-cinematic-charts-'+width+'.png'});
    assert(await page.locator('#sullyTop100').isVisible(),'Top 100 is always visible in primary navigation');
