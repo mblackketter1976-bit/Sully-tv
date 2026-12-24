@@ -1431,7 +1431,31 @@ html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover
 html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"] strong{font-family:inherit!important;font-size:clamp(15px,1.5vw,20px)!important;font-weight:750!important;text-shadow:0 1px 10px #000!important}
 .flicktownArtworkCredit{color:#aeb6c3;font-size:12px;line-height:1.55}
 .flicktownArtworkCredit a{color:#efcb8a;text-decoration:underline}
-</style></head>
+</style><style id="flicktownTrending20261223">
+.flicktownTrendHero{position:relative;padding:clamp(24px,4vw,58px) clamp(17px,3vw,42px);margin:0 0 24px;border-radius:16px;background:radial-gradient(ellipse at 90% 12%,#c17b3444,transparent 55%),linear-gradient(130deg,#122743,#11151e 70%);overflow:hidden}
+.flicktownTrendHero:after{content:"100";position:absolute;right:3%;top:50%;transform:translateY(-50%);font-size:clamp(120px,24vw,290px);font-weight:900;letter-spacing:-.08em;color:#ffffff08;pointer-events:none}
+.flicktownTrendHero>.sullyEyebrow{color:#f6c578;font-size:11px;letter-spacing:.2em;font-weight:800}.flicktownTrendHero h2{font-size:clamp(30px,6vw,65px)!important;color:#fff!important;letter-spacing:-.045em;margin:7px 0;line-height:1.04}
+.flicktownTrendHero p{max-width:625px;font-size:15px;line-height:1.5;color:#c3cbd7;margin:7px 0}
+.flicktownTrendHero>*{position:relative;z-index:1}.flicktownTrendTools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0 8px}
+.flicktownTrendTools label{display:grid;gap:5px;max-width:100%;color:#bdc3cd;font-size:12px}
+.flicktownTrendTools select,.flicktownTrendTools input{width:min(100%,300px);min-height:42px;padding:8px 12px;border:1px solid #ffffff26;border-radius:9px;background:#161d29;color:#f1f1f4;font:inherit}
+.flicktownTrendTools select{max-width:min(70vw,330px)}
+.flicktownTrendCount{margin:12px 0;color:#c1c8d4;font-size:13px}
+.flicktownTrendGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 17px;margin:12px 0 32px;min-width:0}
+.flicktownTrendCard{min-width:0;text-decoration:none!important;display:flex;flex-direction:column;gap:8px;color:#fff!important;background:transparent!important;border:0!important}
+.flicktownTrendCard:focus-visible{outline:2px solid #ffe0a0;outline-offset:4px;border-radius:10px}
+.flicktownTrendArt{aspect-ratio:16/9;overflow:hidden;position:relative;border-radius:10px;background:radial-gradient(ellipse at 75% 5%,#9a6638,#203651 55%,#111925);isolation:isolate}
+.flicktownTrendArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .23s ease;background:transparent}
+.flicktownTrendCard:hover .flicktownTrendArt img{transform:scale(1.055)}
+.flicktownTrendRank{position:absolute;left:9px;top:9px;z-index:2;padding:4px 9px;border-radius:5px;background:#10141dd9;color:#ffdc99;font-weight:850;font-size:15px;font-variant-numeric:tabular-nums}
+.flicktownTrendDuration{position:absolute;right:9px;bottom:8px;z-index:2;padding:3px 6px;border-radius:4px;background:#0a0b11e0;font-size:11px;color:#fff}
+.flicktownTrendCard strong{font-size:14px;line-height:1.3;font-weight:640;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flicktownTrendCard small{font-size:12px;color:#aeb9c8;line-height:1.3}
+.flicktownTrendEntry{display:inline-flex!important;align-items:center;gap:8px;border:0!important;background:linear-gradient(120deg,#d7ab6c,#a96930)!important;color:#17120e!important;border-radius:8px!important;font-weight:750!important;box-shadow:0 8px 22px #0003}
+.flicktownTrendEntry:hover{filter:brightness(1.12)}.flicktownTrendNotice{font-size:12px;color:#aeb9c8;margin:10px 0 18px}
+@media(max-width:600px){.flicktownTrendGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.flicktownTrendArt{border-radius:7px}.flicktownTrendCard strong{font-size:12.5px}.flicktownTrendRank{top:5px;left:5px;font-size:12px}.flicktownTrendTools label{flex:1 0 44%}.flicktownTrendTools input,.flicktownTrendTools select{width:100%;min-width:0}.flicktownTrendHero{border-radius:10px}}
+</style>
+</head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
 <div id="sullySpaceWorld" aria-hidden="true"><div class="sullySpaceSun"></div><div class="sullySpaceMoon"></div><div class="sullySpaceSaturn"><div class="sullySaturnBackRing"></div><div class="sullySaturnGlobe"></div><div class="sullySaturnFrontRing"></div></div></div>
@@ -1521,6 +1545,7 @@ const API="https://iptv-org.github.io/api/";
 
 const tabs=[
 "🏠 Home",
+"🔥 Trending",
 "🧸 Kids TV (2–8)",
 "📱 Streaming Platforms",
 "☰ More Channels",
@@ -1985,7 +2010,7 @@ function sullyMenu(){
  const heading=document.createElement("div");heading.className="sullyMenuHeading";heading.textContent="Explore Flicktown";m.append(heading);
  const close=document.createElement("button");close.textContent="Close";close.className="sullyMenuClose";close.onclick=()=>m.hidden=true;m.append(close);
  const groups=[
-  ["Browse",["📋 TV Guide","🌎 Foreign","🎬 Movies","🏆 Sports","📍 Local News","🧠 Documentaries","🧸 Kids TV (2–8)","⭐ Reality","⭐ Featured","🆕 Recently Added","☰ More Channels"]],
+  ["Browse",["🔥 Trending","📋 TV Guide","🌎 Foreign","🎬 Movies","🏆 Sports","📍 Local News","🧠 Documentaries","🧸 Kids TV (2–8)","⭐ Reality","⭐ Featured","🆕 Recently Added","☰ More Channels"]],
   ["Collections",["💖 Nicol's Station","🎤 Mike's Standup","🔎 Michele's Murder Mystery Channel","🍥 Summy's Anime","👻 Robinson's Horror Channel","🎀 Hello Kitty","🏰 Disney","🦸 Marvel","⚡ DC"]],
   ["Library and devices",["📚 Library","❤️ Favorites","▶ Continue Watching","🔴 My Recordings","📱 Streaming Platforms"]]
  ];
@@ -2119,7 +2144,7 @@ function sullyHomeScreen(root){
  const buttons=document.createElement("div");buttons.className="sullyCleanActions";
  const watch=document.createElement("a");watch.className="sullyHeroWatch";watch.textContent="▶ Watch free on Tubi";watch.href="https://tubitv.com/movies/100024092/his-girl-friday";watch.target="_blank";watch.rel="noopener noreferrer";
  const featuredTitle={title:"His Girl Friday",kind:"movie",year:1940,durationSeconds:5520,provider:"Tubi",access:"Free · official provider",url:watch.href,description:p.textContent,genres:["Comedy","Romance"],poster:"https://upload.wikimedia.org/wikipedia/commons/8/8d/HisgirlFriday.jpg"};
- buttons.append(watch,sullyAction("ⓘ Details",()=>sullyOpenProgramDetails(featuredTitle,true)));
+ buttons.append(watch,sullyAction("ⓘ Details",()=>sullyOpenProgramDetails(featuredTitle,true)),sullyAction("🔥 Trending now",()=>sullyCategory("🔥 Trending"),"flicktownTrendEntry"));
  const credit=document.createElement("small");credit.className="sullyHeroCredit";credit.textContent="Opens Tubi’s own player · ";const source=document.createElement("a");source.href="https://commons.wikimedia.org/wiki/File:HisgirlFriday.jpg";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Artwork source";credit.append(source);
  hero.append(cap,h,meta,p,buttons,credit);root.append(hero);
  sullySavedOrResumeSection(root,true);
@@ -3017,6 +3042,93 @@ function sullyKidsRoom(){
  const note=document.createElement("p");note.className="sullyKidsParentNote";note.textContent="For grown-ups: Live channels appear only after a browser playback test succeeds. External show links open another website; availability and recommendations are controlled by that website. Adult supervision recommended.";root.append(note);
  paint();
 }
+// Provider-ranked link archive. Resolve current public metadata, never request media.
+let flicktownTrendSelection="",flicktownTrendTimer=null;
+const flicktownTrendId=/^x[a-zA-Z0-9]{3,20}$/;
+const flicktownTrendTopic={news:"News",sport:"Sports",fun:"Comedy & fun",people:"People",tech:"Technology",lifestyle:"Lifestyle",animals:"Animals",auto:"Motoring",gaming:"Gaming",music:"Music",shortfilms:"Short films",travel:"Travel",school:"Education"};
+function flicktownTrendDate(value){
+ const date=new Date(value);return Number.isNaN(date.getTime())?"Unknown date":date.toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+}
+function flicktownTrendLength(seconds){return Number.isFinite(seconds)&&seconds>0?Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"):""}
+function flicktownTrendCard(item,rank){
+ const a=document.createElement("a");a.className="flicktownTrendCard";a.href="https://www.dailymotion.com/video/"+item.id;a.target="_blank";a.rel="noopener noreferrer";
+ a.setAttribute("aria-label","Watch "+item.title+" on Dailymotion");
+ const art=document.createElement("div");art.className="flicktownTrendArt";
+ try{const u=new URL(item.thumbnail_480_url);if(u.protocol==="https:"&&/(^|\.)dmcdn\.net$/i.test(u.hostname)){const img=document.createElement("img");img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.src=u.href;img.onerror=()=>img.remove();art.append(img)}}catch(e){}
+ const badge=document.createElement("span");badge.className="flicktownTrendRank";badge.textContent="#"+rank;art.append(badge);
+ const dur=flicktownTrendLength(item.duration);if(dur){const d=document.createElement("span");d.className="flicktownTrendDuration";d.textContent=dur;art.append(d)}
+ const title=document.createElement("strong");title.textContent=item.title;
+ const meta=document.createElement("small");meta.textContent=[item["owner.screenname"],flicktownTrendTopic[item.channel]||item.channel||"Video","Dailymotion ↗"].filter(Boolean).join(" · ");
+ a.append(art,title,meta);return a
+}
+function renderTrending(root){
+ if(flicktownTrendTimer)clearInterval(flicktownTrendTimer);
+ const hero=document.createElement("section");hero.className="flicktownTrendHero";
+ const eyebrow=document.createElement("span");eyebrow.className="sullyEyebrow";eyebrow.textContent="THE DAILY CHART";
+ const headline=document.createElement("h2");headline.textContent="Trending now";
+ const copy=document.createElement("p");copy.textContent="Up to 100 popular recent videos from Dailymotion’s daily chart. Updated every six hours. Revisit any recorded day using the archive.";
+ hero.append(eyebrow,headline,copy);root.append(hero);
+ const wrap=document.createElement("section");wrap.setAttribute("aria-label","Trending video library");root.append(wrap);
+ const tools=document.createElement("div");tools.className="flicktownTrendTools";
+ const dl=document.createElement("label");dl.textContent="On this day";const picker=document.createElement("select");picker.setAttribute("aria-label","On this day — archived ranking");dl.append(picker);
+ const cl=document.createElement("label");cl.textContent="Category";const cat=document.createElement("select");cat.setAttribute("aria-label","Trending category");cl.append(cat);
+ const sl=document.createElement("label");sl.textContent="Find a video";const search=document.createElement("input");search.type="search";search.placeholder="Titles or creators";search.setAttribute("aria-label","Search trending videos");sl.append(search);
+ tools.append(dl,cl,sl);wrap.append(tools);
+ const notice=document.createElement("p");notice.className="flicktownTrendNotice";notice.textContent="Daily popularity order supplied by Dailymotion; US / English metadata filter, verified publishers, recent uploads (24 hours). This is not a ranking of the entire internet. Watch on the original provider; Flicktown does not copy or host the videos.";
+ const status=document.createElement("p");status.className="flicktownTrendCount";status.setAttribute("role","status");status.textContent="Loading the ranking…";
+ const grid=document.createElement("div");grid.className="flicktownTrendGrid";wrap.append(notice,status,grid);
+ let snapshots=[],active=null,items=[],token=0,metadataAt=0;
+ function paint(){
+  if(!wrap.isConnected||!active)return;
+  const q=search.value.trim().toLowerCase(),chosen=cat.value;
+  const visible=items.filter(x=>(chosen==="all"||x.channel===chosen)&&(!q||[x.title,x["owner.screenname"],flicktownTrendTopic[x.channel]].join(" ").toLowerCase().includes(q)));
+  grid.replaceChildren(...visible.map(x=>flicktownTrendCard(x,x.rank)));
+  const unavailable=active.ids.length-items.length;
+  const stale=active.generatedAt===snapshots[0]?.generatedAt&&Date.now()-Date.parse(active.generatedAt)>8*60*60*1000;
+  status.textContent=visible.length+" available of "+active.ids.length+" ranked videos · "+flicktownTrendDate(active.generatedAt)+(unavailable?" · "+unavailable+" no longer available or did not pass current checks":"")+(stale?" · Automatic update delayed":"");
+  if(!visible.length){const p=document.createElement("p");p.className="muted";p.textContent="No matching currently available videos.";grid.append(p)}
+ }
+ async function loadSelection(snapshot){
+  if(!snapshot||!wrap.isConnected)return;
+  const n=++token;active=snapshot;items=[];grid.replaceChildren();status.textContent="Checking current metadata for "+flicktownTrendDate(snapshot.generatedAt)+"…";
+  const ids=[...new Set(snapshot.ids.filter(x=>typeof x==="string"&&flicktownTrendId.test(x)))].slice(0,100);
+  if(!ids.length){status.textContent="This ranking has no video links.";return}
+  try{
+   const params=new URLSearchParams({fields:"id,title,created_time,language,explicit,verified,thumbnail_480_url,duration,channel,owner.screenname",ids:ids.join(","),limit:"100"});
+   const response=await fetch("https://api.dailymotion.com/videos?"+params,{cache:"no-store",credentials:"omit"});
+   if(!response.ok)throw Error("Provider request unsuccessful");
+   const data=await response.json();
+   if(n!==token||!wrap.isConnected)return;
+   const byId=new Map((data.list||[]).filter(i=>i&&i.explicit===false&&i.verified===true&&i.language==="en"&&typeof i.title==="string"&&i.title.trim()).map(x=>[x.id,x]));
+   items=ids.map((id,i)=>byId.has(id)?{...byId.get(id),rank:i+1}:null).filter(Boolean);metadataAt=Date.now();
+   const topics=[...new Set(items.map(i=>i.channel).filter(Boolean))].sort((a,b)=>(flicktownTrendTopic[a]||a).localeCompare(flicktownTrendTopic[b]||b));
+   cat.replaceChildren();for(const [key,label] of [["all","All categories"],...topics.map(x=>[x,flicktownTrendTopic[x]||x])]){const o=document.createElement("option");o.value=key;o.textContent=label;cat.append(o)}
+   paint();
+  }catch(e){if(n===token&&wrap.isConnected)status.textContent="The provider could not confirm current video details. Please try again later; the archived ranking is preserved."}
+ }
+ function valid(s){return s&&Array.isArray(s.ids)&&Number.isFinite(Date.parse(s.generatedAt))&&s.ids.length>0}
+ async function readSnapshots(refresh=false){
+  try{
+   const base="https://raw.githubusercontent.com/mblackketter1976-bit/Sully-tv/main/data/";
+   const pull=async name=>{const query="?time="+Math.floor(Date.now()/900000);try{const r=await fetch(base+name+query,{cache:"no-store",credentials:"omit"});if(r.ok)return r.json()}catch(e){}const f=await fetch("./data/"+name+query,{cache:"no-store"});if(!f.ok)throw Error("Ranking unavailable");return f.json()};
+   const [latest,history]=await Promise.all([pull("trending-links.json"),pull("trending-archive.json").catch(()=>({snapshots:[]}))]);
+   if(!wrap.isConnected)return;
+   if(!valid(latest)||latest.source!=="Dailymotion")throw Error("Invalid ranking");
+   const map=new Map([latest,...(Array.isArray(history.snapshots)?history.snapshots:[])].filter(valid).map(x=>[x.generatedAt,x]));
+   snapshots=[...map.values()].sort((a,b)=>Date.parse(b.generatedAt)-Date.parse(a.generatedAt));
+   const chosen=flicktownTrendSelection&&snapshots.find(x=>x.generatedAt===flicktownTrendSelection)||snapshots[0];
+   picker.replaceChildren();const first=document.createElement("option");first.value="latest";first.textContent="Latest ranking · "+flicktownTrendDate(snapshots[0].generatedAt);picker.append(first);
+   for(const snapshot of snapshots.slice(1)){const o=document.createElement("option");o.value=snapshot.generatedAt;o.textContent=flicktownTrendDate(snapshot.generatedAt);picker.append(o)}
+   picker.value=chosen===snapshots[0]?"latest":chosen.generatedAt;
+   if(!refresh||active?.generatedAt!==chosen.generatedAt||Date.now()-metadataAt>6*60*60*1000)await loadSelection(chosen);
+  }catch(e){if(wrap.isConnected&&!active)status.textContent="The current ranking is temporarily unavailable. No older list is being passed off as today's chart."}
+ }
+ picker.onchange=()=>{flicktownTrendSelection=picker.value==="latest"?"":picker.value;loadSelection(snapshots.find(x=>x.generatedAt===flicktownTrendSelection)||snapshots[0])};cat.onchange=paint;search.oninput=paint;
+ readSnapshots();
+ flicktownTrendTimer=setInterval(()=>{if(!wrap.isConnected||tab!=="🔥 Trending"){clearInterval(flicktownTrendTimer);flicktownTrendTimer=null;return}if(!document.hidden)readSnapshots(true)},15*60*1000);
+}
+
+
 function render(){
 document.body.classList.toggle("sullyKidsMode",tab==="🧸 Kids TV (2–8)");
 const root=$("content");
@@ -3048,6 +3160,10 @@ if(tab==="📋 TV Guide"){
 $("filters").hidden=true;
 renderGuide(sportsWasOpen);
 return;
+}
+
+if(tab==="🔥 Trending"){
+ $("filters").hidden=true;$("status").textContent="";renderTrending(root);return;
 }
 
 if(tab==="🍿 On Demand"){
