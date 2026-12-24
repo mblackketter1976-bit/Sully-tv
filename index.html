@@ -150,7 +150,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .welcome{background:radial-gradient(circle at 10% 0%,rgba(212,175,102,.14),transparent 62%)}
 .welcome h1,h2{color:#ffe9b4;text-shadow:0 2px 10px #0008}
 .card{position:relative;border-radius:17px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(233,199,131,.18);border-radius:12px;pointer-events:none;z-index:1}
+/* Channel artwork has its own surface: no decorative card-wide outline. */
+.card::before{content:none;display:none;border:0;pointer-events:none}
 .card:hover{transform:translateY(-3px);border-color:#f4d99c;box-shadow:0 12px 28px #0008}
 .art{background:radial-gradient(circle at 50% 15%,#3e6088,#1b2c49 70%,#111e34);border-bottom:1px solid rgba(236,203,137,.24)}
 .info h3{color:#fff3d8}
@@ -1376,7 +1377,14 @@ html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlay strong{fo
 .flicktownLiveBonus h2{font-size:24px!important;letter-spacing:-.04em!important;margin:6px 0!important;color:#f1f1f4!important}.flicktownLiveBonus p{color:#b9b9bf;font-size:14px;max-width:580px;margin:5px 0!important;line-height:1.45}
 @media(max-width:600px){html body:not(.sullyKidsMode) .flicktownMovieHero{padding:23px!important;min-height:390px!important;justify-content:flex-end!important}html body:not(.sullyKidsMode) .flicktownMovieHero::before{inset:0!important;background-position:60% 14%!important;background-size:cover!important;opacity:.85!important}html body:not(.sullyKidsMode) .flicktownMovieHero::after{background:linear-gradient(0deg,#111 5%,#111e 39%,#1112 96%)!important}html body:not(.sullyKidsMode) .flicktownMovieHero h1{font-size:45px!important;max-width:100%!important}.flicktownMovieIntro{align-items:center}.flicktownLiveBonus{padding:18px;gap:11px}.flicktownLiveBonus h2{font-size:21px!important}}
 </style>
-</head>
+<style id="flicktownBorderlessCards20261223">
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel::before,html body:not(.sullyKidsMode) .card.sullyPolishedChannel::after{content:none!important;display:none!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel{border:0!important;outline:0;box-shadow:none!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .art.sullyChannelArtwork{border:0!important;box-shadow:none!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel:hover .art.sullyChannelArtwork{outline:none!important}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelPlay:hover{box-shadow:none!important;filter:brightness(1.12)}
+html body:not(.sullyKidsMode) .card.sullyPolishedChannel .sullyChannelPlay:focus-visible{outline:2px solid #fff!important;outline-offset:-3px!important}
+</style></head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
 <div id="sullySpaceWorld" aria-hidden="true"><div class="sullySpaceSun"></div><div class="sullySpaceMoon"></div><div class="sullySpaceSaturn"><div class="sullySaturnBackRing"></div><div class="sullySaturnGlobe"></div><div class="sullySaturnFrontRing"></div></div></div>

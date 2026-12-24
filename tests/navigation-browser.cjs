@@ -110,6 +110,7 @@ const {chromium}=require('playwright');
    const firstChannel=page.locator('.sullyRoomChannelRail .sullyPolishedChannel').first();
    await firstChannel.waitFor();
    assert.equal(await firstChannel.locator('.info small').count(),0,'Redundant channel metadata belongs in details');
+   assert(await firstChannel.evaluate(el=>{const before=getComputedStyle(el,'::before'),style=getComputedStyle(el);return (before.content==='none'||before.display==='none')&&style.borderTopWidth==='0px'}),'No old decorative frame or perimeter border around channel card');
    assert.equal(await firstChannel.locator('.watch.sullyChannelPlay').count(),1,'Artwork is the main play control');
    const detail=firstChannel.getByRole('button',{name:/Information about/});
    await detail.focus();
