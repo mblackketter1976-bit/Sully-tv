@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "description": "Open-license metadata index. Watch on source site; licensing assertions are uploader-provided and require review before rehosting.",
   "items": [
     {
@@ -1533,6 +1533,589 @@
       "access": "Archive source · rights claim requires review",
       "url": "https://archive.org/details/hook-line",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "archive-01-l-ami-felon",
+      "title": "The House of Mystery (1923)",
+      "year": "1923",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-l-ami-felon",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "fre",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-1929-the-iron-mask_202506",
+      "title": "The Iron Mask (1929)",
+      "year": "1929",
+      "kind": "archive",
+      "genres": [
+        "Action",
+        "Romance"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/1929-the-iron-mask_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-3-bad-men-1926_202508",
+      "title": "3 Bad Men (1926)",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [
+        "Western",
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/3-bad-men-1926_202508",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-7th-heaven-1927-blu-ray-remux-1080",
+      "title": "7th Heaven (1927)",
+      "year": "1927",
+      "kind": "archive",
+      "genres": [
+        "Romance",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/7th-heaven-1927-blu-ray-remux-1080",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-burlesque-on-carmen-1915",
+      "title": "A Burlesque On Carmen (1915)",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-burlesque-on-carmen-1915",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-busy-day-1914",
+      "title": "A Busy Day (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-busy-day-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-days-pleasure-1919",
+      "title": "A Days Pleasure (1919)",
+      "year": "1919",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-days-pleasure-1919",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-fair-exchange-1914",
+      "title": "Getting Acquainted (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-fair-exchange-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-fantastical-meal-1900-le-repas-fantastique-directed-by-georges-melies",
+      "title": "A Fantastical Meal 1900 ‘ Le Repas Fantastique’ Directed By Georges Méliès",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-fantastical-meal-1900-le-repas-fantastique-directed-by-georges-melies",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-film-johnnie-1914",
+      "title": "A Film Johnnie (1914)",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-film-johnnie-1914",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-jazzed-honeymoon-1919-directed-by-hal-roach",
+      "title": "A Jazzed Honeymoon (1919) Directed By Hal Roach",
+      "year": "1919",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-jazzed-honeymoon-1919-directed-by-hal-roach",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-lady-to-love-1930",
+      "title": "A Lady to Love (1930)",
+      "year": "1930",
+      "kind": "archive",
+      "genres": [
+        "Romance"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-lady-to-love-1930",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-night-in-the-show-1915",
+      "title": "A Night in the Show (1915)",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-night-in-the-show-1915",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-night-out-1915",
+      "title": "A Night Out (1915)",
+      "year": "1915",
+      "kind": "archive",
+      "genres": [
+        "Comedy"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-night-out-1915",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-plantation-act-1926-dvd-mkv",
+      "title": "A Plantation Act (1926) BD MKV",
+      "year": "1926",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-plantation-act-1926-dvd-mkv",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-railway-collision-1900-directed-by-walter-r.-booth",
+      "title": "A Railway Collision (1900) Directed By Walter R. Booth",
+      "year": "1900",
+      "kind": "archive",
+      "genres": [
+        "Animation",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-railway-collision-1900-directed-by-walter-r.-booth",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-sammy-in-siberia-1919-directed-by-hal-roach",
+      "title": "A Sammy In Siberia (1919) Directed By Hal Roach",
+      "year": "1919",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-sammy-in-siberia-1919-directed-by-hal-roach",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-thief-catcher-1914-directed-by-ford-sterling",
+      "title": "A Thief Catcher (1914) Directed By Ford Sterling",
+      "year": "1914",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-thief-catcher-1914-directed-by-ford-sterling",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": [],
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-0.-tiger-cage-1988-trailer-english",
+      "title": "Tiger Cage (1988) [Dubbed]",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/0.-tiger-cage-1988-trailer-english",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-1-2-3-4-ou-les-collants-noirs-1960",
+      "title": "1-2-3-4 ou Les collants noirs (1960)",
+      "year": "1960",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/1-2-3-4-ou-les-collants-noirs-1960",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-1.-the-tattoo-connection-black-belt-jones-2-1978",
+      "title": "The Tattoo Connection AKA Black Belt Jones 2 ( 1978)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/1.-the-tattoo-connection-black-belt-jones-2-1978",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-20-000-leagues-under-the-sea-1954_202506",
+      "title": "20,000 Leagues Under the Sea (1954)",
+      "year": "1954",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/20-000-leagues-under-the-sea-1954_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-23-paces-to-baker-street-1956_202506",
+      "title": "23 Paces to Baker Street (1956)",
+      "year": "1956",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/23-paces-to-baker-street-1956_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-365-nights-in-hollywood-1934-dvd-mkv",
+      "title": "365 Nights In Hollywood (1934) DVD MKV",
+      "year": "1934",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Music"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/365-nights-in-hollywood-1934-dvd-mkv",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-5-fingers-1952_202506",
+      "title": "5 Fingers (1952)",
+      "year": "1952",
+      "kind": "archive",
+      "genres": [
+        "Romance"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/5-fingers-1952_202506",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-5-fingers-of-death-king-boxer-not-remastered-remastered",
+      "title": "The 5 Fingers Of Death (King Boxer r天下第一拳) Remastered & Not Remastered",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/5-fingers-of-death-king-boxer-not-remastered-remastered",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-5-per-linferno-1969",
+      "title": "5 per l'inferno (1969)",
+      "year": "1969",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/5-per-linferno-1969",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-5-the-battle-of-russia",
+      "title": "Frank Capra's Why We Fight # 5 The Battle Of Russia CC: [1:22:56]",
+      "year": "1943",
+      "kind": "archive",
+      "genres": [
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/5-the-battle-of-russia",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "83 Minutes",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-90-day-wondering-1956",
+      "title": "90 Day Wondering (1956)",
+      "year": "1956",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/90-day-wondering-1956",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-99-river-street-1953",
+      "title": "99 River Street (1953)",
+      "year": "1953",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/99-river-street-1953",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-battle-for-a-bottle-1942",
+      "title": "A Battle for a Bottle (1942)",
+      "year": "1942",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-battle-for-a-bottle-1942",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-battle-royal-1936",
+      "title": "A Battle Royal (1936)",
+      "year": "1936",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-battle-royal-1936",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-bell-for-adano-1945",
+      "title": "A Bell for Adano (1945)",
+      "year": "1945",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-bell-for-adano-1945",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-better-tomorrow-a-better-tomorrow-ii-english-dubbed",
+      "title": "英雄本色 A Better Tomorrow & A Better Tomorrow II (English Dubbed)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-better-tomorrow-a-better-tomorrow-ii-english-dubbed",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-book-of-heroes-Eugene-Thomas-Yukari-Oshima-Yasuaki-Kurata",
+      "title": "A Book Of Heroes [1986]",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-book-of-heroes-Eugene-Thomas-Yukari-Oshima-Yasuaki-Kurata",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
-  ]
+  ],
+  "discoveryState": {
+    "archive": {
+      "mediatype:movies AND collection:feature_films AND year:[1900 TO 1930] AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 2,
+      "mediatype:movies AND collection:prelinger AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
+      "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 2
+    }
+  }
 }

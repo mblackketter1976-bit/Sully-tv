@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify source metadata and decode an initial frame without downloading whole films."""
+"""Review source metadata only. Do not fetch external audiovisual samples."""
 import datetime as dt
 import json
 import re
@@ -66,17 +66,6 @@ def candidate(item, page):
             "licenseUrl":field("LicenseUrl"),"attribution":field("Artist") or field("Credit")}
 
 
-def decode_frame(url):
-    req = urllib.request.Request(url,headers={**UA,"Range":f"bytes=0-{SAMPLE_LIMIT-1}"})
-    with urllib.request.urlopen(req,timeout=20) as response:
-        if not safe_url(response.geturl(),"upload.wikimedia.org") or not response.headers.get_content_type().startswith("video/"):
-            return False
-        sample=response.read(SAMPLE_LIMIT)
-    # Bounded input, one decoded frame. Not a full-playback guarantee.
-    result=subprocess.run(["ffmpeg","-v","error","-i","pipe:0","-map","0:v:0","-frames:v","1","-f","image2pipe","-vcodec","mjpeg","pipe:1"],input=sample,capture_output=True,timeout=20)
-    return result.stdout.startswith(b"\xff\xd8") and len(result.stdout)>200
-
-
 def verify():
     data=json.loads(CATALOG.read_text())
     items=data["items"]
@@ -104,26 +93,18 @@ def verify():
         if not result:
             item["verificationAttempt"]=today
             continue
-        try: playable=decode_frame(result["url"])
-        except urllib.error.HTTPError as e:
-            print("Playback check deferred:",e.code)
-            if e.code in (429,503):break
-            playable=False
-        except (OSError,subprocess.SubprocessError,ValueError) as e:
-            print("Playback check deferred:",str(e)[:100])
-            playable=False
         item["verificationAttempt"]=today
-        if not playable:continue
         item["playback"]={"type":"direct","url":result["url"]}
         item["durationSeconds"]=result["duration"]
-        item["rights"].update(basis=result["license"],source=result["source"],licenseUrl=result["licenseUrl"],attribution=result["attribution"],verifiedAt=today)
+        item["rights"].update(basis=result["license"],source=result["source"],licenseUrl=result["licenseUrl"],attribution=result["attribution"],metadataSampledAt=today)
         item["lastChecked"]=today
-        item["status"]="verified"
-        item["playbackCheck"]="Initial video frame decoded; source duration confirmed"
+        item["rightsStatus"]="needs-review"
+        item["playbackStatus"]="unverified"
+        item["playbackCheck"]="Metadata duration confirmed; no media fetched or rights approved"
         added+=1
-        print("Verified",item["title"],result["duration"],"seconds")
+        print("Metadata checked",item["title"],result["duration"],"seconds")
     CATALOG.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Newly verified long-form titles:",added)
+    print("New metadata checks (not rights/playback approved):",added)
     return added
 
 

@@ -16,6 +16,11 @@ CATALOG = Path("data/legal-library.json")
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "SullyTVLibraryDiscovery/1.0 (GitHub project mblackketter1976-bit/Sully-tv; contact via GitHub)", "Accept": "application/json"}
 SEARCHES = [
+    "filetype:video película completa", "filetype:video documental español",
+    "filetype:video cortometraje animación", "filetype:video episodio televisión",
+    "filetype:video film complet", "filetype:video documentaire",
+    "filetype:video vollständiger film", "filetype:video dokumentarfilm",
+    "filetype:video filme completo", "filetype:video documentário",
     "filetype:video full-length feature film", "filetype:video television episode",
     "filetype:video documentary", "filetype:video short film",
     "filetype:video public domain film", "filetype:video historical film",
@@ -43,13 +48,13 @@ def plain(value):
 
 def classify(title, description):
     text = (title + " " + description).lower()
-    if re.search(r"documentary|nature film|historical film|science film|educational film", text):
+    if re.search(r"documentary|documental|documentaire|dokumentarfilm|documentário|nature film|historical film|science film|educational film", text):
         return "documentary"
-    if re.search(r"short film|short movie|shortfilm", text):
+    if re.search(r"short film|short movie|shortfilm|cortometraje|court métrage|kurzfilm|curta-metragem", text):
         return "short"
-    if re.search(r"feature film|full movie|silent film|motion picture", text):
+    if re.search(r"feature film|full movie|silent film|motion picture|película completa|film complet|vollständiger film|filme completo", text):
         return "movie"
-    if re.search(r"episode|television series|tv show", text):
+    if re.search(r"episode|episodio|épisode|folge|television series|tv show", text):
         return "show"
     return "other"
 
@@ -86,15 +91,18 @@ def discover():
     added = 0
     # Rotate a small batch rather than issuing 20 expensive searches at once.
     # Respect source rate-limit responses by stopping this run.
-    offset = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * 2 % len(SEARCHES) if SEARCHES else 0
-    searches = (SEARCHES[offset:] + SEARCHES[:offset])[:2]
+    offset = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * 4 % len(SEARCHES)
+    searches = (SEARCHES[offset:] + SEARCHES[:offset])[:4]
+    cursors = data.setdefault("discoveryState", {}).setdefault("commons", {})
+    changed = False
     for search in searches:
         if added >= LIMIT_PER_RUN:
             break
         try:
             result = request({"action":"query","generator":"search","gsrsearch":search,"gsrnamespace":6,
-                              "gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata|mime",
-                              "format":"json","formatversion":2})
+                              "gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata|mime|metadata",
+                              "format":"json","formatversion":2,**cursors.get(search,{})})
+            if "error" in result: raise ValueError("Commons API returned error")
             pages = result.get("query",{}).get("pages",[])
         except urllib.error.HTTPError as exc:
             print("Search failed:", search, exc)
@@ -136,6 +144,11 @@ def discover():
             if not clean_title:
                 continue
             kind=classify(clean_title,description)
+            technical = {m.get("name"):m.get("value") for m in info.get("metadata",[]) if isinstance(m,dict)}
+            duration = technical.get("playtime_seconds")
+            # Search language is only a hint; never claim the soundtrack language.
+            declared = field("Language")
+            language_hint = search
             if not worthwhile(clean_title,description,kind):
                 continue
             item = {"id":key,"title":clean_title,"kind":kind,
@@ -143,12 +156,19 @@ def discover():
                     "poster":"","playback":{"type":"direct","url":url},
                     "rights":{"basis":license_code,"source":source,"licenseUrl":license_url,
                               "attribution":attribution,"notes":"License metadata from Wikimedia Commons; review third-party rights for redistribution"},
-                    "status":"pending-playback","metadataChecked":time.strftime("%Y-%m-%d")}
+                    "status":"pending-playback","rightsStatus":"needs-review","playbackStatus":"unverified",
+                    "languageEvidence":declared or "", "discoveryQuery":language_hint,
+                    "durationSeconds":duration if isinstance(duration,(int,float)) else None,
+                    "metadataChecked":time.strftime("%Y-%m-%d")}
             items.append(item)
             seen.add(key)
             added += 1
+        # Advance exact API continuation only when every returned page was processed.
+        if added < LIMIT_PER_RUN:
+            cursors[search] = result.get("continue",{})
+            changed = True
         time.sleep(3)
-    if added:
+    if added or changed:
         CATALOG.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Added",added,"new videos; total",len(items))
 
