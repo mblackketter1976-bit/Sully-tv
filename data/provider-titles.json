@@ -92,7 +92,9 @@
       ],
       "provider": "NASA+",
       "access": "Free · official provider",
-      "url": "https://plus.nasa.gov/video/our-alien-earth-iceland/"
+      "url": "https://plus.nasa.gov/video/our-alien-earth-iceland/",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/our-alien-earth-iceland/"
     },
     {
       "id": "nasa-alien-earth-2",
@@ -106,7 +108,9 @@
       ],
       "provider": "NASA+",
       "access": "Free · official provider",
-      "url": "https://plus.nasa.gov/video/our-alien-earth-greenland/"
+      "url": "https://plus.nasa.gov/video/our-alien-earth-greenland/",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/our-alien-earth-greenland/"
     },
     {
       "id": "nasa-alien-earth-3",
@@ -120,7 +124,9 @@
       ],
       "provider": "NASA+",
       "access": "Free · official provider",
-      "url": "https://plus.nasa.gov/video/our-alien-earth-greece/"
+      "url": "https://plus.nasa.gov/video/our-alien-earth-greece/",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/our-alien-earth-greece/"
     },
     {
       "id": "nasa-alien-earth-4",
@@ -134,7 +140,9 @@
       ],
       "provider": "NASA+",
       "access": "Free · official provider",
-      "url": "https://plus.nasa.gov/video/our-alien-earth-the-lava-tubes-of-mauna-loa-hawaii/"
+      "url": "https://plus.nasa.gov/video/our-alien-earth-the-lava-tubes-of-mauna-loa-hawaii/",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/our-alien-earth-the-lava-tubes-of-mauna-loa-hawaii/"
     },
     {
       "id": "nasa-cosmic-dawn",
@@ -148,7 +156,9 @@
       ],
       "provider": "NASA+",
       "access": "Free · official provider",
-      "url": "https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/"
+      "url": "https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/cosmic-dawn-the-untold-story-of-the-james-webb-space-telescope/"
     },
     {
       "id": "nasa-doc-artemis-i",
@@ -484,6 +494,224 @@
       "durationSeconds": 3263,
       "description": "An investigation of preparedness and the impact of Hurricane Helene.",
       "availabilityChecked": "2026-12-23"
+    },
+    {
+      "id": "source-wm-historias-conocimiento-libre-2026",
+      "title": "Historias de conocimiento libre",
+      "year": 2026,
+      "kind": "documentary",
+      "genres": [
+        "Documentary"
+      ],
+      "language": "es",
+      "durationSeconds": 754,
+      "description": "Rights-reviewed source; local download verification pending.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Historias_de_conocimiento_libre_(sin_m%C3%BAsica_ni_subt%C3%ADtulos).webm",
+      "rightsStatus": "approved"
+    },
+    {
+      "id": "source-wm-15m-2012",
+      "title": "15M: Excelente. Revulsivo. Importante",
+      "year": 2012,
+      "kind": "documentary",
+      "genres": [
+        "Documentary"
+      ],
+      "language": "es",
+      "durationSeconds": 4424,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:15M-ExcelenteRevulsivoImportanteH264-bien-6000-v1.6.ogv",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-wm-chomutov-2014",
+      "title": "Chomutov",
+      "year": 2014,
+      "kind": "documentary",
+      "genres": [
+        "Documentary"
+      ],
+      "language": "cs",
+      "durationSeconds": 1203,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Chomutov_-_documentary.webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-wm-mlada-boleslav-2014",
+      "title": "Mladá Boleslav",
+      "year": 2014,
+      "kind": "documentary",
+      "genres": [
+        "Documentary"
+      ],
+      "language": "cs",
+      "durationSeconds": 1201,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Mlad%C3%A1_Boleslav_-_documentary.webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-blender-tears-of-steel-2012",
+      "title": "Tears of Steel",
+      "year": 2012,
+      "kind": "short",
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "language": "en",
+      "durationSeconds": 734,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons / Blender",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-blender-sintel-2010",
+      "title": "Sintel",
+      "year": 2010,
+      "kind": "short",
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "language": "en",
+      "durationSeconds": 888,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons / Blender",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Sintel_movie_-_Blender_Fondation.ogv",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-blender-spring-2019",
+      "title": "Spring",
+      "year": 2019,
+      "kind": "short",
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "language": "zxx",
+      "durationSeconds": 464,
+      "description": "Complete animated short, no dialogue. Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons / Blender",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-blender-elephants-dream-2006",
+      "title": "Elephants Dream",
+      "year": 2006,
+      "kind": "short",
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "language": "en",
+      "durationSeconds": 658,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons / Blender",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-blender-coffee-run-2020",
+      "title": "Coffee Run",
+      "year": 2020,
+      "kind": "short",
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "language": "zxx",
+      "durationSeconds": 185,
+      "description": "Complete animated short, no dialogue. Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons / Blender",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-blender-big-buck-bunny-2008",
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "kind": "short",
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "language": "zxx",
+      "durationSeconds": 635,
+      "description": "Complete animated short, no dialogue. Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Wikimedia Commons / Blender",
+      "access": "Free · external source link",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-paywall-business-of-scholarship-2018",
+      "title": "Paywall: The Business of Scholarship",
+      "year": 2018,
+      "kind": "documentary",
+      "genres": [
+        "Documentary"
+      ],
+      "language": "en",
+      "durationSeconds": 3888,
+      "description": "Openly licensed source link; acquisition pending separate soundtrack review.",
+      "provider": "Internet Archive / filmmaker",
+      "access": "Free · external source link",
+      "url": "https://archive.org/details/PaywallTheBusinessOfScholarshipFinalMovieMastered",
+      "rightsStatus": "pending"
+    },
+    {
+      "id": "source-nasa-ocean-worlds-no-music-2020",
+      "title": "Ocean Worlds: The Search for Life",
+      "year": 2020,
+      "kind": "documentary",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science"
+      ],
+      "language": "en",
+      "durationSeconds": 787,
+      "provider": "NASA SVS",
+      "access": "Free · official open-license source",
+      "url": "https://science.nasa.gov/svs/ocean-worlds-the-search-for-life/",
+      "description": "Official alternate edition without music; local download and playback verification pending.",
+      "rightsStatus": "approved"
+    },
+    {
+      "id": "source-nasa-arctic-antarctic-no-music-2014",
+      "title": "The Arctic and the Antarctic Respond in Opposite Ways",
+      "year": 2014,
+      "kind": "short",
+      "genres": [
+        "Documentary",
+        "Space",
+        "Science"
+      ],
+      "language": "en",
+      "durationSeconds": 103,
+      "provider": "NASA SVS",
+      "access": "Free · official open-license source",
+      "url": "https://science.nasa.gov/svs/the-arctic-and-the-antarctic-respond-in-opposite-ways/",
+      "description": "Official alternate edition without music; local download and playback verification pending.",
+      "rightsStatus": "approved"
     }
   ]
 }
