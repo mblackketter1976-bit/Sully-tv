@@ -2,9 +2,9 @@ name: Navigation layout checks
 on:
   push:
     branches: [sully-navigation-hotfix, stv-sports-local-release, main, sully-navigation-refresh-20261222]
-    paths: ['index.html', 'tests/navigation-browser.cjs', '.github/workflows/navigation-check.yml']
+    paths: ['index.html', 'tests/navigation-browser.cjs', 'tests/free-source-catalog.cjs', 'data/free-source-titles.json', 'data/playback-permissions.json', '.github/workflows/navigation-check.yml']
   pull_request:
-    paths: ['index.html', 'tests/navigation-browser.cjs', '.github/workflows/navigation-check.yml']
+    paths: ['index.html', 'tests/navigation-browser.cjs', 'tests/free-source-catalog.cjs', 'data/free-source-titles.json', 'data/playback-permissions.json', '.github/workflows/navigation-check.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tests/free-source-catalog.cjs
       - run: npm install --no-save --package-lock=false playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/navigation-browser.cjs

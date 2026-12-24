@@ -3099,6 +3099,130 @@
       "sourceRuntimeMinutes": 60,
       "audioTrackListed": false,
       "sourceMetaUrl": "https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=size%7Cextmetadata&pageids=145286564"
+    },
+    {
+      "id": "pbs-series-motorweek",
+      "title": "MotorWeek",
+      "kind": "show",
+      "year": 1981,
+      "genres": [
+        "Lifestyle",
+        "Automotive"
+      ],
+      "language": "en",
+      "wikiArticle": "MotorWeek",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/motor-week/",
+      "source_url": "https://www.pbs.org/video/2026-lexus-is-350-f-sport-2027-ram-1500-trx-srt-gduwbr/",
+      "description": "Car reviews and automotive features. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "pbs-series-woodsmith-shop",
+      "title": "Woodsmith Shop",
+      "kind": "show",
+      "genres": [
+        "Lifestyle",
+        "Home & How-To"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/woodsmith-shop/",
+      "source_url": "https://www.pbs.org/video/tool-roll-vrynrm/",
+      "description": "Furniture projects and practical woodworking techniques. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "pbs-series-this-old-house",
+      "title": "This Old House",
+      "kind": "show",
+      "year": 1979,
+      "genres": [
+        "Lifestyle",
+        "Reality",
+        "Home & How-To"
+      ],
+      "language": "en",
+      "wikiArticle": "This Old House",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/old-house/",
+      "source_url": "https://www.pbs.org/video/e24-walpole-ranch-with-adu-an-attic-adu-ng4bpu/",
+      "description": "Renovation projects and home improvement. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "pbs-series-americas-test-kitchen",
+      "title": "America's Test Kitchen",
+      "kind": "show",
+      "year": 2001,
+      "genres": [
+        "Lifestyle",
+        "Cooking"
+      ],
+      "language": "en",
+      "wikiArticle": "America's Test Kitchen",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/americas-test-kitchen-from-cooks-illustrated/",
+      "source_url": "https://www.pbs.org/video/british-baking-iWqPiy/",
+      "description": "Kitchen experiments and home cooking techniques. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "pbs-series-cooks-country",
+      "title": "Cook's Country",
+      "kind": "show",
+      "year": 2008,
+      "genres": [
+        "Lifestyle",
+        "Cooking"
+      ],
+      "language": "en",
+      "wikiArticle": "Cook's Country",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/cooks-country/",
+      "source_url": "https://www.pbs.org/video/takeout-at-home-6opLCp/",
+      "description": "Regional American home cooking. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "pbs-series-patis-mexican-table",
+      "title": "Pati's Mexican Table",
+      "kind": "show",
+      "genres": [
+        "Lifestyle",
+        "Cooking",
+        "Travel"
+      ],
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "url": "https://www.pbs.org/show/patis-mexican-table/",
+      "source_url": "https://www.pbs.org/video/friendship-bridge-s3vbyb/",
+      "description": "Mexican cooking, culture and travel. Selected full episodes on PBS. Availability may rotate; some programs require Passport.",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
     }
   ],
   "article_map": {
@@ -3130,6 +3254,10 @@
     "source-blender-spring-2019": "Spring (2019 film)",
     "source-blender-elephants-dream-2006": "Elephants Dream",
     "source-blender-coffee-run-2020": "Coffee Run (film)",
-    "source-blender-big-buck-bunny-2008": "Big Buck Bunny"
+    "source-blender-big-buck-bunny-2008": "Big Buck Bunny",
+    "pbs-series-motorweek": "MotorWeek",
+    "pbs-series-this-old-house": "This Old House",
+    "pbs-series-americas-test-kitchen": "America's Test Kitchen",
+    "pbs-series-cooks-country": "Cook's Country"
   }
 }
