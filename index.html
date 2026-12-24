@@ -3162,11 +3162,11 @@ function renderFlicktownScreenChart(root,mode){
    if(info){const a=document.createElement("a");a.className="flicktownPulseInfo";a.href=info;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Chart source ↗";a.setAttribute("aria-label","Chart source for "+item.title);actions.append(a)}
    card.append(rank,title,meta,actions);grid.append(card);
   }
-  status.textContent=displayed.length+" of "+items.length+" ranked "+name.toLowerCase()+" · "+data.date+(Date.now()-Date.parse(data.updated_at)>48*60*60*1000?" · Update delayed":"");
+  status.textContent=displayed.length+" of "+items.length+" ranked "+name.toLowerCase()+" · "+data.date+((Date.now()-Date.parse(data.updated_at)>48*60*60*1000||Date.now()-Date.parse(data.date+"T00:00:00Z")>72*60*60*1000)?" · Update delayed":"");
   if(!displayed.length){const p=document.createElement("p");p.className="muted";p.textContent="No ranked titles match your search.";grid.append(p)}
  };
  search.oninput=paint;
- const pull=async()=>{const q="?time="+Math.floor(Date.now()/900000);for(const url of ["./data/trending-pulse.json","https://raw.githubusercontent.com/mblackketter1976-bit/Sully-tv/main/data/trending-pulse.json"]){try{const r=await fetch(url+q,{cache:"no-store",credentials:"omit"});if(r.ok)return await r.json()}catch(e){}}throw Error("Chart unavailable")};
+ const pull=async()=>{const q="?time="+Math.floor(Date.now()/900000);for(const url of ["https://raw.githubusercontent.com/mblackketter1976-bit/Sully-tv/main/data/trending-pulse.json","./data/trending-pulse.json"]){try{const r=await fetch(url+q,{cache:"no-store",credentials:"omit"});if(r.ok)return await r.json()}catch(e){}}throw Error("Chart unavailable")};
  Promise.all([pull(),sullyGetPlayable().catch(()=>[]),sullyGetProviderTitles().catch(()=>[])]).then(([d,a,b])=>{
   if(!section.isConnected)return;
   if(!d||typeof d.source!=="string"||typeof d.metric!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Number.isFinite(Date.parse(d.updated_at))||!Array.isArray(d[mode]))throw Error("Invalid chart");
@@ -3174,7 +3174,8 @@ function renderFlicktownScreenChart(root,mode){
   credit.append(document.createTextNode(d.metric+" · Source: "));
   const source=flicktownHttps(d.source_url,["w2tch.com","www.w2tch.com"]);if(source){const a=document.createElement("a");a.href=source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=d.source;credit.append(a)}else credit.append(document.createTextNode(d.source));
   const license=flicktownHttps(d.license_url,["creativecommons.org","www.creativecommons.org"]);if(license){const a=document.createElement("a");a.href=license;a.target="_blank";a.rel="noopener noreferrer";a.textContent=d.license||"License";credit.append(document.createTextNode(" · "),a)}else if(d.license)credit.append(document.createTextNode(" · "+d.license));
-  credit.append(document.createTextNode(" · Ranking and title metadata displayed; no videos hosted by this chart."));paint()
+  const dataset=flicktownHttps(d.dataset_url,["huggingface.co"]);if(dataset){const a=document.createElement("a");a.href=dataset;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Original dataset";credit.append(document.createTextNode(" · "),a)}
+  credit.append(document.createTextNode(" · "+(typeof d.note==="string"?d.note:"Rankings adapted to the first 100 titles per media type.")+" Ranking and title metadata only; no videos hosted by this chart."));paint()
  }).catch(()=>{if(section.isConnected)status.textContent="The chart is temporarily unavailable. No old or invented ranking is being shown."});
 }
 function renderTrending(root){
