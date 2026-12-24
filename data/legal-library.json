@@ -4253,7 +4253,9 @@
       "verificationAttempt": "2026-12-23",
       "durationSeconds": 1921,
       "lastChecked": "2026-12-23",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/nasas-documentary-film-hubble25-2/"
     },
     {
       "id": "commons:179364868",
@@ -4849,7 +4851,9 @@
       "verificationAttempt": "2026-12-22",
       "durationSeconds": 4362,
       "lastChecked": "2026-12-22",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "zxx",
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Safety_Last_(1923).webm"
     },
     {
       "id": "commons:98951889",
@@ -7129,7 +7133,9 @@
       "verificationAttempt": "2026-12-22",
       "durationSeconds": 3821,
       "lastChecked": "2026-12-22",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "zxx",
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Three_Ages_(1923).webm"
     },
     {
       "id": "commons:132157193",
@@ -7158,7 +7164,9 @@
       "verificationAttempt": "2026-12-22",
       "durationSeconds": 5366,
       "lastChecked": "2026-12-22",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "zxx",
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Souls_For_Sale_(1923).webm"
     },
     {
       "id": "commons:33189255",
@@ -7187,7 +7195,9 @@
       "verificationAttempt": "2026-12-22",
       "durationSeconds": 3892,
       "lastChecked": "2026-12-22",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "zxx",
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Silent_Witnesses_(1914).webm"
     },
     {
       "id": "commons:45028408",
@@ -7619,7 +7629,9 @@
       "verificationAttempt": "2026-12-22",
       "durationSeconds": 4792,
       "lastChecked": "2026-12-22",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "zxx",
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:Das_Wachsfigurenkabinett_(1924).webm"
     },
     {
       "id": "commons:146229674",
@@ -8848,7 +8860,9 @@
       "verificationAttempt": "2026-12-23",
       "durationSeconds": 3007,
       "lastChecked": "2026-12-23",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "en",
+      "languageEvidence": "https://plus.nasa.gov/video/the-color-of-space-a-nasa-documentary-showcasing-the-stories-of-black-astronauts/"
     },
     {
       "id": "commons:159317936",
@@ -10484,7 +10498,9 @@
       "verificationAttempt": "2026-12-22",
       "durationSeconds": 3921,
       "lastChecked": "2026-12-22",
-      "playbackCheck": "Initial video frame decoded; source duration confirmed"
+      "playbackCheck": "Initial video frame decoded; source duration confirmed",
+      "language": "zxx",
+      "languageEvidence": "https://commons.wikimedia.org/wiki/File:The_Wolf_Song_(1929).webm"
     },
     {
       "id": "commons:148163633",

@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "description": "Individual exact-edition acquisition review. Only approved worldwide, full rights, no protected music, exact HTTPS source can be downloaded. Pending works remain source links only; no automatic media redistribution.",
+  "items": [
+    {
+      "id": "wm-historias-conocimiento-libre-2026",
+      "title": "Historias de conocimiento libre",
+      "year": 2026,
+      "kind": "documentary",
+      "languages": [
+        "es"
+      ],
+      "durationSeconds": 754,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historias_de_conocimiento_libre_(sin_m%C3%BAsica_ni_subt%C3%ADtulos).webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Historias_de_conocimiento_libre_(sin_m%C3%BAsica_ni_subt%C3%ADtulos).webm",
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Historias_de_conocimiento_libre_(sin_m%C3%BAsica_ni_subt%C3%ADtulos).webm"
+        ],
+        "licensor": "Wikimedia Chile",
+        "attribution": "Carlos Valdés, Michelle Collipal y Katherine Bahamondes para Wikimedia Chile — CC BY-SA 4.0",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Exact rights-holder release explicitly without music for free reuse; HEAD returned 200 video/webm, 242508850 bytes."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-23",
+      "expectedBytes": 242508850
+    },
+    {
+      "id": "wm-15m-2012",
+      "title": "15M: Excelente. Revulsivo. Importante",
+      "year": 2012,
+      "kind": "documentary",
+      "languages": [
+        "es"
+      ],
+      "durationSeconds": 4424,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:15M-ExcelenteRevulsivoImportanteH264-bien-6000-v1.6.ogv",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/15M-ExcelenteRevulsivoImportanteH264-bien-6000-v1.6.ogv",
+      "rights": {
+        "basis": "cc-by-sa-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:15M-ExcelenteRevulsivoImportanteH264-bien-6000-v1.6.ogv",
+          "https://steph.es/portfolio-inner-page_15M_ES.html",
+          "https://groups.google.com/g/15mcc_traduccion/c/WsnKcyVN4LM"
+        ],
+        "licensor": "Madrid.15M.cc; Stéphane M. Grueso, Patricia Horrillo, Pablo Soto",
+        "attribution": "Madrid.15M.cc; Stéphane M. Grueso, Patricia Horrillo, Pablo Soto; CC BY-SA 3.0",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "unknown",
+        "notes": "Exact v1.6 soundtrack rights not independently established."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "wm-chomutov-2014",
+      "title": "Chomutov",
+      "year": 2014,
+      "kind": "documentary",
+      "languages": [
+        "cs"
+      ],
+      "durationSeconds": 1203,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chomutov_-_documentary.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Chomutov_-_documentary.webm",
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Chomutov_-_documentary.webm",
+          "https://blog.wikimedia.cz/2014/11/07/dokumentarista-jiri-palka-uvolnil-sva-videa-o-ceske-historii-i-prirodnich-pomerech/"
+        ],
+        "licensor": "Jiří Pálka (A-video)",
+        "attribution": "Chomutov — Jiří Pálka (A-video), CC BY-SA 4.0",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "unknown",
+        "notes": "Rights-holder release confirmed, exact soundtrack clearance pending."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "wm-mlada-boleslav-2014",
+      "title": "Mladá Boleslav",
+      "year": 2014,
+      "kind": "documentary",
+      "languages": [
+        "cs"
+      ],
+      "durationSeconds": 1201,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mlad%C3%A1_Boleslav_-_documentary.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Mlad%C3%A1_Boleslav_-_documentary.webm",
+      "rights": {
+        "basis": "cc-by-sa-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Mlad%C3%A1_Boleslav_-_documentary.webm",
+          "https://blog.wikimedia.cz/2014/11/07/dokumentarista-jiri-palka-uvolnil-sva-videa-o-ceske-historii-i-prirodnich-pomerech/"
+        ],
+        "licensor": "Jiří Pálka (A-video)",
+        "attribution": "Mladá Boleslav — Jiří Pálka (A-video), CC BY-SA 4.0",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "unknown",
+        "notes": "Rights-holder release confirmed, exact soundtrack clearance pending."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "blender-tears-of-steel-2012",
+      "title": "Tears of Steel",
+      "year": 2012,
+      "kind": "short",
+      "languages": [
+        "en"
+      ],
+      "durationSeconds": 734,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Tears_of_Steel_1080p.webm",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+          "https://mango.blender.org/about/"
+        ],
+        "licensor": "Blender Foundation",
+        "attribution": "Tears of Steel © Blender Foundation — CC-BY-3.0; retain complete original credits.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "licensed-protected",
+        "notes": "Whole film is openly licensed but embedded music is not independently public-domain or absent; do not fetch it for remote acquisition."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "blender-sintel-2010",
+      "title": "Sintel",
+      "year": 2010,
+      "kind": "short",
+      "languages": [
+        "en"
+      ],
+      "durationSeconds": 888,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sintel_movie_-_Blender_Fondation.ogv",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Sintel_movie_-_Blender_Fondation.ogv",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Sintel_movie_-_Blender_Fondation.ogv",
+          "https://durian.blender.org/sharing/"
+        ],
+        "licensor": "Blender Foundation",
+        "attribution": "Sintel © Blender Foundation — CC-BY-3.0; retain complete original credits.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "licensed-protected",
+        "notes": "Whole film is openly licensed but embedded music is not independently public-domain or absent; do not fetch it for remote acquisition."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "blender-spring-2019",
+      "title": "Spring",
+      "year": 2019,
+      "kind": "short",
+      "languages": [
+        "zxx"
+      ],
+      "durationSeconds": 464,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm",
+      "rights": {
+        "basis": "cc-by-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+          "https://studio.blender.org/projects/spring/pages/about/"
+        ],
+        "licensor": "Blender Foundation",
+        "attribution": "Spring © Blender Foundation — CC-BY-4.0; retain complete original credits.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "licensed-protected",
+        "notes": "Whole film is openly licensed but embedded music is not independently public-domain or absent; do not fetch it for remote acquisition."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "blender-elephants-dream-2006",
+      "title": "Elephants Dream",
+      "year": 2006,
+      "kind": "short",
+      "languages": [
+        "en"
+      ],
+      "durationSeconds": 658,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Elephants_Dream_(2006).webm",
+      "rights": {
+        "basis": "cc-by-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+          "https://orange.blender.org/press/"
+        ],
+        "licensor": "Blender Foundation",
+        "attribution": "Elephants Dream © Blender Foundation — CC-BY-2.5; retain complete original credits.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "licensed-protected",
+        "notes": "Whole film is openly licensed but embedded music is not independently public-domain or absent; do not fetch it for remote acquisition."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "blender-coffee-run-2020",
+      "title": "Coffee Run",
+      "year": 2020,
+      "kind": "short",
+      "languages": [
+        "zxx"
+      ],
+      "durationSeconds": 185,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+      "rights": {
+        "basis": "cc-by-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+          "https://studio.blender.org/projects/coffee-run/pages/licensing/"
+        ],
+        "licensor": "Blender Foundation",
+        "attribution": "Coffee Run © Blender Foundation — CC-BY-4.0; retain complete original credits.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "licensed-protected",
+        "notes": "Whole film is openly licensed but embedded music is not independently public-domain or absent; do not fetch it for remote acquisition."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "blender-big-buck-bunny-2008",
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "kind": "short",
+      "languages": [
+        "zxx"
+      ],
+      "durationSeconds": 635,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Big_Buck_Bunny_4K.webm",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+          "https://peach.blender.org/about/"
+        ],
+        "licensor": "Blender Foundation",
+        "attribution": "Big Buck Bunny © Blender Foundation — CC-BY-3.0; retain complete original credits.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "licensed-protected",
+        "notes": "Whole film is openly licensed but embedded music is not independently public-domain or absent; do not fetch it for remote acquisition."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "paywall-business-of-scholarship-2018",
+      "title": "Paywall: The Business of Scholarship",
+      "year": 2018,
+      "kind": "documentary",
+      "languages": [
+        "en"
+      ],
+      "durationSeconds": 3888,
+      "sourceUrl": "https://archive.org/details/PaywallTheBusinessOfScholarshipFinalMovieMastered",
+      "downloadUrl": "https://archive.org/download/PaywallTheBusinessOfScholarshipFinalMovieMastered/Paywall%20The%20Business%20of%20Scholarship%20Final%20Movie%20Mastered.ogv",
+      "rights": {
+        "basis": "cc-by-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "evidenceUrls": [
+          "https://archive.org/details/PaywallTheBusinessOfScholarshipFinalMovieMastered",
+          "https://paywallthemovie.com/"
+        ],
+        "licensor": "Jason Schmitt",
+        "attribution": "Paywall: The Business of Scholarship (2018) by Jason Schmitt; CC BY 4.0; original credits retained.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": false,
+        "musicStatus": "unknown",
+        "notes": "Whole-film CC license confirmed; independent music status not established."
+      },
+      "rightsStatus": "pending",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "nasa-ocean-worlds-no-music-2020",
+      "title": "Ocean Worlds: The Search for Life",
+      "year": 2020,
+      "kind": "documentary",
+      "languages": [
+        "en"
+      ],
+      "durationSeconds": 787,
+      "sourceUrl": "https://science.nasa.gov/svs/ocean-worlds-the-search-for-life/",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a013600/a013693/13693_Ocean_Worlds_H264_NO_MUSIC.mp4",
+      "expectedBytes": 1176593854,
+      "rights": {
+        "basis": "public-domain",
+        "licenseUrl": "https://science.nasa.gov/svs/svs-faq/",
+        "evidenceUrls": [
+          "https://science.nasa.gov/svs/ocean-worlds-the-search-for-life/",
+          "https://science.nasa.gov/svs/svs-faq/",
+          "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        ],
+        "licensor": "NASA Scientific Visualization Studio",
+        "attribution": "Ocean Worlds: The Search for Life — NASA Goddard Space Flight Center / Scientific Visualization Studio; retain full original credits; no NASA endorsement implied.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "NASA SVS explicitly allows downloading and redistribution for any purpose unless otherwise noted. Exact official version without music; verified HTTPS HEAD video/mp4 and length. Full local decode pending; use no NASA endorsement or advertising claims."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "nasa-arctic-antarctic-no-music-2014",
+      "title": "The Arctic and the Antarctic Respond in Opposite Ways",
+      "year": 2014,
+      "kind": "short",
+      "languages": [
+        "en"
+      ],
+      "durationSeconds": 103,
+      "sourceUrl": "https://science.nasa.gov/svs/the-arctic-and-the-antarctic-respond-in-opposite-ways/",
+      "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a011700/a011703/G2014-093-AntarcticNoMusic-1920-master_ipod_sm.mp4",
+      "expectedBytes": 9946539,
+      "rights": {
+        "basis": "public-domain",
+        "licenseUrl": "https://science.nasa.gov/svs/svs-faq/",
+        "evidenceUrls": [
+          "https://science.nasa.gov/svs/the-arctic-and-the-antarctic-respond-in-opposite-ways/",
+          "https://science.nasa.gov/svs/svs-faq/",
+          "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        ],
+        "licensor": "NASA Scientific Visualization Studio",
+        "attribution": "The Arctic and the Antarctic Respond in Opposite Ways — NASA Goddard Space Flight Center / Scientific Visualization Studio; retain full original credits; no NASA endorsement implied.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "NASA SVS explicitly allows downloading and redistribution for any purpose unless otherwise noted. Exact official version without music; verified HTTPS HEAD video/mp4 and length. Full local decode pending; use no NASA endorsement or advertising claims."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-23"
+    }
+  ]
+}
