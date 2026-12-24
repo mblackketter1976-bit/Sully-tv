@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "mode": "default-deny",
+  "description": "No direct playback, recording or midroll grant currently approved. External links navigate to official provider watch pages only; no claim of permission to embed, download, or rebroadcast. Retain original candidate data for review.",
+  "direct": [],
+  "externalChannels": [
+    {
+      "id": "CBSNews247.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsSacramento.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/sacramento/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/sacramento/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsBayArea.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/sanfrancisco/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/sanfrancisco/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsNewYork.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/newyork/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/newyork/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsLosAngeles.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/losangeles/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/losangeles/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsChicago.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/chicago/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/chicago/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsBoston.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/boston/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/boston/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsBaltimore.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/baltimore/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/baltimore/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsColorado.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/colorado/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/colorado/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsMiami.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/miami/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/miami/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsPittsburgh.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/pittsburgh/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/pittsburgh/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsDetroit.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/detroit/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/detroit/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "CBSNewsMinnesota.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://www.cbsnews.com/minnesota/live/",
+      "evidenceUrls": [
+        "https://www.cbsnews.com/minnesota/live/"
+      ],
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "ABCNewsLive.us",
+      "linkType": "official-watch-page",
+      "watchUrl": "https://abcnews.com/Live?stream=5",
+      "evidenceUrls": [
+        "https://abcnews.com/Live?stream=5",
+        "https://abcnews.com/US/abc-news-live/story?id=65127516"
+      ],
+      "reviewedAt": "2026-12-24"
+    }
+  ]
+}
