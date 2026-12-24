@@ -117,7 +117,7 @@ const {chromium}=require('playwright');
    assert.equal(await chartChoices.getByRole('button',{name:'Top 100 movies',exact:true}).getAttribute('aria-pressed'),'true');
    assert.equal(await movieChart.locator('.flicktownPulseCard').count(),100);
    assert.equal(await movieChart.locator('.flicktownPulseCover').count(),100,'every movie has artwork');
-   const chartIllustration=movieChart.locator('.flicktownPulseCover[data-art-kind="illustration"]');assert.equal(await chartIllustration.count(),1);assert.match(await chartIllustration.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/flicktown-chart-illustrations-a\.png/);assert(await chartIllustration.getByText('Original illustration',{exact:true}).isVisible());
+   const chartIllustration=movieChart.locator('.flicktownPulseCover[data-art-kind="illustration"]');assert.equal(await chartIllustration.count(),1);assert.match(await chartIllustration.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/flicktown-chart-illustrations-a\.webp/);assert(await chartIllustration.getByText('Original illustration',{exact:true}).isVisible());
    assert.equal(await movieChart.locator('.flicktownPulseCover[data-art-kind="historic"]').count(),1);assert(await movieChart.getByRole('link',{name:/Historic poster provenance for It's a Wonderful Life/}).isVisible());
    assert.equal(await movieChart.locator('.flicktownPulseCover[data-art-kind="title"]').count(),98);
    const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('Upcoming Fixture',{exact:true}).isVisible());assert.equal(await firstRank.getByRole('button',{name:'▶ Play here'}).count(),0);

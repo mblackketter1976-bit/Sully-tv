@@ -99,7 +99,11 @@
         "x": "92.8571%",
         "y": "100%"
       }
-    }
+    },
+    "optimizedDisplayA": "assets/flicktown-chart-illustrations-a.webp",
+    "optimizedDisplayB": "assets/flicktown-chart-illustrations-b.webp",
+    "optimizedBytes": 330033,
+    "displayDimensions": "1152×768 per 6-panel atlas; original source PNGs preserved"
   },
   "shows": {
     "provider": "TVmaze",
