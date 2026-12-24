@@ -41,6 +41,39 @@ class Gate(unittest.TestCase):
         self.assertEqual(app.folder({**FIXTURE,"languages":["es"]}),"spanish")
         self.assertEqual(app.folder({**FIXTURE,"languages":["de"]}),"foreign")
         self.assertEqual(app.folder({**FIXTURE,"languages":["silent"]}),"silent")
+        self.assertEqual(app.folder({**FIXTURE,"languages":["zxx"]}),"silent")
+        self.assertIsNone(app.review({**FIXTURE,"languages":["zxx"]}))
+    def test_cc_25(self):
+        item=copy.deepcopy(FIXTURE);item["rights"]["basis"]="cc-by-2.5"
+        self.assertIsNone(app.review(item))
+    def test_persistent_cap(self):
+        from types import SimpleNamespace
+        args=SimpleNamespace(verify_local=False,download=True,max_run_gib=4,max_file_gib=2,reserve_gib=20,max_library_gib=30)
+        with patch.object(app,"local_media_bytes",return_value=30*app.GIB),patch.object(app,"acquire") as acquire,contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(app.process({"items":[FIXTURE]},args,Path("/tmp/fixture")),0)
+            acquire.assert_not_called()
+        self.assertIn("persistent library cap reached",out.getvalue())
+    def test_verify_local_mode_never_downloads(self):
+        data={"version":1,"items":[FIXTURE]}
+        with patch.object(Path,"read_text",return_value=json.dumps(data)),patch.object(app,"verify_local") as verify,patch.object(app,"acquire") as acquire,contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(app.main(["--storage","/tmp/flicktown-offline-test","--verify-local"]),0)
+            verify.assert_called_once();acquire.assert_not_called()
+    def test_local_full_decode_commands(self):
+        from types import SimpleNamespace
+        import subprocess
+        data={"id":FIXTURE["id"],"downloadUrl":FIXTURE["downloadUrl"],"bytes":8,"sha256":"fixture"}
+        probe={"format":{"duration":"5400"},"streams":[{"codec_type":"video"},{"codec_type":"audio"}]}
+        sink=io.StringIO()
+        class KeepOpen:
+            def __enter__(self): return sink
+            def __exit__(self,*args): return False
+        commands=[SimpleNamespace(stdout=json.dumps(probe)),SimpleNamespace(stdout="")]
+        with patch.object(Path,"resolve",lambda self:self),patch.object(Path,"exists",return_value=False),patch.object(Path,"is_file",return_value=True),patch.object(Path,"is_symlink",return_value=False),patch.object(Path,"stat",return_value=SimpleNamespace(st_size=8)),patch.object(Path,"read_text",return_value=json.dumps(data)),patch.object(Path,"open",return_value=KeepOpen()),patch.object(app,"digest",return_value="fixture"),patch.object(subprocess,"run",side_effect=commands) as run,contextlib.redirect_stdout(io.StringIO()):
+            app.verify_local(FIXTURE,Path("/tmp/fixture"))
+        self.assertEqual([x.args[0][0] for x in run.call_args_list],["ffprobe","ffmpeg"])
+        self.assertIn("-xerror",run.call_args_list[1].args[0])
+        self.assertTrue(all("file,crypto,data" in x.args[0] for x in run.call_args_list))
+        self.assertEqual(json.loads(sink.getvalue())["playbackStatus"],"full-decode-passed")
     def test_dry_run(self):
         data={"version":1,"items":[FIXTURE,FIXTURE,{**FIXTURE,"id":"bad","rightsStatus":"pending"}]}
         out=io.StringIO()
