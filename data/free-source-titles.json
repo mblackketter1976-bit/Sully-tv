@@ -3345,13 +3345,14 @@
       ],
       "provider": "Library of Congress",
       "access": "Free · source player",
-      "url": "https://www.loc.gov/item/2024600507/",
+      "url": "https://www.loc.gov/item/mbrs00046435/",
       "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
       "description": "Oscar Micheaux's silent film in a Library of Congress restoration, with reconstructed English intertitles.",
       "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
       "availabilityChecked": "2026-12-24",
-      "metadataEvidence": "https://www.loc.gov/item/2024600507/?fo=json",
-      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/"
+      "metadataEvidence": "https://www.loc.gov/item/mbrs00046435/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/",
+      "originalReleaseEvidence": "https://www.loc.gov/item/2024600507/"
     }
   ],
   "article_map": {
