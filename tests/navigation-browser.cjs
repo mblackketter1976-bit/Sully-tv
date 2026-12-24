@@ -17,11 +17,11 @@ const {chromium}=require('playwright');
   for(const width of [320,390,768,1920]){
    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
+   const trendNow=new Date().toISOString(),trendOld=new Date(Date.now()-86400000).toISOString();
    await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
     // No provider media is fetched; deterministic archived rank and fresh metadata.
     const trendIds=Array.from({length:100},(_,i)=>'xtest'+String(i).padStart(3,'0'));
-    const trendNow=new Date().toISOString(),trendOld=new Date(Date.now()-86400000).toISOString();
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-links.json'))return route.fulfill({json:{source:'Dailymotion',ids:trendIds,generatedAt:trendNow}});
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-archive.json'))return route.fulfill({json:{source:'Dailymotion',snapshots:[{generatedAt:trendOld,ids:[trendIds[2],trendIds[0]]},{generatedAt:trendNow,ids:trendIds}]}});
     if(url.hostname==='api.dailymotion.com'&&url.pathname==='/videos'){
@@ -95,8 +95,8 @@ const {chromium}=require('playwright');
    assert.equal(await trending.locator('.flicktownTrendCard').count(),1);
    await trending.getByRole('searchbox',{name:'Search trending videos'}).fill('');
    const archived=trending.getByRole('combobox',{name:'On this day — archived ranking'});
-   await archived.selectOption({index:1});
-   await trending.getByRole('link',{name:'Watch Trend video xtest002 on Dailymotion'}).waitFor();
+   await archived.selectOption(trendOld);
+   await page.waitForFunction(()=>document.querySelectorAll('.flicktownTrendCard').length===2&&document.querySelector('.flicktownTrendCard')?.getAttribute('href')?.endsWith('xtest002'));
    assert.equal(await trending.locator('.flicktownTrendCard').count(),2,'Historical chart retrieved by date');
    assert.equal(await trending.locator('.flicktownTrendCard').first().getAttribute('href'),'https://www.dailymotion.com/video/xtest002');
    await archived.selectOption('latest');
