@@ -1548,6 +1548,15 @@ html body:not(.sullyKidsMode) .flicktownPulseBody>strong{font-size:14px!importan
 .flicktownPulseBody>small{font-size:11px!important;color:#aeb9c9!important}
 .flicktownPulseArtCredit{font-size:10px;color:#a8b4c2;line-height:1.3;min-height:11px;overflow-wrap:anywhere}
 .flicktownPulseArtCredit a{color:#d3b57a!important;text-decoration:underline}
+/* Stretch the native primary player/source control over the entire chart card.
+   Secondary controls stay above the hit area, preserving native link semantics. */
+html body:not(.sullyKidsMode) .flicktownPulseCard{position:relative!important;isolation:isolate;cursor:pointer}
+html body:not(.sullyKidsMode) .flicktownPulsePrimary{position:static!important;z-index:auto!important;transform:none!important;filter:none!important;cursor:pointer}
+.flicktownPulsePrimary::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer;border-radius:9px}
+.flicktownPulseCard .flicktownPulseSecondary,.flicktownPulseCard .flicktownPulseArtCredit a{position:relative!important;z-index:3;cursor:pointer}
+.flicktownPulseCard:has(.flicktownPulsePrimary:focus-visible) .flicktownPulseCover{outline:3px solid #ffda91;outline-offset:3px}
+.flicktownPulseCard:has(.flicktownPulsePrimary:hover) .flicktownPulseCover{outline:1px solid #bea36d;outline-offset:2px}
+
 html body:not(.sullyKidsMode) .flicktownPulseActions{display:flex!important;gap:4px 6px!important;align-items:flex-start!important;min-width:0!important;grid-column:unset!important;margin-top:1px!important}
 html body:not(.sullyKidsMode) .flicktownPulseActions a,html body:not(.sullyKidsMode) .flicktownPulseActions button{max-width:100%!important;font-size:11px!important;padding:3px 5px!important;min-height:28px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
 html body:not(.sullyKidsMode) .flicktownPulseActions .flicktownPulseInfo{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important}
@@ -3369,9 +3378,9 @@ function renderFlicktownScreenChart(root,mode){
   const title=document.createElement("strong");title.textContent=item.title;
   const meta=document.createElement("small");meta.textContent=[sullyKnownYear(item),sullyIsSilent(item)?"Silent film":null,item.rank?item._popularity.toLocaleString("en-US")+" article views":"Not ranked"].filter(Boolean).join(" · ");
   const actions=document.createElement("div");actions.className="flicktownPulseActions";
-  if(item._direct)actions.append(sullyAction("▶ Play here",()=>sullyOpenProgram(item),"sullyPrimary"));
-  else{const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.className="sullyCleanButton";a.textContent="Watch on "+(item.provider||"official source")+" ↗";actions.append(a)}
-  const detail=sullyAction("Details",()=>sullyOpenProgramDetails(item,!item._direct),"sullyCleanButton");detail.setAttribute("aria-label","Catalog details for "+item.title);actions.append(detail);
+  if(item._direct){const primary=sullyAction("▶ Play here",()=>sullyOpenProgram(item),"sullyPrimary flicktownPulsePrimary");primary.setAttribute("aria-label","Play "+item.title+" here");actions.append(primary)}
+  else{const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.className="sullyCleanButton flicktownPulsePrimary";a.textContent="Watch on "+(item.provider||"official source")+" ↗";a.setAttribute("aria-label","Watch "+item.title+" on "+(item.provider||"official source"));actions.append(a)}
+  const detail=sullyAction("Details",()=>sullyOpenProgramDetails(item,!item._direct),"sullyCleanButton flicktownPulseSecondary");detail.setAttribute("aria-label","Catalog details for "+item.title);actions.append(detail);
   const visual=flicktownChartCover(item,mode,null,rank);const body=document.createElement("div");body.className="flicktownPulseBody";body.append(title,meta,visual.credit,actions);el.append(visual.cover,body);return el;
  }
  const paint=()=>{

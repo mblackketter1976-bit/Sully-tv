@@ -51,6 +51,7 @@ const {chromium}=require('playwright');
      return route.fulfill({json:{updated:new Date(now).toISOString(),channels:{'CNN.us':[p,next],'ABC.us':[p,next]}}});
     }
     if(url.origin===origin)return route.continue();
+    if(url.hostname==='upload.wikimedia.org'&&url.pathname.includes('Charade_1963'))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150"><rect width="100" height="150" fill="#283446"/></svg>'});
     if(url.hostname==='iptv-org.github.io'){
      const file=url.pathname.split('/').pop();let data=[];
      if(file==='channels.json')data=[
@@ -132,16 +133,33 @@ const {chromium}=require('playwright');
    const movieChart=page.getByRole('region',{name:'Movies popularity chart'});await movieChart.waitFor();
    await movieChart.getByText('5 of 5 ranked movies',{exact:false}).waitFor();
    assert.equal(await chartChoices.getByRole('button',{name:'Top 50 movies',exact:true}).getAttribute('aria-pressed'),'true');
-   const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('The Hunger Games',{exact:true}).isVisible());assert.match(await firstRank.getByRole('link',{name:'Watch on Tubi ↗'}).getAttribute('href'),/tubitv.com/);
+   const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('The Hunger Games',{exact:true}).isVisible());
+   const topLink=firstRank.getByRole('link',{name:'Watch The Hunger Games on Tubi',exact:true});const expectedHref=await topLink.getAttribute('href');assert.match(expectedHref,/tubitv.com/);
+   // Native targets on full-card controls open only stubbed pages in this test.
+   await page.context().route('https://tubitv.com/**',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture official provider</title>'}));
+   await page.context().route('https://fixture.invalid/show-*',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture show provider</title>'}));
+   await page.context().route('https://commons.wikimedia.org/**',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture artwork provenance</title>'}));
+   async function tapCardArea(locator){await locator.scrollIntoViewIfNeeded();const r=await locator.boundingBox();assert(r);await page.mouse.click(r.x+r.width/2,r.y+r.height/2)}
+   const cover=firstRank.locator('.flicktownPulseCover');const providerPopupPromise=page.waitForEvent('popup');await tapCardArea(cover);const providerPopup=await providerPopupPromise;await providerPopup.waitForURL(expectedHref);await providerPopup.close();
+   const chartDetail=firstRank.getByRole('button',{name:'Catalog details for The Hunger Games'});await chartDetail.click();const chartDetails=page.getByRole('dialog',{name:'Title details'});await chartDetails.waitFor();assert.equal(await page.getByRole('dialog',{name:'Video player'}).count(),0);assert.equal(page.context().pages().length,1);await chartDetails.getByRole('button',{name:/Close/}).click();
    assert.equal(await movieChart.locator('.flicktownPulseCard').filter({hasText:'Upcoming Fixture'}).count(),0,'No unavailable upcoming title from old W2TCH chart');
-   const direct=movieChart.locator('.flicktownPulseCard').filter({has:page.getByText('Fixture Movie',{exact:true})});assert(await direct.getByRole('button',{name:'▶ Play here'}).isVisible());
+   const direct=movieChart.locator('.flicktownPulseCard').filter({has:page.getByText('Fixture Movie',{exact:true})});const directPrimary=direct.getByRole('button',{name:'Play Fixture Movie here'});assert(await directPrimary.isVisible());
+   assert.equal(await movieChart.locator('iframe,video,audio').count(),0,'No chart media before explicit click');
+   await tapCardArea(direct.locator('.flicktownPulseCover'));
+   const chartPlayer=page.getByRole('dialog',{name:'Video player'});await chartPlayer.waitFor();assert.equal(await chartPlayer.count(),1,'One click opens one player');await chartPlayer.getByRole('button',{name:/Close/}).click();
+   await tapCardArea(direct.locator('.flicktownPulseBody>strong'));await chartPlayer.waitFor();assert.equal(await chartPlayer.count(),1);await chartPlayer.getByRole('button',{name:/Close/}).click();
+   await directPrimary.focus();await directPrimary.press('Enter');await chartPlayer.waitFor();await chartPlayer.getByRole('button',{name:/Close/}).click();
+   const provenance=movieChart.getByRole('link',{name:'Historic poster provenance for Charade'});
+   await provenance.waitFor();const provenanceHref=await provenance.getAttribute('href');const artPopupPromise=page.waitForEvent('popup');await provenance.click();const artPopup=await artPopupPromise;await artPopup.waitForURL(provenanceHref);await artPopup.close();assert.equal(await chartPlayer.count(),0);assert.equal(page.context().pages().length,1);
+   assert.equal(await movieChart.locator('.flicktownPulsePrimary a,.flicktownPulsePrimary button,a .flicktownPulsePrimary,button .flicktownPulsePrimary').count(),0,'No nested interactive controls');
    assert.equal(await movieChart.locator('.flicktownPulseCard').filter({hasText:'Murder Mystery'}).count(),0,'Paid title never enters chart');
    assert.equal(await movieChart.locator('.flicktownPulseCover[data-art-kind="catalog-illustration"]').count()>=1,true,'Reuse editorial cover art for free titles');
    assert(await movieChart.getByText(/This is not audience or streaming data/).isVisible());assert.equal(await movieChart.locator('iframe,video,audio').count(),0);
    await movieChart.getByRole('searchbox',{name:'Search popular movies'}).fill('Upcoming');assert.equal(await movieChart.locator('.flicktownPulseCard').count(),0);
    await chartChoices.getByRole('button',{name:'Top 50 shows',exact:true}).click();
    const showChart=page.getByRole('region',{name:'TV shows popularity chart'});await showChart.getByText('2 of 2 ranked tv shows',{exact:false}).waitFor();
-   assert(await showChart.locator('.flicktownPulseCard').first().getByText('Fixture Free Show',{exact:true}).isVisible());
+   const showCard=showChart.locator('.flicktownPulseCard').first();assert(await showCard.getByText('Fixture Free Show',{exact:true}).isVisible());
+   const showPopupPromise=page.waitForEvent('popup');await tapCardArea(showCard.locator('.flicktownPulseBody>strong'));const showPopup=await showPopupPromise;await showPopup.waitForURL('https://fixture.invalid/show-a');await showPopup.close();assert.equal(page.context().pages().length,1);
    assert.equal(await showChart.locator('.flicktownPulseCard').filter({hasText:/Fixture Paid Show|Fixture Unsafe Show/}).count(),0);
    assert.equal(await showChart.locator('iframe,video,audio').count(),0);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chart grid fits viewport');
