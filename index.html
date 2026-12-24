@@ -1455,6 +1455,18 @@ html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover
 .flicktownTrendEntry:hover{filter:brightness(1.12)}.flicktownTrendNotice{font-size:12px;color:#aeb9c8;margin:10px 0 18px}
 @media(max-width:600px){.flicktownTrendGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.flicktownTrendArt{border-radius:7px}.flicktownTrendCard strong{font-size:12.5px}.flicktownTrendRank{top:5px;left:5px;font-size:12px}.flicktownTrendTools label{flex:1 0 44%}.flicktownTrendTools input,.flicktownTrendTools select{width:100%;min-width:0}.flicktownTrendHero{border-radius:10px}}
 </style>
+<style id="flicktownTop100Nav20261223">
+html body:not(.sullyKidsMode) #sullyNavigationDock{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body:not(.sullyKidsMode) #sullyNavigationDock #sullyTop100{color:#f5c775!important;font-weight:800!important;background:linear-gradient(135deg,#45351b80,#402d1a20)!important;border-radius:8px!important}
+html body:not(.sullyKidsMode) #sullyNavigationDock #sullyTop100.active{color:#ffdfa1!important;background:linear-gradient(135deg,#70502495,#4c331965)!important}
+html body:not(.sullyKidsMode) #sullyNavigationDock #sullyTop100 span{font-weight:800!important;color:#ffd180!important}
+html body.sullyKidsMode #sullyNavigationDock #sullyTop100{display:none!important}
+html body:not(.sullyKidsMode) .flicktownTrendEntry{font-size:clamp(14px,1.7vw,18px)!important;min-height:50px!important;padding:12px 21px!important}
+@media(min-width:760px) and (max-width:1439px){html body:not(.sullyKidsMode) #sullyNavigationDock{grid-template-columns:repeat(6,minmax(0,105px))!important}}
+@media(min-width:1440px){html body:not(.sullyKidsMode) #sullyNavigationDock{width:550px!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:2px!important}html body:not(.sullyKidsMode) #sullyNavigationDock button{font-size:13px!important;padding:4px 2px!important;gap:4px!important}}
+@media(max-width:380px){html body:not(.sullyKidsMode) #sullyNavigationDock button{font-size:10px!important;padding:3px 0!important}}
+@media(max-width:600px){html body:not(.sullyKidsMode) .flicktownTrendEntry{width:100%!important;justify-content:center!important;min-height:48px!important}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -1492,7 +1504,8 @@ html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover
 <nav id="sullyNavigationDock" aria-label="Page navigation">
 <button id="sullyHome" onclick="sullyGoHome()" aria-label="Go to Flicktown home"><span aria-hidden="true">⌂</span>Home</button>
 <button id="sullyLive" onclick="sullyCategory('🇺🇸 USA')" aria-label="Live TV"><span aria-hidden="true">◉</span>Live TV</button>
-<button id="sullyDemand" onclick="sullyCategory('🍿 On Demand')" aria-label="On Demand"><span aria-hidden="true">▶</span>Movies &amp; Shows</button>
+<button id="sullyTop100" onclick="sullyCategory('🔥 Trending')" aria-label="Top 100"><span aria-hidden="true">↗</span>Top 100</button>
+<button id="sullyDemand" onclick="sullyCategory('🍿 On Demand')" aria-label="On Demand"><span aria-hidden="true">▶</span>Movies</button>
 <button id="sullySaved" onclick="sullyCategory('❤️ Favorites')" aria-label="My List"><span aria-hidden="true">♡</span>My List</button>
 <button id="sullyCategories" onclick="sullyMenu()" aria-controls="sullyMenu" aria-expanded="false" aria-label="More"><span aria-hidden="true">☰</span>More</button>
 </nav><div id="sullyMenu" class="sullyMenu" hidden></div>
@@ -2016,7 +2029,7 @@ function sullyMenu(){
  ];
  for(const [label,items] of groups){
   const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent=label;m.append(h);
-  items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=({"🌎 Foreign":"🌎 Foreign channels","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[t]||t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
+  items.forEach(t=>{if(!tabs.includes(t))return;const b=document.createElement("button");b.textContent=({"🔥 Trending":"🔥 Top 100","🌎 Foreign":"🌎 Foreign channels","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"})[t]||t;b.className="sullyMenuChoice";if(t===tab)b.classList.add("selected");b.onclick=()=>sullyCategory(t);m.append(b)});
  }
  const h=document.createElement("div");h.className="sullyMenuGroup";h.textContent="Settings and tools";m.append(h);
  const actions=[["Settings",openSullySettings],["Themes",openSullyThemes],["Sleep timer",openSleepTimer],["Surprise me",surpriseMe],["Share Flicktown",shareSullyTV],["Install app",installApp],["Back to top",()=>window.scrollTo({top:0,behavior:"smooth"})]];
@@ -2067,7 +2080,7 @@ function nav(){
  document.body.dataset.sullyRoom=tab;
  const n=$("nav");n.replaceChildren();
  if(tab!=="🌎 Foreign"){sullyEnglishOnly=false;sullySelectedLanguage="all";$("country").value="";}
- const selected=tab==="🏠 Home"?"sullyHome":tab==="🍿 On Demand"||tab==="🎬 Movies"||tab==="📚 Library"?"sullyDemand":tab==="❤️ Favorites"||tab==="▶ Continue Watching"||tab==="🔴 My Recordings"?"sullySaved":tab==="🇺🇸 USA"||tab==="📋 TV Guide"||tab==="🌎 Foreign"||tab==="☰ More Channels"?"sullyLive":"sullyCategories";
+ const selected=tab==="🏠 Home"?"sullyHome":tab==="🔥 Trending"?"sullyTop100":tab==="🍿 On Demand"||tab==="🎬 Movies"||tab==="📚 Library"?"sullyDemand":tab==="❤️ Favorites"||tab==="▶ Continue Watching"||tab==="🔴 My Recordings"?"sullySaved":tab==="🇺🇸 USA"||tab==="📋 TV Guide"||tab==="🌎 Foreign"||tab==="☰ More Channels"?"sullyLive":"sullyCategories";
  for(const b of $("sullyNavigationDock").querySelectorAll("button")){b.classList.toggle("active",b.id===selected);if(b.id===selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
 
 }
@@ -2144,7 +2157,7 @@ function sullyHomeScreen(root){
  const buttons=document.createElement("div");buttons.className="sullyCleanActions";
  const watch=document.createElement("a");watch.className="sullyHeroWatch";watch.textContent="▶ Watch free on Tubi";watch.href="https://tubitv.com/movies/100024092/his-girl-friday";watch.target="_blank";watch.rel="noopener noreferrer";
  const featuredTitle={title:"His Girl Friday",kind:"movie",year:1940,durationSeconds:5520,provider:"Tubi",access:"Free · official provider",url:watch.href,description:p.textContent,genres:["Comedy","Romance"],poster:"https://upload.wikimedia.org/wikipedia/commons/8/8d/HisgirlFriday.jpg"};
- buttons.append(watch,sullyAction("ⓘ Details",()=>sullyOpenProgramDetails(featuredTitle,true)),sullyAction("🔥 Trending now",()=>sullyCategory("🔥 Trending"),"flicktownTrendEntry"));
+ buttons.append(sullyAction("🔥 Top 100 Today",()=>sullyCategory("🔥 Trending"),"flicktownTrendEntry"),watch,sullyAction("ⓘ Details",()=>sullyOpenProgramDetails(featuredTitle,true)));
  const credit=document.createElement("small");credit.className="sullyHeroCredit";credit.textContent="Opens Tubi’s own player · ";const source=document.createElement("a");source.href="https://commons.wikimedia.org/wiki/File:HisgirlFriday.jpg";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Artwork source";credit.append(source);
  hero.append(cap,h,meta,p,buttons,credit);root.append(hero);
  sullySavedOrResumeSection(root,true);
@@ -3136,7 +3149,7 @@ const sportsWasOpen=tab==="📋 TV Guide"&&Boolean(root.querySelector("details.s
 root.innerHTML="";
 if(tab!=="🏠 Home"){
  const room=document.createElement("section");room.className="sullyRoomHeading";
- const heading=document.createElement("h1");const labels={"🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"};
+ const heading=document.createElement("h1");const labels={"🔥 Trending":"Top 100","🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"};
  heading.textContent=labels[tab]||tab.replace(/^[^\p{L}]+/u,"").trim();room.append(heading);root.append(room);
  if(tab==="🌎 Foreign")sullyRoomLanguageControls(root);
  if(tab==="❤️ Favorites"||tab==="▶ Continue Watching")root.append(sullyAction("Foreign channels",()=>sullyCategory("🌎 Foreign")));
