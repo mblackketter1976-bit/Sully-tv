@@ -1424,7 +1424,14 @@ html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfTrack{display:gr
 html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfArrow{display:none!important}
 @media(max-width:600px){html body:not(.sullyKidsMode) .flicktownRoomTitleIntro{display:block;padding:15px 0}html body:not(.sullyKidsMode) .flicktownRoomTitleIntro>.sullyTextButton{margin:8px 0 0 5px}html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfTrack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-</head>
+<style id="flicktownArtworkCollection20261223">
+/* Unique, original full-color editorial covers for titles without verified official artwork. */
+html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"]::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:url("assets/flicktown-illustrations-20261223.png")!important;background-size:300% auto!important;background-position:var(--flicktown-art-x) var(--flicktown-art-y)!important;background-repeat:no-repeat!important}
+html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"] .flicktownProgramKicker{background:rgba(10,12,18,.65);border-radius:4px;padding:4px 6px;font-size:9px;letter-spacing:.06em;color:#fff!important}
+html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"] strong{font-family:inherit!important;font-size:clamp(15px,1.5vw,20px)!important;font-weight:750!important;text-shadow:0 1px 10px #000!important}
+.flicktownArtworkCredit{color:#aeb6c3;font-size:12px;line-height:1.55}
+.flicktownArtworkCredit a{color:#efcb8a;text-decoration:underline}
+</style></head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
 <div id="sullySpaceWorld" aria-hidden="true"><div class="sullySpaceSun"></div><div class="sullySpaceMoon"></div><div class="sullySpaceSaturn"><div class="sullySaturnBackRing"></div><div class="sullySaturnGlobe"></div><div class="sullySaturnFrontRing"></div></div></div>
@@ -4128,6 +4135,16 @@ const sullyCollectionNames={space:"Space & science",quick:"Quick watches",classi
 
 // Public-domain original film publicity images; source pages retained for provenance.
 const sullyPosterArt={
+"Charade":["https://upload.wikimedia.org/wikipedia/commons/0/0b/Charade_1963_Audrey_Hepburn_and_Cary_Grant.jpg","https://commons.wikimedia.org/wiki/File:Charade_1963_Audrey_Hepburn_and_Cary_Grant.jpg","Original film still · U.S. public domain (copyright not renewed)","https://commons.wikimedia.org/wiki/File:Charade_(1963_poster).jpg"],
+"The Magnificent Seven (1960)":["https://upload.wikimedia.org/wikipedia/commons/8/87/The_Magnificent_Seven_%281960_poster%29.jpg","https://commons.wikimedia.org/wiki/File:The_Magnificent_Seven_(1960_poster).jpg","1960 theatrical poster · U.S. public domain (poster copyright not renewed)"],
+"McLintock!":["https://upload.wikimedia.org/wikipedia/commons/5/5b/McLintock%21_9.jpg","https://commons.wikimedia.org/wiki/File:McLintock!_9.jpg","Original film still · U.S. public domain (copyright not renewed)"],
+"El gran McLintock (Doblado)":["https://upload.wikimedia.org/wikipedia/commons/5/5b/McLintock%21_9.jpg","https://commons.wikimedia.org/wiki/File:McLintock!_9.jpg","Original English-language film still · U.S. public domain (copyright not renewed)"],
+"The Stranger":["https://upload.wikimedia.org/wikipedia/commons/7/71/The_Stranger_%281946_film_poster%29.jpg","https://commons.wikimedia.org/wiki/File:The_Stranger_(1946_film_poster).jpg","1946 theatrical poster · U.S. public domain (poster copyright not renewed)"],
+"The Adventures of Robin Hood":["https://upload.wikimedia.org/wikipedia/commons/f/f7/The_Adventures_of_Robin_Hood_%281938_poster%29.jpg","https://commons.wikimedia.org/wiki/File:The_Adventures_of_Robin_Hood_(1938_poster).jpg","1938 theatrical poster · U.S. public domain (poster copyright not renewed)"],
+"The Little Princess":["https://upload.wikimedia.org/wikipedia/commons/e/e3/The_Little_Princess_%281939%29_11.jpg","https://commons.wikimedia.org/wiki/File:The_Little_Princess_(1939)_11.jpg","Original 1939 film still · U.S. public domain (copyright not renewed)"],
+"The Last Man on Earth":["https://upload.wikimedia.org/wikipedia/commons/8/87/Vincent_Price_%28Last_Man_on_Earth%29_3.JPG","https://commons.wikimedia.org/wiki/File:Vincent_Price_(Last_Man_on_Earth)_3.JPG","Original film still · U.S. public domain (defective notice; 1963 copyright year)"],
+"Night of the Living Dead":["https://upload.wikimedia.org/wikipedia/commons/a/a1/Night_of_the_Living_Dead-1.jpg","https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead-1.jpg","Original 1968 film still · U.S. public domain (no copyright notice)"],
+
 "His Girl Friday":["https://upload.wikimedia.org/wikipedia/commons/8/8d/HisgirlFriday.jpg","https://commons.wikimedia.org/wiki/File:HisgirlFriday.jpg"],
 "The Hitch-Hiker":["https://upload.wikimedia.org/wikipedia/commons/9/90/The_Hitch-Hiker_%281953_poster%29.jpeg","https://commons.wikimedia.org/wiki/File:The_Hitch-Hiker_(1953_poster).jpeg"],
 "The General":["https://upload.wikimedia.org/wikipedia/commons/c/cd/The_general_movie_poster.jpg","https://commons.wikimedia.org/wiki/File:The_general_movie_poster.jpg"],
@@ -4143,6 +4160,8 @@ const sullyPosterArt={
  "The Wolf Song (1929)":["https://upload.wikimedia.org/wikipedia/commons/0/08/The_Wolf_Song_1929_Poster.jpg","https://commons.wikimedia.org/wiki/File:The_Wolf_Song_1929_Poster.jpg"]
 };
 
+// Original editorial artwork, not official key art or film stills; each coordinate is a panel in one locally hosted atlas.
+const sullyIllustrativeArt={"The Magnificent Seven (2016)":["0%","14%"],"The Hunger Games: Mockingjay – Part 1":["50%","14%"],"Animal Adventures: Save the Forest":["100%","14%"],"Toy Kids: The Movie":["0%","86%"],"Anastasia: Once Upon a Time":["50%","86%"],"The Hunger Games":["100%","86%"]};
 const sullyResumeKey="flicktown-resume-v1",sullySavedProgramsKey="flicktown-saved-programs-v1";
 let sullyResume=Object.create(null),sullySavedPrograms=new Set();
 try{const raw=JSON.parse(localStorage.getItem(sullyResumeKey)||"{}");for(const [k,v] of Object.entries(raw)){if(typeof k==="string"&&v&&Number.isFinite(v.time)&&Number.isFinite(v.duration)&&v.duration>0&&v.time>=5&&v.time<v.duration-3&&Number.isFinite(v.updated))sullyResume[k]={time:v.time,duration:v.duration,updated:v.updated}}}catch(e){}
@@ -4178,6 +4197,8 @@ function sullyOpenProgramDetails(item,provider=false){
  const h=document.createElement("h2");h.textContent=item.title;panel.append(h);
  const meta=document.createElement("p");meta.textContent=[item.year,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyTitleLanguageLabel(item),sullyIsSilent(item)&&/silent film/i.test(item.description||"")?"Silent film – may have no audio":"",...(item.genres||[]),provider?item.access:"Free to watch here"].filter(Boolean).join(" · ");panel.append(meta);
  if(item.description){const p=document.createElement("p");p.textContent=item.description;panel.append(p)}
+ const artwork=sullyPosterArt[item.title],illustration=sullyIllustrativeArt[item.title];
+ if(artwork?.[1]){const credit=document.createElement("p");credit.className="flicktownArtworkCredit";credit.textContent=(artwork[2]||"Artwork source")+" · ";const source=document.createElement("a");source.href=artwork[1];source.target="_blank";source.rel="noopener noreferrer";source.textContent="Image provenance";credit.append(source);if(artwork[3]){const p=document.createElement("a");p.href=artwork[3];p.target="_blank";p.rel="noopener noreferrer";p.textContent="Original poster (U.S. public domain)";credit.append(document.createTextNode(" · "),p)}panel.append(credit)}else if(illustration){const credit=document.createElement("p");credit.className="flicktownArtworkCredit";credit.textContent="Original Flicktown editorial illustration, AI-generated; not an official poster or a scene from this film.";panel.append(credit)}
  const controls=document.createElement("div");controls.className="sullyServiceActions";
  if(provider){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="▶ Open "+(item.provider||"provider");controls.append(a)}
  else{controls.append(sullyAction("▶ Play",()=>{overlay.remove();sullyOpenProgram(item)},"sullyPrimary"));const link=document.createElement("a");link.href=item.rights.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Source and license";controls.append(link)}
@@ -4188,10 +4209,11 @@ function sullyProgramCard(item,provider=false){
  const art=document.createElement(provider?"a":"button");art.className="sullyProgramArt sullyProgramPlay "+(item.kind||"other");const g=(item.genres||[]).map(x=>String(x).toLowerCase());art.dataset.tone=g.includes("horror")?"horror":g.includes("western")?"western":g.some(x=>["action","sci-fi","adventure"].includes(x))?"action":g.includes("comedy")?"comedy":g.some(x=>["crime","mystery","thriller"].includes(x))?"noir":"neutral";
  if(provider){art.href=item.url;art.target="_blank";art.rel="noopener noreferrer";art.setAttribute("aria-label","Open "+item.title+" on "+(item.provider||"provider"))}
  else{art.type="button";art.onclick=()=>sullyOpenProgram(item);art.setAttribute("aria-label","Watch "+item.title)}
- const artwork=sullyPosterArt[item.title];const poster=artwork?.[0]||item.poster;
- if(poster&&poster.startsWith("https://")||!provider){const img=document.createElement("img");img.alt="";img.loading="lazy";let triedFallback=false;img.onerror=()=>{if(!provider&&!triedFallback){triedFallback=true;img.removeAttribute("src");sullyLibraryThumbnail(item,img)}else img.remove()};if(artwork?.[1])img.title="Artwork source: "+artwork[1];art.append(img);if(poster&&poster.startsWith("https://"))img.src=poster;else{triedFallback=true;requestAnimationFrame(()=>sullyLibraryThumbnail(item,img))}}
+ const artwork=sullyPosterArt[item.title];const illustration=sullyIllustrativeArt[item.title];const poster=artwork?.[0]||item.poster;
+ if(illustration&&!artwork&&!poster){art.dataset.coverKind="illustration";art.style.setProperty("--flicktown-art-x",illustration[0]);art.style.setProperty("--flicktown-art-y",illustration[1]);}
+ if(poster&&poster.startsWith("https://")||!provider){const img=document.createElement("img");img.alt="";img.loading="lazy";let triedFallback=false;img.onerror=()=>{if(!provider&&!triedFallback){triedFallback=true;img.removeAttribute("src");sullyLibraryThumbnail(item,img)}else img.remove()};if(artwork?.[1]){img.title=(artwork[2]?artwork[2]+" · ":"")+"Artwork source: "+artwork[1];art.dataset.coverKind="verified";}art.append(img);if(poster&&poster.startsWith("https://"))img.src=poster;else{triedFallback=true;requestAnimationFrame(()=>sullyLibraryThumbnail(item,img))}}
  const label=document.createElement("strong");label.textContent=item.title;art.append(label);
- const kicker=document.createElement("span");kicker.className="flicktownProgramKicker";kicker.setAttribute("aria-hidden","true");kicker.textContent=[item.year, item.genres?.[0]||({movie:"Film",show:"Series",documentary:"Documentary",short:"Short film"})[item.kind]||"Video"].filter(Boolean).join("  ·  ");art.append(kicker);
+ const kicker=document.createElement("span");kicker.className="flicktownProgramKicker";kicker.setAttribute("aria-hidden","true");kicker.textContent=art.dataset.coverKind==="illustration"?[item.year,"Illustrative art"].filter(Boolean).join(" · "):[item.year, item.genres?.[0]||({movie:"Film",show:"Series",documentary:"Documentary",short:"Short film"})[item.kind]||"Video"].filter(Boolean).join("  ·  ");art.append(kicker);
  const glyph=document.createElement("span");glyph.className="sullyProgramPlayGlyph";glyph.textContent=provider?"↗":"▶";glyph.setAttribute("aria-hidden","true");art.append(glyph);card.append(art);
  const row=document.createElement("div");row.className="sullyProgramMetaRow";
  const meta=document.createElement("small");meta.textContent=provider?[item.access?.startsWith("Free")?"Free on "+(item.provider||"provider"):(item.access||"Provider"),Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · "):[sullyIsSilent(item)?(/silent film/i.test(item.description||"")?"Silent film":"No dialogue"):"Free here",Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · ");
