@@ -1506,6 +1506,40 @@ html body:not(.sullyKidsMode) .flicktownTrendEntry{font-size:clamp(14px,1.7vw,18
 @media(max-width:380px){html body:not(.sullyKidsMode) #sullyNavigationDock button{font-size:10px!important;padding:3px 0!important}}
 @media(max-width:600px){html body:not(.sullyKidsMode) .flicktownTrendEntry{width:100%!important;justify-content:center!important;min-height:48px!important}}
 </style>
+<style id="flicktownChartArtwork20261223">
+/* Portrait-first charts: a compact cinematic gallery instead of blue text boxes. */
+html body:not(.sullyKidsMode) .flicktownPulseGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr))!important;gap:24px 15px!important;align-items:start!important;margin:16px 0 38px!important}
+html body:not(.sullyKidsMode) .flicktownPulseCard{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.flicktownPulseCover{position:relative;isolation:isolate;min-width:0;aspect-ratio:2/3;overflow:hidden;border-radius:10px;background:#111923;box-shadow:0 5px 17px #0005}
+.flicktownPulseCover::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 68% 23%,hsl(var(--pulse-hue2) 65% 57% / .75),transparent 34%),radial-gradient(ellipse at 26% 50%,hsl(var(--pulse-hue) 63% 44% / .73),transparent 53%),linear-gradient(145deg,hsl(var(--pulse-hue) 42% 15%),#070b13 83%);background-repeat:no-repeat}
+.flicktownPulseCover[data-art-kind="title"][data-graphic="1"]::before{background:radial-gradient(ellipse at 64% 34%,transparent 0 20%,hsl(var(--pulse-hue2) 75% 66% / .38) 20.5% 21.4%,transparent 22% 27%,hsl(var(--pulse-hue) 80% 60% / .48) 27.5% 28.5%,transparent 29%),linear-gradient(137deg,hsl(var(--pulse-hue2) 40% 20%),hsl(var(--pulse-hue) 54% 34%) 49%,#0b0d17 85%)}
+.flicktownPulseCover[data-art-kind="title"][data-graphic="2"]::before{background:linear-gradient(32deg,transparent 49%,hsl(var(--pulse-hue2) 80% 65% / .7) 49.3% 50.5%,transparent 51%),repeating-linear-gradient(130deg,transparent 0 14%,#fff1 14.3% 14.7%,transparent 15%),radial-gradient(ellipse at 15% 5%,hsl(var(--pulse-hue2) 75% 50%),hsl(var(--pulse-hue) 53% 20%) 55%,#080d17 85%)}
+.flicktownPulseCover[data-art-kind="title"][data-graphic="3"]::before{background:radial-gradient(circle at 51% 30%,hsl(var(--pulse-hue2) 87% 77% / .85) 0 12%,hsl(var(--pulse-hue2) 70% 52% / .4) 13% 20%,transparent 40%),linear-gradient(154deg,transparent 42%,hsl(var(--pulse-hue) 45% 33%) 43% 56%,transparent 57%),linear-gradient(20deg,#060c16,hsl(var(--pulse-hue) 60% 31%) 70%,#111a2f)}
+.flicktownPulseCover[data-art-kind="illustration"]::before{background-image:url("assets/flicktown-chart-illustrations-a.webp");background-size:auto 200%;background-position:var(--pulse-atlas-x) var(--pulse-atlas-y);background-repeat:no-repeat}
+.flicktownPulseCover[data-art-kind="illustration"][data-atlas="B"]::before{background-image:url("assets/flicktown-chart-illustrations-b.webp")}
+.flicktownPulseCover[data-art-kind="tvmaze"]::before,.flicktownPulseCover[data-art-kind="historic"]::before{display:none}
+.flicktownPulseCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.flicktownPulseCover::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,#030612f5 0%,#060910b5 23%,transparent 68%),linear-gradient(180deg,#030612a0,transparent 32%)}
+.flicktownPulseCover[data-art-kind="tvmaze"]::after,.flicktownPulseCover[data-art-kind="historic"]::after{background:linear-gradient(180deg,#03040b90,transparent 24%)}
+html body:not(.sullyKidsMode) .flicktownPulseRank{position:absolute;top:9px;left:9px;z-index:2;padding:5px 7px!important;min-width:0!important;background:#111724de;border:1px solid #f4d09075;border-radius:7px;color:#ffe2a4;font-size:clamp(16px,1.7vw,25px)!important;font-weight:900;letter-spacing:-.8px;line-height:1;text-shadow:0 1px 5px #000}
+html body:not(.sullyKidsMode) .flicktownPulseRank.top{background:#ffe3a5;color:#251808;text-shadow:none;border-color:#fff1cc;font-size:clamp(20px,2vw,30px)!important}
+.flicktownPulseCoverTitle{position:absolute;left:10px;right:10px;bottom:34px;z-index:1;color:#fff;font-weight:850;font-size:clamp(14px,1.22vw,20px);line-height:1.08;letter-spacing:-.025em;text-shadow:0 2px 6px #000;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}
+.flicktownPulseCoverTitle::before{content:attr(data-title)}
+.flicktownPulseCover[data-art-kind="tvmaze"] .flicktownPulseCoverTitle,.flicktownPulseCover[data-art-kind="historic"] .flicktownPulseCoverTitle{display:none}
+.flicktownPulseCoverType{position:absolute;bottom:9px;left:9px;right:9px;z-index:2;font-size:8px;letter-spacing:.075em;line-height:1.25;font-weight:750;text-transform:uppercase;color:#fff0d5;text-shadow:0 1px 4px #000}
+.flicktownPulseCover[data-art-kind="tvmaze"] .flicktownPulseCoverType,.flicktownPulseCover[data-art-kind="historic"] .flicktownPulseCoverType{right:auto;padding:4px 5px;border-radius:3px;background:#080b13c9}
+.flicktownPulseBody{display:flex;flex-direction:column;min-width:0;gap:4px;padding:0 2px 2px}
+html body:not(.sullyKidsMode) .flicktownPulseBody>strong{font-size:14px!important;line-height:1.2!important;font-weight:740;overflow-wrap:anywhere}
+.flicktownPulseBody>small{font-size:11px!important;color:#aeb9c9!important}
+.flicktownPulseArtCredit{font-size:10px;color:#a8b4c2;line-height:1.3;min-height:11px;overflow-wrap:anywhere}
+.flicktownPulseArtCredit a{color:#d3b57a!important;text-decoration:underline}
+html body:not(.sullyKidsMode) .flicktownPulseActions{display:flex!important;gap:4px 6px!important;align-items:flex-start!important;min-width:0!important;grid-column:unset!important;margin-top:1px!important}
+html body:not(.sullyKidsMode) .flicktownPulseActions a,html body:not(.sullyKidsMode) .flicktownPulseActions button{max-width:100%!important;font-size:11px!important;padding:3px 5px!important;min-height:28px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+html body:not(.sullyKidsMode) .flicktownPulseActions .flicktownPulseInfo{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important}
+.flicktownPulseActions small{font-size:10px!important;color:#b5bfce!important}
+@media(max-width:520px){html body:not(.sullyKidsMode) .flicktownPulseGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:19px 10px!important}.flicktownPulseCover{border-radius:7px}.flicktownPulseCoverTitle{font-size:15px;left:8px;right:8px}.flicktownPulseRank{top:7px;left:7px}.flicktownPulseCoverType{font-size:7.8px;left:7px;right:7px}.flicktownPulseBody>strong{font-size:13px!important}}
+@media(min-width:1200px){html body:not(.sullyKidsMode) .flicktownPulseGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:26px 18px!important}}
+</style>
 </head>
 <body>
 <canvas id="sullyAtmosphereCanvas" aria-hidden="true"></canvas>
@@ -3131,6 +3165,43 @@ function flicktownScreenMatch(item,mode,direct,links){
  const match=x=>x.kind===kind&&sullyKnownYear(x)===year&&flicktownNormalizeTitle(x.title)===title;
  return direct.filter(match).map(x=>({...x,_direct:true})).concat(links.filter(x=>match(x)&&/^Free\b/i.test(x.access||"")&&flicktownHttps(x.url)).map(x=>({...x,_direct:false})));
 }
+// Exact, title-specific visual provenance: never import posters from the chart's ranking provider.
+const flicktownChartIllustrations={"tt21357150":{"title":"Avengers: Doomsday","year":2026,"atlas":"A","x":"7.1429%","y":"0%"},"tt31378509":{"title":"Dune: Part Three","year":2026,"atlas":"A","x":"50%","y":"0%"},"tt29873948":{"title":"The Legend of Zelda","year":2027,"atlas":"A","x":"92.8571%","y":"0%"},"tt21361444":{"title":"Avengers: Secret Wars","year":2027,"atlas":"A","x":"7.1429%","y":"100%"},"tt18270542":{"title":"Ray Gunn","year":2026,"atlas":"A","x":"50%","y":"100%"},"tt1160419":{"title":"Dune","year":2021,"atlas":"A","x":"92.8571%","y":"100%"},"tt22084616":{"title":"Spider-Man: Brand New Day","year":2026,"atlas":"B","x":"7.1429%","y":"0%"},"tt15239678":{"title":"Dune: Part Two","year":2024,"atlas":"B","x":"50%","y":"0%"},"tt35514120":{"title":"Werwulf","year":2026,"atlas":"B","x":"92.8571%","y":"0%"},"tt26735127":{"title":"Jumanji: Open World","year":2026,"atlas":"B","x":"7.1429%","y":"100%"},"tt33764258":{"title":"The Odyssey","year":2026,"atlas":"B","x":"50%","y":"100%"},"tt0099785":{"title":"Home Alone","year":1990,"atlas":"B","x":"92.8571%","y":"100%"}};
+const flicktownChartHistoricPosters={"tt0038650":{"title":"It's a Wonderful Life","year":1946,"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/It%27s_a_Wonderful_Life_%281946_poster%29.jpeg/500px-It%27s_a_Wonderful_Life_%281946_poster%29.jpeg","source_url":"https://commons.wikimedia.org/wiki/File:It%27s_a_Wonderful_Life_(1946_poster).jpeg","basis":"1946 theatrical poster; United States public domain, poster copyright not renewed; film rights are separate."}};
+function flicktownChartExact(item,art){return !!art&&typeof item.title==="string"&&item.title===art.title&&Number.isInteger(item.year)&&item.year===art.year}
+function flicktownChartVisual(item,mode,tvData){
+ if(mode!=="movies"&&tvData?.source==="TVmaze"&&/^tt\d+$/.test(item.imdb_id||"")){
+  const art=tvData.artwork?.[item.imdb_id];
+  if(flicktownChartExact(item,art)&&art.imdb_id===item.imdb_id&&Number.isInteger(art.source_id)&&art.source_id>0){
+   const url=flicktownHttps(art.url,["static.tvmaze.com"]),source=flicktownHttps(art.source_url,["www.tvmaze.com","tvmaze.com"]);
+   if(url&&source&&/^\/uploads\/images\/medium_portrait\/\d+\/\d+\.(jpg|jpeg|png|webp)$/i.test(new URL(url).pathname)&&new URL(source).pathname.startsWith("/shows/"+art.source_id+"/"))return {kind:"tvmaze",url,source,label:"Poster via TVmaze",basis:"Direct TVmaze CDN image; image rights remain with their owners."}
+  }
+ }
+ if(mode==="movies"){
+  const pd=flicktownChartHistoricPosters[item.imdb_id];
+  if(flicktownChartExact(item,pd))return {kind:"historic",url:pd.url,source:pd.source_url,label:"Original 1946 artwork",basis:pd.basis};
+  const art=flicktownChartIllustrations[item.imdb_id];
+  if(flicktownChartExact(item,art))return {kind:"illustration",atlas:art.atlas,x:art.x,y:art.y,label:"Original illustration",basis:"AI-generated editorial artwork; not the official poster or a scene from this film."};
+ }
+ return {kind:"title",label:"Original title card",basis:"Original Flicktown typographic design; not official poster art."};
+}
+function flicktownChartCover(item,mode,tvData,rank){
+ const art=flicktownChartVisual(item,mode,tvData);
+ const cover=document.createElement("div");cover.className="flicktownPulseCover";cover.dataset.artKind=art.kind;
+ const text=item.title+"|"+(item.year||"")+"|"+mode;let hash=2166136261;for(const char of text)hash=Math.imul(hash^char.charCodeAt(0),16777619);
+ const n=hash>>>0,hue=n%360;cover.style.setProperty("--pulse-hue",String(hue));cover.style.setProperty("--pulse-hue2",String((hue+65+n%80)%360));cover.dataset.graphic=String(n%4);
+ const coverTitle=document.createElement("span");coverTitle.className="flicktownPulseCoverTitle";coverTitle.setAttribute("aria-hidden","true");coverTitle.dataset.title=item.title;
+ const type=document.createElement("span");type.className="flicktownPulseCoverType";type.textContent=art.label;
+ const credit=document.createElement("div");credit.className="flicktownPulseArtCredit";
+ function paintCredit(visual){
+  type.textContent=visual.label;credit.replaceChildren();credit.title=visual.basis;
+  if(visual.source){const a=document.createElement("a");a.href=visual.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=visual.kind==="historic"?"Poster source · U.S. public domain ↗":"Poster via TVmaze ↗";a.setAttribute("aria-label",(visual.kind==="historic"?"Historic poster provenance for ":"TVmaze poster source for ")+item.title);credit.append(a)}else credit.textContent=visual.kind==="illustration"?"Illustrative art · not official poster":"Original graphic title card";
+ }
+ if(art.kind==="illustration"){cover.dataset.atlas=art.atlas;cover.style.setProperty("--pulse-atlas-x",art.x);cover.style.setProperty("--pulse-atlas-y",art.y)}
+ if(art.url){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove();cover.dataset.artKind="title";paintCredit({kind:"title",label:"Original title card",basis:"Poster unavailable; original Flicktown typographic design."})};cover.append(img);img.src=art.url}
+ paintCredit(art);cover.append(rank,coverTitle,type);return {cover,credit};
+}
+
 function renderFlicktownScreenChart(root,mode){
  const name=mode==="movies"?"Movies":"TV shows",hero=document.createElement("section");hero.className="flicktownTrendHero";
  const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="TOP 100 CHART";
@@ -3141,7 +3212,7 @@ function renderFlicktownScreenChart(root,mode){
  const searchRow=document.createElement("label");searchRow.className="flicktownPulseSearch";searchRow.textContent="Find a title";const search=document.createElement("input");search.type="search";search.placeholder="Search titles";search.setAttribute("aria-label","Search popular "+name.toLowerCase());searchRow.append(search);
  const credit=document.createElement("p");credit.className="flicktownPulseAttribution";const status=document.createElement("p");status.className="flicktownTrendCount";status.setAttribute("role","status");status.textContent="Loading the popularity chart…";const grid=document.createElement("div");grid.className="flicktownPulseGrid";
  section.append(searchRow,credit,status,grid);root.append(section);
- let items=[],direct=[],links=[],data=null;
+ let items=[],direct=[],links=[],data=null,tvData=null;
  const paint=()=>{
   if(!section.isConnected||!data)return;
   const q=flicktownNormalizeTitle(search.value);const displayed=items.filter(i=>!q||flicktownNormalizeTitle(i.title).includes(q));
@@ -3160,22 +3231,25 @@ function renderFlicktownScreenChart(root,mode){
    }else{const p=document.createElement("small");p.textContent="No exact free catalog match yet";actions.append(p)}
    const titleInfo=flicktownHttps(item.url,["w2tch.com","www.w2tch.com"]);const info=titleInfo||flicktownHttps(data.source_url,["w2tch.com","www.w2tch.com"]);
    if(info){const a=document.createElement("a");a.className="flicktownPulseInfo";a.href=info;a.target="_blank";a.rel="noopener noreferrer";a.textContent=titleInfo?"Title details ↗":"Chart source ↗";a.setAttribute("aria-label",(titleInfo?"Title details for ":"Chart source for ")+item.title);actions.append(a)}
-   card.append(rank,title,meta,actions);grid.append(card);
+   const visual=flicktownChartCover(item,mode,tvData,rank);const body=document.createElement("div");body.className="flicktownPulseBody";body.append(title,meta,visual.credit,actions);card.append(visual.cover,body);grid.append(card);
   }
   status.textContent=displayed.length+" of "+items.length+" ranked "+name.toLowerCase()+" · "+data.date+((Date.now()-Date.parse(data.updated_at)>48*60*60*1000||Date.now()-Date.parse(data.date+"T00:00:00Z")>72*60*60*1000)?" · Update delayed":"");
   if(!displayed.length){const p=document.createElement("p");p.className="muted";p.textContent="No ranked titles match your search.";grid.append(p)}
  };
  search.oninput=paint;
  const pull=async()=>{const q="?time="+Math.floor(Date.now()/900000);for(const url of ["https://raw.githubusercontent.com/mblackketter1976-bit/Sully-tv/main/data/trending-pulse.json","./data/trending-pulse.json"]){try{const r=await fetch(url+q,{cache:"no-store",credentials:"omit"});if(r.ok)return await r.json()}catch(e){}}throw Error("Chart unavailable")};
- Promise.all([pull(),sullyGetPlayable().catch(()=>[]),sullyGetProviderTitles().catch(()=>[])]).then(([d,a,b])=>{
+ const pullArt=async()=>{if(mode==="movies")return null;const q="?time="+Math.floor(Date.now()/900000);for(const url of ["https://raw.githubusercontent.com/mblackketter1976-bit/Sully-tv/main/data/trending-tvmaze-artwork.json","./data/trending-tvmaze-artwork.json"]){try{const r=await fetch(url+q,{cache:"no-store",credentials:"omit"});if(r.ok){const j=await r.json();if(j?.source==="TVmaze"&&j.artwork&&typeof j.artwork==="object")return j}}catch(e){}}return null};
+ Promise.all([pull(),sullyGetPlayable().catch(()=>[]),sullyGetProviderTitles().catch(()=>[]),pullArt()]).then(([d,a,b,art])=>{
   if(!section.isConnected)return;
   if(!d||typeof d.source!=="string"||typeof d.metric!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Number.isFinite(Date.parse(d.updated_at))||!Array.isArray(d[mode]))throw Error("Invalid chart");
-  data=d;direct=a;links=b;const ranks=new Set();items=d[mode].filter(i=>i&&Number.isInteger(i.rank)&&i.rank>=1&&i.rank<=100&&typeof i.title==="string"&&i.title.trim()&&!ranks.has(i.rank)&&(ranks.add(i.rank),true)).sort((a,b)=>a.rank-b.rank);
+  data=d;direct=a;links=b;tvData=art;const ranks=new Set();items=d[mode].filter(i=>i&&Number.isInteger(i.rank)&&i.rank>=1&&i.rank<=100&&typeof i.title==="string"&&i.title.trim()&&!ranks.has(i.rank)&&(ranks.add(i.rank),true)).sort((a,b)=>a.rank-b.rank);
   credit.append(document.createTextNode(d.metric+" · Source: "));
   const source=flicktownHttps(d.source_url,["w2tch.com","www.w2tch.com"]);if(source){const a=document.createElement("a");a.href=source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=d.source;credit.append(a)}else credit.append(document.createTextNode(d.source));
   const license=flicktownHttps(d.license_url,["creativecommons.org","www.creativecommons.org"]);if(license){const a=document.createElement("a");a.href=license;a.target="_blank";a.rel="noopener noreferrer";a.textContent=d.license||"License";credit.append(document.createTextNode(" · "),a)}else if(d.license)credit.append(document.createTextNode(" · "+d.license));
   const dataset=flicktownHttps(d.dataset_url,["huggingface.co"]);if(dataset){const a=document.createElement("a");a.href=dataset;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Original dataset";credit.append(document.createTextNode(" · "),a)}
-  credit.append(document.createTextNode(" · "+(typeof d.note==="string"?d.note:"Rankings adapted to the first 100 titles per media type.")+" Ranking and title metadata only; no videos hosted by this chart."));paint()
+  credit.append(document.createTextNode(" · "+(typeof d.note==="string"?d.note:"Rankings adapted to the first 100 titles per media type.")+" Ranking and title metadata; no videos hosted by this chart."));
+  if(mode!=="movies"&&tvData){const info=document.createElement("span");info.append(document.createTextNode(" · TV show data and direct poster images via "));const a=document.createElement("a");a.href="https://www.tvmaze.com/api";a.target="_blank";a.rel="noopener noreferrer";a.textContent="TVmaze";info.append(a,document.createTextNode(" (API data "));const l=document.createElement("a");l.href="https://creativecommons.org/licenses/by-sa/4.0/";l.target="_blank";l.rel="noopener noreferrer";l.textContent="CC BY-SA 4.0";info.append(l,document.createTextNode("; image rights remain with their owners)."));credit.append(info)}
+  paint()
  }).catch(()=>{if(section.isConnected)status.textContent="The chart is temporarily unavailable. No old or invented ranking is being shown."});
 }
 function renderTrending(root){

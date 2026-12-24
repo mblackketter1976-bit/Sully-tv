@@ -1,0 +1,115 @@
+{
+  "scope": "Artwork only. Chart popularity and streaming availability are separate. All unverified poster rights are handled with original Flicktown graphics or editorial illustrations, never studio artwork copied from W2TCH/TMDB.",
+  "checked": "2026-12-23",
+  "historic": {
+    "tt0038650": {
+      "title": "It's a Wonderful Life",
+      "year": 1946,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/It%27s_a_Wonderful_Life_%281946_poster%29.jpeg/500px-It%27s_a_Wonderful_Life_%281946_poster%29.jpeg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:It%27s_a_Wonderful_Life_(1946_poster).jpeg",
+      "basis": "1946 theatrical poster; United States public domain, poster copyright not renewed; film rights are separate."
+    }
+  },
+  "illustrations": {
+    "rights": "Original AI-generated generic genre environments (no logos, characters, actors or official images); explicitly labeled original illustration, not an official poster or film scene.",
+    "atlasA": "assets/flicktown-chart-illustrations-a.png",
+    "atlasB": "assets/flicktown-chart-illustrations-b.png",
+    "titleMatches": {
+      "tt21357150": {
+        "title": "Avengers: Doomsday",
+        "year": 2026,
+        "atlas": "A",
+        "x": "7.1429%",
+        "y": "0%"
+      },
+      "tt31378509": {
+        "title": "Dune: Part Three",
+        "year": 2026,
+        "atlas": "A",
+        "x": "50%",
+        "y": "0%"
+      },
+      "tt29873948": {
+        "title": "The Legend of Zelda",
+        "year": 2027,
+        "atlas": "A",
+        "x": "92.8571%",
+        "y": "0%"
+      },
+      "tt21361444": {
+        "title": "Avengers: Secret Wars",
+        "year": 2027,
+        "atlas": "A",
+        "x": "7.1429%",
+        "y": "100%"
+      },
+      "tt18270542": {
+        "title": "Ray Gunn",
+        "year": 2026,
+        "atlas": "A",
+        "x": "50%",
+        "y": "100%"
+      },
+      "tt1160419": {
+        "title": "Dune",
+        "year": 2021,
+        "atlas": "A",
+        "x": "92.8571%",
+        "y": "100%"
+      },
+      "tt22084616": {
+        "title": "Spider-Man: Brand New Day",
+        "year": 2026,
+        "atlas": "B",
+        "x": "7.1429%",
+        "y": "0%"
+      },
+      "tt15239678": {
+        "title": "Dune: Part Two",
+        "year": 2024,
+        "atlas": "B",
+        "x": "50%",
+        "y": "0%"
+      },
+      "tt35514120": {
+        "title": "Werwulf",
+        "year": 2026,
+        "atlas": "B",
+        "x": "92.8571%",
+        "y": "0%"
+      },
+      "tt26735127": {
+        "title": "Jumanji: Open World",
+        "year": 2026,
+        "atlas": "B",
+        "x": "7.1429%",
+        "y": "100%"
+      },
+      "tt33764258": {
+        "title": "The Odyssey",
+        "year": 2026,
+        "atlas": "B",
+        "x": "50%",
+        "y": "100%"
+      },
+      "tt0099785": {
+        "title": "Home Alone",
+        "year": 1990,
+        "atlas": "B",
+        "x": "92.8571%",
+        "y": "100%"
+      }
+    },
+    "optimizedDisplayA": "assets/flicktown-chart-illustrations-a.webp",
+    "optimizedDisplayB": "assets/flicktown-chart-illustrations-b.webp",
+    "optimizedBytes": 330033,
+    "displayDimensions": "1152×768 per 6-panel atlas; original source PNGs preserved"
+  },
+  "shows": {
+    "provider": "TVmaze",
+    "source": "https://www.tvmaze.com/api",
+    "commercialHotlinkGuidance": "https://www.tvmaze.com/threads/6552/using-posters-and-data-from-tvmaze-api-on-a-commercial-website",
+    "apiDataLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "imageRights": "Images remain with owners; link directly to TVmaze CDN, do not rehost. Exact IMDb ID, title and year plus strict medium portrait HTTPS URL checks; per-show source link."
+  }
+}
