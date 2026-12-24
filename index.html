@@ -1669,6 +1669,30 @@ html body:not(.sullyKidsMode) .flicktownChartChoice small{font-size:10px!importa
 html body:not(.sullyKidsMode) .card.sullyPolishedChannel .art.sullyChannelArtwork{border-radius:9px!important}
 }
 </style>
+<style id="flicktownProminentChartRanks20261223">
+/* Rank is visible content, not a watermark: a single complete clickable control. */
+html body:not(.sullyKidsMode) .flicktownChartChoice{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:82px!important}
+html body:not(.sullyKidsMode) .flicktownHomeChartStrip .flicktownChartChoice{min-height:82px!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice::after{content:none!important;display:none!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice strong{display:block;min-width:0;overflow-wrap:anywhere;text-wrap:pretty!important;color:#fff5e3!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice .flicktownChartRankBadge{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px;min-width:78px;padding:6px 10px 4px!important;border-left:1px solid rgba(var(--chart-rgb),.58);color:#fff5e3!important;text-align:center;line-height:1!important;text-shadow:0 2px 7px #0008;white-space:nowrap!important}
+html body:not(.sullyKidsMode) .flicktownChartRankBadge span{font-family:var(--flick-ui)!important;font-weight:850!important;letter-spacing:.22em!important;font-size:clamp(10px,1vw,14px)!important;color:var(--chart-bright)!important}
+html body:not(.sullyKidsMode) .flicktownChartRankBadge b{font-family:var(--flick-display)!important;font-size:clamp(29px,4vw,54px)!important;font-weight:700!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.065em!important;line-height:.89!important;color:#fff4dc!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice[aria-pressed="true"] .flicktownChartRankBadge{border-left-color:var(--chart-bright)}
+@media(max-width:600px){
+html body:not(.sullyKidsMode) .flicktownChartChoice,html body:not(.sullyKidsMode) .flicktownHomeChartStrip .flicktownChartChoice{gap:5px!important;padding:8px 6px!important;min-height:68px!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice strong{font-size:clamp(11px,3.1vw,16px)!important;line-height:1.12!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice .flicktownChartRankBadge{min-width:0!important;padding:3px 2px 2px 4px!important}
+html body:not(.sullyKidsMode) .flicktownChartRankBadge span{font-size:8px!important;letter-spacing:.1em!important}
+html body:not(.sullyKidsMode) .flicktownChartRankBadge b{font-size:clamp(21px,5.9vw,34px)!important}
+}
+@media(max-width:340px){
+html body:not(.sullyKidsMode) .flicktownChartChoice,html body:not(.sullyKidsMode) .flicktownHomeChartStrip .flicktownChartChoice{padding:7px 4px!important;gap:3px!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice .flicktownChartRankBadge{padding-left:3px!important;padding-right:0!important}
+html body:not(.sullyKidsMode) .flicktownChartChoice strong{font-size:11px!important}
+html body:not(.sullyKidsMode) .flicktownChartRankBadge b{font-size:20px!important}
+}
+</style>
 <style id="flicktown-guide-style">
 #flicktownGuideApp{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom));z-index:1095;display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:none;font-family:var(--flick-ui,Arial,sans-serif)}
 #flicktownGuideApp button,#flicktownGuidePanel,#flicktownGuideApp a{pointer-events:auto;touch-action:manipulation}
@@ -3374,7 +3398,7 @@ const flicktownCharts=[["viral","⚡ Viral videos","Top 100 videos"],["movies","
 function sullyOpenChart(mode){if(mode&&flicktownCharts.some(c=>c[0]===mode))flicktownChartMode=mode;sullyCategory("🔥 Trending")}
 function flicktownChartChoices(active=true){
  const group=document.createElement("div");group.className="flicktownChartChoices";group.setAttribute("role","group");group.setAttribute("aria-label","Choose Top 100 chart");
- for(const [mode,label,sub] of flicktownCharts){const b=sullyAction("",()=>sullyOpenChart(mode),"flicktownChartChoice");b.setAttribute("aria-label",sub);if(active)b.setAttribute("aria-pressed",String(flicktownChartMode===mode));const h=document.createElement("strong");h.textContent=label;const p=document.createElement("small");p.textContent=sub;b.append(h,p);group.append(b)}
+ for(const [mode,label,sub] of flicktownCharts){const b=sullyAction("",()=>sullyOpenChart(mode),"flicktownChartChoice");b.setAttribute("aria-label",sub);if(active)b.setAttribute("aria-pressed",String(flicktownChartMode===mode));const h=document.createElement("strong");h.textContent=label;const p=document.createElement("small");p.className="flicktownChartRankBadge";p.setAttribute("aria-hidden","true");const top=document.createElement("span");top.textContent="TOP";const rank=document.createElement("b");rank.textContent=mode==="viral"?"100":"50";p.append(top,rank);b.append(h,p);group.append(b)}
  return group;
 }
 function flicktownHttps(raw,hosts){try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password&&(!hosts||hosts.includes(u.hostname.toLowerCase()))?u.href:null}catch(e){return null}}
