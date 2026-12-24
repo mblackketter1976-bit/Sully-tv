@@ -11140,6 +11140,60 @@
       "discoveryQuery": "filetype:video episodio televisión",
       "durationSeconds": 3648.0480000000002,
       "metadataChecked": "2026-12-24"
+    },
+    {
+      "id": "commons:145779151",
+      "title": "New York, Broadway - Film 1896",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "Court métrage réalisé par Alexandre Promio et produit par la Société Lumière",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/New_York%2C_Broadway_-_Film_1896.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:New_York%2C_Broadway_-_Film_1896.webm",
+        "licenseUrl": "",
+        "attribution": "Alexandre Promio",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video public domain film",
+      "durationSeconds": 40.125,
+      "metadataChecked": "2026-12-24"
+    },
+    {
+      "id": "commons:145808238",
+      "title": "Mauvais temps au port - Film 1899",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "Court métrage produit par la Société Lumière",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Mauvais_temps_au_port_-_Film_1899.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Mauvais_temps_au_port_-_Film_1899.webm",
+        "licenseUrl": "",
+        "attribution": "Unknown authorUnknown author",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video public domain film",
+      "durationSeconds": 42.625,
+      "metadataChecked": "2026-12-24"
     }
   ],
   "itemSchema": {
@@ -11175,7 +11229,19 @@
         "gsroffset": 20,
         "continue": "gsroffset||"
       },
-      "filetype:video vollständiger film": {}
+      "filetype:video vollständiger film": {},
+      "filetype:video documentary": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      },
+      "filetype:video short film": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      },
+      "filetype:video public domain film": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      }
     }
   }
 }
