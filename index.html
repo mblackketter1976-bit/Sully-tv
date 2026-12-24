@@ -3135,7 +3135,7 @@ function renderFlicktownScreenChart(root,mode){
  const name=mode==="movies"?"Movies":"TV shows",hero=document.createElement("section");hero.className="flicktownTrendHero";
  const cap=document.createElement("span");cap.className="sullyEyebrow";cap.textContent="TOP 100 CHART";
  const h=document.createElement("h2");h.textContent="Popular "+name.toLowerCase();
- const copy=document.createElement("p");copy.textContent="Discover up to 100 currently popular "+name.toLowerCase()+". Ranking does not imply that a title is free to watch or available on Flicktown.";
+ const copy=document.createElement("p");copy.textContent="Discover up to 100 currently popular "+name.toLowerCase()+". Ranking does not imply that a title is free to watch or available on Flicktown. Title details on W2TCH can include streaming, purchase and release information.";
  hero.append(cap,h,copy);root.append(hero);
  const section=document.createElement("section");section.setAttribute("aria-label",name+" popularity chart");
  const searchRow=document.createElement("label");searchRow.className="flicktownPulseSearch";searchRow.textContent="Find a title";const search=document.createElement("input");search.type="search";search.placeholder="Search titles";search.setAttribute("aria-label","Search popular "+name.toLowerCase());searchRow.append(search);
@@ -3158,8 +3158,8 @@ function renderFlicktownScreenChart(root,mode){
     else{const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.className="sullyCleanButton";a.textContent="Open "+(x.provider||"official provider")+" ↗";actions.append(a)}
     const detail=sullyAction("Details",()=>sullyOpenProgramDetails(x,!x._direct),"sullyCleanButton");detail.setAttribute("aria-label","Catalog details for "+item.title);actions.append(detail);
    }else{const p=document.createElement("small");p.textContent="No exact free catalog match yet";actions.append(p)}
-   const info=flicktownHttps(item.url,["w2tch.com","www.w2tch.com"])||flicktownHttps(data.source_url,["w2tch.com","www.w2tch.com"]);
-   if(info){const a=document.createElement("a");a.className="flicktownPulseInfo";a.href=info;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Chart source ↗";a.setAttribute("aria-label","Chart source for "+item.title);actions.append(a)}
+   const titleInfo=flicktownHttps(item.url,["w2tch.com","www.w2tch.com"]);const info=titleInfo||flicktownHttps(data.source_url,["w2tch.com","www.w2tch.com"]);
+   if(info){const a=document.createElement("a");a.className="flicktownPulseInfo";a.href=info;a.target="_blank";a.rel="noopener noreferrer";a.textContent=titleInfo?"Title details ↗":"Chart source ↗";a.setAttribute("aria-label",(titleInfo?"Title details for ":"Chart source for ")+item.title);actions.append(a)}
    card.append(rank,title,meta,actions);grid.append(card);
   }
   status.textContent=displayed.length+" of "+items.length+" ranked "+name.toLowerCase()+" · "+data.date+((Date.now()-Date.parse(data.updated_at)>48*60*60*1000||Date.now()-Date.parse(data.date+"T00:00:00Z")>72*60*60*1000)?" · Update delayed":"");

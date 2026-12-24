@@ -115,7 +115,7 @@ const {chromium}=require('playwright');
    assert.equal(await chartChoices.getByRole('button',{name:'Top 100 movies',exact:true}).getAttribute('aria-pressed'),'true');
    assert.equal(await movieChart.locator('.flicktownPulseCard').count(),100);
    const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('Upcoming Fixture',{exact:true}).isVisible());assert.equal(await firstRank.getByRole('button',{name:'▶ Play here'}).count(),0);
-   assert.equal(await firstRank.getByRole('link',{name:'Chart source for Upcoming Fixture'}).getAttribute('href'),'https://w2tch.com/movies/upcoming-fixture/');
+   assert.equal(await firstRank.getByRole('link',{name:'Title details for Upcoming Fixture'}).getAttribute('href'),'https://w2tch.com/movies/upcoming-fixture/');
    const exact=movieChart.locator('.flicktownPulseCard').nth(1),wrong=movieChart.locator('.flicktownPulseCard').nth(2),external=movieChart.locator('.flicktownPulseCard').nth(3);
    assert(await exact.getByRole('button',{name:'▶ Play here'}).isVisible());assert(await wrong.getByText('No exact free catalog match yet').isVisible());assert.equal(await wrong.getByRole('link',{name:'Chart source for Fixture Movie'}).getAttribute('href'),'https://w2tch.com/press/');
    assert.equal(await external.getByRole('link',{name:'Open Tubi ↗'}).getAttribute('href'),'https://tubitv.com/movies/100024092/his-girl-friday');
