@@ -3479,6 +3479,94 @@
       "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
       "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
       "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "commons-aelita-1924",
+      "title": "Aelita: Queen of Mars",
+      "kind": "movie",
+      "year": 1924,
+      "durationSeconds": 6692,
+      "language": "silent",
+      "genres": [
+        "Sci-Fi",
+        "Fantasy",
+        "Drama",
+        "Silent"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Aelita_Queen_of_Mars.webm",
+      "description": "A Soviet silent science-fiction feature about a mysterious signal and an imagined expedition to Mars.",
+      "rightsNote": "Commons labels the original film public domain in Russia and the United States. The uploader reports music was removed, but independent exact soundtrack evidence is absent. External source page only; no download, redistribution, or soundtrack clearance.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aelita_Queen_of_Mars.webm",
+      "availabilityChecked": "2026-12-24"
+    },
+    {
+      "id": "commons-big-parade-1925",
+      "title": "The Big Parade",
+      "kind": "movie",
+      "year": 1925,
+      "durationSeconds": 8998,
+      "language": "silent",
+      "genres": [
+        "Drama",
+        "War",
+        "Romance",
+        "Silent"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:The_Big_Parade.webm",
+      "wikiArticle": "The Big Parade",
+      "description": "King Vidor's silent drama about American soldiers and a French village during World War I. This edition is listed as video-only.",
+      "rightsNote": "Commons identifies the original as US public domain; current upload is a Blu-ray-derived video-only edition. Restoration and worldwide redistribution rights have not been independently cleared; link only.",
+      "metadataEvidence": "https://catalog.afi.com/Film/13549-THE-BIGPARADE",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Big_Parade.webm",
+      "availabilityChecked": "2026-12-24"
+    },
+    {
+      "id": "commons-woman-affairs-1928",
+      "title": "A Woman of Affairs",
+      "kind": "movie",
+      "year": 1928,
+      "durationSeconds": 5453,
+      "language": "silent",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Silent"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:A_Woman_of_Affairs_(1928).webm",
+      "wikiArticle": "A Woman of Affairs",
+      "description": "Greta Garbo stars in a romantic drama. Original release also had synchronized effects and a score; this is a no-dialogue-era feature.",
+      "rightsNote": "Commons labels the original US public domain. AFI confirms silent and synchronized-effect editions; exact score/restoration/worldwide rights remain unverified. Source page only.",
+      "metadataEvidence": "https://catalog.afi.com/Film/13434-A-WOMAN-OF-AFFAIRS",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "source_url": "https://commons.wikimedia.org/wiki/File:A_Woman_of_Affairs_(1928).webm",
+      "availabilityChecked": "2026-12-24"
+    },
+    {
+      "id": "commons-ali-baba-1902",
+      "title": "Ali Baba and the Forty Thieves",
+      "kind": "short",
+      "year": 1902,
+      "durationSeconds": 558,
+      "language": "silent",
+      "genres": [
+        "Fantasy",
+        "Adventure",
+        "Silent"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Ali_Baba_et_les_40_voleurs_(1902).webm",
+      "wikiArticle": "Ali Baba and the Forty Thieves (1902 film)",
+      "description": "Ferdinand Zecca's early hand-colored French fantasy short; source reports a video-only file.",
+      "rightsNote": "Commons marks the edition public domain in the source country and US and identifies no known copyright restrictions, VP8 only. External source page; acquisition not yet independently cleared or verified.",
+      "source_license": "Public Domain Mark 1.0",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ali_Baba_et_les_40_voleurs_(1902).webm",
+      "availabilityChecked": "2026-12-24"
     }
   ],
   "article_map": {
