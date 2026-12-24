@@ -180,6 +180,8 @@ const {chromium}=require('playwright');
    assert(await roomTitles.getByRole('link',{name:/Open The Magnificent Seven/}).count()>=1);
    await roomTitles.getByRole('button',{name:'See all',exact:true}).first().click();
    assert.equal(await roomTitles.locator('.flicktownRoomExpanded').count(),1);
+   // Finishing a background live-channel preflight must not collapse this browse shelf.
+   await page.evaluate(()=>sullyPreflightVisible());assert.equal(await roomTitles.locator('.flicktownRoomExpanded').count(),1);
    await roomTitles.getByRole('button',{name:'Show less',exact:true}).first().click();
    assert.equal(await roomTitles.locator('.flicktownRoomExpanded').count(),0);
    await page.getByRole('button',{name:'Ranch & Western',exact:true}).click();

@@ -1660,7 +1660,8 @@ async function sullyPreflightVisible(){
   }
  }
  await Promise.all([worker(),worker(),worker(),worker()]);
- render();
+ // A background check updates failure state, not the user's open shelf or modal.
+ // The next explicit navigation/render reflects the latest results.
 }
 let page=0;
 let hls=null;
