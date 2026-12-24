@@ -3223,6 +3223,136 @@
       "rightsNote": "Official external PBS website link only. No permission claimed for hosting, copying, audio, inserting ads, recording, or embedding.",
       "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
       "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/"
+    },
+    {
+      "id": "loc-2023600635",
+      "title": "The Middleton Family at the New York World's Fair",
+      "kind": "movie",
+      "year": 1939,
+      "durationSeconds": 3279,
+      "language": "en",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · source player",
+      "url": "https://www.loc.gov/item/2023600635/",
+      "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
+      "description": "A visiting family explores the exhibits of the 1939 World's Fair.",
+      "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
+      "availabilityChecked": "2026-12-24",
+      "metadataEvidence": "https://www.loc.gov/item/2023600635/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/"
+    },
+    {
+      "id": "loc-2022600183",
+      "title": "Master Hands",
+      "kind": "documentary",
+      "year": 1936,
+      "durationSeconds": 1922,
+      "language": "en",
+      "genres": [
+        "Documentary",
+        "History",
+        "Technology"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · source player",
+      "url": "https://www.loc.gov/item/2022600183/",
+      "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
+      "description": "An industrial documentary following the manufacturing process inside a Chevrolet factory.",
+      "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
+      "availabilityChecked": "2026-12-24",
+      "metadataEvidence": "https://www.loc.gov/item/2022600183/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/"
+    },
+    {
+      "id": "loc-2023602007",
+      "title": "The Memphis Belle: A Story of a Flying Fortress",
+      "kind": "documentary",
+      "year": 1944,
+      "durationSeconds": 2410,
+      "language": "en",
+      "genres": [
+        "Documentary",
+        "History",
+        "War"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · source player",
+      "url": "https://www.loc.gov/item/2023602007/",
+      "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
+      "description": "William Wyler's documentary about an American bomber crew during World War II.",
+      "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
+      "availabilityChecked": "2026-12-24",
+      "metadataEvidence": "https://www.loc.gov/item/2023602007/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/"
+    },
+    {
+      "id": "loc-2017604960",
+      "title": "All My Babies: A Midwife's Own Story",
+      "kind": "documentary",
+      "year": 1953,
+      "durationSeconds": 3299,
+      "language": "en",
+      "genres": [
+        "Documentary",
+        "History",
+        "Health"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · source player",
+      "url": "https://www.loc.gov/item/2017604960/",
+      "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
+      "description": "A historical documentary about the work of midwife Mary Coley in rural Georgia. Includes childbirth footage.",
+      "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
+      "availabilityChecked": "2026-12-24",
+      "metadataEvidence": "https://www.loc.gov/item/2017604960/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/"
+    },
+    {
+      "id": "loc-mbrs02023537",
+      "title": "Under Western Stars",
+      "kind": "movie",
+      "year": 1938,
+      "durationSeconds": 3216,
+      "language": "en",
+      "genres": [
+        "Western",
+        "Drama"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · source player",
+      "url": "https://www.loc.gov/item/mbrs02023537/",
+      "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
+      "description": "Roy Rogers stars as a cowboy who campaigns for ranchers' water rights.",
+      "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
+      "availabilityChecked": "2026-12-24",
+      "metadataEvidence": "https://www.loc.gov/item/mbrs02023537/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/"
+    },
+    {
+      "id": "loc-2024600507",
+      "title": "Within Our Gates",
+      "kind": "movie",
+      "year": 1920,
+      "durationSeconds": 4804,
+      "language": "zxx",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "provider": "Library of Congress",
+      "access": "Free · source player",
+      "url": "https://www.loc.gov/item/mbrs00046435/",
+      "source_url": "https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry",
+      "description": "Oscar Micheaux's silent film in a Library of Congress restoration, with reconstructed English intertitles.",
+      "rightsNote": "Listed by Library of Congress in its public-domain Film Registry collection; only link to the official source page. No independent soundtrack, restoration, or redistribution clearance claimed.",
+      "availabilityChecked": "2026-12-24",
+      "metadataEvidence": "https://www.loc.gov/item/mbrs00046435/?fo=json",
+      "termsUrl": "https://www.loc.gov/collections/national-screening-room/about-this-collection/rights-and-access/",
+      "originalReleaseEvidence": "https://www.loc.gov/item/2024600507/"
     }
   ],
   "article_map": {
