@@ -3763,6 +3763,115 @@
       "url": "https://www.pbs.org/show/roadtrip-nation/",
       "source_url": "https://www.pbs.org/video/changemakers-mftugu/",
       "description": "Travel series following people exploring career paths. Selected full-length special: Changemakers (56m 46s)."
+    },
+    {
+      "id": "unam-dos-monjes",
+      "title": "Dos monjes",
+      "kind": "movie",
+      "language": "es",
+      "year": 1934,
+      "durationSeconds": 5100,
+      "genres": [
+        "Drama",
+        "Horror",
+        "Mystery"
+      ],
+      "description": "Two monks remember their shared past from conflicting points of view.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=dos-monjes",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and this exact film page links to its full version. Page footer restricts reproduction; outbound link only, no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.moma.org/calendar/events/3953",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=dos-monjes"
+    },
+    {
+      "id": "unam-el-prisionero-trece",
+      "title": "El prisionero trece",
+      "kind": "movie",
+      "language": "es",
+      "year": 1933,
+      "durationSeconds": 4440,
+      "genres": [
+        "Drama",
+        "War",
+        "History"
+      ],
+      "description": "A military officer confronts the consequences of corruption during the Mexican Revolution.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-prisionero-trece",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and this exact film page links to its full version. Page footer restricts reproduction; outbound link only, no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.austinfilm.org/films/el-prisionero-13/",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-prisionero-trece"
+    },
+    {
+      "id": "unam-el-compadre-mendoza",
+      "title": "El compadre Mendoza",
+      "kind": "movie",
+      "language": "es",
+      "year": 1934,
+      "durationSeconds": 5100,
+      "genres": [
+        "Drama",
+        "War",
+        "History"
+      ],
+      "description": "A landowner tries to remain in favor with opposing political factions.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-compadre-mendoza",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and this exact film page links to its full version. Page footer restricts reproduction; outbound link only, no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.austinfilm.org/films/el-compadre-mendoza/",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-compadre-mendoza"
+    },
+    {
+      "id": "unam-vamonos-con-pancho-villa",
+      "title": "¡Vámonos con Pancho Villa!",
+      "kind": "movie",
+      "language": "es",
+      "year": 1935,
+      "durationSeconds": 5280,
+      "genres": [
+        "Drama",
+        "War",
+        "History"
+      ],
+      "description": "A group of farmers join the revolutionary movement and face the realities of war.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=vamonos-con-pancho-villa",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and this exact film page links to its full version. Page footer restricts reproduction; outbound link only, no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.3continents.com/en/film/vamonos-con-pancho-villa/",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=vamonos-con-pancho-villa"
+    },
+    {
+      "id": "unam-el-grito",
+      "title": "El grito",
+      "kind": "documentary",
+      "language": "es",
+      "year": 1968,
+      "durationSeconds": 6660,
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "description": "Student filmmakers document the 1968 protest movement in Mexico City.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-grito",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and this exact film page links to its full version. Page footer restricts reproduction; outbound link only, no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://wexarts.org/film-video/el-grito",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-grito"
     }
   ],
   "article_map": {
