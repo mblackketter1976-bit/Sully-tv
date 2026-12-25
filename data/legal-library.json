@@ -11241,6 +11241,10 @@
       "filetype:video public domain film": {
         "gsroffset": 20,
         "continue": "gsroffset||"
+      },
+      "filetype:video nature wildlife": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
       }
     }
   }
