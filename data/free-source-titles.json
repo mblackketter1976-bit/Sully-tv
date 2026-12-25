@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "description": "External free source pages; these are links, not owned copies. Wikimedia metadata via Wikidata CC0; original edition license asserted by each source page. PBS official viewing pages, rotating free episodes. Western feature source expansion: exact Commons file metadata and identified film runtimes; external links only.",
   "items": [
     {
@@ -3683,6 +3683,86 @@
       "availabilityChecked": "2026-12-24",
       "rightsNote": "Producer lists this full Spanish documentary and links to its YouTube watch page. Producer describes Creative Commons 4.0 TV distribution, but exact variant, commercial online rights and soundtrack are unverified. External source link only; no copying, hosting, embedding, or ads authorized.",
       "metadataEvidence": "https://www.pressenza.com/es/catalogo-de-documentales/"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-your-fantastic-mind",
+      "title": "Your Fantastic Mind",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Health"
+      ],
+      "url": "https://www.pbs.org/show/your-fantastic-mind/",
+      "source_url": "https://www.pbs.org/video/new-paths-forward-psxrqk/",
+      "description": "Series about neuroscience, mental health and research. Selected full episode: New Paths Forward (28m 11s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-georgia-outdoors",
+      "title": "Georgia Outdoors",
+      "genres": [
+        "Documentary",
+        "Nature",
+        "Science"
+      ],
+      "url": "https://www.pbs.org/show/georgia-outdoors/",
+      "source_url": "https://www.pbs.org/video/a-very-special-bird-ro57ri/",
+      "description": "Wildlife and natural landscapes of Georgia. Selected full episode: A Very Special Bird (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-hometown-georgia",
+      "title": "Hometown Georgia",
+      "genres": [
+        "Documentary",
+        "Travel",
+        "History"
+      ],
+      "url": "https://www.pbs.org/show/hometown-georgia/",
+      "source_url": "https://www.pbs.org/video/ghost-town-s0mioo/",
+      "description": "Local histories and stories from Georgia communities. Selected full episode: Ghost Town (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-roadtrip-nation",
+      "title": "Roadtrip Nation",
+      "genres": [
+        "Documentary",
+        "Travel",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/show/roadtrip-nation/",
+      "source_url": "https://www.pbs.org/video/changemakers-mftugu/",
+      "description": "Travel series following people exploring career paths. Selected full-length special: Changemakers (56m 46s)."
     }
   ],
   "article_map": {
