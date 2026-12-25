@@ -11253,6 +11253,11 @@
       "filetype:video educational film": {
         "gsroffset": 20,
         "continue": "gsroffset||"
+      },
+      "filetype:video romantic comedy": {},
+      "filetype:video horror film": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
       }
     }
   }
