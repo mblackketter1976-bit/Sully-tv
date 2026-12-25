@@ -3567,6 +3567,84 @@
       "access": "Free · source player",
       "source_url": "https://commons.wikimedia.org/wiki/File:Ali_Baba_et_les_40_voleurs_(1902).webm",
       "availabilityChecked": "2026-12-24"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-firing-line",
+      "title": "Firing Line",
+      "genres": [
+        "News",
+        "Current Affairs"
+      ],
+      "url": "https://www.pbs.org/show/firing-line/",
+      "source_url": "https://www.pbs.org/video/america-at-250-pursuing-a-more-perfect-union-l6n2zg/",
+      "description": "Margaret Hoover hosts interviews and discussions about public affairs. Selected full programs available on PBS."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-the-daytripper",
+      "title": "The Daytripper",
+      "genres": [
+        "Travel",
+        "Lifestyle",
+        "Nature"
+      ],
+      "url": "https://www.pbs.org/show/the-daytripper/",
+      "source_url": "https://www.pbs.org/video/making-of-a-million-daytripping-with-the-nature-conservancy-in-texas-west-texas-4uvzjy/",
+      "description": "Chet Garner explores Texas landscapes, food and local history. West Texas conservation special listed through June 2029."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-american-masters",
+      "title": "American Masters",
+      "genres": [
+        "Documentary",
+        "History",
+        "Biography"
+      ],
+      "url": "https://www.pbs.org/show/american-masters/",
+      "source_url": "https://www.pbs.org/video/liz-diller-ric-scofidio-architect-provocateurs-ead-fqk8an/",
+      "description": "Film biographies about artists and cultural figures. A full architecture documentary with extended audio description is listed through November 2029."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-compass-points",
+      "title": "Compass Points from PBS News",
+      "genres": [
+        "News",
+        "Current Affairs"
+      ],
+      "url": "https://www.pbs.org/show/compass-points/",
+      "source_url": "https://www.pbs.org/video/what-the-trump-xi-and-putin-summit-signals-to-the-world-bhqjmk/",
+      "description": "Analysis of international affairs, with selected full episodes on PBS."
     }
   ],
   "article_map": {
