@@ -4376,6 +4376,360 @@
       "runtimeEvidence": "",
       "rightsStatus": "needs-review",
       "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-constant-air-raid-alerts-09-04-2026",
+      "title": "Constant Air Raid Alerts (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-constant-air-raid-alerts-09-04-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-corrupt-government-contracts-07-09-2026",
+      "title": "Corrupt Government Contracts",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-corrupt-government-contracts-07-09-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-corruption-in-america-10-01-2026",
+      "title": "Corruption in America",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-corruption-in-america-10-01-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-crimea-under-siege-05-20-2026",
+      "title": "Crimea Under Siege (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History",
+        "Science",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-crimea-under-siege-05-20-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-crimea-under-siege-06-16-2026",
+      "title": "Crimea Under Siege (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-crimea-under-siege-06-16-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-crimea-under-siege-07-11-2026",
+      "title": "Crimea Under Siege (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-crimea-under-siege-07-11-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-crossing-afghanistan-11-13-2026",
+      "title": "Crossing Afghanistan (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-crossing-afghanistan-11-13-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-crossing-earths-rubicon-02-16-2026",
+      "title": "Crossing Earth's Rubicon",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-crossing-earths-rubicon-02-16-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-cte-medieval-kings-10-17-2026",
+      "title": "CTE & Medieval Kings",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-cte-medieval-kings-10-17-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-ctes-victims-06-02-2026",
+      "title": "CTE's Victims",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Sports"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-ctes-victims-06-02-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-deepfake-technology-03-11-2026",
+      "title": "Deepfake Technology",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-deepfake-technology-03-11-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-democrats-midterm-victories-11-06-2026",
+      "title": "Democrats’ Midterm Victories (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-democrats-midterm-victories-11-06-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-doge-cuts-death-toll-09-25-2026",
+      "title": "DOGE cuts Death Toll?",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-doge-cuts-death-toll-09-25-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-dont-be-evil.-05-21-2026",
+      "title": "“Don't be evil.”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-dont-be-evil.-05-21-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-dont-say-epstein-01-31-2026",
+      "title": "“Don't Say Epstein”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-dont-say-epstein-01-31-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-doomsday-bunkers-06-09-2026",
+      "title": "Doomsday Bunkers",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-doomsday-bunkers-06-09-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-elon-epsteins-friendship-02-03-2026",
+      "title": "Elon & Epstein's Friendship",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-elon-epsteins-friendship-02-03-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-empire-of-fraud-corruption-11-02-2026",
+      "title": "Empire of Fraud & Corruption",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-empire-of-fraud-corruption-11-02-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-epstein-files-cover-up-12-23-2025",
+      "title": "Epstein Files Cover-Up",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-epstein-files-cover-up-12-23-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-epsteins-assistant-girlfriend-03-11-2026",
+      "title": "Epstein's 'Assistant' Girlfriend",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-epsteins-assistant-girlfriend-03-11-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
   ],
   "discoveryState": {
@@ -4385,7 +4739,7 @@
       "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 4,
       "mediatype:movies AND collection:feature_films AND language:spa AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND collection:feature_films AND (language:fre OR language:ger OR language:por OR language:ita) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
-      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 3
+      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 4
     }
   }
 }
