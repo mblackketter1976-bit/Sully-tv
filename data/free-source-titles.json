@@ -3872,6 +3872,89 @@
       "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and this exact film page links to its full version. Page footer restricts reproduction; outbound link only, no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
       "languageEvidence": "https://wexarts.org/film-video/el-grito",
       "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-grito"
+    },
+    {
+      "id": "unam-historias-de-ciudad",
+      "title": "Historias de ciudad",
+      "kind": "movie",
+      "language": "es",
+      "year": 1987,
+      "durationSeconds": 6720,
+      "genres": [
+        "Drama"
+      ],
+      "description": "Four interconnected portraits explore life on the margins of Mexico City.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=historias-de-ciudad",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and the exact film page provides a link to its full program. Outbound link only; no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.imdb.com/title/tt0220520",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=historias-de-ciudad"
+    },
+    {
+      "id": "unam-los-confines",
+      "title": "Los confines",
+      "kind": "movie",
+      "language": "es",
+      "year": 1987,
+      "durationSeconds": 4800,
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "description": "Three tales drawn from Juan Rulfo's fiction explore ambition and its consequences.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=los-confines",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and the exact film page provides a link to its full program. Outbound link only; no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://forum.lasaweb.org/cmsb/uploads/lasaforum-vol20-issue3.pdf#page=21",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=los-confines"
+    },
+    {
+      "id": "unam-la-historia-en-la-mirada",
+      "title": "La historia en la mirada",
+      "kind": "documentary",
+      "language": "es",
+      "year": 2010,
+      "durationSeconds": 4680,
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "description": "Restored early film footage traces Mexico's political and social upheaval through the 1917 constitution.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=la-historia-en-la-mirada",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and the exact film page provides a link to its full program. Outbound link only; no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.imdb.com/title/tt1899224/",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=la-historia-en-la-mirada"
+    },
+    {
+      "id": "unam-el-poder-en-la-mirada",
+      "title": "El poder en la mirada",
+      "kind": "documentary",
+      "language": "es",
+      "year": 2018,
+      "durationSeconds": 4800,
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "description": "Archival footage follows the political transformation of Mexico in the years following the revolution.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-poder-en-la-mirada",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and the exact film page provides a link to its full program. Outbound link only; no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.cinelatinotrieste.org/festival2021/scheda/79/el-poder-en-la-mirada",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-poder-en-la-mirada"
     }
   ],
   "article_map": {
