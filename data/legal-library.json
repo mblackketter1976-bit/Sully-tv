@@ -11245,6 +11245,14 @@
       "filetype:video nature wildlife": {
         "gsroffset": 20,
         "continue": "gsroffset||"
+      },
+      "filetype:video silent film": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      },
+      "filetype:video educational film": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
       }
     }
   }
