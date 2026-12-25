@@ -3645,6 +3645,44 @@
       "url": "https://www.pbs.org/show/compass-points/",
       "source_url": "https://www.pbs.org/video/what-the-trump-xi-and-putin-summit-signals-to-the-world-bhqjmk/",
       "description": "Analysis of international affairs, with selected full episodes on PBS."
+    },
+    {
+      "id": "pressenza-remontando-el-vuelo-2016",
+      "title": "Remontando el vuelo",
+      "kind": "movie",
+      "language": "es",
+      "year": 2016,
+      "durationSeconds": 3420,
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Experiences of grief and adjusting to life after losing a loved one.",
+      "url": "https://www.youtube.com/watch?v=c1nGAxTEccc",
+      "source_url": "https://www.pressenza.com/es/catalogo-de-documentales/",
+      "provider": "Pressenza · YouTube",
+      "access": "Free · producer-linked source",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Producer lists this full Spanish documentary and links to its YouTube watch page. Producer describes Creative Commons 4.0 TV distribution, but exact variant, commercial online rights and soundtrack are unverified. External source link only; no copying, hosting, embedding, or ads authorized.",
+      "metadataEvidence": "https://www.pressenza.com/es/catalogo-de-documentales/"
+    },
+    {
+      "id": "pressenza-companeros-de-viaje-2015",
+      "title": "Compañeros de viaje",
+      "kind": "movie",
+      "language": "es",
+      "year": 2015,
+      "durationSeconds": 3360,
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Patients, caregivers and palliative-care professionals share their experiences of end-of-life support.",
+      "url": "https://www.youtube.com/watch?v=S3QLAi0bU9k",
+      "source_url": "https://www.pressenza.com/es/catalogo-de-documentales/",
+      "provider": "Pressenza · YouTube",
+      "access": "Free · producer-linked source",
+      "availabilityChecked": "2026-12-24",
+      "rightsNote": "Producer lists this full Spanish documentary and links to its YouTube watch page. Producer describes Creative Commons 4.0 TV distribution, but exact variant, commercial online rights and soundtrack are unverified. External source link only; no copying, hosting, embedding, or ads authorized.",
+      "metadataEvidence": "https://www.pressenza.com/es/catalogo-de-documentales/"
     }
   ],
   "article_map": {
