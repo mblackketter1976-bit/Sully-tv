@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "description": "External free source pages; these are links, not owned copies. Wikimedia metadata via Wikidata CC0; original edition license asserted by each source page. PBS official viewing pages, rotating free episodes. Western feature source expansion: exact Commons file metadata and identified film runtimes; external links only.",
   "items": [
     {
@@ -4035,6 +4035,86 @@
       "url": "https://www.pbs.org/show/relative-race/",
       "source_url": "https://www.pbs.org/video/episode-6-hjhpqt/",
       "description": "Teams compete on a road trip while meeting newly discovered family members. Selected full episode: Season 5 Episode 6 (55m 6s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-human-footprint",
+      "title": "Human Footprint",
+      "genres": [
+        "Documentary",
+        "Science",
+        "Travel"
+      ],
+      "url": "https://www.pbs.org/show/human-footprint/",
+      "source_url": "https://www.pbs.org/video/shelf-life-3atwv4/",
+      "description": "Biologist Shane Campbell-Staton explores how people change the natural world. Selected full episode: Shelf Life (55m 7s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-chefs-life",
+      "title": "A Chef's Life",
+      "genres": [
+        "Lifestyle",
+        "Food",
+        "Documentary"
+      ],
+      "url": "https://www.pbs.org/show/chefs-life/",
+      "source_url": "https://www.pbs.org/video/chefs-life-holiday-special/",
+      "description": "Vivian Howard explores regional ingredients and restaurant life in North Carolina. Selected full episode: The Holiday Special (55m 40s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-woodwrights-shop",
+      "title": "The Woodwright's Shop",
+      "genres": [
+        "Lifestyle",
+        "Arts",
+        "Educational"
+      ],
+      "url": "https://www.pbs.org/show/woodwrights-shop/",
+      "source_url": "https://www.pbs.org/video/woodwrights-shop-ship-bottle/",
+      "description": "Roy Underhill explores traditional woodworking and craftsmanship. Selected full episode: A Ship in a Bottle (26m 47s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-kvie-viewfinder",
+      "title": "ViewFinder",
+      "genres": [
+        "Documentary",
+        "History",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/show/kvie-viewfinder/",
+      "source_url": "https://www.pbs.org/video/a-wild-independence-v3lvif/",
+      "description": "KVIE documents life and history in Northern California. Selected full episode: A Wild Independence (26m 46s)."
     }
   ],
   "article_map": {
