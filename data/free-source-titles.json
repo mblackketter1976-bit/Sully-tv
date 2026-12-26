@@ -4201,6 +4201,86 @@
       "source_license": "CC BY 3.0",
       "rightsNote": "Melissa Flores (Raptorraz); CC BY 3.0. Existing audio-free version, license and metadata reviewed. Outbound source link only; no playback or rehosting.",
       "availabilityChecked": "2026-12-26"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-americas-heartland",
+      "title": "America's Heartland",
+      "genres": [
+        "Documentary",
+        "Lifestyle",
+        "Nature"
+      ],
+      "url": "https://www.pbs.org/show/americas-heartland/",
+      "source_url": "https://www.pbs.org/video/utah-cattle-drive-an6ys1/",
+      "description": "Stories about American farming and ranching. Selected full episode: Utah Cattle Drive (26m 30s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-outdoor-nevada",
+      "title": "Outdoor Nevada",
+      "genres": [
+        "Travel",
+        "Nature",
+        "Adventure"
+      ],
+      "url": "https://www.pbs.org/show/outdoor-nevada/",
+      "source_url": "https://www.pbs.org/video/outdoor-nevada-standing-nature/",
+      "description": "Outdoor activities and conservation stories in Nevada and the Tahoe region. Selected full episode: Standing Up for Nature (26m 30s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-american-woodshop",
+      "title": "The American Woodshop",
+      "genres": [
+        "Lifestyle",
+        "Arts",
+        "Educational"
+      ],
+      "url": "https://www.pbs.org/show/the-american-woodshop/",
+      "source_url": "https://www.pbs.org/video/art-glass-light-box-arch-top-window-for-suzys-barn-woodshop-es2xds/",
+      "description": "Scott and Suzy Phillips demonstrate practical woodworking and restoration. Selected full episode: Art Glass Light Box Arch Top Window for Suzy’s Barn Woodshop (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-joseph-rosendo-travelscope",
+      "title": "Joseph Rosendo’s Travelscope",
+      "genres": [
+        "Travel",
+        "Documentary",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/show/joseph-rosendos-travelscope/",
+      "source_url": "https://www.pbs.org/video/san-franciscos-changing-neighborhoods-NTIFaN/",
+      "description": "Joseph Rosendo explores local history, food and communities around the world. Selected full episode: San Francisco’s Changing Neighborhoods (26m 46s)."
     }
   ],
   "article_map": {
