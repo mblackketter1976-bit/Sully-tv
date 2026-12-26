@@ -3955,6 +3955,86 @@
       "rightsNote": "UNAM announces free worldwide viewing of its rights-held collection, and the exact film page provides a link to its full program. Outbound link only; no reproduction, embedding, downloading, ads, artwork or soundtrack rights claimed.",
       "languageEvidence": "https://www.cinelatinotrieste.org/festival2021/scheda/79/el-poder-en-la-mirada",
       "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-poder-en-la-mirada"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-great-american-recipe",
+      "title": "The Great American Recipe",
+      "genres": [
+        "Lifestyle",
+        "Reality",
+        "Food"
+      ],
+      "url": "https://www.pbs.org/show/great-american-recipe/",
+      "source_url": "https://www.pbs.org/video/episode-5-fxtzu5/",
+      "description": "Home cooks compete with dishes reflecting their families and regions. Selected full episode: A Taste Down Memory Lane (53m 34s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-best-joy-painting",
+      "title": "The Best of the Joy of Painting with Bob Ross",
+      "genres": [
+        "Lifestyle",
+        "Arts",
+        "Educational"
+      ],
+      "url": "https://www.pbs.org/show/best-joy-painting/",
+      "source_url": "https://www.pbs.org/video/majestic-pine-1NgkrL/",
+      "description": "Bob Ross teaches landscape painting with oils. Selected full episode: Majestic Pine (28m 2s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-key-ingredient",
+      "title": "The Key Ingredient",
+      "genres": [
+        "Lifestyle",
+        "Food",
+        "Educational"
+      ],
+      "url": "https://www.pbs.org/show/key-ingredient/",
+      "source_url": "https://www.pbs.org/video/hey-honey-6xmqUd/",
+      "description": "Sheri Castle visits producers and prepares recipes around local ingredients. Selected full episode: Hey, Honey (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episodes · official provider",
+      "availabilityChecked": "2026-12-25",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "id": "pbs-series-relative-race",
+      "title": "Relative Race",
+      "genres": [
+        "Reality",
+        "Lifestyle",
+        "Travel"
+      ],
+      "url": "https://www.pbs.org/show/relative-race/",
+      "source_url": "https://www.pbs.org/video/episode-6-hjhpqt/",
+      "description": "Teams compete on a road trip while meeting newly discovered family members. Selected full episode: Season 5 Episode 6 (55m 6s)."
     }
   ],
   "article_map": {
