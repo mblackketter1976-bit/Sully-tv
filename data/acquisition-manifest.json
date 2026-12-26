@@ -409,6 +409,138 @@
       },
       "rightsStatus": "approved",
       "reviewedAt": "2026-12-23"
+    },
+    {
+      "id": "wm-elegy-silent-2012",
+      "title": "Elegy",
+      "year": 2012,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 313.012,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kenta_Hiraku_-_Elegy_(2012)_(without_audio_variant).webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Kenta_Hiraku_-_Elegy_%282012%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 53255409,
+      "expectedSha1": "3a62c90c7812e5b97cfb4b74dc191c418a93bfa2",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Kenta_Hiraku_-_Elegy_(2012)_(without_audio_variant).webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Kenta Hiraku",
+        "attribution": "Elegy (2012) by Kenta Hiraku, CC BY 3.0. Audio-free variant from Wikimedia Commons; Audio removed, as documented on the Commons file page.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator's original CC BY 3.0 license was independently verified on June 13, 2022 by the Commons license reviewer. Audio removed, as documented on the Commons file page. Wikimedia exact-file API reports VP9 video, no audio metadata, 313.012s and SHA-1 3a62c90c7812e5b97cfb4b74dc191c418a93bfa2. Before downloading, confirm unchanged source metadata and exact SHA-1; local decode and no audio stream required. No access to original soundtrack. No endorsement implied."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-wendy-the-witch-silent-2016",
+      "title": "Wendy the Witch",
+      "year": 2016,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 145.292,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucia_Barrett_-_Wendy_the_Witch_(2016)_(without_audio_variant).webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Lucia_Barrett_-_Wendy_the_Witch_%282016%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 24869079,
+      "expectedSha1": "7906bbd21d3a2e0363434f3f9dfd24810c136d1a",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Lucia_Barrett_-_Wendy_the_Witch_(2016)_(without_audio_variant).webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Lucia Barrett (Lava Salmon)",
+        "attribution": "Wendy the Witch (2016) by Lucia Barrett (Lava Salmon), CC BY 3.0. Audio-free variant from Wikimedia Commons; Existing no-audio variant.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator's original CC BY 3.0 license was independently verified on March 24, 2024 by the Commons license reviewer. Existing no-audio variant. Wikimedia exact-file API reports VP9 video, no audio metadata, 145.292s and SHA-1 7906bbd21d3a2e0363434f3f9dfd24810c136d1a. Before downloading, confirm unchanged source metadata and exact SHA-1; local decode and no audio stream required. No access to original soundtrack. No endorsement implied."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-duck-duck-silent-2013",
+      "title": "Duck Duck",
+      "year": 2013,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 80.372,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matthew_Yang_-_Duck_Duck_(2013)_(without_audio_variant).webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Matthew_Yang_-_Duck_Duck_%282013%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 4244059,
+      "expectedSha1": "162a0216a66a7c35ff2cbee5ee8c9034d14cf530",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Matthew_Yang_-_Duck_Duck_(2013)_(without_audio_variant).webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Matthew Yang",
+        "attribution": "Duck Duck (2013) by Matthew Yang, CC BY 3.0. Audio-free variant from Wikimedia Commons; All original audio removed, as documented on Commons.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator's original CC BY 3.0 license was independently verified on April 8, 2024 by the Commons license reviewer. All original audio removed, as documented on Commons. Wikimedia exact-file API reports VP9 video, no audio metadata, 80.372s and SHA-1 162a0216a66a7c35ff2cbee5ee8c9034d14cf530. Before downloading, confirm unchanged source metadata and exact SHA-1; local decode and no audio stream required. No access to original soundtrack. No endorsement implied."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-indigo-silent-2016",
+      "title": "Indigo",
+      "year": 2016,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 206.923,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melissa_Flores_-_Indigo_(2016)_(without_audio_variant).webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Melissa_Flores_-_Indigo_%282016%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 43837413,
+      "expectedSha1": "f3384c0243e4f02b8f62e218c1274915966c6862",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Melissa_Flores_-_Indigo_(2016)_(without_audio_variant).webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Melissa Flores (Raptorraz)",
+        "attribution": "Indigo (2016) by Melissa Flores (Raptorraz), CC BY 3.0. Audio-free variant from Wikimedia Commons; All original audio removed, as documented on Commons.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator's original CC BY 3.0 license was independently verified on October 4, 2024 by the Commons license reviewer. All original audio removed, as documented on Commons. Wikimedia exact-file API reports VP9 video, no audio metadata, 206.923s and SHA-1 f3384c0243e4f02b8f62e218c1274915966c6862. Before downloading, confirm unchanged source metadata and exact SHA-1; local decode and no audio stream required. No access to original soundtrack. No endorsement implied."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
     }
   ]
 }

@@ -4115,6 +4115,92 @@
       "url": "https://www.pbs.org/show/kvie-viewfinder/",
       "source_url": "https://www.pbs.org/video/a-wild-independence-v3lvif/",
       "description": "KVIE documents life and history in Northern California. Selected full episode: A Wild Independence (26m 46s)."
+    },
+    {
+      "id": "wm-elegy-silent-2012",
+      "title": "Elegy",
+      "year": 2012,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 313.012,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Short"
+      ],
+      "description": "Japanese stop-motion animated short, presented in the existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Kenta_Hiraku_-_Elegy_(2012)_(without_audio_variant).webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kenta_Hiraku_-_Elegy_(2012)_(without_audio_variant).webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Kenta Hiraku; CC BY 3.0. Existing audio-free version, license and metadata reviewed. Outbound source link only; no playback or rehosting.",
+      "availabilityChecked": "2026-12-26"
+    },
+    {
+      "id": "wm-wendy-the-witch-silent-2016",
+      "title": "Wendy the Witch",
+      "year": 2016,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 145.292,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Comedy",
+        "Short"
+      ],
+      "description": "A lonely young witch sets out to make a friend. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucia_Barrett_-_Wendy_the_Witch_(2016)_(without_audio_variant).webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lucia_Barrett_-_Wendy_the_Witch_(2016)_(without_audio_variant).webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Lucia Barrett (Lava Salmon); CC BY 3.0. Existing audio-free version, license and metadata reviewed. Outbound source link only; no playback or rehosting.",
+      "availabilityChecked": "2026-12-26"
+    },
+    {
+      "id": "wm-duck-duck-silent-2013",
+      "title": "Duck Duck",
+      "year": 2013,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 80.372,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Short"
+      ],
+      "description": "An animated short following a fox on a strange adventure. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthew_Yang_-_Duck_Duck_(2013)_(without_audio_variant).webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Matthew_Yang_-_Duck_Duck_(2013)_(without_audio_variant).webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Matthew Yang; CC BY 3.0. Existing audio-free version, license and metadata reviewed. Outbound source link only; no playback or rehosting.",
+      "availabilityChecked": "2026-12-26"
+    },
+    {
+      "id": "wm-indigo-silent-2016",
+      "title": "Indigo",
+      "year": 2016,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 206.923,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Drama",
+        "Short"
+      ],
+      "description": "A girl living underground discovers a world beyond her cave in this Chilean animated short. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Melissa_Flores_-_Indigo_(2016)_(without_audio_variant).webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Melissa_Flores_-_Indigo_(2016)_(without_audio_variant).webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Melissa Flores (Raptorraz); CC BY 3.0. Existing audio-free version, license and metadata reviewed. Outbound source link only; no playback or rehosting.",
+      "availabilityChecked": "2026-12-26"
     }
   ],
   "article_map": {

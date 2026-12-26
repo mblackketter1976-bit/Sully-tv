@@ -144,6 +144,8 @@ def verify_local(item, root):
         raise ValueError("local stream missing video or duration differs from approved edition")
     if set(item["languages"])-{"silent","zxx"} and not audio:
         raise ValueError("spoken-language edition has no audio stream")
+    if item.get("expectedSha1") and audio:
+        raise ValueError("pinned silent edition unexpectedly contains audio; do not decode it")
     subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-protocol_whitelist","file,crypto,data",
                     "-i",str(final),"-map","0:v:0","-map","0:a?","-f","null","-"],
                     capture_output=True,timeout=1800,check=True)
@@ -153,6 +155,35 @@ def verify_local(item, root):
                    "verifiedAt":dt.datetime.now(dt.timezone.utc).isoformat()},f,indent=2)
         f.write("\n")
     print("VERIFIED LOCAL",item["id"])
+
+
+def preflight_exact_silent(item):
+    """Recheck Commons file metadata before any media request for pinned silent editions."""
+    expected=item.get("expectedSha1")
+    if not expected:
+        return
+    u=urllib.parse.urlsplit(item["sourceUrl"])
+    if (u.hostname!="commons.wikimedia.org" or not u.path.startswith("/wiki/File:")
+            or not re.fullmatch(r"[0-9a-f]{40}",expected) or set(item["languages"])-{"silent","zxx"}):
+        raise ValueError("invalid pinned silent edition")
+    query=urllib.parse.urlencode({"action":"query","titles":urllib.parse.unquote(u.path[len("/wiki/"):]),
+                  "prop":"imageinfo","iiprop":"url|size|mime|sha1|metadata|extmetadata","format":"json"})
+    request=urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+query,
+               headers={"User-Agent":"FlicktownRightsReviewedAcquisition/1.0 (metadata only)"})
+    with urllib.request.build_opener(NoRedirect()).open(request,timeout=30) as response:
+        info=json.load(response)
+    pages=list(info.get("query",{}).get("pages",{}).values())
+    files=pages[0].get("imageinfo",[]) if len(pages)==1 else []
+    if len(files)!=1:
+        raise ValueError("exact Commons metadata unavailable")
+    media=files[0]
+    fields={row["name"]:row.get("value") for row in media.get("metadata",[])}
+    if (media.get("sha1")!=expected or media.get("size")!=item.get("expectedBytes")
+            or media.get("url","").split("?")[0]!=item["downloadUrl"]
+            or media.get("mime")!="video/webm"
+            or media.get("extmetadata",{}).get("LicenseShortName",{}).get("value")!="CC BY 3.0"
+            or "video" not in fields or "audio" in fields):
+        raise ValueError("pinned silent edition metadata changed or audio status uncertain")
 
 
 def acquire(item, root, file_cap, run_remaining, reserve, library_cap):
@@ -170,6 +201,7 @@ def acquire(item, root, file_cap, run_remaining, reserve, library_cap):
         return 0
     if shutil.disk_usage(dest).free < reserve:
         raise OSError("free-space reserve reached")
+    preflight_exact_silent(item)
     opener=urllib.request.build_opener(NoRedirect())
     req=urllib.request.Request(item["downloadUrl"],headers={
         "User-Agent":"FlicktownRightsReviewedAcquisition/1.0","Accept-Encoding":"identity",
@@ -184,6 +216,8 @@ def acquire(item, root, file_cap, run_remaining, reserve, library_cap):
         cap=min(file_cap, run_remaining, shutil.disk_usage(dest).free-reserve, library_cap-local_media_bytes(root))
         if size<=0 or size>cap:
             raise ValueError("missing content length or size exceeds per-file/run/disk cap")
+        if item.get("expectedSha1") and size!=item.get("expectedBytes"):
+            raise ValueError("pinned silent edition size changed")
         # Exclusive mode, never overwrite. Incomplete partial is preserved for diagnosis.
         written=0
         with part.open("xb") as stream:
@@ -198,6 +232,13 @@ def acquire(item, root, file_cap, run_remaining, reserve, library_cap):
         if written!=size:
             raise OSError("incomplete response; partial kept for diagnosis")
         checksum=digest(part)
+        if item.get("expectedSha1"):
+            sha1=hashlib.sha1()
+            with part.open("rb") as reader:
+                for block in iter(lambda:reader.read(CHUNK),b""):
+                    sha1.update(block)
+            if sha1.hexdigest()!=item["expectedSha1"]:
+                raise ValueError("pinned silent edition SHA-1 mismatch")
         expected=item.get("sha256")
         if expected and checksum!=str(expected).lower():
             raise ValueError("approved checksum mismatch")
