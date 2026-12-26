@@ -11194,6 +11194,760 @@
       "discoveryQuery": "filetype:video public domain film",
       "durationSeconds": 42.625,
       "metadataChecked": "2026-12-24"
+    },
+    {
+      "id": "commons:45849096",
+      "title": "Trailer del documental de Wikimedia Argentina",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Durante todo el 2015 realizamos una serie de entrevistas en profundidad para conocer a la comunidad de Wikimedia en Argentina. ¿Cuál fue el primer artículo que editaron? ¿qué problemas tuvieron? ¿cómo fue su acercamiento a Wikimedia Argentina? estas son sólo algunas de las preguntas que este documental intenta explicar. El documental se estrenará el 15 de enero en el marco de las celebraciones de los 15 años de Wikipedia.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Trailer_del_documental_de_Wikimedia_Argentina.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-sa-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Trailer_del_documental_de_Wikimedia_Argentina.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "Giselle Bordoy WMAR",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 29.998,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:79556850",
+      "title": "Silvia - 2014 - Documental de Paula Kuschnir de Wayruro Comunicación",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "En 1977, Silvia Suppo fue secuestrada y violada bajo la última dictadura cívico-militar argentina. Como consecuencia, quedó embarazada, y los represores le practicaron un aborto “para subsanar el error”. En 2009, su testimonio fue clave para lograr la primera condena por crímenes de lesa humanidad de un juez federal, Víctor Brusa, y su grupo de tareas. Tres meses después, fue asesinada brutalmente en su comercio de Rafaela (Santa Fe, Argentina).\n",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Silvia_-_2014_-_Documental_de_Paula_Kuschnir_de_Wayruro_Comunicaci%C3%B3n.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Silvia_-_2014_-_Documental_de_Paula_Kuschnir_de_Wayruro_Comunicaci%C3%B3n.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Paula Kuschnir de Wayruro Comunicación Popular",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 4009.685,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:126201698",
+      "title": "Fabricación de la motocicleta Puma y Tractores Pampa. Documental 1953",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Fabricación de la motocicleta Puma y Tractores Pampa. Documental 1953.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Fabricaci%C3%B3n_de_la_motocicleta_Puma_y_Tractores_Pampa._Documental_1953.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Fabricaci%C3%B3n_de_la_motocicleta_Puma_y_Tractores_Pampa._Documental_1953.webm",
+        "licenseUrl": "",
+        "attribution": "Unknown",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 675.047,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:185016294",
+      "title": "Mi amigo Hugo (Documental)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Mi amigo Hugo (Documental)\nel documental 'Mi amigo Hugo', de Telesur y el director estadounidense Oliver Stone",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Mi_amigo_Hugo_%28Documental%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Mi_amigo_Hugo_(Documental).webm",
+        "licenseUrl": "",
+        "attribution": "Tele Sur (Oliver Stone)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 3292.489,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:187140985",
+      "title": "Chávez el Gigante Invicto (documental completo)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Realizado en Venezolana de Televisión (canal estatal de Venezuela) por Douglas Farfán.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Ch%C3%A1vez_el_Gigante_Invicto_%28documental_completo%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A1vez_el_Gigante_Invicto_(documental_completo).webm",
+        "licenseUrl": "",
+        "attribution": "Venezolana de Televisión",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 2442.538,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:187472238",
+      "title": "Documental en Mesa Redonda- Telesur- Mi lugar en el mundo",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Documental en Mesa Redonda: Telesur: Mi lugar en el mundo.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Documental_en_Mesa_Redonda-_Telesur-_Mi_lugar_en_el_mundo.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Documental_en_Mesa_Redonda-_Telesur-_Mi_lugar_en_el_mundo.webm",
+        "licenseUrl": "",
+        "attribution": "Mesa Redonda (TeleSUR)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 3158.608,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:191114481",
+      "title": "Documental - “Nicolás Maduro- Un presidente del pueblo para todo un pueblo”",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "En este Documental, te invitamos a vivir y sentir el amor de un presidente más humano, más del pueblo, en un recorrido por todo el país donde el primer Jefe de Estado, Nicolás Maduro, visitó diferentes pueblos y ciudades durante un mes, mostrando la Venezuela que nadie te cuenta.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Documental_-_%E2%80%9CNicol%C3%A1s_Maduro-_Un_presidente_del_pueblo_para_todo_un_pueblo%E2%80%9D.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Documental_-_%E2%80%9CNicol%C3%A1s_Maduro-_Un_presidente_del_pueblo_para_todo_un_pueblo%E2%80%9D.webm",
+        "licenseUrl": "",
+        "attribution": "Venezolana de Televisión",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 3617.328,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:191205001",
+      "title": "Inundados - Identidad que emerge con el agua (documental)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Documental sobre la inundación de 2003 en la ciudad de Santa Fe, con un enfoque particular sobre la Marcha de las Antorchas. Realizado en julio de 2005 por Pilar Guala, con aportes de Cecilia Ramón (cámara) y Alejandro Carreras (edición).\nEste audiovisual es parte de la tesis de Pilar Guala, \"Inundados: identidad que emerge con el agua\", correspondiente a la Licenciatura en Comunicación Social, Facultad de Ciencias de la Educación de la Universid",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Inundados_-_Identidad_que_emerge_con_el_agua_%28documental%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Inundados_-_Identidad_que_emerge_con_el_agua_(documental).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Pilar Guala",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 865.6,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:192895729",
+      "title": "Vida Ártabra (documental de Iago Prada)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "No século XX, máis da metade das zonas húmidas do planeta desapareceron. A convención de Ramsar do ano 1971 deixou clara a importancia destes espazos que, se ben ocupan só o 5% da superficie terrestre, proporcionan o 40% dos recursos naturais que consumimos as persoas. As perdas derivadas da desaparición das zonas húmidas están valoradas en máis de 20 billóns de dólares anuais. Sen embargo, parece que as únicas cantidades que importan en Galicia ",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Vida_%C3%81rtabra_%28documental_de_Iago_Prada%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Vida_%C3%81rtabra_(documental_de_Iago_Prada).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Mu Producións",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 3157.448,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:196547140",
+      "title": "CONFIANZA- una serie documental -30 sec Trailer (Spanish version) (1016961)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [
+        "Documentary"
+      ],
+      "description": "Confianza is a three-part documentary series highlighting Panama’s comprehensive approach to public security through the voices of those who serve. Produced in partnership with the Panamanian Ministry of Public Security (MINSEG), Confianza documents the people, partnerships, and mission that contribute to Panama’s national security. Special Thanks: SFC Quincy Tidwell, MSgt Hugo Delgado, MSgt Andrew Emmons, A1C Tyshee Mann, and A1C Nestor Cortez. ",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/CONFIANZA-_una_serie_documental_-30_sec_Trailer_%28Spanish_version%29_%281016961%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:CONFIANZA-_una_serie_documental_-30_sec_Trailer_(Spanish_version)_(1016961).webm",
+        "licenseUrl": "",
+        "attribution": "U.S. Air Force 2DAVS by Jamie Chapman, Staff Sgt. Ruben Garibay, Airman 1st Class Kassandra Karel, Adam White",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 30,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:199337444",
+      "title": "La crisis del hambre en Venezuela - DOCUMENTAL BBC MUNDO",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Suscríbete a BBC Mundo http://vid.io/xqOx\nLas imágenes de las extensas filas para comprar comida en Venezuela se han transformado en una postal cotidiana que refleja la escasez de alimentos que sufre el país. No se puede describir la situación como hambruna, tal y como la define el Programa Mundial de Alimentos de Naciones Unidas. Sin embargo, en diversas zonas de Venezuela se pasa hambre. Según varias encuestas, el 90% de la población asegura co",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/La_crisis_del_hambre_en_Venezuela_-_DOCUMENTAL_BBC_MUNDO.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:La_crisis_del_hambre_en_Venezuela_-_DOCUMENTAL_BBC_MUNDO.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "BBC News Mundo",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 1347.948,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:199337517",
+      "title": "\"La Resistencia\" que protesta contra el gobierno de Venezuela - DOCUMENTAL BBC MUNDO",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Suscríbete a BBC Mundo http://vid.io/xqOx\n\"Algunos nos han etiquetado como terroristas, pero creo que todos los jóvenes que formamos La Resistencia somos luchadores valientes que defendemos a nuestra gente de la brutal represión del gobierno\". Son las palabras de José, nombre ficticio,  que forma parte una gran amalgama de venezolanos que salen a las calles casi a diario para protestar sobre la situación en Venezuela. Estos meses de manifestacion",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/%22La_Resistencia%22_que_protesta_contra_el_gobierno_de_Venezuela_-_DOCUMENTAL_BBC_MUNDO.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%22La_Resistencia%22_que_protesta_contra_el_gobierno_de_Venezuela_-_DOCUMENTAL_BBC_MUNDO.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "BBC News Mundo",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 1308.1480000000001,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:199473799",
+      "title": "Documental sobre el doble terremoto en Venezuela- 6-04 La Hora de los Héroes",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Documental",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Documental_sobre_el_doble_terremoto_en_Venezuela-_6-04_La_Hora_de_los_H%C3%A9roes.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Documental_sobre_el_doble_terremoto_en_Venezuela-_6-04_La_Hora_de_los_H%C3%A9roes.webm",
+        "licenseUrl": "",
+        "attribution": "Venezolana de Televisión",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 4189.328,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:203766401",
+      "title": "DOCUMENTAL - \"Después del temblor, la palabra\" - Plan Nacional de Lectura Bicentenario",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Una nueva página está por escribirse en la Venezuela que renace, hay historias que esperan ser contadas en campamentos transitorios. La Vicepresidencia Sectorial de Comunicación y Cultura prepara algo especial que transformará nuestra manera de leer y conectar con nuestra identidad, aún en los momentos más difíciles.\nSuscríbete en nuestro canal @VTV-canal8 y activa las notificaciones para descubrirlo.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/DOCUMENTAL_-_%22Despu%C3%A9s_del_temblor%2C_la_palabra%22_-_Plan_Nacional_de_Lectura_Bicentenario.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:DOCUMENTAL_-_%22Despu%C3%A9s_del_temblor%2C_la_palabra%22_-_Plan_Nacional_de_Lectura_Bicentenario.webm",
+        "licenseUrl": "",
+        "attribution": "Venezolana de Televisión",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documental español",
+      "durationSeconds": 1471.228,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:67281964",
+      "title": "El Mago y el Caldero - Cortometraje animacion stop motion",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "Cortometraje de animación en stopmotion con muñecos de plastilina. Proyecto Fin de Carrera de Ana Mejón y Arancha Narváez.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/El_Mago_y_el_Caldero_-_Cortometraje_animacion_stop_motion.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:El_Mago_y_el_Caldero_-_Cortometraje_animacion_stop_motion.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "ARANAMOTION",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 373.375,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:82808773",
+      "title": "Kara Fern - Interview, The",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "The Interview is a 2011 American stop-motion animated short film created by Kara Fern at Pacific Northwest College of Art, featuring Rachel Branta and William Vulpes.\n\n\nThis is my first stop motion animation for Time Arts at PNCA.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Kara_Fern_-_Interview%2C_The.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kara_Fern_-_Interview%2C_The.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Kara Fern (ZimtHaus)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 69.528,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:106322221",
+      "title": "The Day I Helped Save The World",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "This is a stop-motion short at 24 frames per second with some CG effects. The project took close to two years to complete for I worked entirely alone.  It is a labor of love with a nod to the Sci Fi and Fantasy Films I loved so much as a child.\nScreened At These 2012 Film Festivals and More\n\nCitizen TV - Winner Talent of the Month September 2013\nNew York- Los Angles International Film Festival\nBlue Plum Animation Film Festival\nAniMazing Spot Ligh",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/The_Day_I_Helped_Save_The_World.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Day_I_Helped_Save_The_World.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Gary Mirabelle",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 574.216,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:120543302",
+      "title": "Philip Piaget - Urraca (2011)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Urraca is a Canadian 2D computer animated short film made by Philip Piaget.\nThe original description of the video by Philip Piaget provided from the source:\n\n\nHand drawn animated short created during the Classical Animation program at VFS.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Philip_Piaget_-_Urraca_%282011%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Philip_Piaget_-_Urraca_(2011).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Philip Piaget",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 152.23,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:141153581",
+      "title": "Mutt and Jeff - Playing With Fire (1926)",
+      "kind": "short",
+      "year": "",
+      "genres": [],
+      "description": "This was taken from the Technicolor Dreams Blu-ray. It has had the added sound track removed. From Short Films Syndicate.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Mutt_and_Jeff_-_Playing_With_Fire_%281926%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Mutt_and_Jeff_-_Playing_With_Fire_(1926).webm",
+        "licenseUrl": "",
+        "attribution": "Bud Fisher",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 402.486,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:144859221",
+      "title": "Eni Talić - ACAB (2019)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "ACAB is a Croatian 2D adult animated short film created by Eni Talic at University of Zagreb, featuring Crank and Blazer.\n\n\nCrank and Blazer get in trouble with the law again (for the first time).",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Eni_Tali%C4%87_-_ACAB_%282019%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Eni_Tali%C4%87_-_ACAB_(2019).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Eni Talić (YT: 1, 2)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 251.357,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:145063858",
+      "title": "Emma Rose Marshall - Notre Jeu - Cave Flower, The (2024)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Notre Jeu: The Cave Flower is a stop-motion animated short film directed by Emma Rose Marshall, featuring Wayfinder and Mushy.\n\n\nWayfinder accidentally stepped on the ground and fell into the cave. What will he need to help someone in a way of getting out?",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Emma_Rose_Marshall_-_Notre_Jeu_-_Cave_Flower%2C_The_%282024%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Emma_Rose_Marshall_-_Notre_Jeu_-_Cave_Flower%2C_The_(2024).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Emma Rose Marshall and Leroux van Diemen (Spunkyrose Studio)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 182.74,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:146002164",
+      "title": "Natasha Nayo - Beyond the Walls (2015)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Beyond the Walls is an American 2D-animated short film created by Natasha Nayo (Starcre8tor) at Maryland Institute College of Art.\n\n\nSet in a world that has little people living in secret, two friends are sent on a journey to find a shiny coin for their parent...their only problem is, each other...",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Natasha_Nayo_-_Beyond_the_Walls_%282015%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Natasha_Nayo_-_Beyond_the_Walls_(2015).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Natasha Nayo (Starcre8tor) (VM, YT)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 215.049,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:146376230",
+      "title": "Kagan Marks - Jen and Gen (2014)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Jen and Gen is an American 2D-animated short film created by Kagan Marks at Bennington College.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Kagan_Marks_-_Jen_and_Gen_%282014%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kagan_Marks_-_Jen_and_Gen_(2014).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Kagan Marks",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 207.98600000000002,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:146489492",
+      "title": "Lucia Barrett - Wendy the Witch (2016) (without audio variant)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Wendy the Witch is an American 2D-animated short film created by Lucia Barrett (Lava Salmon).\n\n\nIt's a beautiful day outside, but Wendy doesn't have any friends to hang out with! So, she decides to head out into the world and make one of her own!",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Lucia_Barrett_-_Wendy_the_Witch_%282016%29_%28without_audio_variant%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lucia_Barrett_-_Wendy_the_Witch_(2016)_(without_audio_variant).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Lucia Barrett (Lava Salmon)",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 145.292,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:146789463",
+      "title": "Aline Dykmans - Sheep Possible (2015)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Sheep Possible is an Belgian 2D-animated short film created by Aline Dykmans at LUCA School of Arts.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Aline_Dykmans_-_Sheep_Possible_%282015%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aline_Dykmans_-_Sheep_Possible_(2015).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Aline Dykmans",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 96.138,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:147007275",
+      "title": "Katherine Chi - Telescope (2015)",
+      "kind": "short",
+      "year": "",
+      "genres": [
+        "Animation",
+        "Space"
+      ],
+      "description": "Telescope is an American 2D-animated short film created by Katherine Chi at California Institute of the Arts (CalArts).",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Katherine_Chi_-_Telescope_%282015%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Katherine_Chi_-_Telescope_(2015).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Katherine Chi",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 154.397,
+      "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:149208741",
+      "title": "Rensaven - Seaside (2024)",
+      "kind": "other",
+      "year": "",
+      "genres": [
+        "Animation"
+      ],
+      "description": "Seaside is a 2D-animated short video created by Rensaven featuring Soleil.\n\n\nHaven't animated in a long time, still trying to remember how, \nthank you for sticking around!\nFlipaclip for animation, Beepbox and piconica for audio",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Rensaven_-_Seaside_%282024%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rensaven_-_Seaside_(2024).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Rensaven",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video cortometraje animación",
+      "durationSeconds": 121.912,
+      "metadataChecked": "2026-12-26"
     }
   ],
   "itemSchema": {
@@ -11259,7 +12013,15 @@
         "gsroffset": 20,
         "continue": "gsroffset||"
       },
-      "filetype:video sports documentary": {}
+      "filetype:video sports documentary": {},
+      "filetype:video documental español": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      },
+      "filetype:video cortometraje animación": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      }
     }
   }
 }
