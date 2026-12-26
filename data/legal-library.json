@@ -11258,7 +11258,8 @@
       "filetype:video horror film": {
         "gsroffset": 20,
         "continue": "gsroffset||"
-      }
+      },
+      "filetype:video sports documentary": {}
     }
   }
 }
