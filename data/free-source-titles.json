@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "description": "External free source pages; these are links, not owned copies. Wikimedia metadata via Wikidata CC0; original edition license asserted by each source page. PBS official viewing pages, rotating free episodes. Western feature source expansion: exact Commons file metadata and identified film runtimes; external links only.",
   "items": [
     {
@@ -4401,6 +4401,90 @@
       "source_license": "CC BY 3.0",
       "rightsNote": "Colin Wierenga; redacted edit by Jayvee Enaguas (The Harvett Vault); CC BY 3.0. Whole audio removed, non-free computer screen content pixelated by the editor. Exact source link, no public rehosting.",
       "availabilityChecked": "2026-12-26"
+    },
+    {
+      "id": "unam-ora-si-tenemos-que-ganar",
+      "title": "Ora sí ¡Tenemos que ganar!",
+      "kind": "movie",
+      "language": "es",
+      "year": 1978,
+      "durationSeconds": 6300,
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "description": "A mine collapse forces workers in Real del Monte to unite.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=ora-si-tenemos-que-ganar",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "rightsNote": "Official UNAM film collection offers free viewing worldwide. Exact film page links to its full program; the source's listed edition year and runtime are used. Outbound link only; no copying, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.kchispanicnews.com/pdfs/KCHNV14/KCHNV14n09.pdf#page=8",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=ora-si-tenemos-que-ganar"
+    },
+    {
+      "id": "unam-de-todos-modos-juan-te-llamas",
+      "title": "De todos modos Juan te llamas",
+      "kind": "movie",
+      "language": "es",
+      "year": 1975,
+      "durationSeconds": 5820,
+      "genres": [
+        "Drama",
+        "History",
+        "War"
+      ],
+      "description": "A historical drama about the Cristero conflict.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=de-todos-modos-juan-te-llamas",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "rightsNote": "Official UNAM film collection offers free viewing worldwide. Exact film page links to its full program; the source's listed edition year and runtime are used. Outbound link only; no copying, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.kchispanicnews.com/pdfs/KCHNV14/KCHNV14n09.pdf#page=8",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=de-todos-modos-juan-te-llamas"
+    },
+    {
+      "id": "unam-el-cambio",
+      "title": "El cambio",
+      "kind": "movie",
+      "language": "es",
+      "year": 1971,
+      "durationSeconds": 5040,
+      "genres": [
+        "Drama"
+      ],
+      "description": "Two young city residents discover pollution and official indifference in a rural community.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-cambio",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "rightsNote": "Official UNAM film collection offers free viewing worldwide. Exact film page links to its full program; the source's listed edition year and runtime are used. Outbound link only; no copying, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.imdb.com/title/tt0066882/",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-cambio"
+    },
+    {
+      "id": "unam-tras-el-horizonte",
+      "title": "Tras el horizonte",
+      "kind": "short",
+      "language": "es",
+      "year": 1984,
+      "durationSeconds": 2700,
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "description": "A non-linear adaptation of Juan Rulfo's El hombre about vengeance and its consequences.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=tras-el-horizonte",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "rightsNote": "Official UNAM film collection offers free viewing worldwide. Exact film page links to its full program; the source's listed edition year and runtime are used. Outbound link only; no copying, embedding, downloading, ads, artwork or soundtrack rights claimed.",
+      "languageEvidence": "https://www.imdb.com/title/tt0339813/",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=tras-el-horizonte"
     }
   ],
   "article_map": {
