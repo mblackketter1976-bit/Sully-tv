@@ -4485,6 +4485,66 @@
       "rightsNote": "Official UNAM film collection offers free viewing worldwide. Exact film page links to its full program; the source's listed edition year and runtime are used. Outbound link only; no copying, embedding, downloading, ads, artwork or soundtrack rights claimed.",
       "languageEvidence": "https://www.imdb.com/title/tt0339813/",
       "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=tras-el-horizonte"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-this-american-land",
+      "title": "This American Land",
+      "genres": [
+        "Nature",
+        "Documentary"
+      ],
+      "url": "https://www.pbs.org/video/this-american-land-fmpoes/",
+      "source_url": "https://www.pbs.org/video/this-american-land-fmpoes/",
+      "description": "Conservation and natural landscapes. Selected full episode: season 14, episode 1401 (26m 49s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-changing-seas",
+      "title": "Changing Seas",
+      "genres": [
+        "Nature",
+        "Documentary",
+        "Science"
+      ],
+      "url": "https://www.pbs.org/video/episode-1704-the-elephant-seals-of-ano-nuevo-p500xh/",
+      "source_url": "https://www.pbs.org/video/episode-1704-the-elephant-seals-of-ano-nuevo-p500xh/",
+      "description": "Marine science and ocean wildlife. Selected full episode: The Elephant Seals of Año Nuevo (26m 42s)."
+    },
+    {
+      "id": "unam-el-tren-fantasma",
+      "title": "El tren fantasma (The Ghost Train)",
+      "kind": "movie",
+      "language": "silent",
+      "year": 1926,
+      "durationSeconds": 4260,
+      "genres": [
+        "Thriller",
+        "Adventure"
+      ],
+      "description": "A Mexican silent-era railway thriller filmed in Orizaba. This restored edition has musical accompaniment.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-tren-fantasma",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "rightsNote": "Official UNAM collection offers free viewing worldwide. The exact version is restored and musicalized. Outbound source page only; no music, download, embedding, artwork, rehosting or advertising rights claimed.",
+      "languageEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-tren-fantasma",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-tren-fantasma"
     }
   ],
   "article_map": {
