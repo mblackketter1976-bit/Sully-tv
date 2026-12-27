@@ -4545,6 +4545,86 @@
       "rightsNote": "Official UNAM collection offers free viewing worldwide. The exact version is restored and musicalized. Outbound source page only; no music, download, embedding, artwork, rehosting or advertising rights claimed.",
       "languageEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-tren-fantasma",
       "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-tren-fantasma"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-around-the-farm-table",
+      "title": "Around the Farm Table",
+      "genres": [
+        "Lifestyle",
+        "Cooking",
+        "Home & How-To"
+      ],
+      "url": "https://www.pbs.org/video/around-the-farm-table-homemade-for-the-holidays-bnw9bp/",
+      "source_url": "https://www.pbs.org/video/around-the-farm-table-homemade-for-the-holidays-bnw9bp/",
+      "description": "Farm cooking and seasonal crafts. Selected full special: Homemade for the Holidays (26m 48s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-the-desert-speaks",
+      "title": "The Desert Speaks",
+      "genres": [
+        "Nature",
+        "Documentary",
+        "Travel"
+      ],
+      "url": "https://www.pbs.org/video/into-the-swell-utahs-high-desert-6740lz/",
+      "source_url": "https://www.pbs.org/video/into-the-swell-utahs-high-desert-6740lz/",
+      "description": "Exploring desert landscapes and geology. Selected full episode: season 19, episode 1908 (26m 36s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-scigirls",
+      "title": "SciGirls",
+      "genres": [
+        "Children",
+        "Science",
+        "Education"
+      ],
+      "url": "https://www.pbs.org/video/scigirls-tpt-going-green-full-episode/",
+      "source_url": "https://www.pbs.org/video/scigirls-tpt-going-green-full-episode/",
+      "description": "Young scientists tackle practical problems. Selected full episode: Going Green, season 1, episode 11 (28m, TV-Y)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-backyard-farmer",
+      "title": "Backyard Farmer",
+      "genres": [
+        "Lifestyle",
+        "Home & How-To",
+        "Nature"
+      ],
+      "url": "https://www.pbs.org/video/73rd-season-premiere-1zaxl0/",
+      "source_url": "https://www.pbs.org/video/73rd-season-premiere-1zaxl0/",
+      "description": "Gardening advice and viewer questions. Selected full special: 73rd Season Premiere (56m 59s)."
     }
   ],
   "article_map": {
