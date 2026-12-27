@@ -18,7 +18,8 @@ for (const row of catalog.items) {
   assert.ok(!row.playback && !row.downloadUrl && !row.streamUrl, row.id + ' is link-only');
   if (row.linkPermissionEvidence && row.provider === 'PBS') {
     assert.equal(url.hostname, 'www.pbs.org');
-    assert.ok(url.pathname.startsWith('/show/'));
+    // A verified exact episode can be the public destination when a series landing page is unavailable.
+    assert.ok(url.pathname.startsWith('/show/') || (url.pathname.startsWith('/video/') && row.url === row.source_url), row.id + ' must link to a PBS series or its exact reviewed episode');
     assert.equal(pageURL(row.source_url, row.id).hostname, 'www.pbs.org');
     assert.ok(new URL(row.source_url).pathname.startsWith('/video/'));
     assert.equal(pageURL(row.linkPermissionEvidence,row.id).hostname, 'help.pbs.org');
