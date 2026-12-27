@@ -4281,6 +4281,126 @@
       "url": "https://www.pbs.org/show/joseph-rosendos-travelscope/",
       "source_url": "https://www.pbs.org/video/san-franciscos-changing-neighborhoods-NTIFaN/",
       "description": "Joseph Rosendo explores local history, food and communities around the world. Selected full episode: San Francisco’s Changing Neighborhoods (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-lucky-chow",
+      "title": "Lucky Chow",
+      "genres": [
+        "Food",
+        "Lifestyle",
+        "Documentary"
+      ],
+      "url": "https://www.pbs.org/video/made-in-taiwan-hruOeu/",
+      "source_url": "https://www.pbs.org/video/made-in-taiwan-hruOeu/",
+      "description": "Danielle Chang explores culinary traditions and modern producers. Selected full episode: Made in Taiwan (26m 46s; expires May 1, 2029)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-outdoor-idaho",
+      "title": "Outdoor Idaho",
+      "genres": [
+        "Nature",
+        "Travel",
+        "Documentary"
+      ],
+      "url": "https://www.pbs.org/video/off-the-beaten-path-bsvutt/",
+      "source_url": "https://www.pbs.org/video/off-the-beaten-path-bsvutt/",
+      "description": "IdahoPTV explores landscapes and outdoor activities. Selected full episode: Off the Beaten Path (26m 49s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-26",
+      "id": "pbs-series-wild-nevada",
+      "title": "Wild Nevada",
+      "genres": [
+        "Nature",
+        "Travel",
+        "History"
+      ],
+      "url": "https://www.pbs.org/video/episode-806-kingsbury-grade-and-sierra-county-3uacau/",
+      "source_url": "https://www.pbs.org/video/episode-806-kingsbury-grade-and-sierra-county-3uacau/",
+      "description": "PBS Reno visits scenic and historic places. Selected full episode: Kingsbury Grade and Sierra County (26m 42s)."
+    },
+    {
+      "id": "wm-flying-the-coop-silent-2021",
+      "title": "Flying the Coop",
+      "year": 2021,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 90,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Original American animated short; existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Koral_Valladolid_-_Flying_the_Coop_%282021%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Koral_Valladolid_-_Flying_the_Coop_%282021%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Koral Valladolid (reef.koral); CC BY 3.0. Audio-free variant from Wikimedia Commons. Exact source link, no public rehosting.",
+      "availabilityChecked": "2026-12-26"
+    },
+    {
+      "id": "wm-bateria-baja-silent-2023",
+      "title": "Batería baja (Low Battery)",
+      "year": 2023,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 114.042,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Chilean animated short presented in the existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Montserrat_Diaz_and_Millaray_Robles_-_Bateria_baja_%282023%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Montserrat_Diaz_and_Millaray_Robles_-_Bateria_baja_%282023%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Montserrat Diaz (Fae!) and Millaray Robles; CC BY 3.0. Audio-free variant from Wikimedia Commons. Exact source link, no public rehosting.",
+      "availabilityChecked": "2026-12-26"
+    },
+    {
+      "id": "wm-berry-office-monster-silent-2017",
+      "title": "Berry and the Office Monster",
+      "year": 2017,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 116.459,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Dutch animated short; audio and a non-free on-screen game were removed or obscured in this existing edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Colin_Wierenga_-_Berry_and_the_Office_Monster_%282017%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Colin_Wierenga_-_Berry_and_the_Office_Monster_%282017%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Colin Wierenga; redacted edit by Jayvee Enaguas (The Harvett Vault); CC BY 3.0. Whole audio removed, non-free computer screen content pixelated by the editor. Exact source link, no public rehosting.",
+      "availabilityChecked": "2026-12-26"
     }
   ],
   "article_map": {
