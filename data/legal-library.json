@@ -12456,7 +12456,7 @@
         "continue": "gsroffset||"
       },
       "filetype:video nature wildlife": {
-        "gsroffset": 20,
+        "gsroffset": 40,
         "continue": "gsroffset||"
       },
       "filetype:video silent film": {
@@ -12482,6 +12482,10 @@
         "continue": "gsroffset||"
       },
       "filetype:video documentário": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      },
+      "filetype:video space NASA": {
         "gsroffset": 20,
         "continue": "gsroffset||"
       }
