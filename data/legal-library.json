@@ -11948,6 +11948,465 @@
       "discoveryQuery": "filetype:video cortometraje animación",
       "durationSeconds": 121.912,
       "metadataChecked": "2026-12-26"
+    },
+    {
+      "id": "commons:77458253",
+      "title": "Suspeita de envenenamento de Jango surgiu em documentário da TV Senado",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "No documentário Jango em 3 Atos, produzido pela TV Senado, o ex-policial da ditadura uruguaia, Mário Neira Barreiro, confessa em entrevista ao jornalista Deraldo Goulart ter participado do envenenamento do ex-presidente João Goulart, no interior da Argentina, em 1976.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Suspeita_de_envenenamento_de_Jango_surgiu_em_document%C3%A1rio_da_TV_Senado.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Suspeita_de_envenenamento_de_Jango_surgiu_em_document%C3%A1rio_da_TV_Senado.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Senado Federal",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 169.002,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:78589565",
+      "title": "Documentário retrata história da escritora e educadora Nísia Floresta",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "DOCUMENTAÇÃO - 17.03.13: Neste programa, conheça a história da escritora Nísia Floresta. Nascida no Rio Grande do Norte no início do século XIX, a também educadora, feminista e pioneira ficou conhecida como uma das primeiras intelectuais brasileiras a lutar pela igualdade de direitos entre homens e mulheres. O documentário mostra a preocupação de uma diretora de teatro em divulgar a história da escritora para as novas gerações. \"Nísia Floresta, u",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Document%C3%A1rio_retrata_hist%C3%B3ria_da_escritora_e_educadora_N%C3%ADsia_Floresta.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_retrata_hist%C3%B3ria_da_escritora_e_educadora_N%C3%ADsia_Floresta.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "TV BrasilGov",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 1812.001,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:102617430",
+      "title": "Documentário \"Por Uma Vida Melhor\" retrata segurança alimentar e nutricional no Brasil",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "DOCUMENTAÇÃO - 04.03.12: O destaque deste programa é a questão da segurança alimentar e nutricional no nosso país. Todo homem tem direito ao acesso permanent...",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Document%C3%A1rio_%22Por_Uma_Vida_Melhor%22_retrata_seguran%C3%A7a_alimentar_e_nutricional_no_Brasil.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_%22Por_Uma_Vida_Melhor%22_retrata_seguran%C3%A7a_alimentar_e_nutricional_no_Brasil.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "TV BrasilGov",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 1786.801,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:102637931",
+      "title": "Documentário- Belo Horizonte (1949)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Escritório de Coordenação de Assuntos Interamericanos (U.S. Office of Inter-American Affairs).Documentário completo, em inglês e sem legendas.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Document%C3%A1rio-_Belo_Horizonte_%281949%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio-_Belo_Horizonte_(1949).webm",
+        "licenseUrl": "",
+        "attribution": "Arquitetura e Urbanismo para Todos",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 1053.121,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:103007991",
+      "title": "Documentário- Histórias da Fome no Brasil",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Produzido pela Ação da Cidadania, “Histórias da Fome no Brasil” mostra uma cronologia da fome no país.Do Brasil Colônia, onde foram plantadas as sementes das...",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Document%C3%A1rio-_Hist%C3%B3rias_da_Fome_no_Brasil.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio-_Hist%C3%B3rias_da_Fome_no_Brasil.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "ONU Brasil",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 3103.301,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:103379448",
+      "title": "Documentário acompanha etnia Rikbaktsa nos jogos Mundiais dos Povos Indígenas",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "JORNAL NBR - 17.05.16: A equipe de documentaristas da NBR acompanhou a preparação e a participação da etnia brasileira Rikbaktsa na primeira edição dos Jogos...",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Document%C3%A1rio_acompanha_etnia_Rikbaktsa_nos_jogos_Mundiais_dos_Povos_Ind%C3%ADgenas.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_acompanha_etnia_Rikbaktsa_nos_jogos_Mundiais_dos_Povos_Ind%C3%ADgenas.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "TV BrasilGov",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 35.361000000000004,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:103759747",
+      "title": "Trecho do documentário Roquette, o Brasiliano",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Trecho do documentário Roquette, o Brasiliano. Produção TVE-RJ, 2005. Acervo EBC/Rio de Janeirohttp://tvbrasil.ebc.com.br",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Trecho_do_document%C3%A1rio_Roquette%2C_o_Brasiliano.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Trecho_do_document%C3%A1rio_Roquette%2C_o_Brasiliano.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "tvbrasil",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 93.741,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:150611001",
+      "title": "Documentário relata história e trabalho da poetisa Zila Mamede",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "DOCUMENTAÇÃO - 05.05.13: O programa DocumentAÇÃO desta semana relata a história da poetisa Zila Mamede, que nasceu no estado da Paraíba mas se considerava uma genuína representante da cultura popular potiguar. Foi no Rio Grande do Norte que completou seus estudos e iniciou sua careira na literatura, chegando a publicar poemas em jornais de grande circulação nacional. Zila também emprestou seu nome a  biblioteca pública da Universidade Federal do ",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Document%C3%A1rio_relata_hist%C3%B3ria_e_trabalho_da_poetisa_Zila_Mamede.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_relata_hist%C3%B3ria_e_trabalho_da_poetisa_Zila_Mamede.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "CanalGov",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 1077.483,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:154000941",
+      "title": "Sobre Vivências - Documentário LGBT",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "14 pessoas contam suas histórias de vida, todas elas atravessadas por experiências de preconceitos de gênero e sexualidade. (Sobre)Vivências é um documentário que busca ampliar as vozes de pessoas LGBT's e contribuir para a construção de novas ideias frente a forte estigmatização que esta população possui na sociedade.\nOs relatos cotidianos são intencionalmente explorados com o objetivos de tornar a experiência única e pessoal para cada um que as",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Sobre_Viv%C3%AAncias_-_Document%C3%A1rio_LGBT.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sobre_Viv%C3%AAncias_-_Document%C3%A1rio_LGBT.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Auarart Filmes",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 3215.568,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:170770792",
+      "title": "TRANS MÍDIA (mini documentário com três pessoas transgêneras)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Este é um mini documentário abordando a representatividade da pessoa transgênera nas mídias. Foram entrevistadas três pessoas, Nuno Augusto, Thomas Miguel e Gabriela Arabella, que são transgêneras e contaram um pouco de suas vidas.",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/TRANS_M%C3%8DDIA_%28mini_document%C3%A1rio_com_tr%C3%AAs_pessoas_transg%C3%AAneras%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TRANS_M%C3%8DDIA_(mini_document%C3%A1rio_com_tr%C3%AAs_pessoas_transg%C3%AAneras).webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "VIU? FALEI",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 670.548,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:171094802",
+      "title": "Eu sou, um documentário LGBT",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Presente para esclarecimentos, todos os filmes contidos em nosso canal são exclusivamente selecionados através do Creative Commons (CC), uma organização não governamental sem fins lucrativos voltada a expandir a quantidade de obras criativas disponíveis, através de suas licenças que permitem a cópia e compartilhamento com menos restrições que o tradicional todos direitos reservados.\nContudo, não buscamos violar as leis de direitos autorais do You",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Eu_sou%2C_um_document%C3%A1rio_LGBT.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Eu_sou%2C_um_document%C3%A1rio_LGBT.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Lukevi",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 1045.928,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:197215292",
+      "title": "Documentário Divinas Divas é destaque no Sem Censura",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Os nossos convidados são:\nRogéria é atriz, cantora, transformista. Ela é uma das protagonistas do documentário \"As Divinas Divas\", de Leandra Leal.\nDona Onete do Carimbó é cantora. Descoberta aos 62 anos, a paraense é considerada a diva do carimbó do estilo chamegado.\nThalita Rebouças é escritora. Ela está lançando \"Confissões de um garoto tímido, nerd e (ligeiramente) apaixonado\".\nDra. Vanessa Muller é neurologista. Ela fala conosco sobre a sínd",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Document%C3%A1rio_Divinas_Divas_%C3%A9_destaque_no_Sem_Censura.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_Divinas_Divas_%C3%A9_destaque_no_Sem_Censura.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "TV Brasil",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 4145.488,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:200176542",
+      "title": "Documentário Estação de São Bento",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Trabalho realizado por Andreia Cardoso e Nuno Fernandes, no âmbito da cadeira de video Documentário Do curso de TCM - Ismai",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Document%C3%A1rio_Esta%C3%A7%C3%A3o_de_S%C3%A3o_Bento.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "cc-by-3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_Esta%C3%A7%C3%A3o_de_S%C3%A3o_Bento.webm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Andreia Filipa Cardoso",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 390.12600000000003,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:200364039",
+      "title": "Pólvora Negra - Documentário sobre a fabricação de pólvora (1944)",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Pólvora negra é um curta-metragem documental sonoro produzido em 1944 pelo Instituto Nacional de Cinema Educativo (INCE).\nO filme apresenta o processo de fabricação de pólvora negra na Fábrica Estrela, em Raiz da Serra, Petrópolis, mostrando tanto a organização física do complexo industrial quanto as diferentes etapas de produção. Registra a disposição dos pavilhões e paióis, as habitações de operários, mestres e técnicos e a plantação da árvore ",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/P%C3%B3lvora_Negra_-_Document%C3%A1rio_sobre_a_fabrica%C3%A7%C3%A3o_de_p%C3%B3lvora_%281944%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:P%C3%B3lvora_Negra_-_Document%C3%A1rio_sobre_a_fabrica%C3%A7%C3%A3o_de_p%C3%B3lvora_(1944).webm",
+        "licenseUrl": "",
+        "attribution": "Gustavo Barroso",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 634.268,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:200364154",
+      "title": "\"Fabricação da Rapadura\" - documentário dirigido por Humberto Mauro em 1958",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Fabricação da rapadura é um curta-metragem documental produzido em 1958 pelo Instituto Nacional de Cinema Educativo (INCE), com direção de Humberto Mauro.\nO filme registra etapas tradicionais da produção de rapadura. Mostra o corte da cana-de-açúcar e sua moagem em engenho movido por tração animal. O caldo obtido é conduzido a um tanque para coagem, enquanto o bagaço da cana é aproveitado como combustível para a fornalha que aquece o tacho onde o",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/%22Fabrica%C3%A7%C3%A3o_da_Rapadura%22_-_document%C3%A1rio_dirigido_por_Humberto_Mauro_em_1958.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:%22Fabrica%C3%A7%C3%A3o_da_Rapadura%22_-_document%C3%A1rio_dirigido_por_Humberto_Mauro_em_1958.webm",
+        "licenseUrl": "",
+        "attribution": "Terra do Sol",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 512.268,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:200368963",
+      "title": "Cantigas do Trabalho - Filme Documentário de Humberto Mauro - Cultura Brasileira.",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Cantos de Trabalho é um curta-metragem documental dirigido por Humberto Mauro e produzido pelo Instituto Nacional de Cinema Educativo (INCE), integrante da série Brasilianas.\nO filme registra cantos associados a diferentes formas de trabalho tradicional no Brasil, articulando música, atividade laboral e paisagem. Entre os exemplos apresentados estão o canto de pilão, o canto de barqueiro e o canto de pedra, ligados respectivamente ao preparo de a",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cantigas_do_Trabalho_-_Filme_Document%C3%A1rio_de_Humberto_Mauro_-_Cultura_Brasileira..webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Cantigas_do_Trabalho_-_Filme_Document%C3%A1rio_de_Humberto_Mauro_-_Cultura_Brasileira..webm",
+        "licenseUrl": "",
+        "attribution": "rochajose Duca Rocha",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 573.988,
+      "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:200372158",
+      "title": "Documentário MUSEU NACIONAL (1960) Dir. Geraldo Santos Pereira",
+      "kind": "documentary",
+      "year": "",
+      "genres": [],
+      "description": "Museu Nacional é um curta-metragem documental produzido em 1960 pelo Instituto Nacional de Cinema Educativo (INCE), com direção de José Geraldo Santos Pereira.\nO filme apresenta o Museu Nacional, no Rio de Janeiro, registrando aspectos de suas instalações, coleções e atividades científicas. A obra documenta o papel da instituição na pesquisa, no ensino e na preservação de acervos de história natural e cultura material.\nDados gerais\n\nTítulo: Museu",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Document%C3%A1rio_MUSEU_NACIONAL_%281960%29_Dir._Geraldo_Santos_Pereira.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Document%C3%A1rio_MUSEU_NACIONAL_(1960)_Dir._Geraldo_Santos_Pereira.webm",
+        "licenseUrl": "",
+        "attribution": "THE DEMENTED EDUARDO ROZA",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video documentário",
+      "durationSeconds": 944.3480000000001,
+      "metadataChecked": "2026-12-27"
     }
   ],
   "itemSchema": {
@@ -12019,6 +12478,10 @@
         "continue": "gsroffset||"
       },
       "filetype:video cortometraje animación": {
+        "gsroffset": 20,
+        "continue": "gsroffset||"
+      },
+      "filetype:video documentário": {
         "gsroffset": 20,
         "continue": "gsroffset||"
       }
