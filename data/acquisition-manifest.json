@@ -541,6 +541,105 @@
       },
       "rightsStatus": "approved",
       "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-flying-the-coop-silent-2021",
+      "title": "Flying the Coop",
+      "year": 2021,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 90,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koral_Valladolid_-_Flying_the_Coop_%282021%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Koral_Valladolid_-_Flying_the_Coop_%282021%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 19449705,
+      "expectedSha1": "24840de2b66d758908bd87f9c933e03614519563",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Koral_Valladolid_-_Flying_the_Coop_%282021%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Koral Valladolid (reef.koral)",
+        "attribution": "Flying the Coop (2021), Koral Valladolid (reef.koral), CC BY 3.0. Audio-free variant from Wikimedia Commons.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release confirmed under CC BY 3.0 on 2022-07-29 by Commons reviewer GRuban. Audio-free variant from Wikimedia Commons. Exact API reports VP9 video, no audio metadata, 90s, size 19449705, SHA-1 24840de2b66d758908bd87f9c933e03614519563. Preflight requires matching exact metadata before download; verified local no-audio full decode required. Never fetch music-bearing originals."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-bateria-baja-silent-2023",
+      "title": "Batería baja (Low Battery)",
+      "year": 2023,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 114.042,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montserrat_Diaz_and_Millaray_Robles_-_Bateria_baja_%282023%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Montserrat_Diaz_and_Millaray_Robles_-_Bateria_baja_%282023%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 18323392,
+      "expectedSha1": "1c709b86be94e621af6feb54c03276eec8cdfd16",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Montserrat_Diaz_and_Millaray_Robles_-_Bateria_baja_%282023%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Montserrat Diaz (Fae!) and Millaray Robles",
+        "attribution": "Batería baja (Low Battery) (2023), Montserrat Diaz (Fae!) and Millaray Robles, CC BY 3.0. Audio-free variant from Wikimedia Commons.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release confirmed under CC BY 3.0 on 2024-01-22 by Commons reviewer GRuban. Audio-free variant from Wikimedia Commons. Exact API reports VP9 video, no audio metadata, 114.042s, size 18323392, SHA-1 1c709b86be94e621af6feb54c03276eec8cdfd16. Preflight requires matching exact metadata before download; verified local no-audio full decode required. Never fetch music-bearing originals."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-berry-office-monster-silent-2017",
+      "title": "Berry and the Office Monster",
+      "year": 2017,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 116.459,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colin_Wierenga_-_Berry_and_the_Office_Monster_%282017%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Colin_Wierenga_-_Berry_and_the_Office_Monster_%282017%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 15593265,
+      "expectedSha1": "68883feadb9a2a8a579ab0280de4691ad9e56b19",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Colin_Wierenga_-_Berry_and_the_Office_Monster_%282017%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Colin Wierenga; redacted edit by Jayvee Enaguas (The Harvett Vault)",
+        "attribution": "Berry and the Office Monster (2017), Colin Wierenga; redacted edit by Jayvee Enaguas (The Harvett Vault), CC BY 3.0. Whole audio removed, non-free computer screen content pixelated by the editor.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release confirmed under CC BY 3.0 on 2024-01-03 by Commons reviewer GRuban. Whole audio removed, non-free computer screen content pixelated by the editor. Exact API reports VP9 video, no audio metadata, 116.459s, size 15593265, SHA-1 68883feadb9a2a8a579ab0280de4691ad9e56b19. Preflight requires matching exact metadata before download; verified local no-audio full decode required. Never fetch music-bearing originals."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-26"
     }
   ]
 }
