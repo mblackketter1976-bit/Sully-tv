@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "description": "Open-license metadata index. Watch on source site; licensing assertions are uploader-provided and require review before rehosting.",
   "items": [
     {
@@ -6307,6 +6307,355 @@
       "runtimeEvidence": "",
       "rightsStatus": "needs-review",
       "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-indifference-to-mass-suffering-10-25-2026",
+      "title": "Indifference to Mass Suffering",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-indifference-to-mass-suffering-10-25-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-inside-ukraines-drone-campaign-10-18-2026",
+      "title": "Inside Ukraine’s Drone Campaign (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-inside-ukraines-drone-campaign-10-18-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-is-art-meaningless-08-19-2022",
+      "title": "Is Art Meaningless?",
+      "year": "2022",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-is-art-meaningless-08-19-2022",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-is-maga-revolting-05-12-2026",
+      "title": "Is MAGA Revolting?",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-is-maga-revolting-05-12-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-is-the-amoc-collapsing-11-03-2026",
+      "title": "“Is the AMOC Collapsing?”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-is-the-amoc-collapsing-11-03-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-jeffrey-epsteins-emails-11-17-2025",
+      "title": "Jeffrey Epstein's Emails",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-jeffrey-epsteins-emails-11-17-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-jeffrey-epsteins-web-10-09-2026",
+      "title": "Jeffrey Epstein's Web",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-jeffrey-epsteins-web-10-09-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-jonestown-48-years-later",
+      "title": "Jonestown: 48 Years Later",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-jonestown-48-years-later",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-judgement-at-nuremberg-11-10-2025",
+      "title": "Judgement at Nuremberg",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History",
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-judgement-at-nuremberg-11-10-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-just-stop-oil-08-21-2024",
+      "title": "Just Stop Oil",
+      "year": "2024",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-just-stop-oil-08-21-2024",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-keith-haring-1958-1990-07-07-2023",
+      "title": "Keith Haring (1958-1990)",
+      "year": "2023",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-keith-haring-1958-1990-07-07-2023",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-kristi-noems-family-values-04-03-2026",
+      "title": "Kristi Noem’s “Family Values”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-kristi-noems-family-values-04-03-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-kubrick-was-right-about-a.-i.-12-10-2026",
+      "title": "“Kubrick was right about A.I.”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Sci-Fi",
+        "Documentary",
+        "History",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-kubrick-was-right-about-a.-i.-12-10-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-lake-powell-water-crisis-02-06-2026",
+      "title": "Lake Powell Water Crisis (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-lake-powell-water-crisis-02-06-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-lake-powell-water-crisis-04-17-2026",
+      "title": "Lake Powell Water Crisis (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-lake-powell-water-crisis-04-17-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-lake-powell-water-crisis-06-30-2026",
+      "title": "Lake Powell Water Crisis (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-lake-powell-water-crisis-06-30-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-lake-powell-water-crisis-09-04-2026",
+      "title": "Lake Powell Water Crisis (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-lake-powell-water-crisis-09-04-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-lake-powell-water-crisis-09-19-2026",
+      "title": "Lake Powell Water Crisis (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-lake-powell-water-crisis-09-19-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-life-in-the-donbas-08-08-2026",
+      "title": "Life in the Donbas (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-life-in-the-donbas-08-08-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-life-inside-zaporizhzhia-09-06-2026",
+      "title": "Life inside Zaporizhzhia (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-life-inside-zaporizhzhia-09-06-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
   ],
   "discoveryState": {
@@ -6316,7 +6665,7 @@
       "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 6,
       "mediatype:movies AND collection:feature_films AND language:spa AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND collection:feature_films AND (language:fre OR language:ger OR language:por OR language:ita) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
-      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 5
+      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 6
     }
   }
 }
