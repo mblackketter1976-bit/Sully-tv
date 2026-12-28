@@ -739,6 +739,39 @@
       },
       "rightsStatus": "approved",
       "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "wm-hangudeg-silent-2020",
+      "title": "Hangudeg",
+      "year": 2020,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 227.6,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yumna_Taqiyyah_-_Hangudeg_%282020%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Yumna_Taqiyyah_-_Hangudeg_%282020%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 51312938,
+      "expectedSha1": "8f31ece1999c7edaed0df441833a8e8fe75bca92",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Yumna_Taqiyyah_-_Hangudeg_%282020%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Yumna Taqiyyah",
+        "attribution": "Hangudeg (2020), Yumna Taqiyyah (taqibun); audio removed by Jayvee Enaguas (The Harvett Vault). CC BY 3.0.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release verified by Commons reviewer GRuban on 2022-05-02; existing audio-free edited variant. Metadata inspected previously: video only, 227.6 seconds, 51312938 bytes, SHA-1 8f31ece1999c7edaed0df441833a8e8fe75bca92. Require fresh exact metadata preflight and full local no-audio decode; never fetch original music-bearing variants."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-28"
     }
   ]
 }
