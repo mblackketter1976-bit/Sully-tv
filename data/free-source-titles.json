@@ -4625,6 +4625,132 @@
       "url": "https://www.pbs.org/video/73rd-season-premiere-1zaxl0/",
       "source_url": "https://www.pbs.org/video/73rd-season-premiere-1zaxl0/",
       "description": "Gardening advice and viewer questions. Selected full special: 73rd Season Premiere (56m 59s)."
+    },
+    {
+      "id": "unam-tepeyac",
+      "title": "Tepeyac",
+      "kind": "movie",
+      "year": 1917,
+      "durationSeconds": 3840,
+      "genres": [
+        "Drama",
+        "History",
+        "Silent"
+      ],
+      "description": "A surviving Mexican silent feature about the tradition of the Virgin of Guadalupe, in the restored edition with musical accompaniment.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=tepeyac",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "rightsNote": "Official UNAM collection offers free viewing worldwide. Outbound source page only; no download, copying, embedding, music, artwork, rehosting or advertising rights claimed.",
+      "language": "silent",
+      "metadataEvidence": "https://www.filmoteca.unam.mx/wp-content/uploads/2025/09/UAI-Catalogo-peliculas-Filmoteca-UNAM.pdf#page=83",
+      "languageEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=tepeyac"
+    },
+    {
+      "id": "unam-el-puno-de-hierro",
+      "title": "El puño de hierro (The Iron Fist)",
+      "kind": "movie",
+      "year": 1927,
+      "durationSeconds": 5940,
+      "genres": [
+        "Drama",
+        "Crime",
+        "Silent"
+      ],
+      "description": "A restored silent-era crime drama made in Veracruz, with musical accompaniment.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-puno-de-hierro",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "rightsNote": "Official UNAM collection offers free viewing worldwide. Outbound source page only; no download, copying, embedding, music, artwork, rehosting or advertising rights claimed.",
+      "language": "silent",
+      "metadataEvidence": "https://www.filmoteca.unam.mx/wp-content/uploads/2025/09/UAI-Catalogo-peliculas-Filmoteca-UNAM.pdf#page=23",
+      "languageEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=el-puno-de-hierro"
+    },
+    {
+      "id": "unam-oaxaca-1931",
+      "title": "Oaxaca",
+      "kind": "documentary",
+      "year": 1931,
+      "durationSeconds": 2400,
+      "genres": [
+        "Documentary",
+        "History",
+        "Silent"
+      ],
+      "description": "Historical footage documenting the aftermath of the 1931 Oaxaca earthquake.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=oaxaca",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "rightsNote": "Official UNAM collection offers free viewing worldwide. Outbound source page only; no download, copying, embedding, music, artwork, rehosting or advertising rights claimed.",
+      "language": "silent",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=oaxaca",
+      "languageEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=oaxaca"
+    },
+    {
+      "id": "unam-nayarit-1938-inauguration",
+      "title": "Toma de posesión del general Juventino Espinosa",
+      "kind": "documentary",
+      "year": 1938,
+      "durationSeconds": 720,
+      "genres": [
+        "Documentary",
+        "History",
+        "Silent"
+      ],
+      "description": "Historical silent footage of the Nayarit governor's inauguration, with later musical accompaniment.",
+      "url": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=protesta-y-toma-de-posesion-del-c-general-juventino",
+      "provider": "Filmoteca UNAM",
+      "access": "Free · official source page",
+      "availabilityChecked": "2026-12-27",
+      "source_url": "https://www.filmoteca.unam.mx/cine-en-linea-de-filmoteca-unam/",
+      "rightsNote": "Official UNAM collection offers free viewing worldwide. Outbound source page only; no download, copying, embedding, music, artwork, rehosting or advertising rights claimed.",
+      "language": "silent",
+      "metadataEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=protesta-y-toma-de-posesion-del-c-general-juventino",
+      "languageEvidence": "https://cineenlinea.filmoteca.unam.mx/?cine_en_linea=protesta-y-toma-de-posesion-del-c-general-juventino"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-nyc-arts",
+      "title": "NYC-ARTS",
+      "genres": [
+        "Arts",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/video/nyc-arts-full-episode-may-9-2024-odjymv/",
+      "source_url": "https://www.pbs.org/video/nyc-arts-full-episode-may-9-2024-odjymv/",
+      "description": "Arts reporting and profiles of exhibitions and artists. Selected full episode: May 9, 2024 (27m 46s)."
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-27",
+      "id": "pbs-series-open-studio-jared-bowen",
+      "title": "Open Studio with Jared Bowen",
+      "genres": [
+        "Arts",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/video/open-studio-full-episode-march-24-2023-mzlibz/",
+      "source_url": "https://www.pbs.org/video/open-studio-full-episode-march-24-2023-mzlibz/",
+      "description": "Arts and cultural reporting in Boston. Selected full episode: March 24, 2023 (26m 46s)."
     }
   ],
   "article_map": {
