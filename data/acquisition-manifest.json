@@ -640,6 +640,105 @@
       },
       "rightsStatus": "approved",
       "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "wm-banana-theif-silent-2023",
+      "title": "The Banana Theif",
+      "year": 2023,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 23.933,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toffee_the_Alien_-_Banana%27s_Theif_%282023%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Toffee_the_Alien_-_Banana%27s_Theif_%282023%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 15750274,
+      "expectedSha1": "43bb55740b03371b7f8086c92794c17efe2a74b4",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Toffee_the_Alien_-_Banana%27s_Theif_%282023%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Toffee the Alien (Zimm)",
+        "attribution": "The Banana Theif (2023), Toffee the Alien (Zimm); audio-free edition uploaded by The Harvett Vault. CC BY 3.0. Copyrighted music removed in the existing audio-free edition.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release verified by Commons reviewer GRuban on 2023-07-16. Copyrighted music removed in the existing audio-free edition. Exact Commons metadata reports VP9, no audio track, 23.933s, 15750274 bytes, SHA-1 43bb55740b03371b7f8086c92794c17efe2a74b4. Preflight exact metadata and full local no-audio decode required; never fetch original music-bearing variants."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "wm-benjamin-dog-silent-2019",
+      "title": "Benjamin the Dog",
+      "year": 2019,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 71.76,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%87izgili_Adam_-_Benjamin_the_Dog_%282019%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/%C3%87izgili_Adam_-_Benjamin_the_Dog_%282019%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 6998138,
+      "expectedSha1": "de56b7b4eabc5c3dd6cdb30f6a9b4808923e1b2a",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:%C3%87izgili_Adam_-_Benjamin_the_Dog_%282019%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Çizgili Adam",
+        "attribution": "Benjamin the Dog (2019), Çizgili Adam; audio-free edition uploaded by The Harvett Vault. CC BY 3.0. Existing audio-free edition.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release verified by Commons reviewer GRuban on 2022-07-18. Existing audio-free edition. Exact Commons metadata reports VP9, no audio track, 71.76s, 6998138 bytes, SHA-1 de56b7b4eabc5c3dd6cdb30f6a9b4808923e1b2a. Preflight exact metadata and full local no-audio decode required; never fetch original music-bearing variants."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "wm-mimi-grew-up-silent-2019",
+      "title": "How Mimi Grew Up (Onē-san ni Natta Mimi-chan)",
+      "year": 2019,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 210.44,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiwa_Kouta_-_O_N%C4%93san_ni_Matta_Mimi-chan_%282019%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Hiwa_Kouta_-_O_N%C4%93san_ni_Matta_Mimi-chan_%282019%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 18153253,
+      "expectedSha1": "3cca2803282fcf6fad13bc5e59d04b2e9ad51f6d",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Hiwa_Kouta_-_O_N%C4%93san_ni_Matta_Mimi-chan_%282019%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "Hiwa Kouta",
+        "attribution": "How Mimi Grew Up (Onē-san ni Natta Mimi-chan) (2019), Hiwa Kouta; audio-free edition uploaded by The Harvett Vault. CC BY 3.0. Entire audio removed to exclude the copyrighted background music.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release verified by Commons reviewer GRuban on 2023-12-15. Entire audio removed to exclude the copyrighted background music. Exact Commons metadata reports VP9, no audio track, 210.44s, 18153253 bytes, SHA-1 3cca2803282fcf6fad13bc5e59d04b2e9ad51f6d. Preflight exact metadata and full local no-audio decode required; never fetch original music-bearing variants."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-28"
     }
   ]
 }
