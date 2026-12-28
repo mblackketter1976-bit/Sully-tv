@@ -4969,6 +4969,27 @@
       "url": "https://www.pbs.org/video/ven-a-jugar-6knl5k/",
       "source_url": "https://www.pbs.org/video/ven-a-jugar-6knl5k/",
       "description": "Children's educational series featuring stories and music. Selected bilingual English/Spanish episode: Ven a Jugar (26m 46s, TV-G)."
+    },
+    {
+      "id": "wm-hangudeg-silent-2020",
+      "title": "Hangudeg",
+      "year": 2020,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 227.6,
+      "genres": [
+        "Animation",
+        "Short",
+        "Food"
+      ],
+      "description": "Indonesian animated short about preserving regional cuisine through a young cook's dream. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Yumna_Taqiyyah_-_Hangudeg_%282020%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yumna_Taqiyyah_-_Hangudeg_%282020%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Hangudeg (2020), Yumna Taqiyyah (taqibun); audio removed by Jayvee Enaguas (The Harvett Vault). CC BY 3.0. Exact source link only, no public rehosting.",
+      "availabilityChecked": "2026-12-28"
     }
   ],
   "article_map": {
