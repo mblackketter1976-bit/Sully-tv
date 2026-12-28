@@ -4830,6 +4830,145 @@
       "url": "https://www.pbs.org/video/im-still-here-sicwpz/",
       "source_url": "https://www.pbs.org/video/im-still-here-sicwpz/",
       "description": "Documentaries from the American South. Selected full episode: I'm Still Here (26m 18s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-central-texas-gardener",
+      "title": "Central Texas Gardener",
+      "language": "en",
+      "genres": [
+        "Home & How-To",
+        "Lifestyle",
+        "Nature"
+      ],
+      "url": "https://www.pbs.org/video/plants-for-earth-friendly-gardens-5hcijz/",
+      "source_url": "https://www.pbs.org/video/plants-for-earth-friendly-gardens-5hcijz/",
+      "description": "Practical garden design and sustainable growing. Selected full episode: Plants for Earth Friendly Gardens (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-arizona-illustrated-es",
+      "title": "Arizona Illustrated (en español)",
+      "language": "es",
+      "genres": [
+        "Documentary",
+        "Arts",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/video/arizona-illustrated-en-espanol-2z4e9l/",
+      "source_url": "https://www.pbs.org/video/arizona-illustrated-en-espanol-2z4e9l/",
+      "description": "Spanish-language full episode (27m 59s) exploring Arizona's people, arts and communities; includes some English interview segments."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-aprendiendo-juntos",
+      "title": "Aprendiendo Juntos",
+      "language": "es",
+      "genres": [
+        "Education",
+        "Lifestyle",
+        "Family"
+      ],
+      "url": "https://www.pbs.org/video/septemberoctober-2017-gocf8z/",
+      "source_url": "https://www.pbs.org/video/septemberoctober-2017-gocf8z/",
+      "description": "Spanish-language interviews and educational community resources for families. Selected full episode: September/October 2017 (29m 22s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-es-tiempo-lehigh-valley",
+      "title": "Es Tiempo Lehigh Valley",
+      "language": "es",
+      "genres": [
+        "Documentary",
+        "Lifestyle",
+        "Arts"
+      ],
+      "url": "https://www.pbs.org/video/es-tiempo-lehigh-valley-episode-1-7kgc3x/",
+      "source_url": "https://www.pbs.org/video/es-tiempo-lehigh-valley-episode-1-7kgc3x/",
+      "description": "Spanish-language program celebrating Latino communities in Pennsylvania and New Jersey. Selected full premiere (27m 31s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-la-veillee-es",
+      "title": "La Veillée (Spanish-language special)",
+      "language": "es",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "url": "https://www.pbs.org/video/the-other-island-the-islenos-of-st-bernard-la-veillee-poxfni/",
+      "source_url": "https://www.pbs.org/video/the-other-island-the-islenos-of-st-bernard-la-veillee-poxfni/",
+      "description": "Full Spanish-language special on Louisiana's Isleño heritage and distinctive dialect, with French and English subtitles (13m)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-taste-of-history",
+      "title": "A Taste of History",
+      "language": "en",
+      "genres": [
+        "Cooking",
+        "History",
+        "Travel"
+      ],
+      "url": "https://www.pbs.org/video/history-horses-hospitality-nashville-tennessee-ek3tmq/",
+      "source_url": "https://www.pbs.org/video/history-horses-hospitality-nashville-tennessee-ek3tmq/",
+      "description": "Cooking and cultural history with Walter Staib. Selected full episode: History, Horses, & Hospitality: Nashville, Tennessee (27m 9s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-songs-stories-mary-mike",
+      "title": "Songs and Stories with Mary and Mike",
+      "language": "en",
+      "genres": [
+        "Children",
+        "Family",
+        "Education"
+      ],
+      "url": "https://www.pbs.org/video/ven-a-jugar-6knl5k/",
+      "source_url": "https://www.pbs.org/video/ven-a-jugar-6knl5k/",
+      "description": "Children's educational series featuring stories and music. Selected bilingual English/Spanish episode: Ven a Jugar (26m 46s, TV-G)."
     }
   ],
   "article_map": {
