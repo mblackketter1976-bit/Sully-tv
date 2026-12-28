@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "description": "External free source pages; these are links, not owned copies. Wikimedia metadata via Wikidata CC0; original edition license asserted by each source page. PBS official viewing pages, rotating free episodes. Western feature source expansion: exact Commons file metadata and identified film runtimes; external links only.",
   "items": [
     {
@@ -4751,6 +4751,85 @@
       "url": "https://www.pbs.org/video/open-studio-full-episode-march-24-2023-mzlibz/",
       "source_url": "https://www.pbs.org/video/open-studio-full-episode-march-24-2023-mzlibz/",
       "description": "Arts and cultural reporting in Boston. Selected full episode: March 24, 2023 (26m 46s)."
+    },
+    {
+      "id": "wm-banana-theif-silent-2023",
+      "title": "The Banana Theif",
+      "year": 2023,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 23.933,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Cutout animation about two animals sharing a banana. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Toffee_the_Alien_-_Banana%27s_Theif_%282023%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Toffee_the_Alien_-_Banana%27s_Theif_%282023%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "The Banana Theif (2023), Toffee the Alien (Zimm); audio-free edition uploaded by The Harvett Vault. CC BY 3.0. Copyrighted music removed in the existing audio-free edition. Outbound link only, no public rehosting.",
+      "availabilityChecked": "2026-12-28"
+    },
+    {
+      "id": "wm-benjamin-dog-silent-2019",
+      "title": "Benjamin the Dog",
+      "year": 2019,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 71.76,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Turkish cutout animated short. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%87izgili_Adam_-_Benjamin_the_Dog_%282019%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C3%87izgili_Adam_-_Benjamin_the_Dog_%282019%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Benjamin the Dog (2019), Çizgili Adam; audio-free edition uploaded by The Harvett Vault. CC BY 3.0. Existing audio-free edition. Outbound link only, no public rehosting.",
+      "availabilityChecked": "2026-12-28"
+    },
+    {
+      "id": "wm-mimi-grew-up-silent-2019",
+      "title": "How Mimi Grew Up (Onē-san ni Natta Mimi-chan)",
+      "year": 2019,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 210.44,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Japanese 2D animated short about everyday moments and growing up. Existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Hiwa_Kouta_-_O_N%C4%93san_ni_Matta_Mimi-chan_%282019%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hiwa_Kouta_-_O_N%C4%93san_ni_Matta_Mimi-chan_%282019%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "How Mimi Grew Up (Onē-san ni Natta Mimi-chan) (2019), Hiwa Kouta; audio-free edition uploaded by The Harvett Vault. CC BY 3.0. Entire audio removed to exclude the copyrighted background music. Outbound link only, no public rehosting.",
+      "availabilityChecked": "2026-12-28"
+    },
+    {
+      "kind": "show",
+      "language": "en",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "availabilityChecked": "2026-12-28",
+      "id": "pbs-series-reel-south",
+      "title": "REEL SOUTH",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "url": "https://www.pbs.org/video/im-still-here-sicwpz/",
+      "source_url": "https://www.pbs.org/video/im-still-here-sicwpz/",
+      "description": "Documentaries from the American South. Selected full episode: I'm Still Here (26m 18s)."
     }
   ],
   "article_map": {
