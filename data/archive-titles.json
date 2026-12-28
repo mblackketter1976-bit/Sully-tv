@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "description": "Open-license metadata index. Watch on source site; licensing assertions are uploader-provided and require review before rehosting.",
   "items": [
     {
@@ -7294,13 +7294,287 @@
       "runtimeEvidence": "",
       "rightsStatus": "needs-review",
       "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-yank-in-the-r.-a.-f.-1941",
+      "title": "A Yank in the R.A.F. (1941)",
+      "year": "1941",
+      "kind": "archive",
+      "genres": [
+        "Romance"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-yank-in-the-r.-a.-f.-1941",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-yarn-about-yarn-1941",
+      "title": "A Yarn About Yarn (1941)",
+      "year": "1941",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-yarn-about-yarn-1941",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-a-yokohama-yankee-1955",
+      "title": "A Yokohama Yankee (1955)",
+      "year": "1955",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/a-yokohama-yankee-1955",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-abbott-and-costello-in-the-foreign-legion-1950",
+      "title": "Abbott and Costello in the Foreign Legion (1950)",
+      "year": "1950",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/abbott-and-costello-in-the-foreign-legion-1950",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-abbott-and-costello-meet-the-keystone-kops-1955",
+      "title": "Abbott and Costello Meet the Keystone Kops (1955)",
+      "year": "1955",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/abbott-and-costello-meet-the-keystone-kops-1955",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-abilene-town-1946_202312",
+      "title": "Abilene Town (1946)",
+      "year": "1946",
+      "kind": "archive",
+      "genres": [
+        "Western"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/abilene-town-1946_202312",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-absolution-1978",
+      "title": "Absolution (1978)",
+      "year": "1978",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/absolution-1978",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-adventure-in-iraq-1943",
+      "title": "Adventure in Iraq (1943)",
+      "year": "1943",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/adventure-in-iraq-1943",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-adventures-of-popeye-1935",
+      "title": "Adventures of Popeye (1935)",
+      "year": "1935",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/adventures-of-popeye-1935",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-foiling-the-fox-1950",
+      "title": "Aesop's Fable: Foiling the Fox (1950)",
+      "year": "1950",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-foiling-the-fox-1950",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-golden-egg-goosie-1951",
+      "title": "Aesop's Fable: Golden Egg Goosie (1951)",
+      "year": "1951",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-golden-egg-goosie-1951",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-happy-valley-1952",
+      "title": "Aesop's Fable Happy Valley (1952)",
+      "year": "1952",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-happy-valley-1952",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-the-first-flying-fish-1955",
+      "title": "Aesop's Fable: The First Flying Fish (1955)",
+      "year": "1955",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-the-first-flying-fish-1955",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-the-mosquito-1945",
+      "title": "Aesop's Fable: The Mosquito (1945)",
+      "year": "1945",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-the-mosquito-1945",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-the-tiger-king-1960",
+      "title": "Aesop's Fable: The Tiger King ( 1960)",
+      "year": "1960",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-the-tiger-king-1960",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aesops-fable-the-watchdog-1945",
+      "title": "Aesop's Fable: The Watchdog (1945)",
+      "year": "1945",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aesops-fable-the-watchdog-1945",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-affairs-of-cappy-ricks-1937",
+      "title": "Affairs of Cappy Ricks (1937)",
+      "year": "1937",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/affairs-of-cappy-ricks-1937",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
   ],
   "discoveryState": {
     "archive": {
-      "mediatype:movies AND collection:feature_films AND year:[1900 TO 1930] AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 7,
+      "mediatype:movies AND collection:feature_films AND year:[1900 TO 1930] AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 8,
       "mediatype:movies AND collection:prelinger AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
-      "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 7,
+      "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 8,
       "mediatype:movies AND collection:feature_films AND language:spa AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND collection:feature_films AND (language:fre OR language:ger OR language:por OR language:ita) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 7
