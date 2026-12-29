@@ -772,6 +772,72 @@
       },
       "rightsStatus": "approved",
       "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "wm-tanuki-kid-silent-2022",
+      "title": "Tanuki Musume Ponko (The Tanuki Kid)",
+      "year": 2022,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 167.417,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zokune_-_Tanuki_Musume_Ponko_%282022%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Zokune_-_Tanuki_Musume_Ponko_%282022%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 40889775,
+      "expectedSha1": "eca6167c479e8723b088587eccdb4d985fa956f6",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Zokune_-_Tanuki_Musume_Ponko_%282022%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "zokune (ゾクネ)",
+        "attribution": "Tanuki Musume Ponko (The Tanuki Kid) (2022), zokune (ゾクネ); audio-free edited edition uploaded by Jayvee Enaguas (The Harvett Vault). CC BY 3.0.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release verified by Commons reviewer GRuban on 2022-10-26; existing audio-free edition. Current metadata confirms VP9 video-only, 167.417 seconds, 40889775 bytes, SHA-1 eca6167c479e8723b088587eccdb4d985fa956f6. Require fresh exact metadata preflight and full local no-audio decode; never fetch original soundtrack-bearing variants."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "wm-casino-royale-short-silent-2023",
+      "title": "Casino Royale (animated short)",
+      "year": 2023,
+      "kind": "short",
+      "languages": [
+        "silent"
+      ],
+      "durationSeconds": 81.59,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NotSoProish_-_Casino_Royale_%282023%29_%28without_audio_variant%29.webm",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/NotSoProish_-_Casino_Royale_%282023%29_%28without_audio_variant%29.webm",
+      "expectedBytes": 7772012,
+      "expectedSha1": "5ba358e7538d2be7bdce9c15b6b15de9711684ab",
+      "rights": {
+        "basis": "cc-by-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidenceUrls": [
+          "https://commons.wikimedia.org/wiki/File:NotSoProish_-_Casino_Royale_%282023%29_%28without_audio_variant%29.webm",
+          "https://creativecommons.org/licenses/by/3.0/"
+        ],
+        "licensor": "NotSoProish",
+        "attribution": "Casino Royale (animated short) (2023), NotSoProish; audio-free edited edition uploaded by Jayvee Enaguas (The Harvett Vault). CC BY 3.0.",
+        "territory": "worldwide",
+        "downloadAllowed": true,
+        "redistributionAllowed": true,
+        "commercialAllowed": true,
+        "soundtrackCleared": true,
+        "musicStatus": "none",
+        "notes": "Creator release verified by Commons reviewer GRuban on 2023-10-04; existing audio-free edition. Current metadata confirms VP9 video-only, 81.59 seconds, 7772012 bytes, SHA-1 5ba358e7538d2be7bdce9c15b6b15de9711684ab. Require fresh exact metadata preflight and full local no-audio decode; never fetch original soundtrack-bearing variants."
+      },
+      "rightsStatus": "approved",
+      "reviewedAt": "2026-12-28"
     }
   ]
 }

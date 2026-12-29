@@ -4990,6 +4990,46 @@
       "source_license": "CC BY 3.0",
       "rightsNote": "Hangudeg (2020), Yumna Taqiyyah (taqibun); audio removed by Jayvee Enaguas (The Harvett Vault). CC BY 3.0. Exact source link only, no public rehosting.",
       "availabilityChecked": "2026-12-28"
+    },
+    {
+      "id": "wm-tanuki-kid-silent-2022",
+      "title": "Tanuki Musume Ponko (The Tanuki Kid)",
+      "year": 2022,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 167.417,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Japanese 2D animated short, presented in its existing audio-free edition.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:Zokune_-_Tanuki_Musume_Ponko_%282022%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zokune_-_Tanuki_Musume_Ponko_%282022%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Tanuki Musume Ponko (The Tanuki Kid) (2022), zokune (ゾクネ); audio-free edited edition uploaded by Jayvee Enaguas (The Harvett Vault). CC BY 3.0. Exact source link only; no public rehosting.",
+      "availabilityChecked": "2026-12-28"
+    },
+    {
+      "id": "wm-casino-royale-short-silent-2023",
+      "title": "Casino Royale (animated short)",
+      "year": 2023,
+      "kind": "short",
+      "language": "silent",
+      "durationSeconds": 81.59,
+      "genres": [
+        "Animation",
+        "Short"
+      ],
+      "description": "Filipino animated short featuring Kitsumii Fox, presented without audio; unrelated to the James Bond feature.",
+      "provider": "Wikimedia Commons",
+      "access": "Free · source player",
+      "url": "https://commons.wikimedia.org/wiki/File:NotSoProish_-_Casino_Royale_%282023%29_%28without_audio_variant%29.webm",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NotSoProish_-_Casino_Royale_%282023%29_%28without_audio_variant%29.webm",
+      "source_license": "CC BY 3.0",
+      "rightsNote": "Casino Royale (animated short) (2023), NotSoProish; audio-free edited edition uploaded by Jayvee Enaguas (The Harvett Vault). CC BY 3.0. Exact source link only; no public rehosting.",
+      "availabilityChecked": "2026-12-28"
     }
   ],
   "article_map": {
