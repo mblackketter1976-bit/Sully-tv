@@ -40,6 +40,8 @@ const {chromium}=require('playwright');
       {id:'spanish-source',title:'Fixture Spanish Source',kind:'movie',language:'es',provider:'Fixture source',access:'Free · source player',url:'https://fixture.invalid/spanish-source'},
       {id:'unsafe-show',title:'Fixture Unsafe Show',kind:'show',year:2026,provider:'Official provider',access:'Free · official provider',url:'javascript:alert(1)'}
     ]}});
+    // Real catalogue; re-date only the positive checks so the suite does not expire with the evidence.
+    if(url.origin===origin&&url.pathname==='/data/provider-titles.json'){const titles=JSON.parse(fs.readFileSync(path.join(root,'data/provider-titles.json'),'utf8'));for(const i of titles.items)if(i.availability?.status==='available')i.availability.checkedAt=trendNow.slice(0,10);return route.fulfill({json:titles})}
     if(url.origin===origin&&url.pathname==='/data/free-popularity.json')return route.fulfill({json:{source:'Wikimedia PageViewInfo',start:'2026-11-25',end:'2026-12-22',scores:{
       'tubi-hunger-games-2012':{article:'The Hunger Games (film)',views:600},'tubi-magnificent-seven-2016':{article:'The Magnificent Seven (2016 film)',views:500},'tubi-charade-1963':{article:'Charade (1963 film)',views:400},'fixture-movie':{article:'Fixture Movie (1932 film)',views:300},'tubi-his-girl-friday-1940':{article:'His Girl Friday',views:200},'free-show-a':{article:'Fixture Free Show',views:99},'free-show-b':{article:'Fixture Free Show B',views:88},'paid-show':{article:'Fixture Paid Show',views:999},'unsafe-show':{article:'Fixture Unsafe Show',views:999}
     }}});
@@ -99,12 +101,12 @@ const {chromium}=require('playwright');
    await page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length===8);
    assert(await page.getByRole('heading',{name:'His Girl Friday'}).isVisible(),'Home must feature a real movie on first visit');
    const movieShelf=page.getByRole('region',{name:'Free movies — scroll horizontally',exact:true});await movieShelf.waitFor();
-   assert.match(await movieShelf.locator('.sullyCinematicProgram').first().innerText(),/The Hunger Games/,'Home sorts measured popularity first');
+   assert.match(await movieShelf.locator('.sullyCinematicProgram').first().innerText(),/The Magnificent Seven \(2016\)/,'Home sorts measured popularity first, skipping The Hunger Games because Tubi is not offering it on demand');
    const comedyShelf=page.getByRole('region',{name:'Comedy — scroll horizontally',exact:true});await comedyShelf.waitFor();
    assert.match(await comedyShelf.locator('.sullyCinematicProgram').first().innerText(),/Charade/,'Genre shelf uses the same popularity order');
    const illustrated=movieShelf.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/});await illustrated.waitFor();
    assert.equal(await illustrated.getAttribute('data-cover-kind'),'illustration','Recent films without verified poster rights use original editorial art');
-   assert.match(await illustrated.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/flicktown-illustrations-20261223\.png/,'Actual editorial image asset is used');
+   assert.match(await illustrated.evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/flicktown-illustrations-20261223\.webp/,'Actual editorial image asset is used');
    assert.match(await illustrated.innerText(),/Illustrative art/i,'Original cover is visibly distinguished from official poster');
    const classic=movieShelf.getByRole('button',{name:'Details about Charade',exact:true});await classic.click();const artworkDialog=page.getByRole('dialog',{name:'Title details'});assert(await artworkDialog.getByRole('link',{name:'Image provenance'}).isVisible());assert.match(await artworkDialog.getByRole('link',{name:'Image provenance'}).getAttribute('href'),/commons\.wikimedia\.org\/wiki\/File/);await artworkDialog.getByRole('button',{name:/Close/i}).click();
    assert(await page.locator('#sullyLive').isVisible(),'Live TV must stay visible in the primary navigation');
@@ -164,17 +166,17 @@ const {chromium}=require('playwright');
    const chartChoices=page.getByRole('group',{name:'Choose Top 100 chart'});
    await chartChoices.getByRole('button',{name:'Top 50 movies',exact:true}).click();
    const movieChart=page.getByRole('region',{name:'Movies popularity chart'});await movieChart.waitFor();
-   await movieChart.getByText('5 of 5 ranked movies',{exact:false}).waitFor();
+   await movieChart.getByText('4 of 4 ranked movies',{exact:false}).waitFor();
    assert.equal(await chartChoices.getByRole('button',{name:'Top 50 movies',exact:true}).getAttribute('aria-pressed'),'true');
-   const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('The Hunger Games',{exact:true}).isVisible());
-   const topLink=firstRank.getByRole('link',{name:'Watch The Hunger Games on Tubi',exact:true});const expectedHref=await topLink.getAttribute('href');assert.match(expectedHref,/tubitv.com/);
+   const firstRank=movieChart.locator('.flicktownPulseCard').first();assert(await firstRank.getByText('The Magnificent Seven (2016)',{exact:true}).isVisible());
+   const topLink=firstRank.getByRole('link',{name:'Watch The Magnificent Seven (2016) on Tubi',exact:true});const expectedHref=await topLink.getAttribute('href');assert.match(expectedHref,/tubitv.com/);
    // Native targets on full-card controls open only stubbed pages in this test.
    await page.context().route('https://tubitv.com/**',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture official provider</title>'}));
    await page.context().route('https://fixture.invalid/show-*',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture show provider</title>'}));
    await page.context().route('https://commons.wikimedia.org/**',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture artwork provenance</title>'}));
    async function tapCardArea(locator){await locator.scrollIntoViewIfNeeded();const r=await locator.boundingBox();assert(r);await page.mouse.click(r.x+r.width/2,r.y+r.height/2)}
    const cover=firstRank.locator('.flicktownPulseCover');const providerPopupPromise=page.waitForEvent('popup');await tapCardArea(cover);const providerPopup=await providerPopupPromise;await providerPopup.waitForURL(expectedHref);await providerPopup.close();
-   const chartDetail=firstRank.getByRole('button',{name:'Catalog details for The Hunger Games'});await chartDetail.click();const chartDetails=page.getByRole('dialog',{name:'Title details'});await chartDetails.waitFor();assert.equal(await page.getByRole('dialog',{name:'Video player'}).count(),0);assert.equal(page.context().pages().length,1);await chartDetails.getByRole('button',{name:/Close/}).click();
+   const chartDetail=firstRank.getByRole('button',{name:'Catalog details for The Magnificent Seven (2016)'});await chartDetail.click();const chartDetails=page.getByRole('dialog',{name:'Title details'});await chartDetails.waitFor();assert.equal(await page.getByRole('dialog',{name:'Video player'}).count(),0);assert.equal(page.context().pages().length,1);await chartDetails.getByRole('button',{name:/Close/}).click();
    assert.equal(await movieChart.locator('.flicktownPulseCard').filter({hasText:'Upcoming Fixture'}).count(),0,'No unavailable upcoming title from old W2TCH chart');
    const direct=movieChart.locator('.flicktownPulseCard').filter({has:page.getByText('Fixture Movie',{exact:true})});const directPrimary=direct.getByRole('button',{name:'Play Fixture Movie here'});assert(await directPrimary.isVisible());
    assert.equal(await movieChart.locator('iframe,video,audio').count(),0,'No chart media before explicit click');
@@ -197,7 +199,7 @@ const {chromium}=require('playwright');
    assert.equal(await showChart.locator('iframe,video,audio').count(),0);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chart grid fits viewport');
    await page.locator('#sullyHome').click();
-   const homeChart=page.getByRole('region',{name:'Top 100 charts'});await homeChart.getByRole('button',{name:'Top 50 movies',exact:true}).click();await movieChart.getByText('5 of 5 ranked movies',{exact:false}).waitFor();
+   const homeChart=page.getByRole('region',{name:'Top 100 charts'});await homeChart.getByRole('button',{name:'Top 50 movies',exact:true}).click();await movieChart.getByText('4 of 4 ranked movies',{exact:false}).waitFor();
    await chartChoices.getByRole('button',{name:'Top 100 videos',exact:true}).click();await trending.getByRole('link',{name:'Watch Trend video xtest099 on Dailymotion'}).waitFor();
    await page.locator('#sullyHome').click();
    const docShelf=page.getByRole('region',{name:'Documentaries — scroll horizontally',exact:true});await docShelf.waitFor();
@@ -342,7 +344,7 @@ const {chromium}=require('playwright');
      assert.equal(await page.getByRole('link',{name:'Open The Hunger Games on Tubi',exact:true}).count(),0);
      assert.deepEqual(await page.evaluate(()=>[sullyDemandKind,sullyDemandCollection,sullyDemandGenre,sullyDemandYear,sullyDemandRuntime,sullyDemandAccess,sullyDemandLanguage,sullyFamilyAge,sullyDemandLimit]),['movie','western','all','all','all','all','all','all',36]);
      await categoryTrigger.click();await dropdown.getByRole('button',{name:'Sci-fi & fantasy',exact:true}).click();
-     await page.getByRole('link',{name:'Open The Hunger Games on Tubi',exact:true}).waitFor();assert.equal(await page.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/}).count(),0);assert.equal(await page.evaluate(()=>sullyDemandCollection),'scifi');
+     await page.getByRole('button',{name:/^The Hunger Games\. Not on demand at Tubi/}).waitFor();assert.equal(await page.getByRole('link',{name:/Open The Magnificent Seven \(2016\) on Tubi/}).count(),0);assert.equal(await page.evaluate(()=>sullyDemandCollection),'scifi');
      await categoryTrigger.click();assert(await dropdown.getByRole('button',{name:'Settings',exact:true}).count()===1);assert(await dropdown.getByRole('button',{name:'🧸 Kids & Family',exact:true}).count()===1);await dropdown.getByRole('button',{name:'Close categories'}).click();
      await page.locator('#sullyHome').click();
     }
@@ -507,14 +509,14 @@ const {chromium}=require('playwright');
    await ageGroup.getByRole('button',{name:'All ages',exact:true}).click();assert(await page.getByRole('link',{name:'Watch Daniel Tiger\'s Neighborhood on its official video page'}).isVisible());
    await page.locator('#sullyHome').click();
    // Guide is reached from the real Home entry and works with local catalog fixtures.
-   const guideLaunch=page.getByRole('button',{name:'Open Flicktown Guide'});await guideLaunch.waitFor();await guideLaunch.click();
+   const guideLaunch=page.getByRole('button',{name:'Ask Flicktown Guide',exact:true});await guideLaunch.waitFor();await guideLaunch.click();
    const guide=page.getByRole('dialog',{name:'Flicktown Guide'}),guideInput=guide.getByRole('searchbox',{name:'Ask Flicktown Guide'}),guideLog=guide.getByRole('log');
    await guide.waitFor();assert(await guideInput.evaluate(e=>e===document.activeElement));
    assert(await guide.getByText(/Catalog-powered smart search/).isVisible());
    const guideLayout=await page.evaluate(()=>{const p=document.getElementById('flicktownGuidePanel').getBoundingClientRect(),b=document.getElementById('flicktownGuideLaunch').getBoundingClientRect(),n=document.getElementById('sullyNavigationDock').getBoundingClientRect();return {panel:p.left>=0&&p.right<=innerWidth&&p.top>=0&&p.bottom<=innerHeight,launcher:b.left>=0&&b.right<=innerWidth&&b.top>=0&&(innerWidth>=1440||b.bottom<=n.top),overflow:document.documentElement.scrollWidth>innerWidth}});
    assert(guideLayout.panel&&guideLayout.launcher&&!guideLayout.overflow,'Guide fits screen without covering bottom nav '+JSON.stringify(guideLayout));await page.screenshot({path:'navigation-assistant-'+width+'.png'});
    async function askGuide(q){await guideInput.fill(q);await guide.getByRole('button',{name:'Ask',exact:true}).click();return guideLog.locator('.flicktownGuideBubble.assistant').last()}
-   let reply=await askGuide('Where can I watch The Hunger Games?');await reply.getByRole('heading',{name:'Free sources listed'}).waitFor();
+   let reply=await askGuide('Where can I watch Charade?');await reply.getByRole('heading',{name:'Free sources listed'}).waitFor();
    assert.match(await reply.getByRole('link',{name:'Open Tubi ↗'}).getAttribute('href'),/tubitv.com\/movies\//);assert(await reply.getByText(/Free source listed · check availability/).isVisible());assert.equal(await page.getByRole('dialog',{name:'Video player'}).count(),0);
    reply=await askGuide('where can I watch Murder Mystery');await reply.getByRole('heading',{name:'Paid or subscription services'}).waitFor();assert.match(await reply.getByRole('link',{name:'Open Netflix ↗'}).getAttribute('href'),/netflix.com\/title/);
    reply=await askGuide('where can I watch Fixture Movie');await reply.getByRole('heading',{name:'Watch here'}).waitFor();assert(await reply.getByRole('button',{name:'▶ Play here',exact:true}).isVisible());

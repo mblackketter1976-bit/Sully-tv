@@ -12,6 +12,29 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Flicktown">
+<script>
+// Strip private legacy parameters before loading any external scripts; preserve only local state.
+(function(){
+ const take=()=>{
+  const outside=new URLSearchParams(location.search),privateKeys=["q","find","code","with"];
+  let outerSensitive=false;for(const k of privateKeys)if(outside.has(k)){outside.delete(k);outerSensitive=true}
+  const safeSearch=outside.size?"?"+outside.toString():"";
+  if(outerSensitive){window.flicktownPrivateLanding=true;history.replaceState(history.state,"",location.pathname+safeSearch+location.hash)}
+  const m=/^#\/([^?]+)(?:\?(.+))?$/s.exec(location.hash);
+  if(!m)return;
+  let room;try{room=decodeURIComponent(m[1])}catch(e){return}
+  const params=new URLSearchParams(m[2]||""),state={...history.state};
+  let sensitive=false;
+  if(room==="search"&&params.has("q")){state.flicktownPrivateQ=(params.get("q")||"").slice(0,160);sensitive=true}
+  if(room==="couch"&&params.has("find")&&params.get("find")!==""){state.flicktownPrivateFind=(params.get("find")||"").slice(0,60);params.set("find","");sensitive=true}
+  if(room==="together"&&params.has("code")){const shared=new URLSearchParams();for(const k of ["code","with"])if(params.has(k))shared.set(k,(params.get(k)||"").slice(0,64));window.flicktownShared=shared.toString();sensitive=true}
+  for(const key of ["q","code","with"]){if(params.has(key)){params.delete(key);sensitive=true}}
+  if(params.has("find")&&params.get("find")!==""){params.delete("find");sensitive=true}
+  if(sensitive){window.flicktownPrivateLanding=true;history.replaceState(state,"",location.pathname+safeSearch+"#/"+m[1]+(params.size?"?"+params.toString():""))}
+ };
+ take();addEventListener("popstate",take);addEventListener("hashchange",take)
+})();
+</script>
 <title>Flicktown | Live TV &amp; On Demand</title>
 <meta name="description" content="Flicktown is a free directory for discovering movies, documentaries, TV shows and live TV from official providers. Browse by genre or language, search titles, and open provider websites. Availability varies.">
 <link rel="canonical" href="https://mblackketter1976-bit.github.io/Sully-tv/">
@@ -24,7 +47,6 @@
 <meta property="og:image" content="https://mblackketter1976-bit.github.io/Sully-tv/sully-brand-192.png">
 <meta name="twitter:card" content="summary">
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -1237,6 +1259,8 @@ body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramPlay:focus-visible,
 @media(max-width:600px){body:not(.sullyKidsMode) .sullyFeaturedHero{min-height:325px!important;padding:20px!important;justify-content:flex-end!important}body:not(.sullyKidsMode) .sullyFeaturedHero::before{inset:0!important;background-position:64% top!important;opacity:.76!important}body:not(.sullyKidsMode) .sullyFeaturedHero::after{background:linear-gradient(0deg,#101012 4%,#101012da 56%,#10101240 95%)!important}body:not(.sullyKidsMode) .sullyFeaturedHero h1{font-size:41px!important}body:not(.sullyKidsMode) .sullyFeaturedHero .sullyCleanActions{gap:5px!important}}
 
 /* Stage 2: schedule-first, concise programme guide. */
+.flicktownGuideViewNote{margin:0 0 12px;font-size:13px;line-height:1.45}.flicktownGuideThen{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flicktownEmptyRoom p{margin:0 0 12px}html body .sullyMovieGenreButtons button[hidden]{display:none!important}
+html body #content :is(a[href],button,select,input,summary){scroll-margin:84px 16px 96px}.flicktownAvailabilityNote{border-left:3px solid #efc16b;padding-left:10px;font-size:14px}
 .sullyGuideViewTabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;scrollbar-width:none}
 .sullyGuideViewTabs .sullyGuideViewButton{min-height:44px!important;flex:none!important;border-radius:22px!important;background:#202126!important;border:0!important;padding:8px 14px!important;color:#ddd!important;font-size:13px!important;box-shadow:none!important}.sullyGuideViewTabs .sullyGuideViewButton[aria-pressed=true]{background:#efc16b!important;color:#151515!important}
 .sullyGuideOnNow h2{font-size:20px;margin:18px 0 10px}.sullyGuideNowRail{display:flex;overflow-x:auto;gap:10px;padding:2px 0 10px;scroll-snap-type:x proximity}
@@ -1319,6 +1343,9 @@ body #viewer.sullyTheaterPlayer:not([hidden]){position:fixed!important;inset:0!i
 @media(max-width:560px){.sullyHousePromoGrid{grid-template-columns:1fr;gap:8px}.sullyHousePromo{min-height:76px;padding:11px 13px!important;gap:11px}.sullyHousePromoMark{flex-basis:36px;height:36px}}
 </style>
 <link rel="stylesheet" href="house-ads.css">
+<link rel="stylesheet" href="features/time-budget.css">
+<link rel="stylesheet" href="features/pass-the-remote.css">
+<link rel="stylesheet" href="features/couch-mode.css">
 <style>.sullyHouseInterview{display:flex!important;align-items:center;gap:9px;margin-top:9px;width:fit-content;max-width:100%;color:#e8e9ee!important;text-decoration:none!important;font-size:13px;line-height:1.35;background:#ffffff09;border:1px solid #ffffff20;padding:9px 13px;border-radius:22px;min-height:44px}.sullyHouseInterview:hover,.sullyHouseInterview:focus-visible{border-color:#ffffff80}.sullyHouseInterview span:first-child{color:#f1d195}.sullyHouseInterview small{color:#c5c5cb;font-size:11px}@media(max-width:440px){.sullyHouseInterview{flex-wrap:wrap;gap:5px 8px;border-radius:12px}.sullyHouseInterview small{margin-left:18px;flex-basis:100%}}</style>
 <style>.sullyShelfTitleBlock{min-width:0;flex:1}.sullyShelfTitleBlock small{display:block;color:#a8aab4;font-size:11px;line-height:1.25;margin-top:3px}.sullyDemandLanguageTabs{padding:3px 0 5px!important}.sullyDemandLanguageTabs .sullyDemandChip{font-size:13px!important;min-height:36px!important;padding:7px 10px!important}.sullyDemandLanguageTabs .sullyDemandChip small{font-size:10px;color:inherit!important;opacity:.78}.sullyRoomLanguages .sullyDemandChip{min-height:40px!important;font-weight:600!important}.sullyRoomLanguages small{flex-basis:100%;color:#aaaeb9}</style>
 <style id="flicktownGuideClean20261223">
@@ -1460,7 +1487,7 @@ html body:not(.sullyKidsMode) .flicktownRoomExpanded .sullyShelfArrow{display:no
 </style>
 <style id="flicktownArtworkCollection20261223">
 /* Unique, original full-color editorial covers for titles without verified official artwork. */
-html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"]::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:url("assets/flicktown-illustrations-20261223.png")!important;background-size:300% auto!important;background-position:var(--flicktown-art-x) var(--flicktown-art-y)!important;background-repeat:no-repeat!important}
+html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"]::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:url("assets/flicktown-illustrations-20261223.webp")!important;background-size:300% auto!important;background-position:var(--flicktown-art-x) var(--flicktown-art-y)!important;background-repeat:no-repeat!important}
 html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"] .flicktownProgramKicker{background:rgba(10,12,18,.65);border-radius:4px;padding:4px 6px;font-size:9px;letter-spacing:.06em;color:#fff!important}
 html body:not(.sullyKidsMode) .sullyCinematicProgram .sullyProgramArt[data-cover-kind="illustration"] strong{font-family:inherit!important;font-size:clamp(15px,1.5vw,20px)!important;font-weight:750!important;text-shadow:0 1px 10px #000!important}
 .flicktownArtworkCredit{color:#aeb6c3;font-size:12px;line-height:1.55}
@@ -1541,7 +1568,7 @@ html body:not(.sullyKidsMode) .flicktownPulseCard{display:flex!important;flex-di
 .flicktownPulseCover[data-art-kind="title"][data-graphic="2"]::before{background:linear-gradient(32deg,transparent 49%,hsl(var(--pulse-hue2) 80% 65% / .7) 49.3% 50.5%,transparent 51%),repeating-linear-gradient(130deg,transparent 0 14%,#fff1 14.3% 14.7%,transparent 15%),radial-gradient(ellipse at 15% 5%,hsl(var(--pulse-hue2) 75% 50%),hsl(var(--pulse-hue) 53% 20%) 55%,#080d17 85%)}
 .flicktownPulseCover[data-art-kind="title"][data-graphic="3"]::before{background:radial-gradient(circle at 51% 30%,hsl(var(--pulse-hue2) 87% 77% / .85) 0 12%,hsl(var(--pulse-hue2) 70% 52% / .4) 13% 20%,transparent 40%),linear-gradient(154deg,transparent 42%,hsl(var(--pulse-hue) 45% 33%) 43% 56%,transparent 57%),linear-gradient(20deg,#060c16,hsl(var(--pulse-hue) 60% 31%) 70%,#111a2f)}
 .flicktownPulseCover[data-art-kind="illustration"]::before{background-image:url("assets/flicktown-chart-illustrations-a.webp");background-size:auto 200%;background-position:var(--pulse-atlas-x) var(--pulse-atlas-y);background-repeat:no-repeat}
-.flicktownPulseCover[data-art-kind="catalog-illustration"]::before{background-image:url("assets/flicktown-illustrations-20261223.png");background-size:300% auto;background-position:var(--pulse-atlas-x) var(--pulse-atlas-y);background-repeat:no-repeat}
+.flicktownPulseCover[data-art-kind="catalog-illustration"]::before{background-image:url("assets/flicktown-illustrations-20261223.webp");background-size:300% auto;background-position:var(--pulse-atlas-x) var(--pulse-atlas-y);background-repeat:no-repeat}
 .flicktownPulseCover[data-art-kind="illustration"][data-atlas="B"]::before{background-image:url("assets/flicktown-chart-illustrations-b.webp")}
 .flicktownPulseCover[data-art-kind="tvmaze"]::before,.flicktownPulseCover[data-art-kind="historic"]::before{display:none}
 .flicktownPulseCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
@@ -1782,7 +1809,7 @@ html body #sullyNavigationDock #sullyCategories[aria-expanded="true"] span{trans
 <p class="hint" id="installHelp">Free shortcut for Android, iPhone and tablets.</p>
 </section>
 <small>Your world. Your channels.</small>
- <button id="flicktownGuideLaunch" type="button" aria-label="Open Flicktown Guide" aria-expanded="false" aria-controls="flicktownGuidePanel"><span aria-hidden="true">✦</span> Guide</button>
+ <button id="flicktownGuideLaunch" type="button" aria-label="Ask Flicktown Guide" aria-expanded="false" aria-controls="flicktownGuidePanel"><span aria-hidden="true">✦</span> Ask</button>
  <a id="flicktownLunaLink" href="https://www.youtube.com/@mblackketter" target="_blank" rel="noopener noreferrer" aria-label="YouTube · Luna on the Streets" title="YouTube · Luna on the Streets"><span class="flicktownLunaPlatform">YouTube ·</span><span class="flicktownLunaName">Luna on the Streets</span></a>
 </div>
 
@@ -1806,7 +1833,7 @@ html body #sullyNavigationDock #sullyCategories[aria-expanded="true"] span{trans
 <button id="sullyHome" onclick="sullyGoHome()" aria-label="Go to Flicktown home"><span aria-hidden="true">⌂</span>Home</button>
 <button id="sullyLive" onclick="sullyCategory('🇺🇸 USA')" aria-label="Live TV"><span aria-hidden="true">◉</span>Live TV</button>
 <button id="sullyTop100" onclick="sullyOpenChart()" aria-label="Top 100"><span aria-hidden="true">✦</span>Top 100</button>
-<button id="sullyDemand" onclick="sullyCategory('🍿 On Demand')" aria-label="On Demand"><span aria-hidden="true">▶</span>Movies</button>
+<button id="sullyDemand" onclick="sullyCategory('🍿 On Demand')" aria-label="Browse On Demand"><span aria-hidden="true">▶</span>Browse</button>
 <button id="sullySaved" onclick="sullyCategory('❤️ Favorites')" aria-label="My List"><span aria-hidden="true">♡</span>My List</button>
 <button id="sullyCategories" onclick="sullyMenu()" aria-controls="sullyMenu" aria-expanded="false" aria-label="Categories">Categories<span aria-hidden="true">▾</span></button>
 </nav><div id="sullyMenu" class="sullyMenu" role="region" aria-label="Categories and tools" hidden></div>
@@ -1866,10 +1893,15 @@ function sullyEvidence(list){return Array.isArray(list)&&list.length>0&&list.eve
 function sullyLoadRights(){
  if(!sullyRightsPromise)sullyRightsPromise=fetch("./data/playback-permissions.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
   if(d?.version===1&&d.mode==="default-deny"&&Array.isArray(d.direct)&&Array.isArray(d.externalChannels))sullyRightsData=d;
+  if(flicktownHasGrants("live"))flicktownLoadHls();
   return sullyRightsData;
  }).catch(()=>sullyRightsData);
  return sullyRightsPromise;
 }
+// The live player library and the playable catalogue load only when a reviewed grant could use them.
+function flicktownHasGrants(kind){return sullyRightsData.direct.some(g=>g?.kind===kind&&!!sullySourceGrant(kind,g.id,g.sourceUrl))}
+let flicktownHlsPending=null;
+function flicktownLoadHls(){if(!flicktownHlsPending)flicktownHlsPending=new Promise(done=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";s.onload=s.onerror=()=>{flicktownHlsPending=Promise.resolve();flicktownHlsPending.settled=true;done()};document.head.append(s)});return flicktownHlsPending}
 function sullySourceGrant(kind,id,url,action="stream"){
  if(!sullyMediaUrl(url))return null;
  const grants=sullyRightsData.direct.filter(g=>g.kind===kind&&g.id===id&&g.sourceUrl===url);
@@ -1920,7 +1952,10 @@ const tabs=[
 "🌎 Worldwide",
 "❤️ Favorites",
 "📋 TV Guide",
-"🆕 Recently Added"
+"🆕 Recently Added",
+"⏱️ I Have Time",
+"🤝 Pass the Remote",
+"🛋️ Couch Mode"
 ];
 
 let tab="🏠 Home";
@@ -2013,21 +2048,152 @@ $("notice").textContent=text||"";
 
 /* Jump directly to the selected category, below the sticky header. */
 
-const sullyScreenHistory=[];
-function sullyRememberScreen(){
- const entry={tab,viewerVisible:!$("viewer").hidden,scrollY:window.scrollY};
- const last=sullyScreenHistory[sullyScreenHistory.length-1];
- if(!last||last.tab!==entry.tab||last.viewerVisible!==entry.viewerVisible)sullyScreenHistory.push(entry);
- if(sullyScreenHistory.length>30)sullyScreenHistory.shift();
- sullyUpdateBack();
+// Each room, search and filter has its own address, so browser Back, reload, sharing and TV remotes behave normally.
+// Slugs never expose the internal family-named room IDs.
+const flicktownRoomSlugs={"🏠 Home":"home","🔥 Trending":"top100","🧸 Kids TV (2–8)":"kids","📱 Streaming Platforms":"services","☰ More Channels":"channels","💖 Nicol's Station":"lifestyle","🎤 Mike's Standup":"stand-up","🔎 Michele's Murder Mystery Channel":"crime","🍥 Summy's Anime":"anime","⭐ Featured":"featured","🇺🇸 USA":"live","👻 Robinson's Horror Channel":"horror","🍿 On Demand":"on-demand","📚 Library":"library","🔴 My Recordings":"recordings","▶ Continue Watching":"continue","📍 Local News":"news","🏆 Sports":"sports","🧠 Documentaries":"documentaries","🎬 Movies":"movie-channels","🎀 Hello Kitty":"hello-kitty","🏰 Disney":"disney","🦸 Marvel":"marvel","⚡ DC":"dc","⭐ Reality":"reality","🌎 Foreign":"international","❤️ Favorites":"my-list","📋 TV Guide":"guide","🆕 Recently Added":"new","⏱️ I Have Time":"time","🤝 Pass the Remote":"together","🛋️ Couch Mode":"couch"};
+const flicktownSlug=v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const flicktownRoomFromSlug=slug=>tabs.find(t=>flicktownRoomSlugs[t]===slug)||null;
+// Self-contained rooms live in features/*.js. Their whole state is the query string of their address.
+const flicktownFeatures=new Map();let flicktownFeatureQuery="";
+function flicktownRegisterFeature(room,render){flicktownFeatures.set(room,render);if(tab===room&&flicktownRouteReady&&!flicktownSearchActive())globalThis.render()}
+function flicktownSetFeatureQuery(params,step=false){flicktownFeatureQuery=params.toString();flicktownCommitRoute(!step,step)}
+function flicktownOpenFeature(room,query=""){sullyCategory(room,null,query)}
+const flicktownFeatureRooms=new Set(["⏱️ I Have Time","🤝 Pass the Remote","🛋️ Couch Mode"]);
+// Shared entry points on Home. Each feature adds one button.
+const flicktownTools=[["⏱️","I have 47 minutes","See what finishes in time",()=>flicktownOpenFeature("⏱️ I Have Time")],["🤝","Pass the Remote","Two people, one good match",()=>flicktownOpenFeature("🤝 Pass the Remote")],["🛋️","Couch Mode","Big type for the TV",()=>flicktownOpenFeature("🛋️ Couch Mode")]];
+function flicktownToolStrip(root){
+ const strip=document.createElement("section");strip.className="flicktownToolStrip";strip.setAttribute("aria-label","Ways to choose");
+ for(const [icon,name,hint,open] of flicktownTools){const b=sullyAction("",open,"flicktownTool"),i=document.createElement("span"),t=document.createElement("span"),n=document.createElement("strong"),h=document.createElement("small");i.textContent=icon;i.setAttribute("aria-hidden","true");n.textContent=name;h.textContent=hint;t.append(n,h);b.append(i,t);strip.append(b)}
+ root.append(strip);
 }
-function sullyUpdateBack(){
- const btn=$("sullyBack");
- if(btn)btn.disabled=!sullyScreenHistory.length&&!$("content").dataset.sullySearchActive;
+const flicktownStaticRooms=new Set(["⏱️ I Have Time","🤝 Pass the Remote","🛋️ Couch Mode","🏠 Home","🔥 Trending","📱 Streaming Platforms","🍿 On Demand","📚 Library","🔴 My Recordings"]);
+let flicktownSearch=null,flicktownRouteReady=false,flicktownRouting=false,flicktownRoute="",flicktownRouteIndex=0,flicktownSkipPop=false;
+let flicktownChannelsLoaded=false,flicktownPendingFilters=null,flicktownGuideRedraw=null,flicktownScrollGoal=null;
+function flicktownSearchActive(){return !!$("content").dataset.sullySearchActive&&!!flicktownSearch}
+function flicktownLeaveSearch(){delete $("content").dataset.sullySearchActive;flicktownSearch=null}
+function flicktownBuildRoute(){
+ const params=new URLSearchParams(),set=(key,value,skip="all")=>{if(value&&value!==skip)params.set(key,value)};
+ let parts=[flicktownRoomSlugs[tab]||"home"];
+ if(flicktownSearchActive()){
+  parts=["search"];if(flicktownSearch.more)params.set("more","1");
+  if(tab!=="🏠 Home")params.set("in",flicktownRoomSlugs[tab]);if(tab==="🍿 On Demand")set("lang",sullyDemandLanguage);
+ }else if(tab==="🔥 Trending"){if(flicktownChartMode!=="viral")parts.push(flicktownChartMode)}
+ else if(tab==="🍿 On Demand"){
+  if(sullyDemandKind!=="all"||sullyDemandCollection)parts.push(sullyDemandKind);if(sullyDemandCollection)parts.push(sullyDemandCollection);
+  set("lang",sullyDemandLanguage);set("genre",sullyDemandGenre);set("year",sullyDemandYear);set("length",sullyDemandRuntime);set("source",sullyDemandAccess);set("age",sullyFamilyAge);
+  if(sullyDemandLimit>36)params.set("show",String(sullyDemandLimit));
+ }else if(tab==="📋 TV Guide"){if(sullyGuideForeign)params.set("region","international");set("view",sullyGuideView,"watch")}
+ else{
+  const options=tab==="🎬 Movies"?sullyMovieGenres:sullySubcategories[tab],chosen=tab==="🎬 Movies"?sullyMovieGenre:sullySubSelection[tab];
+  if(options&&chosen&&chosen!==options[0][0])parts.push(flicktownSlug(chosen));
+  if(tab==="🌎 Foreign")set("lang",sullyEnglishOnly?"en":sullySelectedLanguage);
+  if(!flicktownStaticRooms.has(tab)){set("sort",$("sort").value,"featured");set("country",$("country").value||flicktownPendingFilters?.country);set("category",$("category").value||flicktownPendingFilters?.category)}
+ }
+ const addressParams=!flicktownSearchActive()&&flicktownFeatureRooms.has(tab)?new URLSearchParams(flicktownFeatureQuery):params;
+ // Couch search retains only a mode marker; text remains in history.state, never the URL.
+ if(addressParams.has("find"))addressParams.set("find","");
+ for(const secret of ["q","code","with"])addressParams.delete(secret);
+ const query=addressParams.toString();return "#/"+parts.map(encodeURIComponent).join("/")+(query?"?"+query:"");
 }
+function flicktownParseRoute(hash){
+ if(!/^#\/./.test(hash||""))return null;
+ const [path,query=""]=hash.slice(2).split(/\?(.*)/s),parts=path.split("/").map(p=>{try{return decodeURIComponent(p)}catch(e){return ""}}),params=new URLSearchParams(query);
+ const from=flicktownRoomFromSlug(params.get("in")),room=parts[0]==="search"?(from&&!flicktownFeatureRooms.has(from)?from:"🏠 Home"):flicktownRoomFromSlug(parts[0]);
+ return room?{room,parts,params,search:parts[0]==="search"}:null;
+}
+function flicktownPrivateRouteState(){
+ const fp=new URLSearchParams(flicktownFeatureQuery);
+ return {flicktownPrivateQ:flicktownSearchActive()?String(flicktownSearch.q).slice(0,160):null,
+ flicktownPrivateFind:tab==="🛋️ Couch Mode"&&fp.has("find")?String(fp.get("find")||"").slice(0,60):null};
+}
+function flicktownCommitRoute(replace=false,step=false){
+ if(!flicktownRouteReady||flicktownRouting)return;
+ const next=flicktownBuildRoute(),privateState=flicktownPrivateRouteState(),old=window.history.state||{};
+ const samePrivate=Object.entries(privateState).every(([key,value])=>(old[key]??null)===value);
+ if(next===flicktownRoute&&samePrivate)return;
+ const path=next.split("?")[0],samePlace=path===flicktownRoute.split("?")[0]&&path!=="#/search";
+ if(replace||samePlace&&!step)window.history.replaceState({...window.history.state,...privateState,flicktown:flicktownRouteIndex},"",next);
+ else{
+  window.history.replaceState({...window.history.state,flicktown:flicktownRouteIndex,y:window.scrollY},"");
+  window.history.pushState({...privateState,flicktown:++flicktownRouteIndex,y:0},"",next);flicktownScrollGoal=null;flicktownPendingFilters=null;
+ }
+ flicktownRoute=next;sullyUpdateBack();
+}
+function flicktownApplyRoute(route){
+ flicktownRouting=true;
+ try{
+  const {params,parts}=route,get=(key,fallback="all")=>params.get(key)||fallback;
+  flicktownLeaveSearch();sullyHideSuggestions();$("sullyMenu").hidden=true;$("search").value="";page=0;tab=route.room;
+  $("sort").value=[...$("sort").options].some(o=>o.value===params.get("sort"))?params.get("sort"):"featured";$("country").value="";$("category").value="";flicktownPendingFilters=null;
+  if(tab==="🍿 On Demand"){
+   sullyDemandLanguage=get("lang");
+   if(!route.search){
+    sullyDemandKind=["all","movie","show","documentary","short","sources"].includes(parts[1])?parts[1]:"all";sullyDemandCollection=Object.hasOwn(sullyCollectionNames,parts[2]||"")?parts[2]:null;
+    sullyDemandGenre=get("genre");sullyDemandYear=get("year");sullyDemandRuntime=get("length");sullyDemandAccess=get("source");sullyFamilyAge=["0-3","4-7","8-12","13+","unknown"].includes(params.get("age"))?params.get("age"):"all";
+    sullyDemandLimit=Math.min(720,Math.max(36,parseInt(params.get("show"),10)||36));
+   }
+  }
+  flicktownFeatureQuery=!route.search&&flicktownFeatureRooms.has(tab)?params.toString():"";
+  if(tab==="🛋️ Couch Mode"&&params.has("find")){
+   const restored=new URLSearchParams(flicktownFeatureQuery);restored.set("find",String(window.history.state?.flicktownPrivateFind??params.get("find")??"").slice(0,60));flicktownFeatureQuery=restored.toString()
+  }
+  if(tab==="🔥 Trending")flicktownChartMode=flicktownCharts.some(c=>c[0]===parts[1])?parts[1]:"viral";
+  if(tab==="📋 TV Guide"){sullyGuideForeign=params.get("region")==="international";sullyGuideView=["all","favorites","recent","hidden"].includes(params.get("view"))?params.get("view"):"watch"}
+  if(tab==="🎬 Movies")sullyMovieGenre=sullyMovieGenres.find(g=>flicktownSlug(g[0])===parts[1])?.[0]||"All Movies";
+  else if(sullySubcategories[tab])sullySubSelection[tab]=sullySubcategories[tab].find(g=>flicktownSlug(g[0])===parts[1])?.[0]||sullySubcategories[tab][0][0];
+  if(!flicktownStaticRooms.has(tab)&&!route.search&&(params.get("country")||params.get("category"))){flicktownPendingFilters={country:params.get("country")||"",category:params.get("category")||""};flicktownApplyPendingFilters()}
+  nav();
+  if(tab==="🌎 Foreign"){const lang=get("lang");sullyEnglishOnly=lang==="en";sullySelectedLanguage=lang}
+  const q=route.search?String(window.history.state?.flicktownPrivateQ??params.get("q")??"").trim().slice(0,160):"";
+  if(q){$("search").value=q;if(params.get("more"))sullyTitleSearch(q);else sullySimpleSearch(q)}else render();
+ }finally{flicktownRouting=false}
+ flicktownRoute=flicktownBuildRoute();
+ // A feature may tidy its own address while it draws, for example to take a shared code out of it.
+ if(!route.search&&flicktownFeatureRooms.has(tab)&&flicktownFeatureQuery!==route.params.toString())window.history.replaceState({...window.history.state,...flicktownPrivateRouteState(),flicktown:flicktownRouteIndex},"",flicktownRoute);
+ sullySavePlace();sullyUpdateBack();
+}
+// Country and category menus fill in after the channel list arrives; keep a requested filter until then.
+function flicktownApplyPendingFilters(){
+ if(!flicktownPendingFilters)return;let waiting=false;
+ for(const id of ["country","category"]){const v=flicktownPendingFilters[id];if(!v)continue;if([...$(id).options].some(o=>o.value===v))$(id).value=v;else waiting=true}
+ if(!waiting||flicktownChannelsLoaded)flicktownPendingFilters=null;
+}
+function flicktownRestoreScroll(y){
+ const goal=flicktownScrollGoal={y:Math.max(0,Number(y)||0),until:Date.now()+3000};
+ const step=()=>{if(flicktownScrollGoal!==goal)return;window.scrollTo({top:goal.y,behavior:"instant"});if(Math.abs(window.scrollY-goal.y)<2||Date.now()>goal.until){flicktownScrollGoal=null;return}setTimeout(step,60)};step();
+}
+for(const type of ["wheel","touchstart","pointerdown","keydown"])window.addEventListener(type,()=>{flicktownScrollGoal=null},{passive:true,capture:true});
+// Back closes whatever is open on top before it leaves the page underneath.
+function flicktownCloseTop(){
+ const overlay=[...document.querySelectorAll(".sullyInfoOverlay")].pop();
+ if(overlay){(overlay.querySelector(".sullyInfoClose")||{click(){overlay.remove()}}).click();return true}
+ if(!$("viewer").hidden){stopVideo();return true}
+ if(!$("sullyMenu").hidden){sullyCloseMenu(true);return true}
+ const helper=$("flicktownGuidePanel");if(helper&&!helper.hidden){helper.querySelector(".flicktownGuideClose").click();return true}
+ return false;
+}
+window.addEventListener("popstate",event=>{
+ if(!flicktownRouteReady)return;
+ const index=Number.isInteger(event.state?.flicktown)?event.state.flicktown:null;
+ if(flicktownSkipPop){flicktownSkipPop=false;return}
+ if(index!==null&&index<flicktownRouteIndex&&flicktownCloseTop()){flicktownSkipPop=true;window.history.go(flicktownRouteIndex-index);return}
+ const route=flicktownParseRoute(location.hash);
+ if(index===null){flicktownRouteIndex++;window.history.replaceState({...window.history.state,flicktown:flicktownRouteIndex,y:0},"")}else flicktownRouteIndex=index;
+ flicktownApplyRoute(route||flicktownParseRoute("#/home"));flicktownRestoreScroll(event.state?.y);
+});
+function flicktownFocusKey(){const e=document.activeElement;return e&&$("content").contains(e)&&e.getAttribute("aria-label")?{tag:e.tagName,label:e.getAttribute("aria-label")}:null}
+function flicktownRefocus(key){if(!key)return false;const el=[...$("content").querySelectorAll(key.tag)].find(x=>x.getAttribute("aria-label")===key.label);if(el)el.focus({preventScroll:true});return !!el}
+// Background data must refresh the open view without moving the visitor, losing a search or stealing focus.
+function flicktownChannelsReady(){
+ flicktownChannelsLoaded=true;flicktownApplyPendingFilters();flicktownCoverGuide();document.dispatchEvent(new Event("flicktownchannels"));
+ if(flicktownSearchActive()){if($("search").value.trim()!==flicktownSearch.q)return}
+ else if(flicktownStaticRooms.has(tab))return;
+ else if(tab==="📋 TV Guide"&&!sullyGuideForeign&&flicktownGuideRedraw){flicktownGuideRedraw();return}
+ const y=window.scrollY,key=flicktownFocusKey();render();window.scrollTo({top:y,behavior:"instant"});flicktownRefocus(key);
+}
+function sullyUpdateBack(){const btn=$("sullyBack");if(btn)btn.disabled=flicktownRouteIndex<1&&!flicktownSearchActive()}
 function sullyGoHome(){
- if(tab!=="🏠 Home"||!$("viewer").hidden||$("content").dataset.sullySearchActive)sullyRememberScreen();
- delete $("content").dataset.sullySearchActive;
+ flicktownLeaveSearch();
  tab="🏠 Home";page=0;
  $("search").value="";sullyHideSuggestions();
  const menu=$("sullyMenu");if(menu)menu.hidden=true;
@@ -2035,20 +2201,7 @@ function sullyGoHome(){
  nav();render();sullySavePlace();sullyUpdateBack();
  window.scrollTo({top:0,behavior:"instant"});
 }
-function sullyGoBack(){
- const wasSearch=!!$("content").dataset.sullySearchActive;
- const previous=sullyScreenHistory.pop();
- delete $("content").dataset.sullySearchActive;
- if(!previous){if(wasSearch){$("search").value="";nav();render();sullyUpdateBack()}else sullyGoHome();return}
- sullyHideSuggestions();
- tab=previous.tab;page=0;$("search").value="";
- const menu=$("sullyMenu");if(menu)menu.hidden=true;
- nav();render();sullySavePlace();
- if(!previous.viewerVisible&& !$("viewer").hidden){$("viewer").hidden=true;try{player.pause()}catch(e){}}
- else if(previous.viewerVisible&&current){$("viewer").hidden=false}
- sullyUpdateBack();
- requestAnimationFrame(()=>{if(tab===previous.tab&&!$("content").dataset.sullySearchActive)window.scrollTo({top:Math.max(0,previous.scrollY),behavior:"instant"})});
-}
+function sullyGoBack(){if(flicktownRouteIndex>0)window.history.back();else sullyGoHome()}
 
 
 /* Sully navigation suite */
@@ -2136,8 +2289,7 @@ async function sullyCatalogLookup(q,slot,generation){
 }
 
 function sullyTitleSearch(q){
- if(!$("content").dataset.sullySearchActive){sullyRememberScreen()}
- $("content").dataset.sullySearchActive="1";
+ $("content").dataset.sullySearchActive="1";flicktownSearch={q,more:true};flicktownCommitRoute();
  const generation=++sullySearchGeneration;
  const root=$("content");root.replaceChildren();$("more").hidden=true;$("filters").hidden=true;
  const h=document.createElement("h2");h.textContent="🔎 Search results for “"+q+"”";root.append(h);
@@ -2167,8 +2319,8 @@ function sullyTitleSearch(q){
   const title=document.createElement("h3");title.textContent="🎬 Matches and suggested titles — official viewing links";section.append(title);
   matches.forEach(item=>{
    const a=document.createElement("a");a.className="sullyProgramButton";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
-   const name=document.createElement("strong");name.textContent="▶ "+item.title+(item.year?" ("+item.year+")":"");
-   const info=document.createElement("small");info.textContent=[item.kind==="show"?"TV series":"Movie",item.provider,item.access].filter(Boolean).join(" · ");
+   const name=document.createElement("strong");const available=flicktownAvailability(item);name.textContent=(available.watchable?"▶ ":"ⓘ ")+item.title+(item.year?" ("+item.year+")":"");
+   const info=document.createElement("small");info.textContent=[item.kind==="show"?"TV series":"Movie",item.provider,available.watchable?item.access:available.label].filter(Boolean).join(" · ");
    a.append(name,info);section.append(a);
   });
   panel.replaceChildren();
@@ -2286,8 +2438,7 @@ function sullyTitleSearch(q){
 }
 
 function sullySimpleSearch(q){
- if(!$("content").dataset.sullySearchActive)sullyRememberScreen();
- $("content").dataset.sullySearchActive="1";
+ $("content").dataset.sullySearchActive="1";flicktownSearch={q,more:false};flicktownCommitRoute();
  const root=$("content");root.replaceChildren();$("filters").hidden=true;$("more").hidden=true;$("status").textContent="";
  const heading=document.createElement("h1");heading.textContent="Search: "+q;root.append(heading);
  const sections={titles:document.createElement("section"),live:document.createElement("section"),stations:document.createElement("section"),providers:document.createElement("section")};
@@ -2299,6 +2450,7 @@ function sullySimpleSearch(q){
  const score=i=>Math.max(sullySearchScore(i.title||i.name||"",q),...((i.aliases||[]).map(a=>sullySearchScore(a,q))),((i.genres||[]).some(g=>String(g).toLowerCase()===q.toLowerCase())?65:0));
  function paint(){
   if(!filter.isConnected||$("search").value.trim()!==q)return;
+  const focus=flicktownFocusKey()||(filter.contains(document.activeElement)?{chip:document.activeElement.textContent}:null);
   filter.replaceChildren();for(const [key,label] of [["all","All"],["titles","Free here"],["live","Program guide"],["stations","Channels"],["providers","Providers"]]){
    const b=sullyAction(label,()=>{selected=key;paint()},"sullyDemandChip");b.setAttribute("aria-pressed",String(selected===key));b.classList.toggle("selected",selected===key);filter.append(b)
   }
@@ -2307,12 +2459,13 @@ function sullySimpleSearch(q){
    if(section.hidden)continue;sullyRowTitle(section,sectionTitle[key]);
    const grid=document.createElement("div");grid.className=key==="stations"?"rail sullyRoomChannelRail":key==="live"?"sullySearchGuideResults":"sullyCleanProgramGrid";
    if(key==="stations")results[key].forEach(g=>grid.append(sullyGroupCard(g)));
-   else if(key==="live")results[key].forEach(({c,p})=>{const b=sullyAction("",()=>sullyGuideProgramDetails(c,p),"sullySearchGuideCard");const title=document.createElement("strong");title.textContent=p.title;const meta=document.createElement("span");const active=Date.parse(p.start)<=Date.now()&&Date.now()<Date.parse(p.end);meta.textContent=c.name+" · "+(active?"On now · "+Math.ceil((Date.parse(p.end)-Date.now())/60000)+" min left":new Date(p.start).toLocaleDateString()+" · "+sullyGuideTime(p.start));b.append(title,meta);grid.append(b)});
+   else if(key==="live")results[key].forEach(({c,p,linked})=>{const b=sullyAction("",()=>sullyGuideProgramDetails(c,p),"sullySearchGuideCard");const title=document.createElement("strong");title.textContent=p.title;const meta=document.createElement("span");const active=Date.parse(p.start)<=Date.now()&&Date.now()<Date.parse(p.end);meta.textContent=c.name+" · "+(active?"On now · "+Math.ceil((Date.parse(p.end)-Date.now())/60000)+" min left":new Date(p.start).toLocaleDateString()+" · "+sullyGuideTime(p.start))+(linked?"":" · Listing only, no watch link yet");b.append(title,meta);grid.append(b)});
    else results[key].forEach(x=>grid.append(sullyProgramCard(x,key==="providers")));
    section.append(grid)
   }
   const total=Object.values(results).reduce((n,x)=>n+x.length,0),visible=selected==="all"?total:results[selected].length;
-  count.textContent=loaded?(visible?visible+" matching result"+(visible===1?"":"s"):"No matching results in this view. Try another filter or search more providers."):"Searching titles and guide…"
+  count.textContent=loaded?(visible?visible+" matching result"+(visible===1?"":"s"):"No matching results in this view. Try another filter or search more providers."):"Searching titles and guide…";
+  if(focus?.chip)[...filter.children].find(b=>b.textContent===focus.chip)?.focus({preventScroll:true});else if(focus&&document.activeElement===document.body)flicktownRefocus(focus);
  }
  const domestic=c=>sullyChannelInRoom(c)&&streams.has(c.id)&&!unavailable.has(c.id)&&!sullyFailed(c.id);
  // Global title search uses the same audio-language semantics as On Demand.
@@ -2322,8 +2475,8 @@ function sullySimpleSearch(q){
  Promise.allSettled([sullyGetPlayable(),sullyGetProviderTitles(),sullyLoadGuideData()]).then(([direct,links,guide])=>{
   if(!filter.isConnected||$("search").value.trim()!==q)return;
   if(direct.status==="fulfilled")results.titles=direct.value.filter(i=>titleLanguage(i)&&score(i)>=55).sort((a,b)=>score(b)-score(a)).slice(0,48);
-  if(links.status==="fulfilled")results.providers=links.value.filter(i=>i.kind!=="archive"&&flicktownHttps(i.url)&&titleLanguage(i)&&score(i)>=55).sort((a,b)=>Number(/^Free/.test(b.access))-Number(/^Free/.test(a.access))||score(b)-score(a)).slice(0,24);
-  if(guide.status==="fulfilled"){const now=Date.now(),best=[];channels.filter(domestic).forEach(c=>sullyGuidePrograms(c).forEach(p=>{if(Date.parse(p.end)>now&&score(p)>=55)best.push({c,p})}));results.live=best.sort((a,b)=>Number(Date.parse(b.p.start)<=now)-Number(Date.parse(a.p.start)<=now)||score(b.p)-score(a.p)||Date.parse(a.p.start)-Date.parse(b.p.start)).slice(0,36)}
+  if(links.status==="fulfilled")results.providers=links.value.filter(i=>i.kind!=="archive"&&flicktownHttps(i.url)&&titleLanguage(i)&&score(i)>=55).sort((a,b)=>Number(flicktownWatchable(b))-Number(flicktownWatchable(a))||Number(/^Free/.test(b.access))-Number(/^Free/.test(a.access))||score(b)-score(a)).slice(0,24);
+  if(guide.status==="fulfilled"){const now=Date.now(),best=[];(guideChannels.length?guideChannels:channels).filter(c=>sullyGuideData?.channels?.[c.id]&&sullyChannelInRoom(c)&&!unavailable.has(c.id)&&!sullyFailed(c.id)).forEach(c=>{const linked=Number(sullyChannelAccess(c)!=="pending");sullyGuidePrograms(c).forEach(p=>{if(Date.parse(p.end)>now&&score(p)>=55)best.push({c,p,linked})})});results.live=best.sort((a,b)=>b.linked-a.linked||Number(Date.parse(b.p.start)<=now)-Number(Date.parse(a.p.start)<=now)||score(b.p)-score(a.p)||Date.parse(a.p.start)-Date.parse(b.p.start)).slice(0,36)}
   loaded=true;paint();
  });
  root.append(sullyAction("Search more providers",()=>sullyTitleSearch(q)));
@@ -2333,11 +2486,11 @@ sullyHideSuggestions();
 if(e)e.preventDefault();
 page=0;
 const input=$("search");const q=input.value.trim();
-if(q)sullySimpleSearch(q);else render();
+if(q)sullySimpleSearch(q);else{flicktownLeaveSearch();render()}
 if(input)input.blur();
 jumpToCategory();
 }
-function sullyCategory(t,collection=null){sullyDemandCollection=collection;if(t==="🌎 Worldwide")t="🌎 Foreign";sullyGuideForeign=false;if(t!=="🌎 Foreign"){$("country").value="";sullySelectedLanguage="all";sullyEnglishOnly=false;}$( "category").value="";document.body.classList.toggle("sullyKidsMode",t==="🧸 Kids TV (2–8)");if(t!==tab||$("content").dataset.sullySearchActive)sullyRememberScreen();delete $("content").dataset.sullySearchActive;tab=t;if(tab==="🎬 Movies")sullyMovieGenre="All Movies";page=0;$("search").value="";$("sullyMenu").hidden=true;nav();render();window.scrollTo({top:0,behavior:"instant"});sullySavePlace()}
+function sullyCategory(t,collection=null,featureQuery=""){sullyDemandCollection=collection;flicktownFeatureQuery=featureQuery;if(t==="🌎 Worldwide")t="🌎 Foreign";sullyGuideForeign=false;if(t!=="🌎 Foreign"){$("country").value="";sullySelectedLanguage="all";sullyEnglishOnly=false;}$( "category").value="";document.body.classList.toggle("sullyKidsMode",t==="🧸 Kids TV (2–8)");flicktownLeaveSearch();tab=t;if(tab==="🎬 Movies")sullyMovieGenre="All Movies";page=0;$("search").value="";$("sullyMenu").hidden=true;nav();render();window.scrollTo({top:0,behavior:"instant"});sullySavePlace()}
 function sullyBrowseDemand(kind="all",collection=null){
  sullyDemandKind=kind;sullyDemandLanguage="all";sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess="all";sullyFamilyAge="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand",collection);
 }
@@ -2363,6 +2516,7 @@ function sullyMenu(){
  ];
  let first=null;for(const [label,items] of collections){title(label);for(const [name,kind,key] of items){const b=choice(name,()=>navigate(()=>sullyBrowseDemand(kind,key)),true,tab==="🍿 On Demand"&&sullyDemandKind===kind&&sullyDemandCollection===key);if(!first)first=b}}
  const groups=[
+  ["Ways to choose",[...flicktownFeatureRooms]],
   ["Live TV & more",["🔥 Trending","📋 TV Guide","🌎 Foreign","🎬 Movies","🏆 Sports","📍 Local News","🧠 Documentaries","🧸 Kids TV (2–8)","⭐ Reality","⭐ Featured","🆕 Recently Added","☰ More Channels"]],
   ["Collections",["💖 Nicol's Station","🎤 Mike's Standup","🔎 Michele's Murder Mystery Channel","🍥 Summy's Anime","👻 Robinson's Horror Channel","🎀 Hello Kitty","🏰 Disney","🦸 Marvel","⚡ DC"]],
   ["Library and devices",["📚 Library","❤️ Favorites","▶ Continue Watching","🔴 My Recordings","📱 Streaming Platforms"]]
@@ -2383,8 +2537,9 @@ let sullyTouch=null;
 $("sullySwipe").addEventListener("touchstart",e=>{if(e.target.closest("button"))return;const t=e.changedTouches[0];sullyTouch=[t.clientX,t.clientY]},{passive:true});
 $("sullySwipe").addEventListener("touchend",e=>{if(!sullyTouch||e.target.closest("button"))return;const t=e.changedTouches[0],dx=t.clientX-sullyTouch[0],dy=t.clientY-sullyTouch[1];sullyTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)changeChannel(dx<0?1:-1)},{passive:true});
 function sullySavePlace(){try{localStorage.setItem("sully-last-place",JSON.stringify({tab,scrollY:window.scrollY,sort:$("sort").value,country:$("country").value,category:$("category").value}))}catch(e){}}
-let sullyScrollSave;window.addEventListener("scroll",()=>{clearTimeout(sullyScrollSave);sullyScrollSave=setTimeout(sullySavePlace,400)},{passive:true});window.addEventListener("pagehide",sullySavePlace);
-function sullyRestorePlace(){try{const p=JSON.parse(localStorage.getItem("sully-last-place")||"null");if(!p||!tabs.includes(p.tab)){nav();render();return;}tab=p.tab==="🌎 Worldwide"?"🌎 Foreign":p.tab;if(p.sort)$("sort").value=p.sort;if(p.country&&tab==="🌎 Foreign"&&[...$("country").options].some(o=>o.value===p.country))$("country").value=p.country;if(p.category&&[...$("category").options].some(o=>o.value===p.category))$("category").value=p.category;nav();render();setTimeout(()=>window.scrollTo({top:Math.max(0,p.scrollY||0),behavior:"instant"}),400)}catch(e){}}
+let sullyScrollSave;window.addEventListener("scroll",()=>{clearTimeout(sullyScrollSave);sullyScrollSave=setTimeout(flicktownSaveScroll,400)},{passive:true});window.addEventListener("pagehide",flicktownSaveScroll);
+function flicktownSaveScroll(){sullySavePlace();if(flicktownRouteReady&&!flicktownScrollGoal&&!flicktownSkipPop)window.history.replaceState({...window.history.state,flicktown:flicktownRouteIndex,y:window.scrollY},"")}
+function sullyRestorePlace(){try{const p=JSON.parse(localStorage.getItem("sully-last-place")||"null");if(!p||!tabs.includes(p.tab)){nav();render();return 0}tab=p.tab==="🌎 Worldwide"?"🌎 Foreign":p.tab;if(p.sort)$("sort").value=p.sort;nav();if(!flicktownStaticRooms.has(tab)&&(p.category||tab==="🌎 Foreign"&&p.country)){flicktownPendingFilters={country:tab==="🌎 Foreign"?p.country||"":"",category:p.category||""};flicktownApplyPendingFilters()}render();return p.scrollY||0}catch(e){nav();render();return 0}}
 
 function jumpToCategory(){
  const target=$("content");
@@ -2419,6 +2574,10 @@ function sullyTile(t,kind){
 function nav(){
  sullyApplyStationTheme();
  document.body.dataset.sullyRoom=tab;
+ // Couch Mode adds this class itself, so its page can never hide the normal controls without showing its own.
+ if(tab!=="🛋️ Couch Mode"&&document.body.classList.contains("flicktownCouch")){
+  document.body.classList.remove("flicktownCouch");document.body.dataset.sullyTheme=document.body.dataset.themeBeforeCouch||"classic";delete document.body.dataset.themeBeforeCouch;sullyRefreshScene();
+ }
  const n=$("nav");n.replaceChildren();
  if(tab!=="🌎 Foreign"){sullyEnglishOnly=false;sullySelectedLanguage="all";$("country").value="";}
  const selected=tab==="🏠 Home"?"sullyHome":tab==="🔥 Trending"?"sullyTop100":tab==="🍿 On Demand"||tab==="🎬 Movies"||tab==="📚 Library"?"sullyDemand":tab==="❤️ Favorites"||tab==="▶ Continue Watching"||tab==="🔴 My Recordings"?"sullySaved":tab==="🇺🇸 USA"||tab==="📋 TV Guide"||tab==="🌎 Foreign"||tab==="☰ More Channels"?"sullyLive":"sullyCategories";
@@ -2496,12 +2655,14 @@ function sullyHomeScreen(root){
  const meta=document.createElement("div");meta.className="sullyHeroMeta";meta.textContent="1940  ·  Comedy  ·  92 min  ·  TV-PG";
  const p=document.createElement("p");p.textContent="Sharp wit, fast talk and one last deadline. Cary Grant and Rosalind Russell star in a legendary Hollywood screwball comedy.";
  const buttons=document.createElement("div");buttons.className="sullyCleanActions";
- const watch=document.createElement("a");watch.className="sullyHeroWatch";watch.textContent="▶ Watch free on Tubi";watch.href="https://tubitv.com/movies/100024092/his-girl-friday";watch.target="_blank";watch.rel="noopener noreferrer";
+ const watch=document.createElement("a");watch.className="sullyHeroWatch";watch.textContent="Open on Tubi ↗";watch.href="https://tubitv.com/movies/100024092/his-girl-friday";watch.target="_blank";watch.rel="noopener noreferrer";
  const featuredTitle={title:"His Girl Friday",kind:"movie",year:1940,durationSeconds:5520,provider:"Tubi",access:"Free · official provider",url:watch.href,description:p.textContent,genres:["Comedy","Romance"],poster:"https://upload.wikimedia.org/wikipedia/commons/8/8d/HisgirlFriday.jpg"};
  buttons.append(sullyAction("🔥 Top 100 Today",()=>sullyOpenChart("viral"),"flicktownTrendEntry"),watch,sullyAction("ⓘ Details",()=>sullyOpenProgramDetails(featuredTitle,true)));
  const credit=document.createElement("small");credit.className="sullyHeroCredit";credit.textContent="Opens Tubi’s own player · ";const source=document.createElement("a");source.href="https://commons.wikimedia.org/wiki/File:HisgirlFriday.jpg";source.target="_blank";source.rel="noopener noreferrer";source.textContent="Artwork source";credit.append(source);
  hero.append(cap,h,meta,p,buttons,credit);root.append(hero);
- const chartStrip=document.createElement("section");chartStrip.className="flicktownHomeChartStrip";chartStrip.setAttribute("aria-label","Top 100 charts");chartStrip.append(flicktownChartChoices(false));root.append(chartStrip);
+ // Say "watch free" only after the dated evidence for this exact link has loaded and passed.
+ sullyGetProviderTitles().then(items=>{const record=items.find(i=>i.url===watch.href);if(!record)return;Object.assign(featuredTitle,{availability:record.availability,id:record.id});if(watch.isConnected)watch.textContent=flicktownWatchable(record)?"▶ Watch free on Tubi":"Check on Tubi ↗"});
+ const chartStrip=document.createElement("section");chartStrip.className="flicktownHomeChartStrip";chartStrip.setAttribute("aria-label","Top 100 charts");chartStrip.append(flicktownChartChoices(false));root.append(chartStrip);flicktownToolStrip(root);
  sullySavedOrResumeSection(root,true);
  const feature=document.createElement("section");feature.className="sullyHomePrograms";root.append(feature);
  const intro=document.createElement("div");intro.className="flicktownMovieIntro";const copy=document.createElement("div");const tag=document.createElement("span");tag.textContent="THE COLLECTION";const title=document.createElement("h2");title.textContent="Find your next favorite.";const line=document.createElement("p");line.className="flicktownCollectionNote";line.textContent="Most popular first, based on recent Wikipedia interest. Watch here or open an official free source.";copy.append(tag,title,line);intro.append(copy,sullyAction("All movies",()=>{sullyDemandKind="movie";sullyDemandLanguage="all";sullyDemandGenre=sullyDemandYear=sullyDemandRuntime=sullyDemandAccess="all";sullyFamilyAge="all";sullyDemandLimit=36;sullyCategory("🍿 On Demand")},"sullyTextButton"));feature.append(intro);
@@ -2604,7 +2765,7 @@ function categoryMatch(c,room){
  // Use explicit channel identity or provider category, never incidental program descriptions.
  if(activeRoom.includes("Nicol")){if(activeRoom===tab&&sullySubSelection[tab]==="Music")return /music|concert|talent|sing/.test(text);return /shopping|jewel|fashion|beauty|qvc|hsn|country.music|western|ranch|cowboy|rodeo|romance|romantic|lifetime|hallmark|lifestyle|reality|talent|competition|dating|home|garden|cooking|family.movie|heartwarming|love.story|housewives|game.show/.test(text)||categories.includes("lifestyle")||categories.includes("reality")}
  if(activeRoom.includes("Horror"))return /horror|ghost|paranormal|thriller|scary|suspense|monster|haunt|fright/.test(text);
- if(activeRoom.includes("Michele"))return /true.crime|crime|criminal|murder|unsolved|cold.case|detective|investigat|police|\\bcops?\\b|forensic|court|justice|law.and.order|mystery|wanted|prison|jail|sheriff|bodycam|interrogation|serial.killer|missing.person/.test(text);
+ if(activeRoom.includes("Michele"))return /true.crime|crime|criminal|murder|unsolved|cold.case|detective|investigat|police|\bcops?\b|forensic|court|justice|law.and.order|mystery|wanted|prison|jail|sheriff|bodycam|interrogation|serial.killer|missing.person/.test(text);
  if(activeRoom.includes("Local News"))return categories.includes("news")||/news|local|regional/.test(name);
  if(activeRoom.includes("Sports"))return categories.includes("sports")||/sport|football|soccer|basketball|baseball|golf|racing|tennis|boxing/.test(name);
  if(activeRoom.includes("Documentaries"))return categories.includes("documentary")||/documentary|history|science|nature|space|education|travel/.test(name);
@@ -2706,13 +2867,21 @@ function sullyRoomTitleMatch(item,room,subtitle,moviesOnly){
  const rule=(moviesOnly?sullyMovieGenres:sullySubcategories[room]||[]).find(x=>x[0]===chosen)?.[1];
  return Boolean(rule&&rule.test(tags));
 }
+// Hide a filter only when it has neither a linked channel nor a title. The first and the selected filter always stay.
+function flicktownFilterHasChannels(options,name){const rule=options.find(o=>o[0]===name)?.[1];return channels.some(c=>sullyChannelInRoom(c)&&!unavailable.has(c.id)&&!sullyFailed(c.id)&&(!tab.includes("USA")||c.country==="US")&&sullyLanguageMatches(c)&&categoryMatch(c)&&(!rule||rule.test(sullyChannelText(c))))}
+function flicktownPruneFilters(options,hasTitle){
+ if(!flicktownChannelsLoaded||!options)return;
+ $("content").querySelectorAll(".sullyMovieGenreButtons button[data-filter]").forEach((b,i)=>{const name=b.dataset.filter;b.hidden=i>0&&!b.classList.contains("selected")&&!flicktownFilterHasChannels(options,name)&&!hasTitle(name)});
+}
 function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
  const room=tab, roomKey=sullyActiveDiscoveryKey();
  const wrap=document.createElement("section");wrap.className="flicktownRoomTitles";wrap.setAttribute("aria-label","On-demand titles in "+sullyPublicRoomName(room));root.append(wrap);
  Promise.all([sullyGetPlayable(),sullyGetProviderTitles()]).then(([direct,links])=>{
   if(!wrap.isConnected||roomKey!==sullyActiveDiscoveryKey())return;
   const english=item=>sullyTitleAudioLanguages(item).some(c=>["en","silent","unknown"].includes(c));
-  const all=direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>/^Free\b/i.test(i.access||"")&&i.kind!=="archive")).filter(i=>english(i)&&sullyLanguageMatches(i)&&sullyRoomTitleMatch(i,room,subtitle,moviesOnly));
+  const all=direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>/^Free\b/i.test(i.access||"")&&i.kind!=="archive"&&flicktownWatchable(i))).filter(i=>english(i)&&sullyLanguageMatches(i)&&sullyRoomTitleMatch(i,room,subtitle,moviesOnly));
+  const pool=direct.concat(links.filter(i=>/^Free\b/i.test(i.access||"")&&i.kind!=="archive"&&flicktownWatchable(i))).filter(i=>english(i)&&sullyLanguageMatches(i));
+  flicktownPruneFilters(moviesOnly?sullyMovieGenres:sullySubcategories[room],name=>pool.some(i=>sullyRoomTitleMatch(i,room,name,moviesOnly)));
   const familyScope=subtitle==="Family";
   if(familyScope&&!moviesOnly)wrap.append(flicktownFamilyAgeControl(()=>{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}))}));
   const seen=new Set(),items=all.filter(i=>{const key=sullyProgramId(i);if(seen.has(key))return false;seen.add(key);return !familyScope||flicktownAgeMatches(flicktownAgeInfo(i),sullyFamilyAge)});
@@ -2744,7 +2913,7 @@ function sullyDirectTitleDiscovery(root,category,subtitle,moviesOnly){
 function sullyRoomOnDemandBrowse(){
  const root=$("content"),opts=sullySubcategories[tab];
  const selected=opts?(sullySubSelection[tab]||opts[0][0]):"";
- const label=tab.replace(/^[^\\p{L}]+/u,"").trim();
+ const label=tab.replace(/^[^\p{L}]+/u,"").trim();
  sullyDirectTitleDiscovery(root,label,selected,false);
 }
 function sullyMovieOnDemandBrowse(){
@@ -2755,7 +2924,7 @@ function sullyMovieGenreBar(){
  const title=document.createElement("strong");title.textContent="🎬 Choose a movie genre";wrap.append(title);
  const buttons=document.createElement("div");buttons.className="sullyMovieGenreButtons";
  sullyMovieGenres.forEach(([name])=>{
-  const btn=document.createElement("button");btn.textContent=name;btn.className=name===sullyMovieGenre?"selected":"";
+  const btn=document.createElement("button");btn.textContent=name;btn.dataset.filter=name;btn.className=name===sullyMovieGenre?"selected":"";btn.setAttribute("aria-pressed",String(name===sullyMovieGenre));
   btn.onclick=()=>{sullyMovieGenre=name;page=0;render();jumpToCategory();};
   buttons.append(btn);
  });
@@ -2790,7 +2959,7 @@ function sullySubBar(){
  const wrap=document.createElement("section");wrap.className="sullyMovieGenres";
  const buttons=document.createElement("div");buttons.className="sullyMovieGenreButtons";buttons.setAttribute("role","group");buttons.setAttribute("aria-label","Browse channel categories");
  const selected=sullySubSelection[tab]||options[0][0];
- options.forEach(([name])=>{const b=document.createElement("button");b.textContent=name;b.className=name===selected?"selected":"";b.setAttribute("aria-pressed",String(name===selected));b.onclick=()=>{sullySubSelection[tab]=name;page=0;render();jumpToCategory()};buttons.append(b)});
+ options.forEach(([name])=>{const b=document.createElement("button");b.textContent=name;b.dataset.filter=name;b.className=name===selected?"selected":"";b.setAttribute("aria-pressed",String(name===selected));if(tab==="🇺🇸 USA"&&flicktownChannelsLoaded)b.hidden=name!==options[0][0]&&name!==selected&&!flicktownFilterHasChannels(options,name);b.onclick=()=>{sullySubSelection[tab]=name;page=0;render();jumpToCategory()};buttons.append(b)});
  wrap.append(buttons);
 
  return wrap;
@@ -2898,6 +3067,11 @@ function sullyChannelInfo(c,feeds=[c]){
  overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};document.body.append(overlay);close.focus();
 }
 
+// Saving redraws the room; put the keyboard back on the same card, or on the heading if the card left My List.
+function flicktownFocusAfterSave(match){
+ const next=[...$("content").querySelectorAll(".save,.sullyProgramSave")].find(match)||$("content").querySelector("h1");
+ if(next){if(next.tagName==="H1")next.tabIndex=-1;next.focus({preventScroll:true})}
+}
 function card(c,feeds=[c]){
 const el=document.createElement("div");
 el.className="card sullyPolishedChannel";
@@ -2921,8 +3095,8 @@ play.append(brand,glyph,live);
 art.append(play);
 const controls=document.createElement("div");controls.className="actions sullyChannelQuickActions";
 const about=document.createElement("button");about.type="button";about.className="sullyInfoBtn";about.textContent="ⓘ";about.title="Channel information";about.setAttribute("aria-label","Information about "+c.name);about.onclick=()=>sullyChannelInfo(c,feeds);
-const save=document.createElement("button");save.type="button";save.className="save";save.textContent=favorites.has(c.id)?"♥":"♡";save.title=favorites.has(c.id)?"Remove from My List":"Add to My List";save.setAttribute("aria-label",save.title+": "+c.name);save.setAttribute("aria-pressed",String(favorites.has(c.id)));
-save.onclick=()=>{if(favorites.has(c.id))favorites.delete(c.id);else favorites.add(c.id);saveState();render()};
+const save=document.createElement("button");save.type="button";save.className="save";save.dataset.channel=c.id;save.textContent=favorites.has(c.id)?"♥":"♡";save.title=favorites.has(c.id)?"Remove from My List":"Add to My List";save.setAttribute("aria-label",save.title+": "+c.name);save.setAttribute("aria-pressed",String(favorites.has(c.id)));
+save.onclick=()=>{if(favorites.has(c.id))favorites.delete(c.id);else favorites.add(c.id);const focused=document.activeElement===save;saveState();render();if(focused)flicktownFocusAfterSave(b=>b.dataset.channel===c.id)};
 controls.append(about,save);art.append(controls);
 const info=document.createElement("div");info.className="info";
 const title=document.createElement("h3");title.textContent=c.name;title.title=c.name;info.append(title);
@@ -3092,7 +3266,8 @@ function sullyDirectory(){
  const controls=document.createElement("div");controls.className="sullyDirectoryFilters";
  const genre=document.createElement("select");genre.setAttribute("aria-label","Filter channels by genre");
  const genres=["All","News","Weather","Movies","Sports","Music","Comedy","Kids","Documentary","Entertainment","Lifestyle","Religious"];
- genres.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v==="All"?"All genres":v;genre.append(o)});genre.value=sullyDirectoryGenre;
+ const directoryPool=channels.filter(c=>sullyChannelInRoom(c)&&streams.has(c.id)&&!unavailable.has(c.id)&&sullyLanguageMatches(c));
+ genres.filter(v=>v==="All"||v===sullyDirectoryGenre||!flicktownChannelsLoaded||directoryPool.some(c=>flicktownDirectoryGenre(c,v))).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v==="All"?"All genres":v;genre.append(o)});genre.value=sullyDirectoryGenre;
  const country=document.createElement("select");country.setAttribute("aria-label","Filter channels by country");
  const allCountries=[...new Set(channels.filter(sullyChannelInRoom).map(c=>c.country).filter(Boolean))].sort();
  [["","All countries"],...allCountries.map(code=>[code,channels.find(c=>c.country===code)?.countryName||code])].forEach(([v,label])=>{const o=document.createElement("option");o.value=v;o.textContent=label;country.append(o)});country.value=sullyDirectoryCountry;
@@ -3109,9 +3284,7 @@ function sullyDirectory(){
    if(tab==="🌎 Foreign"&&sullyDirectoryCountry&&c.country!==sullyDirectoryCountry)return false;
    if(term&&!c.name.toLowerCase().includes(term))return false;
    if(sullyDirectoryGenre!=="All"){
-    const hay=(c.name+" "+(c.categories||[]).join(" ")).toLowerCase();
-    const tests={Weather:/weather|meteorolog|forecast|radar|storm/,News:/news|current.affairs/,Movies:/movie|film|cinema|western/,Sports:/sport|football|basketball|baseball|soccer|espn/,Music:/music|radio|concert|hits/,Comedy:/comedy|funny|sitcom/,Kids:/kids|children|cartoon|family|animation/,Documentary:/documentary|history|science|nature|wildlife/,Entertainment:/entertainment|variety|reality/,Lifestyle:/lifestyle|food|cooking|travel|fashion|home/,Religious:/religious|faith|christian|gospel|church/};
-    if(!tests[sullyDirectoryGenre]?.test(hay))return false;
+    if(!flicktownDirectoryGenre(c,sullyDirectoryGenre))return false;
    }
    return true;
   });
@@ -3126,6 +3299,11 @@ function sullyDirectory(){
  more.onclick=()=>{count+=60;draw()};
  draw();
 }
+function flicktownDirectoryGenre(c,name){
+ const hay=(c.name+" "+(c.categories||[]).join(" ")).toLowerCase();
+ const tests={Weather:/weather|meteorolog|forecast|radar|storm/,News:/news|current.affairs/,Movies:/movie|film|cinema|western/,Sports:/sport|football|basketball|baseball|soccer|espn/,Music:/music|radio|concert|hits/,Comedy:/comedy|funny|sitcom/,Kids:/kids|children|cartoon|family|animation/,Documentary:/documentary|history|science|nature|wildlife/,Entertainment:/entertainment|variety|reality/,Lifestyle:/lifestyle|food|cooking|travel|fashion|home/,Religious:/religious|faith|christian|gospel|church/};
+ return !!tests[name]?.test(hay);
+}
 // Refresh the active room when the server-side discovery catalog changes.
 // One lightweight check per minute, never a blocking wait between user searches.
 let sullyDiscoveryRoomKey="";
@@ -3136,7 +3314,7 @@ function sullyActiveDiscoveryKey(){
  return tab+"|"+(tab==="🎬 Movies"?sullyMovieGenre:(opts?(sullySubSelection[tab]||opts[0][0]):""))+"|"+(sullyEnglishOnly?"en":sullySelectedLanguage);
 }
 async function sullyCheckNewCatalog(){
- if(document.hidden||sullyDiscoveryBusy||tab==="🏠 Home")return;
+ if(document.hidden||sullyDiscoveryBusy||tab==="🏠 Home"||!flicktownHasGrants("on-demand"))return;
  const key=sullyActiveDiscoveryKey();
  if(key!==sullyDiscoveryRoomKey){sullyDiscoveryRoomKey=key;sullyDiscoverySignature="";}
  sullyDiscoveryBusy=true;
@@ -3315,7 +3493,7 @@ function sullyKidsExternalLive(root){
  });
  root.append(heading,note,grid);
 }
-const sullyKidsLivePattern=/\\b(kids?|children|junior|cartoon|toons?|baby|preschool|nick jr|pbs kids|boomerang|ducktv|pocoyo|babyfirst|kidoodle|happy kids|kidstv)\\b/i;
+const sullyKidsLivePattern=/\b(kids?|children|junior|cartoon|toons?|baby|preschool|nick jr|pbs kids|boomerang|ducktv|pocoyo|babyfirst|kidoodle|happy kids|kidstv)\b/i;
 const sullyKidsPlaybackCache=new Map();
 async function sullyKidsTestPlayback(source){return {state:"unknown",reason:"Background media testing disabled in launch-safe mode"}}
 function sullyKidsChannelLanguage(ch){
@@ -3418,18 +3596,45 @@ function flicktownScreenMatch(item,mode,direct,links){
  const title=flicktownNormalizeTitle(item.title),year=sullyKnownYear(item);if(!title||year===null)return [];
  const kind=mode==="movies"?"movie":"show";
  const match=x=>x.kind===kind&&sullyKnownYear(x)===year&&flicktownNormalizeTitle(x.title)===title;
- return direct.filter(match).map(x=>({...x,_direct:true})).concat(links.filter(x=>match(x)&&/^Free\b/i.test(x.access||"")&&flicktownHttps(x.url)).map(x=>({...x,_direct:false})));
+ return direct.filter(match).map(x=>({...x,_direct:true})).concat(links.filter(x=>match(x)&&/^Free\b/i.test(x.access||"")&&flicktownHttps(x.url)&&flicktownWatchable(x)).map(x=>({...x,_direct:false})));
 }
+// Provider links are dated claims, not permanent facts. Services that rotate titles need recent, positive evidence
+// before Flicktown calls a title watchable. Records are never deleted: failed or old checks only change the label and placement.
+const flicktownRotatingProviders={"Tubi":7,"Plex":7};
+// Accept a date only if it survives a round trip: JavaScript would otherwise read Feb 31 as Mar 3.
+function flicktownDay(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return NaN;const t=Date.parse(value+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===value?t:NaN}
+// Whole UTC calendar days from one date to now: 0 is today, negative is the future.
+function flicktownDaysSince(day,now=Date.now()){return Math.floor(now/86400000)-day/86400000}
+function flicktownDayLabel(value){const t=flicktownDay(value);return Number.isFinite(t)?new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}):""}
+function flicktownAvailability(item,now=Date.now()){
+ const provider=item?.provider||"the provider",maxDays=flicktownRotatingProviders[item?.provider],a=item?.availability;
+ if(item?._direct)return {state:"available",watchable:true,label:"",note:""};
+ const checked=flicktownDay(a?.checkedAt),checkedText=Number.isFinite(checked)?"Checked "+flicktownDayLabel(a.checkedAt)+(a.region&&a.region!=="unspecified"?" in "+(a.region==="US"?"the US":a.region):"")+".":"";
+ const no=(state,label,note)=>({state,watchable:false,label,note:[note,checkedText].filter(Boolean).join(" ")});
+ if(a?.status==="scheduled"){
+  const from=flicktownDay(a.availableFrom);
+  if(Number.isFinite(from)&&flicktownDaysSince(from,now)<0)return no("scheduled","Coming to "+provider+" "+flicktownDayLabel(a.availableFrom),provider+" listed this title as returning on "+flicktownDayLabel(a.availableFrom)+".");
+  return no("unverified","Check "+provider,provider+" said this title would return by now. We have not confirmed it yet.");
+ }
+ if(a?.status==="live-only")return no("live-only","Not on demand at "+provider,provider+" listed only a scheduled live airing, not an on-demand copy.");
+ if(a?.status==="unavailable")return no("unavailable","Not available at "+provider,provider+" was not offering this edition.");
+ if(!maxDays)return {state:"source",watchable:true,label:"",note:""};
+ if(a?.status==="page-only"||a?.status==="available"&&!/^[A-Z]{2}$/.test(a.region||""))return no("unverified","Check "+provider,"We have read "+provider+"'s page, but not confirmed this title from a known country.");
+ const age=flicktownDaysSince(checked,now),fresh=a?.status==="available"&&age>=0&&age<=maxDays;
+ if(!fresh)return no("unverified","Check "+provider,"We have not confirmed this title at "+provider+" in the last "+maxDays+" days.");
+ return {state:"available",watchable:true,label:"",note:checkedText+" Availability can change."};
+}
+function flicktownWatchable(item){return flicktownAvailability(item).watchable}
 // Only rank real, known free catalog entries. No upcoming, paid, generic search or archive candidates.
 let flicktownFreePopularityCache=null;
 function flicktownGetPopularity(){
  if(!flicktownFreePopularityCache)flicktownFreePopularityCache=fetch("./data/free-popularity.json?time="+Math.floor(Date.now()/900000),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>d?.source==="Wikimedia PageViewInfo"&&d.scores&&/^\d{4}-\d{2}-\d{2}$/.test(d.end)?d:{scores:{}}).catch(()=>({scores:{}}));
  return flicktownFreePopularityCache;
 }
-function flicktownFreeEntries(direct,links,popularity){
+function flicktownFreeEntries(direct,links,popularity,includeUnavailable=false){
  const entries=[],groups=new Map(),scores=popularity?.scores||{};
  const labels=i=>sullyTitleAudioLanguages(i).filter(v=>v!=="unknown");
- for(const x of direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>i.kind!=="archive"&&/^Free\b/i.test(i.access||"")&&flicktownHttps(i.url)).map(i=>({...i,_direct:false})))){
+ for(const x of direct.map(i=>({...i,_direct:true})).concat(links.filter(i=>i.kind!=="archive"&&/^Free\b/i.test(i.access||"")&&flicktownHttps(i.url)&&(includeUnavailable||flicktownWatchable(i))).map(i=>({...i,_direct:false})).sort((a,b)=>Number(flicktownWatchable(b))-Number(flicktownWatchable(a))))){
   if(!x.title)continue;
   const score=scores[x.id],value=Number.isInteger(score?.views)&&score.views>=0?score.views:null;
   const article=score?.article||x.wikiArticle||null;
@@ -3616,6 +3821,8 @@ function renderTrending(root){
 
 
 function render(){
+if(flicktownSearchActive()){if($("search").value.trim()===flicktownSearch.q){if(flicktownSearch.more)sullyTitleSearch(flicktownSearch.q);else sullySimpleSearch(flicktownSearch.q)}return}
+flicktownCommitRoute();
 document.body.classList.toggle("sullyKidsMode",tab==="🧸 Kids TV (2–8)");
 const root=$("content");
 const sportsWasOpen=tab==="📋 TV Guide"&&Boolean(root.querySelector("details.sullySportsDetails")?.open);
@@ -3636,6 +3843,9 @@ if(tab==="🧸 Kids TV (2–8)"){sullyKidsRoom();return;}
 if(tab==="📱 Streaming Platforms"){$("filters").hidden=true;sullyStreamingRoom();return;}
 if(tab==="☰ More Channels"||tab==="🌎 Foreign"){$("filters").hidden=true;sullyLiveHeader(root);sullyDirectory();return;}
 
+if(flicktownFeatureRooms.has(tab)){
+ $("filters").hidden=true;$("status").textContent="";const show=flicktownFeatures.get(tab);if(show)show(root,new URLSearchParams(flicktownFeatureQuery));else $("status").textContent="Loading…";return;
+}
 if(tab==="🏠 Home"){
  $("filters").hidden=true;$("status").textContent="";sullyHomeScreen(root);return;
 }
@@ -3726,9 +3936,11 @@ groups.slice(0,initialLiveCount).forEach(g=>rail.append(sullyGroupCard(g)));root
 if(tab==="🎬 Movies")root.append(sullyMovieOnDemandBrowse());
 else if(tab!=="🇺🇸 USA"&&tab!=="❤️ Favorites"&&tab!=="▶ Continue Watching")sullyRoomOnDemandBrowse();
 
-if(!list.length&&tab!=="🎬 Movies"&&tab!=="❤️ Favorites"&&tab!=="▶ Continue Watching"){
- const p=document.createElement("div");p.className="panel";
- p.textContent="No channels matched all selected filters. Here are other channels in this room matching your language preference.";root.append(p);
+if(!flicktownChannelsLoaded){roomCount.textContent="Loading…"}else if(!list.length&&tab!=="🎬 Movies"&&tab!=="❤️ Favorites"&&tab!=="▶ Continue Watching"){
+ heading.hidden=true;
+ const p=document.createElement("div");p.className="panel flicktownEmptyRoom";const text=document.createElement("p");text.textContent=tab==="🆕 Recently Added"?"No new live channels since your last visit.":"We don't have a live channel with a verified watch link here yet.";
+ const guideGenre={"🏆 Sports":"Sports","🧠 Documentaries":"Documentaries","⭐ Reality":"Entertainment","📍 Local News":"News"}[tab]||"";
+ p.append(text,sullyAction(guideGenre?"See "+guideGenre.toLowerCase()+" listings in the TV Guide":"Open the TV Guide",()=>{flicktownGuideGenre=guideGenre;if(guideGenre)sullyGuideView="all";openGuide()}));root.append(p);
  const alternatives=channels.filter(c=>sullyChannelInRoom(c)&&streams.has(c.id)&&!unavailable.has(c.id)&&sullyLanguageMatches(c)&&categoryMatch(c)&&(!$("country").value||c.country===$("country").value)).slice(0,24);
  if(alternatives.length){const h=document.createElement("h2");h.textContent="🔴 Other live channels";root.append(h);const rail=document.createElement("div");rail.className="rail";alternatives.forEach(c=>rail.append(card(c)));root.append(rail)}
 }
@@ -3769,7 +3981,7 @@ setNotice(favorites.has(current.id)?"Added to Favorites.":"Removed from Favorite
 /* Quick-access controls: no external services or paid dependencies */
 let sullySleepTimeout=null;
 let sullySleepEndsAt=0;
-function quickFavorites(){if(tab!=="❤️ Favorites")sullyRememberScreen();tab="❤️ Favorites";page=0;nav();render();jumpToCategory();}
+function quickFavorites(){flicktownLeaveSearch();tab="❤️ Favorites";page=0;nav();render();jumpToCategory();}
 function sullyViewerRegion(){
  // Region preference is local to the viewer; never send precise location anywhere.
  const chosen=String(document.getElementById("country")?.value||"").trim().toUpperCase();
@@ -4073,12 +4285,14 @@ document.body.classList.toggle("sullyCompactCards",localStorage.getItem("sully-c
 let sullyGuideForeign=false;
 function openGuide(){
 if(tab!=="📋 TV Guide")sullyGuideForeign=tab==="🌎 Foreign";
-if(tab!=="📋 TV Guide")sullyRememberScreen();
+flicktownLeaveSearch();
 tab="📋 TV Guide";nav();render();
 jumpToCategory();
 sullySavePlace();
 }
-let sullyGuideView="all";
+let sullyGuideView="watch",flicktownGuideGenre="",flicktownGuideTick=null;
+// Keep "on now" honest while the guide stays open.
+setInterval(()=>{if(tab==="📋 TV Guide"&&!document.hidden)flicktownGuideTick?.()},60000);
 let sullyGuideHidden=new Set();try{sullyGuideHidden=new Set(JSON.parse(localStorage.getItem("flicktown-guide-hidden")||"[]"))}catch(e){}
 function sullySetGuideHidden(id,hide){if(hide)sullyGuideHidden.add(id);else sullyGuideHidden.delete(id);try{localStorage.setItem("flicktown-guide-hidden",JSON.stringify([...sullyGuideHidden]))}catch(e){}}
 function sullyGuidePrograms(c,at=Date.now()){
@@ -4101,7 +4315,7 @@ function sullyGuideProgramDetails(c,p){
 }
 let sullyGuideData=null;
 let sullyGuideLoading=null,sullyGuideFetchedAt=0;
-function sullyLoadGuideData(){if(sullyGuideData&&Date.now()-sullyGuideFetchedAt<5*60*1000)return Promise.resolve(sullyGuideData);if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;sullyGuideFetchedAt=Date.now();return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
+function sullyLoadGuideData(){if(sullyGuideData&&Date.now()-sullyGuideFetchedAt<5*60*1000)return Promise.resolve(sullyGuideData);if(!sullyGuideLoading)sullyGuideLoading=fetch("./data/tv-guide.json?hour="+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(d=>{sullyGuideData=d&&d.channels?d:null;sullyGuideFetchedAt=Date.now();flicktownCovering=null;if(flicktownChannelsLoaded)flicktownCoverGuide();return sullyGuideData}).catch(()=>null).finally(()=>{sullyGuideLoading=null});return sullyGuideLoading;}
 function renderGuide(sportsWasOpen=false){
  const root=$("content");$("status").textContent="";
  const scope=document.createElement("span");scope.className="sullyGuideScope";scope.textContent=sullyGuideForeign?"International channels":"US & English";root.querySelector(".sullyRoomHeading")?.append(scope);
@@ -4115,7 +4329,7 @@ function renderGuide(sportsWasOpen=false){
  const teamWrap=document.createElement("label");teamWrap.append("Team");const teamSelect=document.createElement("select");teamSelect.setAttribute("aria-label","Sports team");teamWrap.append(teamSelect);
  sportsControls.append(regionWrap,teamWrap);sportsPanel.append(sportsControls);
  const sportsCard=document.createElement("div");sportsCard.className="sullySportsResults";sportsCard.setAttribute("aria-live","polite");sportsPanel.append(sportsCard);
- const sportsStatus=document.createElement("div");sportsStatus.className="sullySportsStatus";sportsStatus.textContent="Links open official team, league or broadcaster pages in a new tab. STV is free. Live games may require a provider subscription; availability and blackouts depend on your location.";sportsPanel.append(sportsStatus);
+ const sportsStatus=document.createElement("div");sportsStatus.className="sullySportsStatus";sportsStatus.textContent="Links open official team, league or broadcaster pages in a new tab. Flicktown is free. Live games may require a provider subscription; availability and blackouts depend on your location.";sportsPanel.append(sportsStatus);
  const sportsTeams=[
   {region:"sacramento",id:"kings",name:"Sacramento Kings",sport:"NBA",schedule:"https://www.nba.com/kings/schedule",watch:"https://www.nbcsportsbayarea.com/streaming-faqs-kings/",watchLabel:"Where to watch"},
   {region:"sacramento",id:"rivercats",name:"Sacramento River Cats",sport:"MiLB",schedule:"https://www.milb.com/sacramento/schedule",watch:"https://www.milb.com/live-stream-games",watchLabel:"MiLB.TV options"},
@@ -4171,7 +4385,8 @@ function renderGuide(sportsWasOpen=false){
  if(sullyGuideForeign)filters.append(country,englishOnly,language);
  const timing=document.createElement("div");timing.className="sullyGuideTiming";const transport=document.createElement("div");transport.className="sullyGuideTimeButtons";transport.append(back,now,forward);timing.append(clock,transport);
  toolbar.append(filters,timing);root.append(toolbar,count,guideStatus);
- const views=document.createElement("div");views.className="sullyGuideViewTabs";root.append(views);
+ const views=document.createElement("div");views.className="sullyGuideViewTabs";views.setAttribute("role","group");views.setAttribute("aria-label","Guide view");root.append(views);
+ const viewNote=document.createElement("p");viewNote.className="muted flicktownGuideViewNote";root.append(viewNote);
  const onNow=document.createElement("section");onNow.className="sullyGuideOnNow";root.append(onNow);
  const scroller=document.createElement("div");scroller.className="sullyRetroGuideScroll";root.append(scroller);
  const more=document.createElement("button");more.className="sullyGuideMore";more.textContent="More channels";root.append(more,sportsDetails,guideInfo);
@@ -4189,16 +4404,23 @@ function renderGuide(sportsWasOpen=false){
   return "Other";
  }
  const fmt=d=>d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ // Offer only the genres this view contains.
+ function paintGenres(pool){
+  const present=new Set(pool.map(group)),chosen=genre.value,wanted=[...genre.options].map(o=>o.value).join();
+  const next=["All Categories","News","Sports","Movies","Entertainment","Kids","Music","Documentaries","Comedy","Other"].filter(x=>x==="All Categories"||x===chosen||present.has(x));
+  if(next.join()!==wanted){genre.replaceChildren(...next.map(x=>new Option(x,x)));genre.value=chosen}
+ }
  function draw(){
+  flicktownCommitRoute(true);
   scroller.replaceChildren();onNow.replaceChildren();views.replaceChildren();
-  for(const [value,label] of [["all","All channels"],["favorites","Favorites"],["recent","Recent"],["hidden","Hidden"]]){
+  for(const [value,label] of [["watch","Watchable now"],["all","All channels"],["favorites","Favorites"],["recent","Recent"],["hidden","Hidden"]]){
    const b=sullyAction(label,()=>{sullyGuideView=value;limit=36;draw()},"sullyGuideViewButton");b.setAttribute("aria-pressed",String(sullyGuideView===value));views.append(b)
   }
   const base=new Date();base.setMinutes(Math.floor(base.getMinutes()/30)*30,0,0);base.setMinutes(base.getMinutes()+offset*30);
   const slots=Array.from({length:6},(_,i)=>new Date(base.getTime()+i*1800000));
   const endTime=new Date(base.getTime()+slots.length*1800000);
   const today=new Date();const sameDay=base.toDateString()===today.toDateString();clock.textContent=(sameDay?"Today":base.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))+" · "+fmt(base)+"–"+fmt(endTime);now.setAttribute("aria-pressed",String(offset===0));
-  const matches=guideChannels.filter(c=>{
+  const base0=guideChannels.filter(c=>{
    if(!streams.has(c.id)&&!sullyGuideData?.channels?.[c.id]&&!sullyGuideHidden.has(c.id))return false;
    if(unavailable.has(c.id)||sullyFailed(c.id))return false;
    if(sullyGuideForeign?sullyDomestic(c):!sullyDomestic(c))return false;
@@ -4206,15 +4428,23 @@ function renderGuide(sportsWasOpen=false){
    if(sullyGuideView==="favorites"&&!favorites.has(c.id))return false;
    if(sullyGuideView==="recent"&&!history.some(h=>h.id===c.id))return false;
    if(country.value&&String(c.country||"").toUpperCase()!==country.value)return false;
-   if(search.value&&!c.name.toLowerCase().includes(search.value.trim().toLowerCase()))return false;
-   if(genre.value!=="All Categories"&&group(c)!==genre.value)return false;
    const lang=sullyDetectLanguage(c);
    if(language.value==="unknown")return lang.confidence==="unknown";
    return language.value==="all"||lang.codes.includes(language.value);
-  }).sort((a,b)=>group(a).localeCompare(group(b))||a.name.localeCompare(b.name));
+  });
+  const linked=c=>sullyChannelAccess(c)!=="pending",inView=sullyGuideView==="watch"?base0.filter(linked):base0;paintGenres(inView);
+  const wanted=c=>(!search.value||c.name.toLowerCase().includes(search.value.trim().toLowerCase()))&&(genre.value==="All Categories"||group(c)===genre.value);
+  // Channels that can actually be opened always come first.
+  const matches=inView.filter(wanted).sort((a,b)=>Number(linked(b))-Number(linked(a))||group(a).localeCompare(group(b))||a.name.localeCompare(b.name));
+  const guideOnly=sullyGuideView==="watch"?base0.filter(c=>!linked(c)&&wanted(c)).length:0;
+  viewNote.textContent=sullyGuideView==="watch"?"Channels with a verified official watch link. “All channels” adds listings you can read but not open from here yet.":sullyGuideView==="all"?"Channels marked ⓘ are listings only: we have no verified watch link for them yet.":"";viewNote.hidden=!viewNote.textContent;
   const updated=sullyGuideData?.updated?new Date(sullyGuideData.updated):null;
   const fresh=updated&&Number.isFinite(updated.getTime())&&Date.now()-updated.getTime()<36*3600000;
-  const scheduled=matches.filter(c=>fresh&&sullyGuidePrograms(c).some(p=>slots.some(d=>Date.parse(p.start)<=d.getTime()&&Date.parse(p.end)>d.getTime())));
+  // The first column answers "what is on now", so it looks up this minute rather than the last half-hour mark.
+  const liveView=offset===0,times=slots.map((d,i)=>i===0&&liveView?Date.now():d.getTime());
+  const listed=matches.filter(c=>fresh&&sullyGuidePrograms(c).some(p=>times.some(t=>Date.parse(p.start)<=t&&Date.parse(p.end)>t)));
+  // A verified watch link stays useful even when its schedule is missing.
+  const scheduled=sullyGuideView==="watch"?matches:listed;
   if(sullyGuideView==="hidden"){
    const section=document.createElement("div");section.className="sullyGuideHiddenList";
    if(!matches.length){const p=document.createElement("p");p.textContent="No hidden channels in this room.";section.append(p)}
@@ -4225,41 +4455,54 @@ function renderGuide(sportsWasOpen=false){
     live.forEach(g=>{const c=g.primary,{now,minutesLeft}=sullyGuideNowNext(c);if(!now)return;const access=sullyChannelAccess(c);const b=sullyAction("",()=>access==="pending"?sullyGuideProgramDetails(c,now):watchChannel(c),"sullyGuideNowCard");b.setAttribute("aria-label",(access==="pending"?"Guide details for ":access==="official"?"Open official provider for ":"Watch ")+now.title+" on "+c.name);const label=document.createElement("strong");label.textContent=now.title;
      const meta=document.createElement("span");meta.textContent=c.name+" · "+minutesLeft+" min left"+(access==="pending"?" · Guide only / watch link pending":access==="official"?" · Official site ↗":"");const bar=document.createElement("span");bar.className="sullyGuideProgress";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,100*(Date.now()-Date.parse(now.start))/(Date.parse(now.end)-Date.parse(now.start))))+"%";bar.append(fill);b.append(label,meta,bar);rail.append(b)});onNow.append(rail)}
   }
-  const shown=scheduled.slice(0,limit);count.hidden=!(search.value.trim()||genre.value!=="All Categories"||sullyGuideView!=="all");count.textContent=scheduled.length+" matching "+(scheduled.length===1?"channel":"channels");
+  const shown=scheduled.slice(0,limit);count.hidden=!(search.value.trim()||genre.value!=="All Categories"||!["watch","all"].includes(sullyGuideView));count.textContent=scheduled.length+" matching "+(scheduled.length===1?"channel":"channels");
   guideStatus.hidden=Boolean(fresh);guideStatus.textContent=fresh?"":"Listings are temporarily unavailable. Please try again later.";
-  sourceText.textContent=fresh?"Schedules last updated "+updated.toLocaleString()+". Channels appear when a schedule is available. Actual broadcast times may change.":"The guide is waiting for a schedule update.";
-  const table=document.createElement("div");table.className="sullyRetroGuideTable";table.setAttribute("role","table");table.setAttribute("aria-label","Live television time grid");
-  const header=document.createElement("div");header.className="sullyRetroGuideRow sullyRetroGuideHead";header.setAttribute("role","row");
+  sourceText.textContent=fresh?"Schedules last updated "+updated.toLocaleString()+". Channels appear when a schedule is available. Actual broadcast times may change."+(flicktownIndexNote?" "+flicktownIndexNote:""):"The guide is waiting for a schedule update.";
+  const table=document.createElement("div");table.className="sullyRetroGuideTable";table.setAttribute("role","group");table.setAttribute("aria-label","Live television time grid");
+  const header=document.createElement("div");header.className="sullyRetroGuideRow sullyRetroGuideHead";header.setAttribute("aria-hidden","true");
   const stationHead=document.createElement("div");stationHead.className="sullyRetroGuideStation";stationHead.textContent="CHANNEL";header.append(stationHead);
-  slots.forEach(d=>{const el=document.createElement("div");el.className="sullyRetroGuideTime";el.textContent=fmt(d);header.append(el)});table.append(header);
+  slots.forEach((d,i)=>{const el=document.createElement("div");el.className="sullyRetroGuideTime";el.textContent=i===0&&liveView?"Now":fmt(d);header.append(el)});table.append(header);
   shown.forEach((c,i)=>{
-   const row=document.createElement("div");row.className="sullyRetroGuideRow";row.setAttribute("role","row");
+   const row=document.createElement("div");row.className="sullyRetroGuideRow";row.setAttribute("role","group");row.setAttribute("aria-label",c.name);
    const station=document.createElement("button");station.className="sullyRetroGuideStation sullyRetroGuideStationButton";station.type="button";const access=sullyChannelAccess(c);station.title=access==="pending"?"Guide only / watch link pending":access==="official"?"Open official provider":"Watch "+c.name;station.onclick=()=>access==="pending"?sullyChannelInfo(c):watchChannel(c);
    const number=document.createElement("span");number.className="sullyRetroGuideNumber";number.textContent=access==="pending"?"ⓘ":access==="official"?"↗":favorites.has(c.id)?"♥":"▶";number.setAttribute("aria-hidden","true");
    const name=document.createElement("span");name.textContent=c.name;name.className="sullyRetroGuideName";station.setAttribute("aria-label",access==="pending"?"Guide only / watch link pending: "+c.name:access==="official"?"Open official provider "+c.name:"Watch channel "+c.name);if(access==="pending"){const badge=document.createElement("small");badge.textContent="Guide only / watch link pending";badge.style.fontSize="10px";name.append(document.createElement("br"),badge)}station.append(number,name);row.append(station);
    // Display schedules only when actual start/end timestamps are provided.
-   const programs=sullyGuideData?.channels?.[c.id]||[];
+   const programs=sullyGuidePrograms(c);
    const verified=programs.filter(p=>p&&p.title&&Number.isFinite(Date.parse(p.start))&&Number.isFinite(Date.parse(p.end))&&Date.parse(p.end)>Date.parse(p.start)&&Date.parse(p.end)>Date.now()-3600000);
    for(let j=0;j<slots.length;){
-    const t=slots[j].getTime(),p=verified.find(p=>Date.parse(p.start)<=t&&Date.parse(p.end)>t);
+    const t=times[j],p=verified.find(p=>Date.parse(p.start)<=t&&Date.parse(p.end)>t);
     if(!p){const empty=document.createElement("div");empty.className="sullyRetroGuideCell sullyRetroGuideUnknown";empty.textContent=j===0?"LIVE · Schedule unavailable":"—";empty.title="No verified program information for this time";row.append(empty);j++;continue;}
     let span=1;while(j+span<slots.length&&Date.parse(p.end)>slots[j+span].getTime()&&Date.parse(p.start)<=slots[j+span].getTime())span++;
+    // Name a short program that starts and ends between two marks instead of dropping it.
+    const edge=j+span<slots.length?slots[j+span].getTime():endTime.getTime(),short=verified.find(x=>Date.parse(x.start)>=Date.parse(p.end)&&Date.parse(x.end)<=edge);
     const show=document.createElement("button");show.className="sullyRetroGuideCell sullyRetroGuideProgram";show.style.gridColumn="span "+span;
     const title=document.createElement("strong");title.textContent=p.title;show.append(title);
     const active=Date.parse(p.start)<=Date.now()&&Date.now()<Date.parse(p.end);
     const detail=document.createElement("small");detail.textContent=active?Math.ceil((Date.parse(p.end)-Date.now())/60000)+" min left":fmt(new Date(p.start));show.append(detail);
+    if(short){const then=document.createElement("small");then.className="flicktownGuideThen";then.textContent="then "+short.title+" "+fmt(new Date(short.start));show.append(then)}
+    show.setAttribute("aria-label",p.title+", "+c.name+", "+fmt(new Date(p.start))+" to "+fmt(new Date(p.end))+(active?", on now":"")+(short?", then "+short.title+" at "+fmt(new Date(short.start)):""));
     if(active){show.classList.add("sullyGuideAiring");const bar=document.createElement("span");bar.className="sullyGuideProgress";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,100*(Date.now()-Date.parse(p.start))/(Date.parse(p.end)-Date.parse(p.start))))+"%";bar.append(fill);show.append(bar)}
     show.title=p.title+" · "+fmt(new Date(p.start))+"–"+fmt(new Date(p.end));show.onclick=()=>sullyGuideProgramDetails(c,p);row.append(show);j+=span;
    }
    table.append(row);
   });
   scroller.append(table);
-  if(!shown.length){const empty=document.createElement("p");empty.className="muted";empty.textContent=fresh?"No verified programs are scheduled in this time window. Try Earlier or Later.":"No current program schedules have been verified yet. The guide will populate automatically when the source update succeeds.";scroller.append(empty)}
+  if(!shown.length){const empty=document.createElement("p");empty.className="muted";empty.textContent=sullyGuideView==="watch"?(flicktownChannelsLoaded?"No verified watch links match here yet.":"Loading channels…"):fresh?"No verified programs are scheduled in this time window. Try Earlier or Later.":"No current program schedules have been verified yet. The guide will populate automatically when the source update succeeds.";scroller.append(empty);
+   if(guideOnly)scroller.append(sullyAction("See "+guideOnly+" listing"+(guideOnly===1?"":"s")+" without a watch link",()=>{sullyGuideView="all";limit=36;draw()},"sullyCleanButton"))}
   more.hidden=shown.length>=scheduled.length;more.textContent="More channels";
  }
  back.onclick=()=>{offset-=6;draw()};forward.onclick=()=>{offset+=6;draw()};now.onclick=()=>{offset=0;draw()};
  more.onclick=()=>{limit+=36;draw()};
  [search,genre,country,language].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{limit=36;updateEnglishButton();draw()}));
+ if(flicktownGuideGenre){if(![...genre.options].some(o=>o.value===flicktownGuideGenre))genre.add(new Option(flicktownGuideGenre,flicktownGuideGenre));genre.value=flicktownGuideGenre;flicktownGuideGenre=""}
+ flicktownGuideRedraw=()=>{if(scroller.isConnected&&tab==="📋 TV Guide")draw()};
+ flicktownGuideTick=()=>{
+  if(!scroller.isConnected||offset||document.querySelector(".sullyInfoOverlay"))return;
+  const key=flicktownFocusKey(),row=document.activeElement?.closest?.(".sullyRetroGuideRow")?.getAttribute("aria-label"),x=scroller.scrollLeft;
+  const refresh=()=>{draw();scroller.scrollLeft=x;if(key&&!flicktownRefocus(key)&&row)[...scroller.querySelectorAll(".sullyRetroGuideRow")].find(r=>r.getAttribute("aria-label")===row)?.querySelector("button")?.focus({preventScroll:true})};
+  if(Date.now()-sullyGuideFetchedAt>30*60*1000)sullyLoadGuideData().then(()=>{if(scroller.isConnected&&!offset)refresh()});else refresh();
+ };
  draw();
  sullyLoadGuideData().then(()=>{if(scroller.isConnected&&tab==="📋 TV Guide")draw()});
 }
@@ -4356,7 +4599,6 @@ if(!approved.length){
  if(official){window.open(official.watchUrl,"_blank","noopener,noreferrer");return;}
  setNotice("This channel is held for playback-rights review.");return;
 }
-if($("viewer").hidden)sullyRememberScreen();
 if(current&&streams.has(current.id)&&current.id!==c.id)previousChannelId=current.id;
 clearPlayer();
 current=c;
@@ -4427,6 +4669,8 @@ playbackTimer=setTimeout(()=>{
 if(token===playbackToken&&player.readyState<3)fallback();
 },15000);
 
+const attach=()=>{
+if(token!==playbackToken)return;
 if(/\.m3u8(\?|$)/i.test(s.url)&&window.Hls&&Hls.isSupported()){
 hls=new Hls();
 hls.loadSource(s.url);
@@ -4442,6 +4686,8 @@ player.src=s.url;
 player.onerror=fallback;
 player.play().catch(e=>{if(e.name==="NotAllowedError")setNotice("Tap Play to start this stream on your device.");else fallback();});
 }
+};
+if(flicktownHlsPending&&!flicktownHlsPending.settled)flicktownHlsPending.then(attach);else attach();
 
 }
 
@@ -4511,7 +4757,7 @@ return box;
 let sullyPlayableCache=null;
 let sullyCatalogCache=null;
 function sullyGetCatalog(){if(!sullyCatalogCache)sullyCatalogCache=fetch("./data/legal-library.json?cache=multilib-"+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json()}).catch(e=>{sullyCatalogCache=null;throw e});return sullyCatalogCache}
-async function sullyGetPlayable(){if(!sullyPlayableCache)sullyPlayableCache=Promise.all([sullyGetCatalog(),sullyLoadRights()]).then(([d])=>(d.items||[]).filter(sullyDirectTitleAllowed)).catch(e=>{sullyPlayableCache=null;throw e});return sullyPlayableCache}
+async function sullyGetPlayable(){if(!sullyPlayableCache)sullyPlayableCache=sullyLoadRights().then(()=>flicktownHasGrants("on-demand")?sullyGetCatalog():{items:[]}).then(d=>(d.items||[]).filter(sullyDirectTitleAllowed)).catch(e=>{sullyPlayableCache=null;throw e});return sullyPlayableCache}
 function sullyLanguageLabel(item){
  const lang=String(item.language||item.audioLanguage||"").trim();
  if(!lang)return "Language unknown";
@@ -4611,7 +4857,7 @@ function sullyPlayableGenre(root,term,scope="all"){
  const view=tab;
  sullyGetPlayable().then(items=>{
   if(!section.isConnected||view!==tab)return;
-  const tokens=String(term||"").toLowerCase().split(/\\s+/).filter(x=>x.length>2);
+  const tokens=String(term||"").toLowerCase().split(/\s+/).filter(x=>x.length>2);
   const found=items.filter(item=>{
    const kind=String(item.kind||"").toLowerCase();
    if(scope==="movie"&&kind!=="movie")return false;
@@ -4621,7 +4867,7 @@ function sullyPlayableGenre(root,term,scope="all"){
    }
    if(!tokens.length)return true;
    const hay=[item.title,item.kind,...(item.genres||[])].join(" ").toLowerCase();
-   return tokens.some(t=>hay.includes(t))
+   return tokens.every(t=>hay.includes(t))
   });
   const kindRank=i=>({movie:0,show:1,documentary:2,short:3}[i.kind]??4);
   const visible=found.filter(i=>sullyLanguageMatches(i)).sort((a,b)=>kindRank(a)-kindRank(b));
@@ -4672,9 +4918,9 @@ async function renderLibrary(){
  const results=document.createElement("div");results.className="sullyLibraryResults";root.append(results);
  count.textContent="Loading library...";
  try{
-  const data=await sullyGetCatalog();
-  if(tab!=="📚 Library")return;
   await sullyLoadRights();
+  const data=flicktownHasGrants("on-demand")?await sullyGetCatalog():{items:[]};
+  if(tab!=="📚 Library")return;
   const items=(data.items||[]).filter(sullyDirectTitleAllowed).sort((a,b)=>sullyLibrarySortTitle(a.title).localeCompare(sullyLibrarySortTitle(b.title),undefined,{numeric:true,sensitivity:"base"}));
   const typeCounts={movies:0,shows:0,documentaries:0,shorts:0,other:0};
   items.forEach(item=>{
@@ -4811,7 +5057,7 @@ function sullySavePosition(item,time,duration){
  try{localStorage.setItem(sullyResumeKey,JSON.stringify(sullyResume))}catch(e){}
 }
 function sullyProgramSaveButton(item,compact=false){
- const id=sullyProgramId(item);const button=sullyAction("",()=>{if(sullySavedPrograms.has(id))sullySavedPrograms.delete(id);else sullySavedPrograms.add(id);try{localStorage.setItem(sullySavedProgramsKey,JSON.stringify([...sullySavedPrograms]))}catch(e){}paint();if(tab==="❤️ Favorites")render()},"sullyProgramSave");
+ const id=sullyProgramId(item);const button=sullyAction("",()=>{if(sullySavedPrograms.has(id))sullySavedPrograms.delete(id);else sullySavedPrograms.add(id);try{localStorage.setItem(sullySavedProgramsKey,JSON.stringify([...sullySavedPrograms]))}catch(e){}paint();if(tab==="❤️ Favorites"&&!document.querySelector(".sullyInfoOverlay")){render();flicktownFocusAfterSave(()=>false)}else if(tab==="❤️ Favorites")render()},"sullyProgramSave");
  function paint(){const saved=sullySavedPrograms.has(id);button.textContent=compact?(saved?"♥":"♡"):(saved?"✓ In My List":"+ My List");button.setAttribute("aria-pressed",String(saved));button.setAttribute("aria-label",(saved?"Remove from My List: ":"Save to My List: ")+item.title);button.title=saved?"Remove from My List":"Save to My List"}
  paint();return button;
 }
@@ -4834,30 +5080,35 @@ function sullyOpenProgramDetails(item,provider=false){
  function onKey(e){if(e.key==="Escape")dismiss()}
  document.addEventListener("keydown",onKey);
  const close=sullyAction("✕ Close",dismiss,"sullyInfoClose");panel.append(close);
+ const available=provider?flicktownAvailability(item):{watchable:true,label:"",note:""};
  const h=document.createElement("h2");h.textContent=item.title;panel.append(h);
- const meta=document.createElement("p");meta.textContent=[item.year,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyTitleLanguageLabel(item),sullyIsSilent(item)&&/silent film/i.test(item.description||"")?"Silent film – may have no audio":"",...(item.genres||[]),provider?item.access:"Free to watch here"].filter(Boolean).join(" · ");panel.append(meta);
+ const meta=document.createElement("p");meta.textContent=[item.year,Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":"",sullyTitleLanguageLabel(item),sullyIsSilent(item)&&/silent film/i.test(item.description||"")?"Silent film – may have no audio":"",...(item.genres||[]),provider?(available.watchable?item.access:available.label):"Free to watch here"].filter(Boolean).join(" · ");panel.append(meta);
+ if(available.note){const p=document.createElement("p");p.className="flicktownAvailabilityNote";p.textContent=available.note;panel.append(p)}
  if(item.description){const p=document.createElement("p");p.textContent=item.description;panel.append(p)}
  const artwork=sullyPosterArt[item.title],illustration=sullyIllustrativeArt[item.title];
  if(artwork?.[1]){const credit=document.createElement("p");credit.className="flicktownArtworkCredit";credit.textContent=(artwork[2]||"Artwork source")+" · ";const source=document.createElement("a");source.href=artwork[1];source.target="_blank";source.rel="noopener noreferrer";source.textContent="Image provenance";credit.append(source);if(artwork[3]){const p=document.createElement("a");p.href=artwork[3];p.target="_blank";p.rel="noopener noreferrer";p.textContent="Original poster (U.S. public domain)";credit.append(document.createTextNode(" · "),p)}panel.append(credit)}else if(illustration){const credit=document.createElement("p");credit.className="flicktownArtworkCredit";credit.textContent="Original Flicktown editorial illustration, AI-generated; not an official poster or a scene from this film.";panel.append(credit)}
  if(item.posterSource&&flicktownHttps(item.posterSource,["commons.wikimedia.org","www.tvmaze.com","tvmaze.com"])){const p=document.createElement("p");p.className="flicktownArtworkCredit";const a=document.createElement("a");a.href=item.posterSource;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Image provenance";p.append(document.createTextNode("Source artwork · "),a);panel.append(p)}
  const controls=document.createElement("div");controls.className="sullyServiceActions";
- if(provider){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="▶ Open "+(item.provider||"provider");controls.append(a)}
+ if(provider){const a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=available.watchable?"▶ Open "+(item.provider||"provider"):"Check "+(item.provider||"provider")+" ↗";controls.append(a)}
  else{controls.append(sullyAction("▶ Play",()=>{dismiss();sullyOpenProgram(item)},"sullyPrimary"));const link=document.createElement("a");link.href=item.rights.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Source and license";controls.append(link)}
  controls.append(sullyProgramSaveButton(item),sullyWatchedToggle(item));panel.append(controls);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)dismiss()};document.body.append(overlay);close.focus({preventScroll:true});
 }
 function sullyProgramCard(item,provider=false){
  const card=document.createElement("article");card.className="sullyCleanProgram sullyCinematicProgram";
- const art=document.createElement(provider?"a":"button");art.className="sullyProgramArt sullyProgramPlay "+(item.kind||"other");const g=(item.genres||[]).map(x=>String(x).toLowerCase());art.dataset.tone=g.includes("horror")?"horror":g.includes("western")?"western":g.some(x=>["action","sci-fi","adventure"].includes(x))?"action":g.includes("comedy")?"comedy":g.some(x=>["crime","mystery","thriller"].includes(x))?"noir":"neutral";
- if(provider){art.href=item.url;art.target="_blank";art.rel="noopener noreferrer";art.setAttribute("aria-label","Open "+item.title+" on "+(item.provider||"provider"))}
+ const available=provider?flicktownAvailability(item):{watchable:true,label:""};
+ // A title that is not confirmed opens its dated details, never the provider as if it were ready to play.
+ const art=document.createElement(provider&&available.watchable?"a":"button");art.className="sullyProgramArt sullyProgramPlay "+(item.kind||"other");const g=(item.genres||[]).map(x=>String(x).toLowerCase());art.dataset.tone=g.includes("horror")?"horror":g.includes("western")?"western":g.some(x=>["action","sci-fi","adventure"].includes(x))?"action":g.includes("comedy")?"comedy":g.some(x=>["crime","mystery","thriller"].includes(x))?"noir":"neutral";
+ if(!available.watchable){art.type="button";art.dataset.availability=available.state;art.onclick=()=>sullyOpenProgramDetails(item,true);art.setAttribute("aria-label",item.title+". "+available.label+". Open details")}
+ else if(provider){art.href=item.url;art.target="_blank";art.rel="noopener noreferrer";art.setAttribute("aria-label","Open "+item.title+" on "+(item.provider||"provider"))}
  else{art.type="button";art.onclick=()=>sullyOpenProgram(item);art.setAttribute("aria-label","Watch "+item.title)}
  const artwork=sullyPosterArt[item.title];const illustration=sullyIllustrativeArt[item.title];const poster=artwork?.[0]||item.poster;
  if(illustration&&!artwork&&!poster){art.dataset.coverKind="illustration";art.style.setProperty("--flicktown-art-x",illustration[0]);art.style.setProperty("--flicktown-art-y",illustration[1]);}
  if(poster&&poster.startsWith("https://")||!provider){const img=document.createElement("img");img.alt="";img.loading="lazy";let triedFallback=false;img.onerror=()=>{if(!provider&&!triedFallback){triedFallback=true;img.removeAttribute("src");sullyLibraryThumbnail(item,img)}else img.remove()};if(artwork?.[1]){img.title=(artwork[2]?artwork[2]+" · ":"")+"Artwork source: "+artwork[1];art.dataset.coverKind="verified";}art.append(img);if(poster&&poster.startsWith("https://"))img.src=poster;else{triedFallback=true;requestAnimationFrame(()=>sullyLibraryThumbnail(item,img))}}
  const label=document.createElement("strong");label.textContent=item.title;art.append(label);
  const kicker=document.createElement("span");kicker.className="flicktownProgramKicker";kicker.setAttribute("aria-hidden","true");kicker.textContent=art.dataset.coverKind==="illustration"?[item.year,"Illustrative art"].filter(Boolean).join(" · "):[item.year, item.genres?.[0]||({movie:"Film",show:"Series",documentary:"Documentary",short:"Short film"})[item.kind]||"Video"].filter(Boolean).join("  ·  ");art.append(kicker);
- const glyph=document.createElement("span");glyph.className="sullyProgramPlayGlyph";glyph.textContent=provider?"↗":"▶";glyph.setAttribute("aria-hidden","true");art.append(glyph);card.append(art);
+ const glyph=document.createElement("span");glyph.className="sullyProgramPlayGlyph";glyph.textContent=!available.watchable?"ⓘ":provider?"↗":"▶";glyph.setAttribute("aria-hidden","true");art.append(glyph);card.append(art);
  const row=document.createElement("div");row.className="sullyProgramMetaRow";
- const meta=document.createElement("small");meta.textContent=provider?[item.access?.startsWith("Free")?"Free on "+(item.provider||"provider"):(item.access||"Provider"),Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · "):[sullyIsSilent(item)?(/silent film/i.test(item.description||"")?"Silent film":"No dialogue"):"Free here",Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · ");
+ const meta=document.createElement("small");meta.textContent=!available.watchable?available.label:provider?[item.access?.startsWith("Free")?"Free on "+(item.provider||"provider"):(item.access||"Provider"),Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · "):[sullyIsSilent(item)?(/silent film/i.test(item.description||"")?"Silent film":"No dialogue"):"Free here",Number.isFinite(item.durationSeconds)?Math.round(item.durationSeconds/60)+" min":""].filter(Boolean).join(" · ");
  if(!sullyIsSilent(item)&&!sullyTitleLanguageMatches(item,"en"))meta.title=sullyTitleLanguageLabel(item);const details=sullyAction("ⓘ",()=>sullyOpenProgramDetails(item,provider),"sullyProgramDetails");details.title="Details";details.setAttribute("aria-label","Details about "+item.title);row.append(meta,sullyProgramSaveButton(item,true),details);card.append(row);const watched=document.createElement("span");watched.className="flicktownWatchedBadge";watched.dataset.programId=sullyProgramId(item);watched.textContent="✓ Watched";watched.hidden=!sullyWatchedPrograms.has(sullyProgramId(item));card.append(watched);
  const progress=!provider&&sullyProgramPosition(item);if(progress){const bar=document.createElement("span");bar.className="sullyGuideProgress sullyResumeProgress";bar.setAttribute("aria-label",Math.round(100*progress.time/progress.duration)+" percent watched");const fill=document.createElement("span");fill.style.width=Math.min(100,100*progress.time/progress.duration)+"%";bar.append(fill);card.append(bar);art.setAttribute("aria-label","Resume "+item.title);meta.textContent=Math.ceil((progress.duration-progress.time)/60)+" min left · Resume"}return card
 }
@@ -4896,14 +5147,16 @@ function renderDemand(){
  const languageOptions=[["all","All languages"],["en","English"],["es","Español"],["foreign","Other languages"],["silent","No dialogue"],["unknown","Language pending"]];
  const kinds=[["all","Browse All"],["movie","Movies"],["show","Shows"],["documentary","Documentaries"],["short","Shorts"],["sources","Sources"]];
  const status=document.createElement("p");status.className="muted";const grid=document.createElement("div");grid.className="sullyCleanProgramGrid";
+ const languageNote=document.createElement("p");languageNote.className="muted flicktownLanguageNote";languageNote.hidden=true;
  const more=sullyAction("Show more",()=>{sullyDemandLimit+=36;draw()},"sullyCleanButton");more.hidden=true;
  const footer=document.createElement("details");footer.className="sullyAdvanced";const summary=document.createElement("summary");summary.textContent="More streaming services";footer.append(summary);
  const providers=document.createElement("div");providers.className="grid";providers.append(providerCard("Tubi","Free movies and television","https://tubitv.com/","🎬"),providerCard("Pluto TV","Free live and on-demand TV","https://pluto.tv/","📺"),providerCard("Plex","Free movies and shows","https://watch.plex.tv/","🍿"),providerCard("NASA+","Free documentaries and series","https://plus.nasa.gov/","★"));footer.append(providers);
- root.append(toolbar,languageBar,filters,familyAge,status,grid,more,footer);status.textContent="Loading titles…";
+ root.append(toolbar,languageBar,filters,familyAge,status,languageNote,grid,more,footer);status.textContent="Loading titles…";
  let direct=[],links=[],free=[];
  const draw=()=>{
   if(!root.isConnected||tab!=="🍿 On Demand")return;
   toolbar.replaceChildren();for(const [kind,label] of kinds){const b=sullyAction(label,()=>{sullyDemandCollection=null;sullyDemandKind=kind;sullyDemandLimit=36;draw()},"sullyDemandChip");b.classList.toggle("selected",sullyDemandKind===kind);b.setAttribute("aria-pressed",String(sullyDemandKind===kind));toolbar.append(b)}
+  flicktownCommitRoute(true);
   const q=$("search").value.trim().toLowerCase();const matches=item=>!q||[item.title,...(item.genres||[])].join(" ").toLowerCase().includes(q);
   const allowed=item=>sullyDemandKind==="all"||sullyDemandKind==="sources"||(sullyDemandKind==="documentary"?sullyIsDocumentaryItem(item):item.kind===sullyDemandKind);
   const rank={movie:0,show:1,documentary:2,short:3,other:4};
@@ -4917,13 +5170,16 @@ function renderDemand(){
   const familyScope=sullyDemandCollection==="family"||["family","children","kids","animation"].includes(sullyDemandGenre);familyAge.hidden=!familyScope;
   const filtered=all.filter(sullyMatchesBrowse).filter(i=>!familyScope||flicktownAgeMatches(flicktownAgeInfo(i),sullyFamilyAge));
   languageBar.replaceChildren();for(const [key,label] of languageOptions){const n=filtered.filter(i=>sullyTitleLanguageMatches(i,key)).length;const chip=sullyAction(label,()=>{sullyDemandLanguage=key;sullyDemandLimit=36;draw()},"sullyDemandChip");chip.setAttribute("aria-pressed",String(sullyDemandLanguage===key));chip.classList.toggle("selected",sullyDemandLanguage===key);const badge=document.createElement("small");badge.textContent=" "+n;badge.setAttribute("aria-hidden","true");chip.append(badge);chip.title=n+" matching titles";languageBar.append(chip)}
-  const entries=filtered.filter(x=>sullyTitleLanguageMatches(x,sullyDemandLanguage)).sort((a,b)=>(rank[a.kind]??5)-(rank[b.kind]??5));
+  const entries=filtered.filter(x=>sullyTitleLanguageMatches(x,sullyDemandLanguage)).sort((a,b)=>Number(flicktownWatchable(b))-Number(flicktownWatchable(a))||(rank[a.kind]??5)-(rank[b.kind]??5));
   grid.replaceChildren();entries.slice(0,sullyDemandLimit).forEach(x=>{const card=sullyProgramCard(x,!x._direct);if(familyScope){const age=document.createElement("span");age.className="flicktownAgeBadge";age.textContent=flicktownAgeInfo(x).label;card.append(age)}grid.append(card)});
   if(!entries.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No titles match these filters. Clear filters or choose different options.";grid.append(empty)}
-  const here=entries.filter(x=>x._direct).length;status.textContent=(sullyDemandCollection?sullyCollectionNames[sullyDemandCollection]+" · ":"")+entries.length+" title"+(entries.length===1?"":"s")+" · "+here+" play here · "+(entries.length-here)+" provider or source links"+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
+  // A language filter must not silently swallow titles whose audio we simply have not confirmed.
+  const unsure=["all","unknown"].includes(sullyDemandLanguage)?0:filtered.filter(x=>sullyTitleLanguageMatches(x,"unknown")).length;
+  languageNote.hidden=!unsure;languageNote.replaceChildren();if(unsure)languageNote.append(unsure+" more title"+(unsure===1?" has":"s have")+" no confirmed audio language, so "+(unsure===1?"it is":"they are")+" not in this list. ",sullyAction("Show "+(unsure===1?"it":"them"),()=>{sullyDemandLanguage="unknown";sullyDemandLimit=36;draw()},"sullyTextButton"));
+  const here=entries.filter(x=>x._direct).length,waiting=entries.filter(x=>!flicktownWatchable(x)).length;status.textContent=(sullyDemandCollection?sullyCollectionNames[sullyDemandCollection]+" · ":"")+entries.length+" title"+(entries.length===1?"":"s")+" · "+here+" play here · "+(entries.length-here-waiting)+" provider or source links"+(waiting?" · "+waiting+" not confirmed right now":"")+(q?" matching "+q:"");more.hidden=entries.length<=sullyDemandLimit;
  };
  sullyDemandRedraw=()=>{if(!grid.isConnected)return;const y=window.scrollY;draw();window.scrollTo({top:y,behavior:"instant"})};
- Promise.all([sullyGetPlayable(),sullyGetProviderTitles(),flicktownGetPopularity()]).then(([a,b,popularity])=>{if(!grid.isConnected)return;direct=a;links=b;free=flicktownFreeEntries(direct,links,popularity);draw()}).catch(()=>{if(grid.isConnected)status.textContent="Library temporarily unavailable. Please try again."})
+ Promise.all([sullyGetPlayable(),sullyGetProviderTitles(),flicktownGetPopularity()]).then(([a,b,popularity])=>{if(!grid.isConnected)return;direct=a;links=b;free=flicktownFreeEntries(direct,links,popularity,true);draw()}).catch(()=>{if(grid.isConnected)status.textContent="Library temporarily unavailable. Please try again."})
 }
 
 async function loadDemand(append=false){
@@ -5196,20 +5452,54 @@ if(!r.ok)throw Error("Unable to load "+file);
 return r.json();
 }
 
+// A small prebuilt index covers scheduled and officially linked channels. The full public lists are needed only
+// for a reviewed live stream, or if the index is missing, damaged or older than a verified link.
+async function flicktownChannelIndex(){
+ if(flicktownHasGrants("live"))return null;
+ try{
+  const r=await fetch("./data/channel-index.json",{cache:"no-cache"});if(!r.ok)return null;
+  const d=await r.json();return flicktownValidIndex(d)&&sullyRightsData.externalChannels.every(g=>d.channels.some(c=>c.id===g.id))?d:null;
+ }catch(e){return null}
+}
+function flicktownValidIndex(d){
+ const text=v=>typeof v==="string"&&v.trim().length>0&&v.length<=300,list=v=>v===undefined||Array.isArray(v)&&v.every(text);
+ if(d?.version!==2||!Number.isFinite(Date.parse(d.guideUpdated))||![d.channels,d.countries,d.excluded].every(Array.isArray)||!d.channels.length)return false;
+ if(!d.excluded.every(text)||!d.countries.every(c=>text(c?.code)&&text(c?.name)))return false;
+ if(!d.channels.every(c=>text(c?.id)&&text(c.name)&&(c.country===null||text(c.country))&&list(c.alt_names)&&list(c.categories)&&list(c.languages)))return false;
+ const ids=[...d.channels.map(c=>c.id),...d.excluded];return new Set(ids).size===ids.length;
+}
+// The public fallback carries names and languages only. Stream and logo lists are requested solely for a valid live grant.
+async function flicktownPublicChannels(){
+ const live=flicktownHasGrants("live");
+ return Promise.all([getJSON("channels.json"),live?getJSON("streams.json"):[],getJSON("countries.json"),live?getJSON("logos.json"):[],getJSON("feeds.json").catch(()=>[])]);
+}
+// A schedule can be newer than the index. Name any uncovered channel instead of silently dropping it.
+let flicktownIndex=null,flicktownIndexNote="",flicktownCovering=null;
+function flicktownCoverGuide(){
+ if(!flicktownIndex||!sullyGuideData||flicktownCovering)return flicktownCovering;
+ const known=new Set([...flicktownIndex.channels.map(c=>c.id),...flicktownIndex.excluded]),missing=Object.keys(sullyGuideData.channels).filter(id=>!known.has(id));
+ if(!missing.length){flicktownIndexNote="";return null}
+ flicktownIndexNote=missing.length+" newly scheduled channel"+(missing.length===1?" is":"s are")+" waiting for channel details.";
+ flicktownCovering=flicktownPublicChannels().then(([cs,,countries,,feeds])=>{
+  const want=new Set(missing),names=new Map(countries.map(c=>[c.code,c.name])),have=new Set(guideChannels.map(c=>c.id));
+  const added=cs.filter(c=>want.has(c.id)&&!have.has(c.id)&&!c.is_nsfw&&!c.closed).map(c=>{const languages=[...new Set(feeds.filter(f=>f.channel===c.id).flatMap(f=>f.languages||[]))];return sullyTagChannel({...c,_recent:false,countryName:names.get(c.country)||c.country,languages,_languageFromFeed:languages.length>0})});
+  guideChannels=guideChannels.concat(added);flicktownIndexNote="";
+ }).catch(()=>{}).finally(()=>{if(flicktownGuideRedraw)flicktownGuideRedraw()});
+ return flicktownCovering;
+}
 async function init(){
+window.history.scrollRestoration="manual";
 await sullyLoadRights();
-nav();
-render();
+// Open the requested place at once. Channel data arriving later only refreshes it.
+flicktownRouteIndex=Number.isInteger(window.history.state?.flicktown)?window.history.state.flicktown:0;
+const wanted=flicktownParseRoute(location.hash),wantedY=wanted?window.history.state?.y:null;
+let startY=wantedY;if(wanted)flicktownApplyRoute(wanted);else startY=sullyRestorePlace();
+flicktownRouteReady=true;flicktownCommitRoute(true);sullyUpdateBack();flicktownRestoreScroll(startY);
 hideRecord();
 
 try{
-const [cs,ss,countries,ls,feeds]=await Promise.all([
-getJSON("channels.json"),
-getJSON("streams.json"),
-getJSON("countries.json"),
-getJSON("logos.json"),
-getJSON("feeds.json").catch(()=>[])
-]);
+const index=flicktownIndex=await flicktownChannelIndex();
+const [cs,ss,countries,ls,feeds]=index?[index.channels,[],index.countries,[],index.channels.map(c=>({channel:c.id,languages:c.languages}))]:await flicktownPublicChannels();
 
 const names=new Map(countries.map(c=>[c.code,c.name]));
 const feedLanguages=new Map();
@@ -5248,19 +5538,15 @@ localStorage.setItem("sully-known-channels",JSON.stringify(channels.map(c=>c.id)
 countries.sort((a,b)=>a.code==="US"?-1:b.code==="US"?1:a.name.localeCompare(b.name)).forEach(c=>{
 $("country").add(new Option(c.name,c.code));
 });
-try{
-const savedCountry=localStorage.getItem("sully-country")||"";
-if(tab==="🌎 Foreign"&&[...$("country").options].some(o=>o.value===savedCountry))$("country").value=savedCountry;
-}catch(e){}
-
 [...new Set(channels.flatMap(c=>c.categories||[]))]
 .sort().forEach(c=>{
 $("category").add(new Option(c,c));
 });
 
-sullyRestorePlace();
+flicktownChannelsReady();
 
 }catch(e){
+flicktownChannelsLoaded=true;
 $("status").textContent="Unable to load live channels. Refresh to retry.";
 }
 }
@@ -5268,7 +5554,7 @@ $("status").textContent="Unable to load live channels. Refresh to retry.";
 $("search").addEventListener("input",()=>{
 page=0;
 sullySuggest();
-if(tab==="🍿 On Demand")render();
+if(tab==="🍿 On Demand"&&!flicktownSearchActive())render();
 });
 $("search").addEventListener("focus",sullySuggest);
 $("search").addEventListener("keydown",e=>{if(e.key==="Escape")sullyHideSuggestions();});
@@ -5329,45 +5615,87 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 init();
 /* Restore the quick bar to its first button on each fresh page load. */
 requestAnimationFrame(()=>{const bar=document.querySelector(".sullyQuickBar");if(bar)bar.scrollLeft=0;});
-/* Arrow keys, Enter and Escape for keyboards and TV remotes that send key events.
-   Native focus and buttons remain functional for touch and screen readers. */
+/* Keyboard and TV-remote navigation. Native focus and buttons keep working for touch and screen readers.
+   One handler covers every dialog: focus stays inside, Escape or remote Back closes it, and focus returns to where it was. */
 (function(){
-const focusable='button:not([hidden]):not(:disabled),input:not([hidden]),select:not([hidden]),a[href]';
-function visible(el){return el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden"}
-document.addEventListener("keydown",function(event){
-if(event.altKey||event.ctrlKey||event.metaKey)return;
-const target=event.target;
-if(target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)||target.isContentEditable)){
-if(event.key==="Escape"){target.blur();event.preventDefault()}
-return;
+const focusable='button:not(:disabled),input:not([type=hidden]):not(:disabled),select:not(:disabled),a[href],summary';
+const chrome="header,#sullyNavigationDock,#flicktownGuideApp";
+const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";
+const within=root=>[...root.querySelectorAll(focusable)].filter(visible);
+const modal=()=>[...document.querySelectorAll(".sullyInfoOverlay")].pop()||($("viewer").hidden?null:$("viewer"));
+const lastPlace={el:null,key:null};
+document.addEventListener("focusin",e=>{if(!e.target.closest(".sullyInfoOverlay,#viewer")){lastPlace.el=e.target;lastPlace.key=flicktownFocusKey()}});
+function restoreFocus(){
+ if(modal()||document.activeElement!==document.body)return;
+ if(lastPlace.el?.isConnected&&visible(lastPlace.el))lastPlace.el.focus({preventScroll:true});else flicktownRefocus(lastPlace.key);
 }
-if(event.key==="Escape"||event.key==="Backspace"){
-if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});event.preventDefault();return}
-if(event.key==="Escape"&&document.activeElement instanceof HTMLElement){document.activeElement.blur();event.preventDefault()}
-return;
-}
-if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
-const elements=[...document.querySelectorAll(focusable)].filter(visible);
-if(!elements.length)return;
-const active=document.activeElement;
-if(!elements.includes(active)){
-elements[0].focus();event.preventDefault();return;
-}
-const a=active.getBoundingClientRect();
-const ax=a.left+a.width/2,ay=a.top+a.height/2;
-const vertical=event.key==="ArrowUp"||event.key==="ArrowDown";
-const sign=event.key==="ArrowUp"||event.key==="ArrowLeft"?-1:1;
-let best=null,bestScore=Infinity;
-for(const el of elements){
-if(el===active)continue;
-const b=el.getBoundingClientRect();
-const dx=b.left+b.width/2-ax,dy=b.top+b.height/2-ay;
-const primary=vertical?dy:dx,secondary=Math.abs(vertical?dx:dy);
-if(primary*sign<=3)continue;
-const score=Math.abs(primary)+secondary*2.5;
-if(score<bestScore){bestScore=score;best=el}
-}
-if(best){best.focus({preventScroll:true});best.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});event.preventDefault()}
+new MutationObserver(records=>{if(records.some(r=>[...r.removedNodes].some(n=>n.classList?.contains("sullyInfoOverlay"))))restoreFocus()}).observe(document.body,{childList:true});
+new MutationObserver(()=>{if($("viewer").hidden)restoreFocus()}).observe($("viewer"),{attributes:true,attributeFilter:["hidden"]});
+document.addEventListener("keydown",event=>{
+ if(event.altKey||event.ctrlKey||event.metaKey)return;
+ const stop=()=>{event.preventDefault();event.stopImmediatePropagation()},open=modal();
+ // Samsung and LG remotes report Back as a key; other TVs use browser history, which already works.
+ if(event.key==="GoBack"||event.key==="XF86Back"||event.keyCode===10009||event.keyCode===461){
+  stop();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(!flicktownCloseTop())sullyGoBack();return;
+ }
+ if(event.key==="Escape"&&!document.fullscreenElement){
+  const quick=$("sullyQuickPanel");
+  if(open){stop();flicktownCloseTop()}else if(!quick.hidden&&$("sullyMenu").hidden){stop();closeSullyPanel();restoreFocus()}
+  return;
+ }
+ if(event.key==="Tab"&&open){
+  const items=[...open.querySelectorAll(focusable+",video[controls]")].filter(visible);if(!items.length)return;
+  const at=items.indexOf(document.activeElement),edge=event.shiftKey?0:items.length-1;
+  if(at===-1||at===edge){stop();items[event.shiftKey?items.length-1:0].focus()}
+ }
+},true);
+document.addEventListener("keydown",event=>{
+ if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return;
+ const target=event.target,arrow=/^Arrow(Up|Down|Left|Right)$/.exec(event.key)?.[1];
+ if(target.isContentEditable||target.tagName==="TEXTAREA"||target.tagName==="VIDEO")return;
+ const text=target.tagName==="INPUT"&&!/^(checkbox|radio|button|submit)$/.test(target.type);
+ if(event.key==="Escape"){if(document.activeElement instanceof HTMLElement&&document.activeElement!==document.body){document.activeElement.blur();event.preventDefault()}return}
+ // Menus marked data-arrows="move" let a remote pass by without changing them; Enter opens the choices.
+ if(event.key==="Enter"&&target.tagName==="SELECT"&&target.dataset.arrows==="move"&&target.showPicker){try{target.showPicker();event.preventDefault()}catch(e){}return}
+ if(!arrow)return;
+ const vertical=arrow==="Up"||arrow==="Down",sign=arrow==="Up"||arrow==="Left"?-1:1;
+ // Inside text, Left and Right move the cursor until it reaches the edge. Up and Down keep changing a menu's value.
+ if(text&&!vertical&&!(target.selectionStart===target.selectionEnd&&target.selectionEnd===(sign<0?0:target.value.length)))return;
+ if(target.tagName==="SELECT"&&vertical&&target.dataset.arrows!=="move")return;
+ const open=modal(),menu=$("sullyMenu"),helper=$("flicktownGuidePanel");
+ const scope=open||(!menu.hidden&&menu.contains(target)?menu:null)||(helper&&!helper.hidden&&helper.contains(target)?helper:null)||document;
+ const elements=within(scope);if(!elements.length)return;
+ event.preventDefault();
+ const go=el=>{el.focus({preventScroll:true});el.scrollIntoView({block:"nearest",inline:"nearest",behavior:event.repeat||matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})};
+ const active=document.activeElement;
+ if(!elements.includes(active)){
+  const resume=scope===document&&lastPlace.el?.isConnected&&elements.includes(lastPlace.el)?lastPlace.el:null;
+  go(resume||(scope===document&&within($("content"))[0])||elements[0]);return;
+ }
+ const a=active.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,inChrome=!!active.closest(chrome);
+ const nearest=list=>{
+  let best=null,bestScore=Infinity;
+  for(const el of list){
+   if(el===active)continue;
+   const b=el.getBoundingClientRect(),dx=b.left+b.width/2-ax,dy=b.top+b.height/2-ay;
+   const primary=(vertical?dy:dx)*sign,secondary=Math.abs(vertical?dx:dy);
+   if(primary<=(vertical?Math.min(a.height,b.height)/2:3))continue;
+   if(!vertical&&secondary>Math.max(a.height,b.height)/2+12)continue; // Left and Right stay in the same row.
+   // Up and Down never skip a row that sits directly above or below, even when its button is off-center.
+   const gap=vertical?Math.max(0,b.left-a.right,a.left-b.right):secondary;
+   const score=primary+(vertical?gap*2.5+secondary*.25:secondary*2.5);if(score<bestScore){bestScore=score;best=el}
+  }
+  return best;
+ };
+ let best;
+ if(scope!==document)best=nearest(elements);
+ else{
+  // The fixed bars float over the page, so reach them only when the page has nothing further that way.
+  const same=elements.filter(el=>!!el.closest(chrome)===inChrome);
+  best=vertical?(inChrome?nearest(elements):nearest(same)||nearest(elements)):nearest(same);
+  if(!best&&arrow==="Left"&&!inChrome)best=document.querySelector("#sullyNavigationDock [aria-current=page]")||$("sullyHome");
+ }
+ if(best)go(best);
 });
 })();
 </script>
@@ -5397,6 +5725,10 @@ document.addEventListener("click",function(event){
 })();
 </script>
 <script src="house-ads.js"></script>
+<script src="features/time-budget.js" defer></script>
+<script src="features/qr.js" defer></script>
+<script src="features/pass-the-remote.js" defer></script>
+<script src="features/couch-mode.js" defer></script>
 <script>
 (function(){
  const ads=window.FlicktownHouseAds;if(!ads)return;
@@ -5489,17 +5821,19 @@ document.addEventListener("click",function(event){
   if(item.kind==="archive"||!flicktownHttps(item.url))return null;
   // A generic browse/search route cannot establish a title's availability.
   const u=new URL(item.url);if(u.pathname==="/"||/^\/(?:search|browse|watch\/live-tv\/category)(?:\/|$)/i.test(u.pathname))return "uncertain";
+  if(!flicktownWatchable(item))return "uncertain";
   if(/^free\b/i.test(item.access||"")&&item.rightsStatus!=="pending")return "free";
   if(/\b(?:subscription|rent|buy|purchase|paid)\b/i.test(item.access||""))return "paid";
   return "uncertain"
  }
  function formatResult(item,type,row){
   const r=el("div","flicktownGuideResult");r.append(el("strong","",item.title+(item.year?" ("+item.year+")":"")));
-  const label=type==="direct"?"Rights-documented playable catalog":type==="free"?"Free source listed · check availability on provider":type==="paid"?"Paid/subscription listing · check current terms":"Provider listing · access/availability unconfirmed";
-  r.append(el("small","",[item.provider,label,type!=="direct"?item.access:null].filter(Boolean).join(" · ")));
+  const available=type==="direct"?{watchable:true,label:"",note:""}:flicktownAvailability(item);
+  const label=type==="direct"?"Rights-documented playable catalog":type==="free"?"Free source listed · check availability on provider":type==="paid"?"Paid/subscription listing · check current terms":available.label||"Provider listing · access/availability unconfirmed";
+  r.append(el("small","",[item.provider,label,type!=="direct"&&available.watchable?item.access:null,available.watchable?null:available.note].filter(Boolean).join(" · ")));
   const a=actions(r);
   if(type==="direct"){act(a,"▶ Play here",()=>navigate(()=>sullyOpenProgram(item)),true);act(a,"Details",()=>navigate(()=>sullyOpenProgramDetails(item,false)))}
-  else{link(a,"Open "+(item.provider||"source")+" ↗",item.url,true);act(a,"Details",()=>navigate(()=>sullyOpenProgramDetails(item,true)))}
+  else{link(a,(available.watchable?"Open ":"Check ")+(item.provider||"source")+" ↗",item.url,available.watchable);act(a,"Details",()=>navigate(()=>sullyOpenProgramDetails(item,true)))}
   row.append(r)
  }
  function fallback(b,q){
@@ -5541,7 +5875,12 @@ document.addEventListener("click",function(event){
 })();
 </script>
 <!-- Cloudflare Web Analytics: aggregate page-view and visit metrics; no advertising trackers. -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2108a6ab58b473b9bde702091352a23"}'></script>
+<script>
+// Aggregate visits only. No SPA-route telemetry; skip sensitive legacy/share landings entirely.
+if(!window.flicktownPrivateLanding){
+ const beacon=document.createElement("script");beacon.type="module";beacon.src="https://static.cloudflareinsights.com/beacon.min.js";beacon.setAttribute("data-cf-beacon",JSON.stringify({token:"e2108a6ab58b473b9bde702091352a23",spa:false}));document.body.append(beacon)
+}
+</script>
 <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-23",
-  "description": "Verified provider title pages; availability varies by region and subscription. Links open providers, not hosted video.",
+  "description": "Verified provider title pages; availability varies by region and subscription. Links open providers, not hosted video. Tubi and Plex rotate titles: their records need availability evidence checked within 7 days before Flicktown presents them as watchable.",
   "items": [
     {
       "id": "netflix-murder-mystery-2019",
@@ -731,7 +731,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-hitch-hiker-1953",
@@ -752,7 +759,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-charade-1963",
@@ -774,7 +788,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-little-shop-1960",
@@ -795,7 +816,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-night-living-dead-1968",
@@ -815,7 +843,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-last-man-earth-1964",
@@ -835,7 +870,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-stranger-1946",
@@ -857,7 +899,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "unavailable",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi redirected this address to /movies/100020797/el-extranjero-doblado, a Spanish-dubbed edition. The listed edition was not offered."
+      }
     },
     {
       "id": "tubi-magnificent-seven-1960",
@@ -877,7 +926,15 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "scheduled",
+        "availableFrom": "2027-01-01",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page showed Coming Jan 1 and Remind Me, with no player."
+      }
     },
     {
       "id": "tubi-mclintock-1963",
@@ -897,7 +954,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-robin-hood-1938",
@@ -917,7 +981,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-hunger-games-2012",
@@ -938,7 +1009,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "live-only",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi redirected the on-demand address to /live/550824/the-hunger-games: a Jan 3 airing on the MovieSphere channel with Set Reminder, and no on-demand player."
+      }
     },
     {
       "id": "tubi-magnificent-seven-2016",
@@ -959,7 +1037,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-mockingjay-part-one-2014",
@@ -980,7 +1065,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "unavailable",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page showed the badge CONTENT UNAVAILABLE and Remind Me, with no player."
+      }
     },
     {
       "id": "tubi-little-princess-1939",
@@ -1000,7 +1092,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-anastasia-2020",
@@ -1021,7 +1120,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-animal-adventures-2024",
@@ -1042,7 +1148,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-toy-kids-2024",
@@ -1064,7 +1177,14 @@
       "languageEvidence": "US provider title page located; exact audio track not independently verified",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "tubi-mclintock-es-1963",
@@ -1085,7 +1205,14 @@
       "languageEvidence": "Official title specifies Spanish dubbed edition",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred."
+      "notes": "Official free listing; playback and regional availability can change. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "available",
+        "checkedAt": "2026-12-29",
+        "region": "US",
+        "method": "browser page review",
+        "detail": "Tubi title page loaded at this address with a player area and no unavailable, coming or reminder notice. Playback was not started."
+      }
     },
     {
       "id": "plex-the-general-1926",
@@ -1105,7 +1232,14 @@
       "description": "Buster Keaton races to rescue a stolen locomotive in this silent-era adventure.",
       "sourceChecked": "2026-12-23",
       "rightsStatus": "provider-link-only",
-      "notes": "Silent film; provider may include a soundtrack. No download or redistribution rights inferred."
+      "notes": "Silent film; provider may include a soundtrack. No download or redistribution rights inferred.",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2026-12-29",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Page text included a Watch Free control, but the country it was served to was not recorded and playback was not started. This is not verified availability."
+      }
     }
   ]
 }
