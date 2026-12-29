@@ -36,6 +36,8 @@ const {chromium}=require('playwright');
       {id:'free-show-a',title:'Fixture Free Show',kind:'show',year:2024,language:'en',genres:['Drama'],provider:'Official provider',access:'Free episodes · official provider',url:'https://fixture.invalid/show-a'},
       {id:'free-show-b',title:'Fixture Free Show B',kind:'show',year:2023,language:'en',provider:'Official provider',access:'Free · official provider',url:'https://fixture.invalid/show-b'},
       {id:'paid-show',title:'Fixture Paid Show',kind:'show',year:2026,provider:'Official provider',access:'Subscription',url:'https://fixture.invalid/paid'},
+      {id:'silent-source',title:'Fixture Silent Source',kind:'movie',year:1922,language:'silent',provider:'Fixture source',access:'Free · source player',url:'https://fixture.invalid/silent-source'},
+      {id:'spanish-source',title:'Fixture Spanish Source',kind:'movie',language:'es',provider:'Fixture source',access:'Free · source player',url:'https://fixture.invalid/spanish-source'},
       {id:'unsafe-show',title:'Fixture Unsafe Show',kind:'show',year:2026,provider:'Official provider',access:'Free · official provider',url:'javascript:alert(1)'}
     ]}});
     if(url.origin===origin&&url.pathname==='/data/free-popularity.json')return route.fulfill({json:{source:'Wikimedia PageViewInfo',start:'2026-11-25',end:'2026-12-22',scores:{
@@ -222,6 +224,20 @@ const {chromium}=require('playwright');
    await page.locator('#search').fill('Fixture News');await page.locator('#sullySearchGo').click();
    await page.getByRole('heading',{name:'On now & coming up'}).waitFor();
    assert(await page.getByText('Fixture News Now',{exact:true}).first().isVisible());
+   await page.locator('#sullyHome').click();
+   // Global search must not silently hide legal silent and multilingual outbound titles.
+   for(const [title,href] of [['Fixture Silent Source','https://fixture.invalid/silent-source'],['Fixture Spanish Source','https://fixture.invalid/spanish-source']]){
+     await page.locator('#search').fill(title);await page.locator('#sullySearchGo').click();
+     const result=page.getByRole('link',{name:'Open '+title+' on Fixture source',exact:true});await result.waitFor();
+     assert.equal(await result.getAttribute('href'),href);assert.equal(await result.getAttribute('target'),'_blank');
+     assert.equal(await page.locator('#content video,#content iframe').count(),0,'Provider result stays outbound only');
+     await page.locator('#sullyHome').click();
+   }
+   await page.locator('#search').fill('Fixture Unsafe Show');await page.locator('#sullySearchGo').click();
+   // Fuzzy matching may legitimately return other safe titles. Wait until the catalog finishes, then test the unsafe title itself.
+   await page.locator('#content p.muted').filter({hasText:/^(?:\d+ matching results?|No matching results in this view\.)/}).waitFor();
+   assert.equal(await page.getByRole('link',{name:'Open Fixture Unsafe Show on Official provider',exact:true}).count(),0,'Unsafe title excluded');
+   assert.equal(await page.locator('#content a[href^="javascript:"]').count(),0,'Unsafe provider URLs excluded');
    await page.locator('#sullyHome').click();
 
    assert.equal(await page.getByRole('link',{name:'▶ Watch free on Tubi'}).getAttribute('href'),'https://tubitv.com/movies/100024092/his-girl-friday');
