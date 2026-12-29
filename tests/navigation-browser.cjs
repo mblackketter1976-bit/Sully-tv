@@ -234,7 +234,9 @@ const {chromium}=require('playwright');
      await page.locator('#sullyHome').click();
    }
    await page.locator('#search').fill('Fixture Unsafe Show');await page.locator('#sullySearchGo').click();
-   await page.getByText('No matching results in this view. Try another filter or search more providers.',{exact:true}).waitFor();
+   // Fuzzy matching may legitimately return other safe titles. Wait until the catalog finishes, then test the unsafe title itself.
+   await page.locator('#content p.muted').filter({hasText:/^(?:\d+ matching results?|No matching results in this view\.)/}).waitFor();
+   assert.equal(await page.getByRole('link',{name:'Open Fixture Unsafe Show on Official provider',exact:true}).count(),0,'Unsafe title excluded');
    assert.equal(await page.locator('#content a[href^="javascript:"]').count(),0,'Unsafe provider URLs excluded');
    await page.locator('#sullyHome').click();
 
