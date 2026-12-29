@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "description": "Open-license metadata index. Watch on source site; licensing assertions are uploader-provided and require review before rehosting.",
   "items": [
     {
@@ -7921,13 +7921,233 @@
       "runtimeEvidence": "",
       "rightsStatus": "needs-review",
       "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-africa-screams-1949",
+      "title": "Africa Screams (1949)",
+      "year": "1949",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/africa-screams-1949",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-africa-squawks-1939",
+      "title": "Africa Squawks (1939)",
+      "year": "1939",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/africa-squawks-1939",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-african-jungle-hunt-1957_202412",
+      "title": "African Jungle Hunt (1957)",
+      "year": "1957",
+      "kind": "archive",
+      "genres": [
+        "Action"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/african-jungle-hunt-1957_202412",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-against-a-crooked-sky-1975",
+      "title": "Against a Crooked Sky (1975)",
+      "year": "1975",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/against-a-crooked-sky-1975",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-against-all-hope-1982",
+      "title": "Against All Hope (1982)",
+      "year": "1982",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/against-all-hope-1982",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-agenten-kennen-keine-tranen-1978",
+      "title": "Agenten kennen keine Tränen (1978)",
+      "year": "1978",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/agenten-kennen-keine-tranen-1978",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-airborne-1962",
+      "title": "Airborne (1962)",
+      "year": "1962",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/airborne-1962",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aladdin-and-his-wonderful-lamp-1939",
+      "title": "Aladdin and His Wonderful Lamp (1939)",
+      "year": "1939",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aladdin-and-his-wonderful-lamp-1939",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aladdins-lamp-1931",
+      "title": "Aladdin's Lamp (1931)",
+      "year": "1931",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aladdins-lamp-1931",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-aladdins-lamp-1943",
+      "title": "Aladdin's Lamp (1943)",
+      "year": "1943",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/aladdins-lamp-1943",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-algiers-1938_202312",
+      "title": "Algiers (1938)",
+      "year": "1938",
+      "kind": "archive",
+      "genres": [
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/algiers-1938_202312",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-algiers-1938_202503",
+      "title": "Algiers (1938)",
+      "year": "1938",
+      "kind": "archive",
+      "genres": [
+        "Crime"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/algiers-1938_202503",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-ali-baba-bound-1940",
+      "title": "Ali-Baba Bound (1940)",
+      "year": "1940",
+      "kind": "archive",
+      "genres": [
+        "Animation"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/ali-baba-bound-1940",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-alias-john-law-1935",
+      "title": "Alias John Law (1935)",
+      "year": "1935",
+      "kind": "archive",
+      "genres": [],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/alias-john-law-1935",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
   ],
   "discoveryState": {
     "archive": {
-      "mediatype:movies AND collection:feature_films AND year:[1900 TO 1930] AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 8,
+      "mediatype:movies AND collection:feature_films AND year:[1900 TO 1930] AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 9,
       "mediatype:movies AND collection:prelinger AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
-      "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 8,
+      "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 9,
       "mediatype:movies AND collection:feature_films AND language:spa AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND collection:feature_films AND (language:fre OR language:ger OR language:por OR language:ita) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 8
