@@ -12407,6 +12407,60 @@
       "discoveryQuery": "filetype:video documentário",
       "durationSeconds": 944.3480000000001,
       "metadataChecked": "2026-12-27"
+    },
+    {
+      "id": "commons:185099410",
+      "title": "Kaporito - El Guardián De La Montaña",
+      "kind": "movie",
+      "year": "",
+      "genres": [],
+      "description": "Kaporito: El Guardián De La Montaña - Película Completa (HD)",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Kaporito_-_El_Guardi%C3%A1n_De_La_Monta%C3%B1a.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Kaporito_-_El_Guardi%C3%A1n_De_La_Monta%C3%B1a.webm",
+        "licenseUrl": "",
+        "attribution": "Centro Nacional Autónomo de Cinematografía - Villa del Cine - Conatel",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video película completa",
+      "durationSeconds": 5228.988,
+      "metadataChecked": "2026-12-29"
+    },
+    {
+      "id": "commons:191099466",
+      "title": "La Planta Insolente, Película Completa",
+      "kind": "movie",
+      "year": "",
+      "genres": [],
+      "description": "La planta insolente\nAño: 2017\nPaís: Venezuela\nGénero: Drama • Histórico • Biografía / Idioma: Español \nDuración: 1.50min / Clase B\nEstreno en Venezuela: 12/05/2017\n\n\nLa película narra cómo las potencias europeas atropellaron la soberanía de Venezuela, invadieron las costas venezolanas y le adjudicaron una deuda externa impagable, por lo que el revolucionario tachirense, Cipriano Castro, indignado proclama: “La planta insolente del extranjero ha p",
+      "poster": "",
+      "playback": {
+        "type": "direct",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/La_Planta_Insolente%2C_Pel%C3%ADcula_Completa.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      },
+      "rights": {
+        "basis": "public-domain",
+        "source": "https://commons.wikimedia.org/wiki/File:La_Planta_Insolente%2C_Pel%C3%ADcula_Completa.webm",
+        "licenseUrl": "",
+        "attribution": "Fundación Villa del Cine",
+        "notes": "License metadata from Wikimedia Commons; review third-party rights for redistribution"
+      },
+      "status": "pending-playback",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified",
+      "languageEvidence": "",
+      "discoveryQuery": "filetype:video película completa",
+      "durationSeconds": 6618.368,
+      "metadataChecked": "2026-12-29"
     }
   ],
   "itemSchema": {
@@ -12489,7 +12543,8 @@
         "gsroffset": 20,
         "continue": "gsroffset||"
       },
-      "filetype:video true crime": {}
+      "filetype:video true crime": {},
+      "filetype:video película completa": {}
     }
   }
 }
