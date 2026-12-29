@@ -2302,13 +2302,14 @@ function sullySimpleSearch(q){
   count.textContent=loaded?(visible?visible+" matching result"+(visible===1?"":"s"):"No matching results in this view. Try another filter or search more providers."):"Searching titles and guide…"
  }
  const domestic=c=>sullyChannelInRoom(c)&&streams.has(c.id)&&!unavailable.has(c.id)&&!sullyFailed(c.id);
- const titleLanguage=i=>{const codes=sullyDetectLanguage(i).codes;return sullyLanguageMatches(i)&&(tab==="🌎 Foreign"||!codes.length||codes.every(x=>x==="en"))};
+ // Global title search uses the same audio-language semantics as On Demand.
+ const titleLanguage=i=>{const chosen=sullyEnglishOnly?"en":(tab==="🍿 On Demand"?sullyDemandLanguage:sullySelectedLanguage);return sullyTitleLanguageMatches(i,chosen==="other"?"foreign":chosen)};
  const list=channels.filter(c=>domestic(c)&&sullySearchScore(c.name,q)>=55).sort((a,b)=>sullySearchScore(b.name,q)-sullySearchScore(a.name,q));
  results.stations=sullyGroupChannels(list).slice(0,30);paint();
  Promise.allSettled([sullyGetPlayable(),sullyGetProviderTitles(),sullyLoadGuideData()]).then(([direct,links,guide])=>{
   if(!filter.isConnected||$("search").value.trim()!==q)return;
   if(direct.status==="fulfilled")results.titles=direct.value.filter(i=>titleLanguage(i)&&score(i)>=55).sort((a,b)=>score(b)-score(a)).slice(0,48);
-  if(links.status==="fulfilled")results.providers=links.value.filter(i=>i.kind!=="archive"&&titleLanguage(i)&&score(i)>=55).sort((a,b)=>Number(/^Free/.test(b.access))-Number(/^Free/.test(a.access))||score(b)-score(a)).slice(0,24);
+  if(links.status==="fulfilled")results.providers=links.value.filter(i=>i.kind!=="archive"&&flicktownHttps(i.url)&&titleLanguage(i)&&score(i)>=55).sort((a,b)=>Number(/^Free/.test(b.access))-Number(/^Free/.test(a.access))||score(b)-score(a)).slice(0,24);
   if(guide.status==="fulfilled"){const now=Date.now(),best=[];channels.filter(domestic).forEach(c=>sullyGuidePrograms(c).forEach(p=>{if(Date.parse(p.end)>now&&score(p)>=55)best.push({c,p})}));results.live=best.sort((a,b)=>Number(Date.parse(b.p.start)<=now)-Number(Date.parse(a.p.start)<=now)||score(b.p)-score(a.p)||Date.parse(a.p.start)-Date.parse(b.p.start)).slice(0,36)}
   loaded=true;paint();
  });
