@@ -2629,7 +2629,7 @@ function sullyMovieGenreMatch(c){
  if(!match)return true;
  return match[1].test(sullyChannelText(c));
 }
-function sullySearchNormalize(v){return String(v||"").toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\\b(the|a|an)\\b/g,"").replace(/\\s+/g," ").trim()}
+function sullySearchNormalize(v){return String(v||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\b(the|a|an)\b/g,"").replace(/\s+/g," ").trim()}
 function sullyEditDistance(a,b){
  if(Math.abs(a.length-b.length)>Math.max(4,Math.ceil(Math.max(a.length,b.length)*.4)))return 999;
  const prev=Array.from({length:b.length+1},(_,i)=>i);
