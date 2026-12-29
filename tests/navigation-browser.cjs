@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 (async()=>{
  const root=process.cwd();
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
- assert.equal(manifest.name,'Flicktown');assert(manifest.icons.every(i=>i.src.includes('sully-brand')));
+ assert.equal(manifest.name,'SofaHead');assert(manifest.icons.every(i=>i.src.includes('sully-brand')));
  const server=http.createServer((req,res)=>{
   const name=new URL(req.url,'http://local').pathname;
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
@@ -113,13 +113,13 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('#content .sullyShelf-live').count(),0,'Live stations belong on dedicated Live TV page, not movie home');
    assert(await page.locator('.flicktownLiveBonus').evaluate(e=>document.querySelector('.sullyHomePrograms').compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING),'Live bonus follows movie shelves');
    assert.equal(await page.locator('header .logo').getByText(/Luna on the Streets/i).count(),0,'Keep Luna out of the main service brand');
-   const promo=page.getByRole('region',{name:'Promotions from Flicktown'});await promo.waitFor();
+   const promo=page.getByRole('region',{name:'Promotions from SofaHead'});await promo.waitFor();
    assert.equal(await promo.getByRole('link').count(),3);
    assert.equal(await promo.getByRole('link',{name:'Watch the full Good Day Sacramento interview on CBS'}).getAttribute('href'),'https://www.cbsnews.com/gooddaysacramento/video/we-meet-luna-the-frenchie-the-inspiration-behind-the-book-luna-on-the-streets/');
    assert.equal(await promo.getByRole('link',{name:/Luna on the Streets/}).getAttribute('href'),'https://www.youtube.com/@mblackketter');
    assert.equal(await promo.getByRole('link',{name:/Old Sac Shirts/}).getAttribute('href'),'https://linktr.ee/oldsacshirtsandgifts');
    assert.equal(await promo.locator('iframe,video').count(),0,'No forced or hidden YouTube playback');
-   assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'Flicktown','New brand on header');
+   assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'SofaHead','New brand on header');
    const lunaHeader=page.getByRole('link',{name:'YouTube · Luna on the Streets',exact:true});await lunaHeader.waitFor();assert.equal((await lunaHeader.innerText()).replace(/\s+/g,' ').trim(),'YouTube · Luna on the Streets');assert.equal(await lunaHeader.getAttribute('href'),'https://www.youtube.com/@mblackketter');assert.equal(await lunaHeader.getAttribute('target'),'_blank');assert.match(await lunaHeader.getAttribute('rel'),/noopener noreferrer/);
    async function assertHeaderLuna(){const layout=await page.evaluate(()=>{const selectors=['header .logo','#flicktownGuideLaunch','#flicktownLunaLink','#sullySearchForm','#sullyNavigationDock'],nodes=selectors.map(s=>document.querySelector(s)),rs=nodes.map(el=>el.getBoundingClientRect()),a=rs[2];return {viewport:innerWidth,boxes:rs.map(r=>[r.x,r.y,r.width,r.height]),overlap:rs.some((r,i)=>rs.some((q,j)=>i<j&&r.left<q.right-1&&r.right>q.left+1&&r.top<q.bottom-1&&r.bottom>q.top+1)),within:a.left>=0&&a.right<=innerWidth&&a.height>=44&&nodes[2].scrollWidth<=nodes[2].clientWidth+1&&[...nodes[2].querySelectorAll('span')].every(e=>{const r=e.getBoundingClientRect();return r.left>=a.left&&r.right<=a.right&&r.top>=a.top&&r.bottom<=a.bottom}),hit:document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)?.closest('a')===nodes[2],overflow:document.documentElement.scrollWidth>innerWidth}});assert(!layout.overlap&&layout.within&&layout.hit&&!layout.overflow,'Luna link/header must remain accessible: '+JSON.stringify(layout))}
    await assertHeaderLuna();
@@ -127,8 +127,7 @@ const {chromium}=require('playwright');
    assert.equal(lunaColor.platform,'rgb(255, 92, 92)');assert.equal(lunaColor.name,'rgb(255, 241, 237)');assert(lunaColor.contrast>=4.5,'YouTube red must meet normal text contrast: '+JSON.stringify(lunaColor));
    await page.context().route('https://www.youtube.com/@mblackketter',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture Luna channel</title>'}));const lunaPopupPromise=page.waitForEvent('popup');await lunaHeader.click();const lunaPopup=await lunaPopupPromise;await lunaPopup.waitForURL('https://www.youtube.com/@mblackketter');await lunaPopup.close();
    if(width===1920){for(const w of [1440,1900]){await page.setViewportSize({width:w,height:900});await page.waitForTimeout(80);await assertHeaderLuna()}await page.setViewportSize({width:1920,height:900});await page.waitForTimeout(80)}
-   const marquee=await page.locator('header .logo .sullyBrandWord').evaluate(e=>({text:e.textContent.trim(),family:getComputedStyle(e).fontFamily,italic:getComputedStyle(e.querySelector('.sullyBrandTv')).fontStyle}));
-   assert.equal(marquee.text,'Flicktown');assert.match(marquee.family,/Georgia/);assert.equal(marquee.italic,'italic');
+   const marquee=page.locator('header .logo .sofaheadWordmark');await marquee.waitFor();assert.equal(await marquee.getAttribute('alt'),'SofaHead');assert(await marquee.evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=80),'Approved wordmark is actually loaded and legible');const mascot=page.locator('header .logo .sofaheadMascot');assert(await mascot.evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=28),'Approved mascot is actually loaded');
    assert.match(await page.locator('.sullySectionTitle h2').first().evaluate(e=>getComputedStyle(e).fontFamily),/Georgia/,'Movie shelf typography uses the cinema display face');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Marquee typography fits the home viewport');
    const chartPaint=await page.locator('.flicktownHomeChartStrip .flicktownChartChoice').evaluateAll(all=>all.map(e=>getComputedStyle(e).backgroundImage));
@@ -260,7 +259,7 @@ const {chromium}=require('playwright');
    assert.equal(await groupDialog.getByRole('button',{name:/Watch feed ABC News Live/}).count(),3,'Every original feed remains available');
    await groupDialog.getByRole('button',{name:/Close/}).click();
 
-   assert.match(await page.title(),/^Flicktown/);
+   assert.match(await page.title(),/^SofaHead/);
    const firstChannel=page.locator('.sullyRoomChannelRail .sullyPolishedChannel').first();
    await firstChannel.waitFor();
    const channelPaint=await page.locator('.sullyRoomChannelRail .sullyPolishedChannel .sullyChannelArtwork').evaluateAll(all=>all.slice(0,12).map(e=>getComputedStyle(e).backgroundImage));
@@ -509,8 +508,8 @@ const {chromium}=require('playwright');
    await ageGroup.getByRole('button',{name:'All ages',exact:true}).click();assert(await page.getByRole('link',{name:'Watch Daniel Tiger\'s Neighborhood on its official video page'}).isVisible());
    await page.locator('#sullyHome').click();
    // Guide is reached from the real Home entry and works with local catalog fixtures.
-   const guideLaunch=page.getByRole('button',{name:'Ask Flicktown Guide',exact:true});await guideLaunch.waitFor();await guideLaunch.click();
-   const guide=page.getByRole('dialog',{name:'Flicktown Guide'}),guideInput=guide.getByRole('searchbox',{name:'Ask Flicktown Guide'}),guideLog=guide.getByRole('log');
+   const guideLaunch=page.getByRole('button',{name:'Ask SofaHead Guide',exact:true});await guideLaunch.waitFor();await guideLaunch.click();
+   const guide=page.getByRole('dialog',{name:'SofaHead Guide'}),guideInput=guide.getByRole('searchbox',{name:'Ask SofaHead Guide'}),guideLog=guide.getByRole('log');
    await guide.waitFor();assert(await guideInput.evaluate(e=>e===document.activeElement));
    assert(await guide.getByText(/Catalog-powered smart search/).isVisible());
    const guideLayout=await page.evaluate(()=>{const p=document.getElementById('flicktownGuidePanel').getBoundingClientRect(),b=document.getElementById('flicktownGuideLaunch').getBoundingClientRect(),n=document.getElementById('sullyNavigationDock').getBoundingClientRect();return {panel:p.left>=0&&p.right<=innerWidth&&p.top>=0&&p.bottom<=innerHeight,launcher:b.left>=0&&b.right<=innerWidth&&b.top>=0&&(innerWidth>=1440||b.bottom<=n.top),overflow:document.documentElement.scrollWidth>innerWidth}});
