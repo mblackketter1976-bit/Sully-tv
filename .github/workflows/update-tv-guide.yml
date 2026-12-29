@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_tv_guide.py'
+      - 'scripts/build_channel_index.py'
+      - 'scripts/publish_guide.sh'
+      - 'data/playback-permissions.json'
       - '.github/workflows/update-tv-guide.yml'
 permissions:
   contents: write
@@ -24,12 +27,10 @@ jobs:
           python-version: '3.12'
       - name: Fetch and validate public XMLTV guide sources
         run: python scripts/update_tv_guide.py
+      - name: Rebuild the small channel index
+        run: python scripts/build_channel_index.py
       - name: Publish schedule updates
         run: |
-          if ! git diff --quiet -- data/tv-guide.json; then
-            git config user.name "sully-guide-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/tv-guide.json
-            git commit -m "Refresh sourced TV Guide program listings"
-            git push
-          fi
+          git config user.name "sully-guide-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/publish_guide.sh "$GITHUB_REF_NAME"

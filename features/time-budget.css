@@ -1,0 +1,19 @@
+.flicktownToolStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 4px}
+html body .flicktownTool{display:flex!important;align-items:center;gap:12px;min-height:64px!important;padding:10px 16px!important;text-align:left!important;border:1px solid #806b4c!important;border-radius:12px!important;background:linear-gradient(115deg,#262a37,#171d29)!important;color:#fff!important;box-shadow:none!important}
+.flicktownTool>span:first-child{font-size:24px;line-height:1}.flicktownTool strong{display:block;font-size:16px;color:#ffe5af}.flicktownTool small{display:block;margin-top:2px;font-size:12px;color:#c3cddd}
+html body .flicktownTool:hover{border-color:#e6bd71!important}
+.flicktownPlanner{display:grid;gap:14px;margin:8px 0 18px;padding:16px;border:1px solid #59616b;border-radius:14px;background:#141c28}
+.flicktownPlanner fieldset{margin:0;padding:0;border:0;min-width:0}.flicktownPlanner legend,.flicktownPlanner label{font-size:14px;font-weight:700;color:#f4e6c8}
+.flicktownPlannerRow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:8px}
+.flicktownPlannerRow label{display:grid;gap:6px;flex:1 1 150px;min-width:0}
+html body .flicktownPlanner :is(select,input[type=number]){width:100%;min-height:44px;font-size:16px;border-radius:9px;border:1px solid #6b7a90;background:#0f1622;color:#fff;padding:8px 10px;box-sizing:border-box}
+.flicktownPlanner input[type=range]{width:100%;min-height:44px;margin:0;accent-color:#e6bd71}
+html body .flicktownChip{min-height:44px!important;padding:8px 14px!important;border-radius:22px!important;border:1px solid #6b7a90!important;background:#1d2636!important;color:#fff!important;font-size:14px!important;font-weight:700!important}
+html body .flicktownChip[aria-pressed=true]{background:#e6bd71!important;border-color:#f7dba1!important;color:#1b1409!important}
+.flicktownEnds{margin:4px 2px 0;font-size:13px;line-height:1.35;color:#ffe0a1;font-weight:700}.flicktownEnds span{display:block;font-weight:400;color:#c3cddd;font-size:12px}
+.flicktownPairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.flicktownPair{display:grid;gap:10px;padding:14px;border:1px solid #59616b;border-radius:14px;background:#141c28;align-content:start}
+.flicktownPair ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}.flicktownPair li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:baseline}
+.flicktownPair time{font-weight:700;color:#ffe0a1;font-size:14px}.flicktownPair strong{display:block;overflow-wrap:anywhere}.flicktownPair small{display:block;color:#c3cddd;font-size:12px;margin-top:2px}
+.flicktownPair li a{display:inline-flex;align-items:center;min-height:44px;color:#ffd88d;font-weight:700;text-decoration:underline}
+.flicktownPlanNote{font-size:13px;color:#c3cddd;line-height:1.5}

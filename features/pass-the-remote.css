@@ -1,0 +1,18 @@
+.flicktownTogether{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);max-width:1200px}.flicktownTogether>*{margin:0;min-width:0}
+.flicktownTogether h2{font-size:26px;outline:none}.flicktownTogether fieldset{padding:14px 16px;border:1px solid #59616b;border-radius:14px;background:#141c28;min-width:0}
+.flicktownTogether legend{padding:0 6px;font-size:15px;font-weight:700;color:#f4e6c8}.flicktownTogether legend+div{margin-top:0}
+.flicktownMoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+html body .flicktownMoods .flicktownChip{min-height:56px!important;border-radius:14px!important;font-size:16px!important;text-align:left!important;justify-content:flex-start!important}
+html body .flicktownTogether .flicktownChip[data-off]{border-style:dashed!important;background:transparent!important;color:#aab6c8!important}
+html body .flicktownTogether .flicktownMain{background:#e6bd71!important;border-color:#f7dba1!important;color:#1b1409!important}
+.flicktownTogetherActions{display:flex;flex-wrap:wrap;gap:10px}.flicktownTogetherActions:empty,.flicktownTogetherNote:empty{display:none}
+.flicktownTogetherNote{font-size:15px;color:#ffe0a1;font-weight:700}
+.flicktownCover{display:grid;justify-items:center;gap:16px;padding:48px 20px;text-align:center;border:1px solid #806b4c;border-radius:18px;background:#141c28;font-size:18px}.flicktownCover>span{font-size:56px;line-height:1}.flicktownCover p{margin:0;max-width:32em}
+.flicktownCodeBox label,.flicktownTogetherLang{display:grid;gap:6px;font-size:14px;font-weight:700;color:#f4e6c8}.flicktownCodeBox label{flex:0 1 320px!important}.flicktownTogetherLang{max-width:260px}
+html body .flicktownTogether :is(input,select){width:100%;min-height:44px;box-sizing:border-box;font-size:16px;border-radius:9px;border:1px solid #6b7a90;background:#0f1622;color:#fff;padding:8px 10px}
+html body .flicktownCodeBox input{text-transform:uppercase;letter-spacing:2px}
+.flicktownShare{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:16px;border:1px solid #59616b;border-radius:14px;background:#141c28}.flicktownShare>div{flex:1 1 230px;min-width:0;display:grid;gap:8px}.flicktownShare p{margin:0}
+.flicktownCode{font-size:34px;font-weight:800;letter-spacing:3px;color:#fff;overflow-wrap:anywhere}.flicktownQR{width:min(100%,240px);height:auto;border-radius:8px}
+.flicktownWho,.flicktownWhy{margin:0;padding:0;list-style:none}.flicktownWho li{font-size:14px;color:#dbe3ef;line-height:1.5}
+.flicktownWhy{margin:4px 2px 0!important}.flicktownWhy li{font-size:12px;line-height:1.4;color:#ffe0a1}
+.flicktownSend{border-top:1px solid #59616b;padding-top:6px}.flicktownSend summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#ffd88d;font-weight:700}.flicktownSend>*+*{margin-top:10px}

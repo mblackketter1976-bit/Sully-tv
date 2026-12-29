@@ -24,7 +24,17 @@ def fetch(url, max_bytes=12_000_000):
         data = response.read(max_bytes + 1)
     if len(data) > max_bytes:
         raise ValueError("Guide exceeds size limit")
-    return gzip.decompress(data) if data[:2] == b"\\x1f\\x8b" else data
+    return unpack(data)
+
+def unpack(data, limit=US_GUIDE_LIMIT):
+    """Unpack gzip guides by signature, bounded so a small file cannot expand without limit."""
+    if data[:2] != b"\x1f\x8b":
+        return data
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as packed:
+        out = packed.read(limit + 1)
+    if len(out) > limit:
+        raise ValueError("Unpacked guide exceeds size limit")
+    return out
 
 def json_api(path):
     return json.loads(fetch(API + path, 32_000_000 if path == "guides.json" else 8_000_000))
