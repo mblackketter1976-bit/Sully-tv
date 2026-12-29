@@ -5070,6 +5070,46 @@
       "source_url": "https://www.pbs.org/video/christmas-qaKiHG/",
       "availabilityChecked": "2026-12-29",
       "description": "Hands-on skills, makers and sustainable traditions. Selected full episode: Christmas (27m 49s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-outside-beyond-lens",
+      "title": "Outside Beyond the Lens",
+      "genres": [
+        "Travel",
+        "Nature",
+        "Documentary"
+      ],
+      "url": "https://www.pbs.org/video/outside-beyond-the-lens-switzerland-vtxzg3/",
+      "source_url": "https://www.pbs.org/video/outside-beyond-the-lens-switzerland-vtxzg3/",
+      "availabilityChecked": "2026-12-29",
+      "description": "Scenic journeys beyond the crowded tourist stops. Selected full episode: Switzerland (26m 47s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-seeing-canada",
+      "title": "Seeing Canada with Brandy Yanchyk",
+      "genres": [
+        "Travel",
+        "Documentary",
+        "Nature"
+      ],
+      "url": "https://www.pbs.org/video/nimmo-bay-manitoulin-island-pla0yd/",
+      "source_url": "https://www.pbs.org/video/nimmo-bay-manitoulin-island-pla0yd/",
+      "availabilityChecked": "2026-12-29",
+      "description": "Canadian landscapes and local culture. Selected full episode: Nimmo Bay & Manitoulin Island (26m 46s)."
     }
   ],
   "article_map": {
