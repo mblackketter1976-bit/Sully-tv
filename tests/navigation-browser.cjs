@@ -83,6 +83,7 @@ const {chromium}=require('playwright');
    await page.addInitScript(()=>{if(!localStorage.getItem('flicktown-display-v2'))localStorage.setItem('sully-appearance-theme','halloween')});
    await page.goto(origin,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>typeof sullyRightsData!=='undefined'&&sullyRightsData.direct.length>0&&channels.length>0);
+   assert.deepEqual(await page.evaluate(()=>['2016','fun','Nosferatu','Apollo 17','El niño','The  Amazing   Spider-Man'].map(sullySearchNormalize)),['2016','fun','nosferatu','apollo 17','el nino','amazing spider man'],'Search normalization preserves letters, numbers, and accents correctly');
    assert(!await page.evaluate(()=>channels.some(c=>c.id==='Denied.us')),'Unapproved live stream excluded');
    await page.evaluate(async()=>{watchChannel({id:'Denied.us',name:'Denied channel fixture'});sullyOpenProgram({id:'fixture-denied',title:'Denied title',status:'verified',rights:{source:'https://example.test/rights'},playback:{url:location.origin+'/denied-media.webm'}});await sullyProbeStream('https://fixture.invalid/Denied.us.m3u8');await sullyKidsTestPlayback({url:'https://fixture.invalid/Denied.us.m3u8'});});
    assert.equal(deniedMediaRequests,0,'Unapproved source was never requested, including hidden preflight/decoder');
@@ -233,6 +234,10 @@ const {chromium}=require('playwright');
      assert.equal(await page.locator('#content video,#content iframe').count(),0,'Provider result stays outbound only');
      await page.locator('#sullyHome').click();
    }
+   await page.locator('#search').fill('2016');await page.locator('#sullySearchGo').click();
+   const yearSearch=page.getByRole('link',{name:'Open The Magnificent Seven (2016) on Tubi',exact:true});await yearSearch.waitFor();
+   assert.equal(await yearSearch.getAttribute('target'),'_blank');
+   await page.locator('#sullyHome').click();
    await page.locator('#search').fill('Fixture Unsafe Show');await page.locator('#sullySearchGo').click();
    // Fuzzy matching may legitimately return other safe titles. Wait until the catalog finishes, then test the unsafe title itself.
    await page.locator('#content p.muted').filter({hasText:/^(?:\d+ matching results?|No matching results in this view\.)/}).waitFor();
