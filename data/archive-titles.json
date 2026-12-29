@@ -8141,6 +8141,358 @@
       "runtimeEvidence": "",
       "rightsStatus": "needs-review",
       "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-russias-record-casualties-11-06-2026",
+      "title": "Russia's Record Casualties (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-russias-record-casualties-11-06-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-sci-fi-was-right-about-a.-i.-09-03-2026",
+      "title": "“Sci-Fi was right about A.I.”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Sci-Fi",
+        "Documentary",
+        "History",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-sci-fi-was-right-about-a.-i.-09-03-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-serbias-student-protests-10-27-2026",
+      "title": "Serbia's Student Protests",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-serbias-student-protests-10-27-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-smart-pervert-glasses-08-28-2026",
+      "title": "Smart 'Pervert' Glasses",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Comedy",
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-smart-pervert-glasses-08-28-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-societal-tipping-points-09-27-2026",
+      "title": "Societal Tipping Points",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-societal-tipping-points-09-27-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-state-sanctioned-violence-01-30-2026",
+      "title": "State Sanctioned Violence",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-state-sanctioned-violence-01-30-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-sudanese-civil-war-07-31-2025",
+      "title": "Sudanese Civil War (2025)",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-sudanese-civil-war-07-31-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-sudans-civil-war-04-15-2026",
+      "title": "Sudan's Civil War (2026)",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-sudans-civil-war-04-15-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-susan-collins-bribery-scandal-10-02-2026",
+      "title": "Susan Collins' Bribery Scandal",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-susan-collins-bribery-scandal-10-02-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-a.-i.-minecraft-simulation-08-26-2026",
+      "title": "The A.I. Minecraft Simulation",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Sci-Fi",
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-a.-i.-minecraft-simulation-08-26-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-a.-i.-takeover-04-26-2026",
+      "title": "The A.I. Takeover",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-a.-i.-takeover-04-26-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-amanda-ungaro-story-04-12-2026",
+      "title": "The Amanda Ungaro Story",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-amanda-ungaro-story-04-12-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-authoritarian-playbook-02-16-2026",
+      "title": "The Authoritarian Playbook",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-authoritarian-playbook-02-16-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-battle-of-stalingrad",
+      "title": "The Battle of Stalingrad",
+      "year": "2023",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-battle-of-stalingrad",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-bayeux-tapestry-09-09-2026",
+      "title": "The Bayeux Tapestry",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-bayeux-tapestry-09-09-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-big-club-10-02-2026",
+      "title": "“The BIG Club?”",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-big-club-10-02-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-climate-crisis-2025-10-11-2025",
+      "title": "The Climate Crisis (2025)",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Action",
+        "Documentary",
+        "Science"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-climate-crisis-2025-10-11-2025",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-count-binface-story-07-10-2026",
+      "title": "The Count Binface Story",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Documentary"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-count-binface-story-07-10-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-dave-duerson-story-12-12-2026",
+      "title": "The Dave Duerson Story",
+      "year": "2026",
+      "kind": "archive",
+      "genres": [
+        "Sports"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-dave-duerson-story-12-12-2026",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
+    },
+    {
+      "id": "archive-01-the-death-of-american-capitalism-720p",
+      "title": "The Death of American Capitalism",
+      "year": "2025",
+      "kind": "archive",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "provider": "Internet Archive",
+      "access": "Archive source · rights claim requires review",
+      "url": "https://archive.org/details/01-the-death-of-american-capitalism-720p",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "languageEvidence": "eng",
+      "runtimeEvidence": "",
+      "rightsStatus": "needs-review",
+      "playbackStatus": "unverified"
     }
   ],
   "discoveryState": {
@@ -8150,7 +8502,7 @@
       "mediatype:movies AND collection:feature_films AND language:eng AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 9,
       "mediatype:movies AND collection:feature_films AND language:spa AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
       "mediatype:movies AND collection:feature_films AND (language:fre OR language:ger OR language:por OR language:ita) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 1,
-      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 8
+      "mediatype:movies AND (subject:documentary OR subject:documental OR subject:documentaire) AND (licenseurl:\"https://creativecommons.org/licenses/by/4.0/\" OR licenseurl:\"https://creativecommons.org/licenses/by-sa/4.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/zero/1.0/\" OR licenseurl:\"https://creativecommons.org/publicdomain/mark/1.0/\")": 9
     }
   }
 }
