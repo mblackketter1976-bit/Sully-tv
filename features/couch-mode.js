@@ -17,7 +17,7 @@ const dialog=()=>document.querySelector(".sullyInfoOverlay")||!$("viewer").hidde
 document.addEventListener("flicktownchannels",()=>{if(active())view.repaint()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&active())view.repaint()});
 const exit=()=>sullyCategory("🏠 Home");
-function step(e){e.focus({preventScroll:true});e.scrollIntoView({block:"center",inline:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
+function step(e){e.focus({preventScroll:true});e.scrollIntoView({block:"center",inline:"center",behavior:"instant"})}
 
 // Arrows move by row and column here, ahead of the general handler. Dialogs keep the general rules.
 window.addEventListener("keydown",event=>{
@@ -35,7 +35,7 @@ window.addEventListener("keydown",event=>{
  stop();const next=rows[at+sign];if(!next)return;
  const key=next.r.dataset.couchRow,saved=key.startsWith("t:")&&next.items.find(i=>i.dataset.key===place.at[key]);
  const box=now.getBoundingClientRect(),x=box.left+box.width/2,near=i=>{const b=i.getBoundingClientRect();return Math.max(0,b.left-x,x-b.right)};
- step(saved||(key.startsWith("t:")?next.items[0]:next.items.reduce((a,b)=>near(b)<near(a)?b:a)));
+ step(saved||((key.startsWith("t:")||key==="tip"||rows[at].r.dataset.couchRow==="tip"&&key==="bar")?next.items[0]:next.items.reduce((a,b)=>near(b)<near(a)?b:a)));
 },true);
 
 function openTitle(item){
@@ -51,7 +51,7 @@ function show(root,params){
  let query=(params.get("find")||"").slice(0,60),data=null,failed=false,signature="",settled=false;
  const bar=el("div","couchBar");bar.dataset.couchRow="bar";
  const button=(text,run,key)=>{const b=el("button","couchButton",text);b.type="button";b.onclick=run;if(key)b.dataset.key=key;return b};
- bar.append(searching?button("← Back to rows",()=>box.leaveSearch()):button("🔎 Search",()=>{flicktownSetFeatureQuery(new URLSearchParams({find:""}),true);render()}),button("✕ Exit Couch Mode",exit));
+ bar.append(searching?button("← Back to rows",()=>box.leaveSearch()):button("🔎 Search",()=>{flicktownSetFeatureQuery(new URLSearchParams({find:""}),true);render()}),button("✕ Exit Couch Mode",exit),button("? Help",()=>window.SofaHeadHelp?.open()));
  const help=el("p","couchHelp","Arrows move · Enter opens · Back or Esc "+(searching?"returns to the rows":"exits")),status=el("p","couchStatus","Loading titles…"),area=el("div","couchRows");status.setAttribute("role","status");
  box.append(bar,help);
  box.leaveSearch=()=>{if(window.history.state?.couchStep&&flicktownRouteIndex>0)window.history.back();else{flicktownSetFeatureQuery(new URLSearchParams());render()}};
@@ -72,7 +72,7 @@ function show(root,params){
  box.append(status,area);
  function tile(item){
   const state=item._direct?{watchable:true,label:""}:flicktownAvailability(item),b=button("",()=>openTitle(item),"i:"+item.id);b.className="couchTile";
-  const language=sullyTitleLanguageLabel(item),facts=[item.year,length(item),language==="English"?"":language].filter(Boolean).join(" · ");b.append(el("strong","",item.title),el("span","",facts),el("span","couchWhere",state.watchable?(item._direct||/^Free\b/i.test(item.access||"")?"Free on "+(item.provider||"Flicktown"):(item.access||"Check provider")+" · "+(item.provider||"Provider")):state.label));return b;
+  const language=sullyTitleLanguageLabel(item),facts=[item.year,length(item),language==="English"?"":language].filter(Boolean).join(" · ");b.append(el("strong","",item.title),el("span","",facts),el("span","couchWhere",state.watchable?(item._direct||/^Free\b/i.test(item.access||"")?"Free on "+(item.provider||"SofaHead"):(item.access||"Check provider")+" · "+(item.provider||"Provider")):state.label));return b;
  }
  function channel(c){
   const a=el("a","couchTile");a.href=c.watchUrl;a.target="_blank";a.rel="noopener noreferrer";a.dataset.key="c:"+c.id;a.append(el("strong","",c.name),el("span","","Live news"),el("span","couchWhere","Opens its official site"));return a;

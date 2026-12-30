@@ -1,0 +1,14 @@
+html body header .top #sofaheadHelp{flex:0 0 44px;order:2;width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;border:1px solid #806b4c;background:#1b2433;color:#ffe9bd;font-size:18px;font-weight:700}
+#sofaheadHelpFooter{margin:0 0 10px}
+html body #sofaheadHelp:hover{border-color:#e6bd71}html body #sofaheadHelp:focus-visible{outline:3px solid #ffe0a1!important;outline-offset:2px}
+body.sullyKidsMode #sofaheadHelp{background:#fff;color:#1b2433}
+.sofaheadTip{margin:0 0 14px;max-width:1200px}.sofaheadTipOpen{padding:12px 16px;border:1px solid #806b4c;border-left:4px solid #e6bd71;border-radius:12px;background:#141c28;color:#f3f6fb}
+.sofaheadTip ul{margin:0 0 10px;padding-left:20px;line-height:1.5;font-size:15px}.sofaheadTipActions{display:flex;flex-wrap:wrap;gap:10px}
+html body .sofaheadTip:not(.sofaheadTipOpen) .flicktownChip{background:transparent!important}
+html body .sofaheadHelpPanel{max-width:720px!important}.sofaheadHelpPanel h2{margin:0 0 6px}.sofaheadHelpPanel h3{margin:20px 0 6px;font-size:18px;color:#ffe0a1}
+.sofaheadHelpPanel ul{margin:0 0 10px;padding-left:20px;line-height:1.55}.sofaheadHelpPanel li{margin-bottom:4px}
+html body .sofaheadHelpPanel .sullyInfoClose{min-height:44px}.sofaheadTipStatus:empty{display:none}
+body.flicktownCouch .sofaheadTip{max-width:none;margin:0}body.flicktownCouch .sofaheadTipOpen{border:3px solid #fff;border-radius:14px;background:#000}body.flicktownCouch .sofaheadTip ul{font-size:inherit;padding-left:1.2em;margin-bottom:.5em}
+html body.flicktownCouch .sofaheadHelpPanel h3{font-size:1.25em!important;color:#fff!important}
+html body.flicktownCouch.flicktownCouch .sofaheadHelpPanel .flicktownChip{min-height:clamp(56px,4.2vw,110px)!important;padding:8px 22px!important;background:#000!important;border:3px solid #fff!important;border-radius:14px!important;font-weight:700!important}
+html body.flicktownCouch.flicktownCouch .sofaheadHelpPanel .flicktownChip:focus{background:#ffe600!important;color:#000!important}

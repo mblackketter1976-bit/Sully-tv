@@ -18,7 +18,7 @@ exports.run=async(name,tests)=>{
  let failed=0;
  // open({json:{'/data/x.json':value}, hold:regex, now:Date, width, height})
  const open=async(o={})=>{
-  const context=await browser.newContext({viewport:{width:o.width||1280,height:o.height||900},serviceWorkers:'block',timezoneId:'America/Los_Angeles'}),page=await context.newPage();
+  const context=await browser.newContext({viewport:{width:o.width||1280,height:o.height||900},serviceWorkers:'block',javaScriptEnabled:o.javaScriptEnabled!==false,reducedMotion:o.reducedMotion||null,timezoneId:'America/Los_Angeles'}),page=await context.newPage();
   page.setDefaultTimeout(Number(process.env.REGRESS_TIMEOUT)||30000);page.problems=[];page.requests=[];page.held=[];page.on('pageerror',e=>page.problems.push(e.message));
   if(o.now)await page.clock.install({time:o.now});
   const json={'/data/provider-titles.json':exports.freshTitles(o.now),...(o.api&&!('index' in o)?{'/data/channel-index.json':{version:2,guideUpdated:new Date().toISOString(),excluded:[],countries:o.api['countries.json'],channels:o.api['channels.json']}}:{}),...(o.json||{})};
@@ -34,6 +34,8 @@ exports.run=async(name,tests)=>{
    return route.abort();
   };
   await context.route('**/*',route=>answer(route));
+  // The opening has its own suite; everywhere else this visit has already seen it.
+  if(!o.opening)await page.addInitScript(()=>{try{sessionStorage.setItem('sofaheadOpeningSeen','1')}catch(e){}});
   page.origin=origin;page.ready=()=>page.waitForFunction(()=>typeof channels!=='undefined'&&channels.length>0);
   page.where=()=>page.evaluate(()=>({tab,hash:location.hash,h1:document.querySelector('#content h1')?.textContent||''}));
   return page;
