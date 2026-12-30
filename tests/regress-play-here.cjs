@@ -62,6 +62,7 @@ run('Play here',[
   await search(page,'Fresh Tubi Film');await page.getByText(/No approved in-site titles match this view/).waitFor();await noViewingLinks(page);
   await page.goto(page.origin+'/#/guide');await page.getByText(/This section is hidden in Play here mode/).waitFor();await noViewingLinks(page);
   await page.getByRole('button',{name:'Browse Play here'}).click();await direct.waitFor();await noViewingLinks(page);
+  await page.goto(page.origin+'/#/couch');const couch=page.locator('#sofaheadCouchPlayHere');await couch.waitFor();assert.equal(await couch.getAttribute('aria-pressed'),'true');const tile=page.locator('.couchTile').filter({hasText:'Approved Local Film'}).first();await tile.waitFor();await noViewingLinks(page);assert.equal(await page.locator('.couchTile').filter({hasText:'Fresh Tubi Film'}).count(),0);await couch.focus();await couch.press('Enter');await page.locator('.couchTile').filter({hasText:'Fresh Tubi Film'}).first().waitFor();assert.equal(await couch.getAttribute('aria-pressed'),'false');
   assert.deepEqual(page.problems,[]);
  }])
 ]);
