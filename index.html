@@ -1890,6 +1890,12 @@ html body header #sullySearchForm:not([hidden]){order:4}
 </style>
 </head>
 <body>
+
+<!-- Opening. To use the approved film later, put it in assets/ and set data-video (and data-captions, a .vtt file). Until the film is ready, the approved still is available only on demand. -->
+<div id="sofaheadOpening" role="region" aria-label="SofaHead opening" data-video="" data-captions="" data-seconds="8.5" data-still-seconds="2.2" hidden>
+<div class="sofaheadStage"><img data-src="./assets/sofahead-title.webp" alt="SofaHead: a smiling potato on a sofa with a remote and popcorn" width="640" height="360"></div>
+<div class="sofaheadOpeningBar"><button type="button" data-sound hidden></button><button type="button" data-skip>Skip</button></div>
+</div>
 <a id="sofaheadSkipMain" href="#content">Skip to main content</a>
 <script>
 document.getElementById("sofaheadSkipMain").addEventListener("click",event=>{
@@ -1900,12 +1906,6 @@ document.getElementById("sofaheadSkipMain").addEventListener("click",event=>{
  content.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"});
 });
 </script>
-
-<!-- Opening. To use the approved film later, put it in assets/ and set data-video (and data-captions, a .vtt file). Until the film is ready, the approved still is available only on demand. -->
-<div id="sofaheadOpening" role="region" aria-label="SofaHead opening" data-video="" data-captions="" data-seconds="8.5" data-still-seconds="2.2" hidden>
-<div class="sofaheadStage"><img data-src="./assets/sofahead-title.webp" alt="SofaHead: a smiling potato on a sofa with a remote and popcorn" width="640" height="360"></div>
-<div class="sofaheadOpeningBar"><button type="button" data-sound hidden></button><button type="button" data-skip>Skip</button></div>
-</div>
 <script>
 // The page loads and works underneath. Shown at most once per visit, only when starting on Home, and never when motion is reduced.
 (function(){
