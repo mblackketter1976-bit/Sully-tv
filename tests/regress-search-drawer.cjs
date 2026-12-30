@@ -2,7 +2,7 @@ const assert=require('assert/strict'),{run,api,titles}=require('./regress-lib.cj
 const check=async page=>{
  const l=await page.evaluate(()=>{
   const rect=e=>{const r=e.getBoundingClientRect();return {x:r.left,y:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}};
-  const els=['.sofaheadMascot','.sofaheadWordmark','#flicktownGuideLaunch','#flicktownLunaLink','#sullySearchToggle','#sullyBack','#sullySearchForm'].map(s=>document.querySelector(s)).filter(e=>e.getClientRects().length);
+  const els=['.sofaheadMascot','.sofaheadWordmark','#flicktownGuideLaunch','#flicktownLunaLink','#sullySearchToggle','#sofaheadHelp','#sullyBack','#sullySearchForm'].map(s=>document.querySelector(s)).filter(e=>e.getClientRects().length);
   const b=els.map(rect),overlap=b.some((a,i)=>b.some((c,j)=>j>i&&a.x<c.r-1&&a.r>c.x+1&&a.y<c.b-1&&a.b>c.y+1));
   return {width:innerWidth,overlap,overflow:document.documentElement.scrollWidth>innerWidth,boxes:b,images:[...document.querySelectorAll('.sofaheadLogo img')].every(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=30)};
  });assert(!l.overlap&&!l.overflow&&l.images,JSON.stringify(l));

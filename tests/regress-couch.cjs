@@ -22,7 +22,7 @@ run('couch',[
   await keys(page,'ArrowDown');const below=await focus(page);await keys(page,'ArrowUp');assert.equal(await focus(page),third);await keys(page,'ArrowDown');assert.equal(await focus(page),below);await keys(page,'ArrowUp','Enter');
   await page.locator('.sullyInfoPanel').waitFor();assert.equal(await page.evaluate(()=>document.activeElement.tagName+document.activeElement.target),'A_blank');assert.match(await focus(page),/Open /);
   await keys(page,'ArrowRight');assert(await page.evaluate(()=>!!document.activeElement.closest('.sullyInfoOverlay')));await keys(page,'Escape');assert.equal(await page.locator('.sullyInfoOverlay').count(),0);assert.equal(await focus(page),third);assert.equal(await page.evaluate(()=>location.hash),'#/couch');
-  await keys(page,'ArrowLeft','ArrowLeft','ArrowLeft','ArrowLeft');assert.equal(await focus(page),first);await keys(page,'ArrowUp');assert.match(await focus(page),/Search/);await keys(page,'Escape');await page.waitForFunction(()=>location.hash==='#/home');
+  await keys(page,'ArrowLeft','ArrowLeft','ArrowLeft','ArrowLeft');assert.equal(await focus(page),first);await keys(page,'ArrowUp');assert.match(await focus(page),/Got it/);await keys(page,'ArrowUp');assert.match(await focus(page),/Search/);await keys(page,'Escape');await page.waitForFunction(()=>location.hash==='#/home');
  }],
  ['refresh keeps the mode and the place; TV Back closes details, then search, then the mode',async open=>{
   for(const code of [461,10009]){

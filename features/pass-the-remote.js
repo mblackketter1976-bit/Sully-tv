@@ -25,7 +25,7 @@ function decode(text,now=Date.now()){
  const age=(utcDay(now)-at(19,10)+1024*64)%1024;return age<=DAYS?{picks,code}:{error:age>=512?"future":"expired"};
 }
 const pretty=code=>code.slice(0,3)+"-"+code.slice(3);
-const WHY={bad:"That code does not look right. Check it and try again.",version:"That code is from a different version of Flicktown. Ask for a new one.",expired:"That code has expired. Codes last "+DAYS+" days, so ask for a new one.",future:"That code has a date in the future. Check the date on both devices, then make a new one."};
+const WHY={bad:"That code does not look right. Check it and try again.",version:"That code is from a different version of SofaHead. Ask for a new one.",expired:"That code has expired. Codes last "+DAYS+" days, so ask for a new one.",future:"That code has a date in the future. Check the date on both devices, then make a new one."};
 
 /* Ranking. Both people must get something: the less-pleased person's score counts first, then the total, then popularity, then name. */
 const work=i=>String(i._popArticle||i.wikiArticle||i.title).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\([^)]*\)/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -87,7 +87,7 @@ function show(root,params){
  }
  function choose(focus){
   const first=state.step==="first",draft=state.draft;heading(first?"First person":"Your turn",focus);
-  area.append(el("p","muted",first?"Choose what you feel like. The other person chooses separately, then Flicktown finds what suits you both.":state.received?"Someone shared their choices with you. They stay hidden until you finish.":"The first choices are saved and stay hidden until you finish."));const status=note();
+  area.append(el("p","muted",first?"Choose what you feel like. The other person chooses separately, then SofaHead finds what suits you both.":state.received?"Someone shared their choices with you. They stay hidden until you finish.":"The first choices are saved and stay hidden until you finish."));const status=note();
   const group=(title,cls="flicktownPlannerRow")=>{const f=el("fieldset"),r=el("div",cls);f.append(el("legend","",title),r);area.append(f);return r};
   const moods=group("Tonight I want… (up to three)","flicktownMoods"),avoid=group("Not tonight (optional)"),limit=group("Time I have (optional)");
   const chips=(list,row,press)=>list.map(([value,text,icon])=>{const b=sullyAction("",()=>{press(value);sync()},"flicktownChip");if(icon){const i=el("span","",icon);i.setAttribute("aria-hidden","true");b.append(i," ")}b.append(text);b.dataset.value=String(value);row.append(b);return [value,b]});
@@ -100,7 +100,7 @@ function show(root,params){
    actions.append(sullyAction("Pass this device",ready(p=>go("pass",{first:p,draft:blank().draft})),"flicktownChip flicktownMain"),sullyAction("Send to their phone",ready(p=>go("share",{first:p,received:false})),"flicktownChip"));
    codeBox("Got a code from someone?","Use code",picks=>go("second",{first:picks,received:true,draft:blank().draft}));
   }else actions.append(sullyAction("Show our matches",ready(p=>go("results",{second:p,draft:blank().draft})),"flicktownChip flicktownMain"),sullyAction("Start over",restart,"flicktownChip"));
-  area.append(el("p","flicktownPlanNote","Choices stay in this browser tab. No account, and your choices are never sent to Flicktown."));
+  area.append(el("p","flicktownPlanNote","Choices stay in this browser tab. No account, and your choices are never sent to SofaHead."));
   function sync(){for(const [v,b] of moodChips)b.setAttribute("aria-pressed",String(draft.moods.includes(v)));for(const [v,b] of avoidChips){b.setAttribute("aria-pressed",String(draft.avoid===v));b.toggleAttribute("data-off",v!==null&&draft.moods.includes(v))}for(const [v,b] of limitChips)b.setAttribute("aria-pressed",String(draft.limit===v));save()}
   sync();
  }
@@ -118,7 +118,7 @@ function show(root,params){
   if(code){side.append(el("p","flicktownPlanNote","Code"),el("p","flicktownCode",pretty(code)))}
   const field=el("input");field.type="text";field.readOnly=true;field.value=link;field.setAttribute("aria-label",label);field.onfocus=()=>field.select();side.append(field);
   const row=el("div","flicktownPlannerRow");row.append(sullyAction("Copy link",async()=>{try{await navigator.clipboard.writeText(link);status.textContent="Link copied."}catch(e){field.focus();field.select();status.textContent="Press and hold, or Ctrl+C, to copy the selected link."}},"flicktownChip flicktownMain"));
-  if(navigator.share)row.append(sullyAction("Share…",()=>{navigator.share({title:"Pass the Remote on Flicktown",url:link}).catch(()=>{})},"flicktownChip"));side.append(row,status);panel.append(side);
+  if(navigator.share)row.append(sullyAction("Share…",()=>{navigator.share({title:"Pass the Remote on SofaHead",url:link}).catch(()=>{})},"flicktownChip"));side.append(row,status);panel.append(side);
   try{const q=FlicktownQR.svg(link,"QR code for "+label.toLowerCase());q.classList.add("flicktownQR");panel.append(q)}catch(e){}
   area.append(panel);
  }

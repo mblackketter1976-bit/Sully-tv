@@ -1,7 +1,7 @@
 {
   "name": "SofaHead",
   "short_name": "SofaHead",
-  "description": "Watch free live television and discover movies and shows.",
+  "description": "Find free, legal movies, TV shows and live TV on official and trusted sites.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
