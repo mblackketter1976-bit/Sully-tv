@@ -3,6 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Only the one trusted player site may be embedded, and forms cannot be sent elsewhere. -->
+<meta http-equiv="Content-Security-Policy" content="frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071733">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2824,8 +2826,14 @@ function sullySearchScore(title,query){
  return hits&&hits/qwords.length>=.65?Math.round(48+hits/qwords.length*20):0;
 }
 let sullyProviderTitlesCache=null;
+// Content safeguards. These two values must match data/content-policy.json; scripts/check_content_safety.py enforces it.
+const sofaheadBlocked=/\b(?:porn\w*|pornogr\w*|xxx|x-rated|nsfw|hentai|milfs?|orgy|orgies|bdsm|onlyfans|playboy|soft-?core|sexploitation|sexuellement|erotic\w*|er[oó]tic[ao]s?|[eé]rotique\w*|perversions?|strip-?tease|strippers?|escort girls?|adults? only|adult (?:film|movie|video|entertainment)s?|sex (?:tape|cam|chat)s?)\b/i;
+const sofaheadTrusted=new Set(["archive.org","cineenlinea.filmoteca.unam.mx","commons.wikimedia.org","pbskids.org","plus.nasa.gov","science.nasa.gov","tubitv.com","watch.plex.tv","www.justwatch.com","www.loc.gov","www.netflix.com","www.paramountplus.com","www.pbs.org"]);
+const sofaheadExact=new Set(["https://www.youtube.com/watch?v=S3QLAi0bU9k","https://www.youtube.com/watch?v=c1nGAxTEccc"]);
+function sofaheadCleanText(...parts){return !parts.some(p=>sofaheadBlocked.test(String(p??"").replace(/[_\-/%]+/g," "))||sofaheadBlocked.test(String(p??"")))}
+function sofaheadListed(item){try{const u=new URL(item.url);return u.protocol==="https:"&&!u.port&&!u.username&&!u.password&&(sofaheadTrusted.has(u.hostname)||sofaheadExact.has(u.href))&&sofaheadCleanText(item.title,item.description,...(item.genres||[]))}catch(e){return false}}
 function sullyGetProviderTitles(){
- if(!sullyProviderTitlesCache)sullyProviderTitlesCache=Promise.all(["./data/provider-titles.json","./data/free-source-titles.json"].map(url=>fetch(url+"?revision=multilib-20261223-"+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():{items:[]}).then(d=>d.items||[]).catch(()=>[]))).then(groups=>groups.flat()).catch(()=>{sullyProviderTitlesCache=null;return []});
+ if(!sullyProviderTitlesCache)sullyProviderTitlesCache=Promise.all(["./data/provider-titles.json","./data/free-source-titles.json"].map(url=>fetch(url+"?revision=multilib-20261223-"+Math.floor(Date.now()/300000),{cache:"no-store"}).then(r=>r.ok?r.json():{items:[]}).then(d=>d.items||[]).catch(()=>[]))).then(groups=>groups.flat().filter(sofaheadListed)).catch(()=>{sullyProviderTitlesCache=null;return []});
  return sullyProviderTitlesCache;
 }
 // Stable internal room IDs preserve existing bookmarks; never expose family names publicly.
@@ -3791,7 +3799,7 @@ function renderTrending(root){
    if(!response.ok)throw Error("Provider request unsuccessful");
    const data=await response.json();
    if(n!==token||!wrap.isConnected)return;
-   const byId=new Map((data.list||[]).filter(i=>i&&i.explicit===false&&i.verified===true&&i.language==="en"&&typeof i.title==="string"&&i.title.trim()).map(x=>[x.id,x]));
+   const byId=new Map((data.list||[]).filter(i=>i&&i.explicit===false&&i.verified===true&&i.language==="en"&&typeof i.title==="string"&&i.title.trim()&&sofaheadCleanText(i.title,i["owner.screenname"])).map(x=>[x.id,x]));
    items=ids.map((id,i)=>byId.has(id)?{...byId.get(id),rank:i+1}:null).filter(Boolean);metadataAt=Date.now();
    const topics=[...new Set(items.map(i=>i.channel).filter(Boolean))].sort((a,b)=>(flicktownTrendTopic[a]||a).localeCompare(flicktownTrendTopic[b]||b));
    cat.replaceChildren();for(const [key,label] of [["all","All categories"],...topics.map(x=>[x,flicktownTrendTopic[x]||x])]){const o=document.createElement("option");o.value=key;o.textContent=label;cat.append(o)}

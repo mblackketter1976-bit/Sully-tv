@@ -12,6 +12,8 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+from check_content_safety import policy
+
 CATALOG = Path("data/legal-library.json")
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "SullyTVLibraryDiscovery/1.0 (GitHub project mblackketter1976-bit/Sully-tv; contact via GitHub)", "Accept": "application/json"}
@@ -85,6 +87,7 @@ def worthwhile(title, description, kind):
     return bool(re.search(r"nasa|astronomy|wildlife|nature documentary|space mission|history of|science documentary|educational film|animated short",text))
 
 def discover():
+    safeguards = policy(Path(__file__).resolve().parents[1])
     data = json.loads(CATALOG.read_text(encoding="utf-8"))
     items = data.setdefault("items", [])
     seen = {str(x.get("id")) for x in items}
@@ -160,6 +163,8 @@ def discover():
                     "languageEvidence":declared or "", "discoveryQuery":language_hint,
                     "durationSeconds":duration if isinstance(duration,(int,float)) else None,
                     "metadataChecked":time.strftime("%Y-%m-%d")}
+            if safeguards.refuse(item):
+                continue
             items.append(item)
             seen.add(key)
             added += 1

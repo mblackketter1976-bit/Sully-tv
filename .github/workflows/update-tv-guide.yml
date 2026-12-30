@@ -29,6 +29,8 @@ jobs:
         run: python scripts/update_tv_guide.py
       - name: Rebuild the small channel index
         run: python scripts/build_channel_index.py
+      - name: Check content safeguards
+        run: python scripts/check_content_safety.py --data-only
       - name: Publish schedule updates
         run: |
           git config user.name "sully-guide-bot"

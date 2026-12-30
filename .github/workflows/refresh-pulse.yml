@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_pulse.py'
       - run: python scripts/refresh_pulse.py
+      - name: Check content safeguards
+        run: python scripts/check_content_safety.py --data-only
       - name: Publish changed link-only rankings
         run: |
           git config user.name "github-actions[bot]"

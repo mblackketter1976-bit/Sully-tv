@@ -15,6 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   discover:
+    # Raw discovery is held until an explicit reviewed-catalog workflow is in place.
+    if: ${{ vars.SOFAHEAD_REVIEWED_DISCOVERY == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -23,6 +25,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/discover_archive.py
+      - name: Check content safeguards
+        run: python scripts/check_content_safety.py --data-only
       - name: Publish newly indexed films
         run: |
           if ! git diff --quiet -- data/archive-titles.json || [ -n "$(git ls-files --others --exclude-standard data/archive-titles.json)" ]; then

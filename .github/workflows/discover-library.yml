@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   discover:
+    # Raw discovery is held until an explicit reviewed-catalog workflow is in place.
+    if: ${{ vars.SOFAHEAD_REVIEWED_DISCOVERY == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,6 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Find reusable video candidates (metadata only)
         run: python scripts/discover_library.py
+      - name: Check content safeguards
+        run: python scripts/check_content_safety.py --data-only
       - name: Commit candidate metadata updates
         run: |
           if ! git diff --quiet -- data/legal-library.json; then

@@ -21,6 +21,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_trending.py'
       - run: python scripts/refresh_trending.py
+      - name: Check content safeguards
+        run: python scripts/check_content_safety.py --data-only
       - name: Publish link-only rank snapshot
         run: |
           git config user.name "github-actions[bot]"

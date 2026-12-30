@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from check_content_safety import policy
+
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://iptv-org.github.io/api/"
 US_GUIDE = "https://epg.kanya.io/us/guide.xml"
@@ -75,6 +77,7 @@ def source_channel_ids(expected, source_feeds, live_feeds, xml_ids):
 
 
 def main():
+    safeguards = policy(ROOT)
     streams = json_api("streams.json")
     live_feeds = defaultdict(set)
     for x in streams:
@@ -123,6 +126,9 @@ def main():
                     continue
                 title = p.findtext("title", "").strip()
                 if not title or len(title) > 220 or (end-start)>dt.timedelta(hours=12):
+                    continue
+                # Leave out one listing rather than hold back the whole schedule.
+                if safeguards.refuse({"title": title}):
                     continue
                 entry = {"title": title, "start": start.isoformat(), "end": end.isoformat(), "source": url}
                 if entry not in results[channel]:
