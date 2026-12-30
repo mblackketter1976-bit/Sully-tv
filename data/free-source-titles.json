@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "description": "External free source pages; these are links, not owned copies. Wikimedia metadata via Wikidata CC0; original edition license asserted by each source page. PBS official viewing pages, rotating free episodes. Western feature source expansion: exact Commons file metadata and identified film runtimes; external links only.",
   "items": [
     {
@@ -5110,6 +5110,46 @@
       "source_url": "https://www.pbs.org/video/nimmo-bay-manitoulin-island-pla0yd/",
       "availabilityChecked": "2026-12-29",
       "description": "Canadian landscapes and local culture. Selected full episode: Nimmo Bay & Manitoulin Island (26m 46s)."
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-family-travel-colleen-kelly",
+      "title": "Family Travel with Colleen Kelly",
+      "genres": [
+        "Travel",
+        "Family",
+        "Lifestyle"
+      ],
+      "url": "https://www.pbs.org/video/best-of-another-year-of-travel-iveat6/",
+      "description": "Family-friendly travel and cultural experiences. Selected full episode: The Best of Another Year of Traveling (26m 46s). TV-G.",
+      "source_url": "https://www.pbs.org/video/best-of-another-year-of-travel-iveat6/",
+      "availabilityChecked": "2026-12-30"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-j-schwankes-life-in-bloom",
+      "title": "J Schwanke’s Life In Bloom",
+      "genres": [
+        "Lifestyle",
+        "Home & How-To",
+        "Arts"
+      ],
+      "url": "https://www.pbs.org/video/great-explorations-I1NUuG/",
+      "description": "Flower arranging, gardens and creative home projects. Selected full episode: Great Explorations (26m 31s). TV-G.",
+      "source_url": "https://www.pbs.org/video/great-explorations-I1NUuG/",
+      "availabilityChecked": "2026-12-30"
     }
   ],
   "article_map": {
