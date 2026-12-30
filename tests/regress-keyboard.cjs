@@ -4,10 +4,10 @@ const active=page=>page.evaluate(()=>({id:document.activeElement.id,tag:document
 const keys=async(page,list)=>{for(const k of list)await page.keyboard.press(k)};
 run('keyboard',[
  ['arrow keys can enter and leave the search box without Tab or Escape',async open=>{
-  const page=await start(open);await page.locator('#search').focus();await keys(page,['ArrowDown']);assert((await active(page)).content);
-  await page.locator('#search').focus();await page.keyboard.type('abc');await page.locator('#sullySuggestions .sullySuggestion').first().waitFor();await keys(page,['ArrowDown']);
+  const page=await start(open);if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').focus();await keys(page,['ArrowDown']);assert((await active(page)).content);
+  if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').focus();await page.keyboard.type('abc');await page.locator('#sullySuggestions .sullySuggestion').first().waitFor();await keys(page,['ArrowDown']);
   assert(await page.evaluate(()=>!!document.activeElement.closest('#sullySuggestions')),'Down reaches suggestions');
-  await page.locator('#search').focus();await page.locator('#search').evaluate(e=>e.setSelectionRange(3,3));await keys(page,['ArrowLeft']);assert.equal((await active(page)).id,'search','Cursor movement still works inside text');
+  if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').focus();await page.locator('#search').evaluate(e=>e.setSelectionRange(3,3));await keys(page,['ArrowLeft']);assert.equal((await active(page)).id,'search','Cursor movement still works inside text');
   await keys(page,['ArrowRight','ArrowRight']);assert.equal((await active(page)).id,'sullySearchGo');
  }],
  ['a remote reaches the main menu from anywhere, and Down never gets stuck on it',async open=>{

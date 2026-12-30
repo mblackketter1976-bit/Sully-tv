@@ -1,7 +1,7 @@
 const assert=require('assert/strict'),{run,api}=require('./regress-lib.cjs');
 const shelf=page=>page.getByRole('region',{name:'Free movies — scroll horizontally',exact:true}).waitFor();
 const start=async(open,o={},hash='')=>{const page=await open({api:api(),...o});await page.goto(page.origin+'/'+hash);if(!o.hold)await page.ready();return page};
-const search=async(page,q)=>{await page.locator('#search').fill(q);await page.locator('#sullySearchGo').click();await page.locator('#content p.muted').filter({hasText:/matching result|No matching/}).waitFor()};
+const search=async(page,q)=>{if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill(q);await page.locator('#sullySearchGo').click();await page.locator('#content p.muted').filter({hasText:/matching result|No matching/}).waitFor()};
 const at=(page,hash)=>page.waitForFunction(h=>location.hash===h,hash);
 run('navigation',[
  ['browser Back and Forward walk through rooms, filters and searches',async open=>{
@@ -37,7 +37,7 @@ run('navigation',[
  }],
  ['late channel data leaves half-typed text and Home alone',async open=>{
   const page=await start(open,{hold:/iptv-org|channel-index/});await shelf(page);await page.evaluate(()=>{scrollTo(0,900);window.marker=document.querySelector('#content .sullyShelfTrack')});
-  await page.locator('#search').evaluate(e=>{e.focus({preventScroll:true});e.value='half typ'});page.held.forEach(f=>f());await page.ready();await page.waitForTimeout(500);
+  if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').evaluate(e=>{e.focus({preventScroll:true});e.value='half typ'});page.held.forEach(f=>f());await page.ready();await page.waitForTimeout(500);
   assert(await page.evaluate(()=>marker.isConnected),'Home was not rebuilt');assert.equal(await page.locator('#search').inputValue(),'half typ');assert(await page.evaluate(()=>scrollY)>800);
  }],
  ['a channel room says it is loading, then fills in',async open=>{

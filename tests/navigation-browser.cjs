@@ -121,7 +121,7 @@ const {chromium}=require('playwright');
    assert.equal(await promo.locator('iframe,video').count(),0,'No forced or hidden YouTube playback');
    assert.equal(await page.locator('header .logo').getAttribute('aria-label'),'SofaHead','New brand on header');
    const lunaHeader=page.getByRole('link',{name:'YouTube · Luna on the Streets',exact:true});await lunaHeader.waitFor();assert.equal((await lunaHeader.innerText()).replace(/\s+/g,' ').trim(),'YouTube · Luna on the Streets');assert.equal(await lunaHeader.getAttribute('href'),'https://www.youtube.com/@mblackketter');assert.equal(await lunaHeader.getAttribute('target'),'_blank');assert.match(await lunaHeader.getAttribute('rel'),/noopener noreferrer/);
-   async function assertHeaderLuna(){const layout=await page.evaluate(()=>{const selectors=['header .logo','#flicktownGuideLaunch','#flicktownLunaLink','#sullySearchForm','#sullyNavigationDock'],nodes=selectors.map(s=>document.querySelector(s)),rs=nodes.map(el=>el.getBoundingClientRect()),a=rs[2];return {viewport:innerWidth,boxes:rs.map(r=>[r.x,r.y,r.width,r.height]),overlap:rs.some((r,i)=>rs.some((q,j)=>i<j&&r.left<q.right-1&&r.right>q.left+1&&r.top<q.bottom-1&&r.bottom>q.top+1)),within:a.left>=0&&a.right<=innerWidth&&a.height>=44&&nodes[2].scrollWidth<=nodes[2].clientWidth+1&&[...nodes[2].querySelectorAll('span')].every(e=>{const r=e.getBoundingClientRect();return r.left>=a.left&&r.right<=a.right&&r.top>=a.top&&r.bottom<=a.bottom}),hit:document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)?.closest('a')===nodes[2],overflow:document.documentElement.scrollWidth>innerWidth}});assert(!layout.overlap&&layout.within&&layout.hit&&!layout.overflow,'Luna link/header must remain accessible: '+JSON.stringify(layout))}
+   async function assertHeaderLuna(){const layout=await page.evaluate(()=>{const selectors=['header .logo','#flicktownGuideLaunch','#flicktownLunaLink','#sullySearchToggle','#sullyNavigationDock'],nodes=selectors.map(s=>document.querySelector(s)),rs=nodes.map(el=>el.getBoundingClientRect()),a=rs[2];return {viewport:innerWidth,boxes:rs.map(r=>[r.x,r.y,r.width,r.height]),overlap:rs.some((r,i)=>rs.some((q,j)=>i<j&&r.left<q.right-1&&r.right>q.left+1&&r.top<q.bottom-1&&r.bottom>q.top+1)),within:a.left>=0&&a.right<=innerWidth&&a.height>=44&&nodes[2].scrollWidth<=nodes[2].clientWidth+1&&[...nodes[2].querySelectorAll('span')].every(e=>{const r=e.getBoundingClientRect();return r.left>=a.left&&r.right<=a.right&&r.top>=a.top&&r.bottom<=a.bottom}),hit:document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)?.closest('a')===nodes[2],overflow:document.documentElement.scrollWidth>innerWidth}});assert(!layout.overlap&&layout.within&&layout.hit&&!layout.overflow,'Luna link/header must remain accessible: '+JSON.stringify(layout))}
    await assertHeaderLuna();
    const lunaColor=await lunaHeader.evaluate(e=>{const rgb=x=>x.match(/[\d.]+/g).map(Number).slice(0,3);const lum=c=>rgb(c).map(v=>{const a=v/255;return a<=.04045?a/12.92:((a+.055)/1.055)**2.4}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);const platform=getComputedStyle(e.querySelector('.flicktownLunaPlatform')).color,name=getComputedStyle(e.querySelector('.flicktownLunaName')).color,bg=getComputedStyle(e).backgroundColor;return {platform,name,contrast:(Math.max(lum(platform),lum(bg))+.05)/(Math.min(lum(platform),lum(bg))+.05)}});
    assert.equal(lunaColor.platform,'rgb(255, 92, 92)');assert.equal(lunaColor.name,'rgb(255, 241, 237)');assert(lunaColor.contrast>=4.5,'YouTube red must meet normal text contrast: '+JSON.stringify(lunaColor));
@@ -223,23 +223,23 @@ const {chromium}=require('playwright');
    await page.getByRole('heading',{name:'Saved movies & shows'}).waitFor();
    await page.getByRole('button',{name:'Remove from My List: Fixture Movie'}).click();
    await page.locator('#sullyHome').click();
-   await page.locator('#search').fill('Fixture News');await page.locator('#sullySearchGo').click();
+   if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill('Fixture News');await page.locator('#sullySearchGo').click();
    await page.getByRole('heading',{name:'On now & coming up'}).waitFor();
    assert(await page.getByText('Fixture News Now',{exact:true}).first().isVisible());
    await page.locator('#sullyHome').click();
    // Global search must not silently hide legal silent and multilingual outbound titles.
    for(const [title,href] of [['Fixture Silent Source','https://www.pbs.org/show/fixture-silent-source'],['Fixture Spanish Source','https://www.pbs.org/show/fixture-spanish-source']]){
-     await page.locator('#search').fill(title);await page.locator('#sullySearchGo').click();
+     if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill(title);await page.locator('#sullySearchGo').click();
      const result=page.getByRole('link',{name:'Open '+title+' on Fixture source',exact:true});await result.waitFor();
      assert.equal(await result.getAttribute('href'),href);assert.equal(await result.getAttribute('target'),'_blank');
      assert.equal(await page.locator('#content video,#content iframe').count(),0,'Provider result stays outbound only');
      await page.locator('#sullyHome').click();
    }
-   await page.locator('#search').fill('2016');await page.locator('#sullySearchGo').click();
+   if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill('2016');await page.locator('#sullySearchGo').click();
    const yearSearch=page.getByRole('link',{name:'Open The Magnificent Seven (2016) on Tubi',exact:true});await yearSearch.waitFor();
    assert.equal(await yearSearch.getAttribute('target'),'_blank');
    await page.locator('#sullyHome').click();
-   await page.locator('#search').fill('Fixture Unsafe Show');await page.locator('#sullySearchGo').click();
+   if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill('Fixture Unsafe Show');await page.locator('#sullySearchGo').click();
    // Fuzzy matching may legitimately return other safe titles. Wait until the catalog finishes, then test the unsafe title itself.
    await page.locator('#content p.muted').filter({hasText:/^(?:\d+ matching results?|No matching results in this view\.)/}).waitFor();
    assert.equal(await page.getByRole('link',{name:'Open Fixture Unsafe Show on Official provider',exact:true}).count(),0,'Unsafe title excluded');
@@ -314,7 +314,7 @@ const {chromium}=require('playwright');
      await page.waitForTimeout(80);
      const layout=await page.locator('#sullyNavigationDock').evaluate(dock=>{
       const rect=dock.getBoundingClientRect(),buttons=[...dock.querySelectorAll('button')],boxes=buttons.map(b=>b.getBoundingClientRect());
-      const logo=document.querySelector('header .logo').getBoundingClientRect(),search=document.getElementById('sullySearchForm').getBoundingClientRect();
+      const logo=document.querySelector('header .logo').getBoundingClientRect(),search=document.getElementById('sullySearchToggle').getBoundingClientRect();
       return {fixed:getComputedStyle(dock).position,top:rect.top,bottom:rect.bottom,height:rect.height,viewport:innerHeight,desktopClear:rect.left>=logo.right&&rect.right<=search.left,
        hits:buttons.every((b,i)=>{const r=boxes[i];return r.height>=44&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b}),
        overlap:boxes.some((a,i)=>boxes.some((b,j)=>i<j&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)),
@@ -332,7 +332,7 @@ const {chromium}=require('playwright');
     const menu=await dropdown.boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox(),triggerBox=await categoryTrigger.boundingBox();
     if(width>=1440){assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop Categories menu must stay below top navigation');assert(Math.abs(menu.x+menu.width-triggerBox.x-triggerBox.width)<=3,'Desktop dropdown is anchored to Categories, not right edge')}else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
     await page.keyboard.press('Escape');assert.equal(await dropdown.isVisible(),false);assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'false');assert(await categoryTrigger.evaluate(el=>el===document.activeElement),'Escape restores trigger focus');
-    await categoryTrigger.click();await page.locator('#search').click();assert.equal(await dropdown.isVisible(),false,'Click outside closes category dropdown');
+    await categoryTrigger.click();if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').click();assert.equal(await dropdown.isVisible(),false,'Click outside closes category dropdown');
     assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
     if(theme==='classic'){
      // Explicit dropdown navigation clears unrelated filters and opens actual catalog slices.
