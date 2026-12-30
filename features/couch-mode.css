@@ -31,3 +31,8 @@ html body.flicktownCouch .sullyInfoPanel:not(.sullyPlaybackPanel) :is(a,button):
 @media(prefers-reduced-motion:reduce){.couchRow{scroll-behavior:auto}}
 /* No color fades: text must never pass through an unreadable moment. */
 html body.flicktownCouch.flicktownCouch.flicktownCouch.flicktownCouch :is(.couch,.sullyInfoPanel:not(.sullyPlaybackPanel)) :is(a,button,input){transition:none!important;filter:none!important}
+
+/* Remote navigation must keep the focused tile visible, including during rapid D-pad presses.
+   The ordinary sticky header's scroll offsets do not apply in full-screen Couch Mode. */
+html:has(body.flicktownCouch){scroll-padding-top:0!important;scroll-padding-bottom:0!important}
+html body.flicktownCouch main :is(button,a,input){scroll-margin:8px!important}

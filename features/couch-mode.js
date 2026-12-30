@@ -17,7 +17,7 @@ const dialog=()=>document.querySelector(".sullyInfoOverlay")||!$("viewer").hidde
 document.addEventListener("flicktownchannels",()=>{if(active())view.repaint()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&active())view.repaint()});
 const exit=()=>sullyCategory("🏠 Home");
-function step(e){e.focus({preventScroll:true});e.scrollIntoView({block:"center",inline:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
+function step(e){e.focus({preventScroll:true});e.scrollIntoView({block:"center",inline:"center",behavior:"instant"})}
 
 // Arrows move by row and column here, ahead of the general handler. Dialogs keep the general rules.
 window.addEventListener("keydown",event=>{
@@ -35,7 +35,7 @@ window.addEventListener("keydown",event=>{
  stop();const next=rows[at+sign];if(!next)return;
  const key=next.r.dataset.couchRow,saved=key.startsWith("t:")&&next.items.find(i=>i.dataset.key===place.at[key]);
  const box=now.getBoundingClientRect(),x=box.left+box.width/2,near=i=>{const b=i.getBoundingClientRect();return Math.max(0,b.left-x,x-b.right)};
- step(saved||(key.startsWith("t:")?next.items[0]:next.items.reduce((a,b)=>near(b)<near(a)?b:a)));
+ step(saved||((key.startsWith("t:")||key==="tip"||rows[at].r.dataset.couchRow==="tip"&&key==="bar")?next.items[0]:next.items.reduce((a,b)=>near(b)<near(a)?b:a)));
 },true);
 
 function openTitle(item){
