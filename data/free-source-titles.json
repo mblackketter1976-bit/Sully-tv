@@ -5150,6 +5150,47 @@
       "description": "Flower arranging, gardens and creative home projects. Selected full episode: Great Explorations (26m 31s). TV-G.",
       "source_url": "https://www.pbs.org/video/great-explorations-I1NUuG/",
       "availabilityChecked": "2026-12-30"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-untamed-wildlife",
+      "title": "Untamed (wildlife series)",
+      "genres": [
+        "Nature",
+        "Documentary",
+        "Science"
+      ],
+      "url": "https://www.pbs.org/video/bats-TyNVCR/",
+      "description": "Wildlife rehabilitation and conservation. Selected full episode: Bats (26m 46s). TV-G.",
+      "source_url": "https://www.pbs.org/video/bats-TyNVCR/",
+      "availabilityChecked": "2026-12-30"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-outscider-classroom",
+      "title": "OutSCIder Classroom",
+      "genres": [
+        "Nature",
+        "Education",
+        "Science",
+        "Family"
+      ],
+      "url": "https://www.pbs.org/video/saguaro-national-park-6svrxm/",
+      "description": "Field science and national park ecology. Selected full episode: Saguaro National Park (27m 27s). TV-G.",
+      "source_url": "https://www.pbs.org/video/saguaro-national-park-6svrxm/",
+      "availabilityChecked": "2026-12-30"
     }
   ],
   "article_map": {
