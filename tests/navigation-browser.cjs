@@ -332,7 +332,7 @@ const {chromium}=require('playwright');
     const menu=await dropdown.boundingBox(),dock=await page.locator('#sullyNavigationDock').boundingBox(),triggerBox=await categoryTrigger.boundingBox();
     if(width>=1440){assert(menu.y>=dock.y+dock.height&&menu.y+menu.height<=900,'Desktop Categories menu must stay below top navigation');assert(Math.abs(menu.x+menu.width-triggerBox.x-triggerBox.width)<=3,'Desktop dropdown is anchored to Categories, not right edge')}else assert(menu.y>=0&&menu.y+menu.height<=dock.y,'Mobile category menu must stay above navigation');
     await page.keyboard.press('Escape');assert.equal(await dropdown.isVisible(),false);assert.equal(await categoryTrigger.getAttribute('aria-expanded'),'false');assert(await categoryTrigger.evaluate(el=>el===document.activeElement),'Escape restores trigger focus');
-    await categoryTrigger.click();if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').click();assert.equal(await dropdown.isVisible(),false,'Click outside closes category dropdown');
+    await categoryTrigger.click();await page.locator('#sullySearchToggle').click();await page.locator('#search').waitFor({state:'visible'});await page.locator('#search').click();assert.equal(await dropdown.isVisible(),false,'Opening search closes category dropdown');
     assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
     if(theme==='classic'){
      // Explicit dropdown navigation clears unrelated filters and opens actual catalog slices.

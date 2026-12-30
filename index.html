@@ -2567,7 +2567,7 @@ function sullyMenu(){
  for(const [label,action] of actions)choice(label,()=>{sullyCloseMenu(true);action()});
  m.scrollTop=0;first?.focus({preventScroll:true});
 }
-function sullySearch(){const m=$("sullyMenu");m.hidden=true;const el=$("search");window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-90),behavior:"instant"});el.focus({preventScroll:true});el.select()}
+function sullySearch(){sullyCloseMenu(false);sullySetSearchOpen(true);const el=$("search");window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-90),behavior:"instant"});el.focus({preventScroll:true});el.select()}
 async function sullyPiP(){try{if(document.pictureInPictureElement){await document.exitPictureInPicture();return}if(!document.pictureInPictureEnabled||!player.requestPictureInPicture||player.readyState<2)throw Error("unsupported");await player.requestPictureInPicture()}catch(e){setNotice("Mini Player is unavailable for this stream or browser.")}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("viewer").hidden&&!document.fullscreenElement){e.preventDefault();stopVideo()}});
 let sullyTouch=null;
@@ -5594,7 +5594,7 @@ $("status").textContent="Unable to load live channels. Refresh to retry.";
 }
 }
 
-$("sullySearchToggle").addEventListener("click",()=>{const willOpen=$("sullySearchForm").hidden;if(!willOpen)sullyHideSuggestions();sullySetSearchOpen(willOpen,true)});
+$("sullySearchToggle").addEventListener("click",()=>{const menu=$("sullyMenu"),willOpen=$("sullySearchForm").hidden||!menu.hidden;if(!menu.hidden)sullyCloseMenu(false);if(!willOpen)sullyHideSuggestions();sullySetSearchOpen(willOpen,true)});
 $("sullySearchForm").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();sullyHideSuggestions();sullySetSearchOpen(false,true)}});
 $("search").addEventListener("input",()=>{
 page=0;
@@ -5765,7 +5765,7 @@ document.addEventListener("click",function(event){
  measure();if(window.ResizeObserver)new ResizeObserver(measure).observe(dock);else window.addEventListener("resize",measure);
  new MutationObserver(()=>categories.setAttribute("aria-expanded",String(!menu.hidden))).observe(menu,{attributes:true,attributeFilter:["hidden"]});
  window.addEventListener("resize",()=>{if(!menu.hidden)sullyPositionMenu()});
- document.addEventListener("pointerdown",event=>{if(!menu.hidden&&!menu.contains(event.target)&&!categories.contains(event.target))sullyCloseMenu(false)});
+ document.addEventListener("pointerdown",event=>{if(!menu.hidden&&!menu.contains(event.target)&&!categories.contains(event.target)&&!event.target.closest("#sullySearchToggle"))sullyCloseMenu(false)});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!menu.hidden){event.preventDefault();sullyCloseMenu(true)}});
 })();
 </script>
