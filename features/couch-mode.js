@@ -53,13 +53,14 @@ function show(root,params){
  const button=(text,run,key)=>{const b=el("button","couchButton",text);b.type="button";b.onclick=run;if(key)b.dataset.key=key;return b};
  bar.append(searching?button("← Back to rows",()=>box.leaveSearch()):button("🔎 Search",()=>{flicktownSetFeatureQuery(new URLSearchParams({find:""}),true);render()}),button("✕ Exit Couch Mode",exit),button("? Help",()=>window.SofaHeadHelp?.open()));
  const help=el("p","couchHelp","Arrows move · Enter opens · Back or Esc "+(searching?"returns to the rows":"exits")),status=el("p","couchStatus","Loading titles…"),area=el("div","couchRows");status.setAttribute("role","status");
+ const playHere=button(sofaheadPlayHereOnly?"✓ Play here":"Play here",()=>sofaheadSetPlayHere(!sofaheadPlayHereOnly));playHere.id="sofaheadCouchPlayHere";playHere.setAttribute("aria-label","Play here");playHere.setAttribute("aria-pressed",String(sofaheadPlayHereOnly));bar.append(playHere);
  box.append(bar,help);
  box.leaveSearch=()=>{if(window.history.state?.couchStep&&flicktownRouteIndex>0)window.history.back();else{flicktownSetFeatureQuery(new URLSearchParams());render()}};
  box.addEventListener("focusin",e=>remember(e.target));
  let input=null;
  if(searching){
   window.history.replaceState({...window.history.state,couchStep:window.history.state?.couchStep??cameFromRows},"");
-  const form=el("form","couchSearch"),label=el("label","","Search free titles and news channels");form.dataset.couchRow="input";form.onsubmit=e=>{e.preventDefault();area.querySelector(".couchTile")?.focus()};
+  const form=el("form","couchSearch"),label=el("label","",sofaheadPlayHereOnly?"Search titles that play here":"Search free titles and news channels");form.dataset.couchRow="input";form.onsubmit=e=>{e.preventDefault();area.querySelector(".couchTile")?.focus()};
   input=el("input");input.type="search";input.enterKeyHint="search";input.autocomplete="off";input.spellcheck=false;input.maxLength=60;input.value=query;label.append(input);form.append(label);
   const pad=el("div","couchPad"),change=v=>{query=v.slice(0,60);input.value=query;typed()},typed=()=>{flicktownSetFeatureQuery(new URLSearchParams({find:query}));box.repaint()};
   input.oninput=()=>{query=input.value;typed()};pad.setAttribute("role","group");pad.setAttribute("aria-label","On-screen keyboard");
@@ -83,18 +84,18 @@ function show(root,params){
  }
  box.repaint=()=>{
   if(!data||!box.isConnected)return;
-  const free=flicktownFreeEntries(data[0],data[1],data[2]),has=(i,list)=>(i.genres||[]).some(g=>list.includes(String(g).toLowerCase())),live=news(),rows=[];
+  const free=flicktownFreeEntries(data[0].filter(sullyDirectTitleAllowed),sofaheadPlayHereOnly?[]:data[1],data[2]),has=(i,list)=>(i.genres||[]).some(g=>list.includes(String(g).toLowerCase())),live=sofaheadPlayHereOnly?[]:news(),rows=[];
   if(searching){
    const q=query.trim(),score=t=>sullySearchScore(t,q);
    if(q){
     const found=free.map(i=>[i,Math.max(...[i.title,...(i.aliases||[])].map(score))]).filter(x=>x[1]>=55).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0]),shows=live.filter(c=>score(c.name)>=55);
-    rows.push(["found","Titles",found,tile],["foundnews","Live news",shows,channel]);const n=found.length+shows.length;status.textContent=n?n+" result"+(n===1?"":"s")+" for “"+q+"”":"Nothing free matches “"+q+"”. Try fewer letters.";
+    rows.push(["found","Titles",found,tile],["foundnews","Live news",shows,channel]);const n=found.length+shows.length;status.textContent=n?n+" result"+(n===1?"":"s")+" for “"+q+"”":sofaheadPlayHereOnly&&!free.length?"No approved in-site titles are available yet.":"Nothing free matches “"+q+"”. Try fewer letters.";
    }else status.textContent="Type a title or a channel name.";
   }else{
-   const saved=data[0].map(i=>({...i,_direct:true})).concat(data[1].filter(i=>i.kind!=="archive")).filter(i=>sullySavedPrograms.has(sullyProgramId(i)));
+   const saved=data[0].map(i=>({...i,_direct:true})).concat(sofaheadPlayHereOnly?[]:data[1].filter(i=>i.kind!=="archive")).filter(i=>sullySavedPrograms.has(sullyProgramId(i)));
    rows.push(["saved","My List",saved,tile],["popular","Popular and free",free.slice(0,PER_ROW),tile],["hour","Done within an hour",free.filter(i=>minutes(i)!==null&&minutes(i)>=15&&minutes(i)<=60).slice(0,PER_ROW),tile],["news","Live news",live,channel]);
    for(const [key,title,list] of ROWS)rows.push([key,title,free.filter(i=>has(i,list)).slice(0,PER_ROW),tile]);
-   status.textContent=failed||!free.length?"The title list is unavailable right now. Please try again.":"";
+   status.textContent=sofaheadPlayHereOnly&&!free.length?"No approved in-site titles are available yet. Turn off Play here to restore official provider links.":failed||!free.length?"The title list is unavailable right now. Please try again.":"";
   }
   const next=JSON.stringify(rows.map(r=>[r[0],r[2].map(i=>i.id)]));if(next!==signature){
    signature=next;const now=document.activeElement,held=area.contains(now)?[now.closest("[data-couch-row]")?.dataset.couchRow,now.dataset.key]:null,scroll=new Map([...area.querySelectorAll("[data-couch-row]")].map(r=>[r.dataset.couchRow,r.scrollLeft]));
