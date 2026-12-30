@@ -33,11 +33,11 @@ const {chromium}=require('playwright');
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-links.json'))return route.fulfill({json:{source:'Dailymotion',ids:trendIds,generatedAt:trendNow}});
     if((url.hostname==='raw.githubusercontent.com'||url.origin===origin)&&url.pathname.endsWith('/trending-archive.json'))return route.fulfill({json:{source:'Dailymotion',snapshots:[{generatedAt:trendOld,ids:[trendIds[2],trendIds[0]]},{generatedAt:trendNow,ids:trendIds}]}});
     if(url.origin===origin&&url.pathname==='/data/free-source-titles.json')return route.fulfill({json:{items:[
-      {id:'free-show-a',title:'Fixture Free Show',kind:'show',year:2024,language:'en',genres:['Drama'],provider:'Official provider',access:'Free episodes · official provider',url:'https://fixture.invalid/show-a'},
-      {id:'free-show-b',title:'Fixture Free Show B',kind:'show',year:2023,language:'en',provider:'Official provider',access:'Free · official provider',url:'https://fixture.invalid/show-b'},
-      {id:'paid-show',title:'Fixture Paid Show',kind:'show',year:2026,provider:'Official provider',access:'Subscription',url:'https://fixture.invalid/paid'},
-      {id:'silent-source',title:'Fixture Silent Source',kind:'movie',year:1922,language:'silent',provider:'Fixture source',access:'Free · source player',url:'https://fixture.invalid/silent-source'},
-      {id:'spanish-source',title:'Fixture Spanish Source',kind:'movie',language:'es',provider:'Fixture source',access:'Free · source player',url:'https://fixture.invalid/spanish-source'},
+      {id:'free-show-a',title:'Fixture Free Show',kind:'show',year:2024,language:'en',genres:['Drama'],provider:'Official provider',access:'Free episodes · official provider',url:'https://www.pbs.org/show/fixture-a'},
+      {id:'free-show-b',title:'Fixture Free Show B',kind:'show',year:2023,language:'en',provider:'Official provider',access:'Free · official provider',url:'https://www.pbs.org/show/fixture-b'},
+      {id:'paid-show',title:'Fixture Paid Show',kind:'show',year:2026,provider:'Official provider',access:'Subscription',url:'https://www.pbs.org/show/fixture-paid'},
+      {id:'silent-source',title:'Fixture Silent Source',kind:'movie',year:1922,language:'silent',provider:'Fixture source',access:'Free · source player',url:'https://www.pbs.org/show/fixture-silent-source'},
+      {id:'spanish-source',title:'Fixture Spanish Source',kind:'movie',language:'es',provider:'Fixture source',access:'Free · source player',url:'https://www.pbs.org/show/fixture-spanish-source'},
       {id:'unsafe-show',title:'Fixture Unsafe Show',kind:'show',year:2026,provider:'Official provider',access:'Free · official provider',url:'javascript:alert(1)'}
     ]}});
     // Real catalogue; re-date only the positive checks so the suite does not expire with the evidence.
@@ -171,7 +171,7 @@ const {chromium}=require('playwright');
    const topLink=firstRank.getByRole('link',{name:'Watch The Magnificent Seven (2016) on Tubi',exact:true});const expectedHref=await topLink.getAttribute('href');assert.match(expectedHref,/tubitv.com/);
    // Native targets on full-card controls open only stubbed pages in this test.
    await page.context().route('https://tubitv.com/**',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture official provider</title>'}));
-   await page.context().route('https://fixture.invalid/show-*',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture show provider</title>'}));
+   await page.context().route('https://www.pbs.org/show/fixture-*',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture show provider</title>'}));
    await page.context().route('https://commons.wikimedia.org/**',r=>r.fulfill({contentType:'text/html',body:'<title>Fixture artwork provenance</title>'}));
    async function tapCardArea(locator){await locator.scrollIntoViewIfNeeded();const r=await locator.boundingBox();assert(r);await page.mouse.click(r.x+r.width/2,r.y+r.height/2)}
    const cover=firstRank.locator('.flicktownPulseCover');const providerPopupPromise=page.waitForEvent('popup');await tapCardArea(cover);const providerPopup=await providerPopupPromise;await providerPopup.waitForURL(expectedHref);await providerPopup.close();
@@ -193,7 +193,7 @@ const {chromium}=require('playwright');
    await chartChoices.getByRole('button',{name:'Top 50 shows',exact:true}).click();
    const showChart=page.getByRole('region',{name:'TV shows popularity chart'});await showChart.getByText('2 of 2 ranked tv shows',{exact:false}).waitFor();
    const showCard=showChart.locator('.flicktownPulseCard').first();assert(await showCard.getByText('Fixture Free Show',{exact:true}).isVisible());
-   const showPopupPromise=page.waitForEvent('popup');await tapCardArea(showCard.locator('.flicktownPulseBody>strong'));const showPopup=await showPopupPromise;await showPopup.waitForURL('https://fixture.invalid/show-a');await showPopup.close();assert.equal(page.context().pages().length,1);
+   const showPopupPromise=page.waitForEvent('popup');await tapCardArea(showCard.locator('.flicktownPulseBody>strong'));const showPopup=await showPopupPromise;await showPopup.waitForURL('https://www.pbs.org/show/fixture-a');await showPopup.close();assert.equal(page.context().pages().length,1);
    assert.equal(await showChart.locator('.flicktownPulseCard').filter({hasText:/Fixture Paid Show|Fixture Unsafe Show/}).count(),0);
    assert.equal(await showChart.locator('iframe,video,audio').count(),0);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Chart grid fits viewport');
@@ -228,7 +228,7 @@ const {chromium}=require('playwright');
    assert(await page.getByText('Fixture News Now',{exact:true}).first().isVisible());
    await page.locator('#sullyHome').click();
    // Global search must not silently hide legal silent and multilingual outbound titles.
-   for(const [title,href] of [['Fixture Silent Source','https://fixture.invalid/silent-source'],['Fixture Spanish Source','https://fixture.invalid/spanish-source']]){
+   for(const [title,href] of [['Fixture Silent Source','https://www.pbs.org/show/fixture-silent-source'],['Fixture Spanish Source','https://www.pbs.org/show/fixture-spanish-source']]){
      await page.locator('#search').fill(title);await page.locator('#sullySearchGo').click();
      const result=page.getByRole('link',{name:'Open '+title+' on Fixture source',exact:true});await result.waitFor();
      assert.equal(await result.getAttribute('href'),href);assert.equal(await result.getAttribute('target'),'_blank');

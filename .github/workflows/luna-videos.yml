@@ -13,6 +13,8 @@ jobs:
           python-version: '3.12'
       - name: Read public YouTube feed
         run: python refresh_luna.py
+      - name: Check content safeguards
+        run: python scripts/check_content_safety.py --data-only
       - name: Commit updated video catalog
         run: |
           git config user.name "github-actions[bot]"

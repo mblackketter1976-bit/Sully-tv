@@ -2,6 +2,7 @@
 """Index explicitly openly licensed Internet Archive films, without copying media files."""
 import json,re,time,os,urllib.parse,urllib.request,urllib.error
 from pathlib import Path
+from check_content_safety import policy
 OUT=Path("data/archive-titles.json")
 HEAD={"User-Agent":"SullyTVCatalog/1.0 (github.com/mblackketter1976-bit/Sully-tv)"}
 # Exact license values avoid Archive's failing wildcard URL query.
@@ -38,6 +39,7 @@ def genre(text):
  rules={"Comedy":r"comedy|comic|funny|humor","Horror":r"horror|scary|monster|vampire","Action":r"action|martial|adventure","Romance":r"romance|romantic|love","Western":r"western|cowboy","Sci-Fi":r"sci.fi|science fiction|space|alien","Animation":r"animat|cartoon","Documentary":r"documentary|nonfiction","History":r"history|historical|silent|vintage","Nature":r"nature|wildlife|animal","Science":r"science|technology|experiment","Sports":r"sport|football|baseball","Crime":r"crime|mystery|detective","Music":r"music|concert"}
  return [g for g,p in rules.items() if re.search(p,text,re.I)]
 def main():
+ safeguards=policy(Path(__file__).resolve().parents[1])
  data=json.loads(OUT.read_text()) if OUT.exists() else {"items":[]}
  found={x["id"]:x for x in data["items"]}
  added=0
@@ -86,6 +88,7 @@ def main():
     # Keep these clearly labeled as unverified source links, not playable movies.
     kind="archive"
     entry={"id":"archive-"+ident,"title":str(title)[:180],"year":year,"kind":kind,"genres":tags,"provider":"Internet Archive","access":"Archive source · rights claim requires review","url":"https://archive.org/details/"+urllib.parse.quote(ident,safe=""),"licenseUrl":lic,"languageEvidence":d.get("language",[]),"runtimeEvidence":d.get("runtime",""),"rightsStatus":"needs-review","playbackStatus":"unverified"}
+    if safeguards.refuse(entry):continue
     if entry["id"] not in found:found[entry["id"]]=entry;added+=1
    time.sleep(1)
  if not successful:
