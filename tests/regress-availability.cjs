@@ -1,7 +1,7 @@
 const assert=require('assert/strict'),{run,freshTitles}=require('./regress-lib.cjs');
 const gone=['The Hunger Games','The Hunger Games: Mockingjay – Part 1','The Magnificent Seven (1960)','The Stranger'];
 const home=async page=>{await page.goto(page.origin);await page.getByRole('region',{name:'Free movies — scroll horizontally',exact:true}).waitFor()};
-const search=async(page,q)=>{await page.locator('#search').fill(q);await page.locator('#sullySearchGo').click();await page.locator('#content p.muted').filter({hasText:/matching result|No matching/}).waitFor()};
+const search=async(page,q)=>{if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill(q);await page.locator('#sullySearchGo').click();await page.locator('#content p.muted').filter({hasText:/matching result|No matching/}).waitFor()};
 run('availability',[
  ['titles the provider is not offering stay off Home and the Top 50',async open=>{
   const page=await open();await home(page);

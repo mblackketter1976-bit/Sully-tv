@@ -7,7 +7,7 @@ run('safety',[
   const page=await open({now,api:api(),json});await page.goto(page.origin+'/#/couch');await page.locator('.couchTile').first().waitFor();
   const seen=await page.evaluate(()=>sullyGetProviderTitles().then(l=>l.map(i=>i.id)));assert(seen.includes(good.id));for(const x of extra)assert(!seen.includes(x.id),x.id);
   assert.doesNotMatch(await page.locator('#content').innerText(),/Bad Site|Erotic|Any Upload|Script Film/);
-  await page.goto(page.origin+'/#/home');await page.ready();await page.locator('#search').fill('Bad Site Film');await page.locator('#search').press('Enter');await page.waitForTimeout(500);assert.equal(await page.locator('#content a[href*="example.com"]').count(),0);
+  await page.goto(page.origin+'/#/home');await page.ready();if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill('Bad Site Film');await page.locator('#search').press('Enter');await page.waitForTimeout(500);assert.equal(await page.locator('#content a[href*="example.com"]').count(),0);
  }],
  ['real lists lose nothing to the filter',async open=>{
   const page=await open({now,api:api()});await page.goto(page.origin+'/#/home');await page.ready();const total=['provider','free-source'].reduce((n,f)=>n+read('data/'+f+'-titles.json').items.length,0);assert.equal(await page.evaluate(()=>sullyGetProviderTitles().then(l=>l.length)),total);

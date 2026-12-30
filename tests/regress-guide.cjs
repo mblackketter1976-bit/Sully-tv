@@ -46,7 +46,7 @@ run('guide',[
   await page.getByRole('button',{name:'See 2 listings without a watch link'}).click();assert.equal(await rows(page).count(),2);
  }],
  ['the main search finds listed programs and says when there is no watch link',async open=>{
-  const page=await start(open,'#/home');await page.locator('#search').fill('Championship 2026');await page.locator('#sullySearchGo').click();
+  const page=await start(open,'#/home');if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').fill('Championship 2026');await page.locator('#sullySearchGo').click();
   const hit=page.locator('.sullySearchGuideCard',{hasText:'Fixture Championship 2026'});await hit.waitFor();assert.match(await hit.innerText(),/Listing only, no watch link yet/);
   await hit.click();assert(await page.getByRole('dialog',{name:'Program details'}).getByRole('button',{name:/Guide only/}).isDisabled());
  }],

@@ -1795,6 +1795,31 @@ html body #sullyNavigationDock #sullyCategories[aria-expanded="true"] span{trans
 @media(max-width:380px){html body #sullyNavigationDock #sullyCategories{font-size:10px!important;letter-spacing:-.35px!important;padding-left:0!important;padding-right:0!important}html body:not(.sullyKidsMode) #sullyMenu .sullyMenuChoice{font-size:12px!important}}
 </style>
 <style id="sofahead-brand-only">html body header .top .sofaheadLogo{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;max-width:100%!important}.sofaheadMascot{display:block;width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none}.sofaheadWordmark{display:block;width:145px;height:auto;max-width:calc(100% - 45px);object-fit:contain;border-radius:4px}@media(max-width:430px){.sofaheadMascot{width:31px;height:31px}.sofaheadWordmark{width:105px;max-width:calc(100% - 36px)}}</style>
+<style id="sofahead-search-drawer">
+/* Brand never shares its space with the text field. The magnifier reveals a separate search row. */
+html body header .top{flex-wrap:wrap!important;row-gap:8px!important}
+html body header #sullySearchToggle{order:2;flex:0 0 44px!important;display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;border:1px solid #596574!important;background:#202735!important;color:#f5d18b!important;border-radius:10px!important;padding:8px!important;margin:0!important;cursor:pointer}
+html body header #sullySearchToggle:focus-visible{outline:3px solid #ffd88d!important;outline-offset:2px}
+html body header #sullySearchToggle[aria-expanded="true"]{background:#413724!important}
+html body header #sullySearchForm[hidden]{display:none!important}
+html body header #sullySearchForm:not([hidden]){order:3;flex:1 0 100%!important;width:100%!important;max-width:none!important;margin:0!important;min-width:0!important;display:flex!important;align-items:center!important;gap:8px!important}
+html body header #sullySearchForm #search{flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;min-height:44px!important}
+html body header #sullySearchForm #sullySearchGo{flex:none;white-space:nowrap!important}
+@media(max-width:1439px){
+ html body header .top{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:8px!important}
+ html body header .top>div:first-child{grid-column:1!important;grid-row:1!important;display:flex!important;flex:initial!important;flex-wrap:wrap!important;min-width:0!important;width:auto!important;margin:0!important;gap:6px!important;justify-content:flex-start!important}
+ html body header #sullyBack{grid-column:2!important;grid-row:1!important}
+ html body header #sullySearchToggle{grid-column:3!important;grid-row:1!important;justify-self:end}
+ html body header #sullySearchForm:not([hidden]){grid-column:1/-1!important;grid-row:2!important}
+ html body header .top .sofaheadLogo{flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+}
+@media(max-width:600px){
+ html body header .top .sofaheadLogo{flex:1 0 100%!important;width:100%!important;gap:5px!important}
+ html body header .top .sofaheadMascot{flex:0 0 31px;width:31px;height:31px}
+ html body header .top .sofaheadWordmark{flex:0 1 auto;width:145px;max-width:calc(100% - 36px);height:auto}
+ html body header .top>div:first-child #flicktownGuideLaunch,html body header .top>div:first-child #flicktownLunaLink{margin:0!important;flex:0 0 auto!important}
+}
+</style>
 </head>
 <body>
 <noscript><section style="padding:1rem"><h1>SofaHead: Free Movies, TV Shows and Live TV Directory</h1><p>Find free movies, documentaries, television shows and official live TV links. Browse by genre or language, search titles and visit providers directly. Availability varies by provider and location. Enable JavaScript to browse the catalog.</p></section></noscript>
@@ -1816,7 +1841,7 @@ html body #sullyNavigationDock #sullyCategories[aria-expanded="true"] span{trans
  <a id="flicktownLunaLink" href="https://www.youtube.com/@mblackketter" target="_blank" rel="noopener noreferrer" aria-label="YouTube · Luna on the Streets" title="YouTube · Luna on the Streets"><span class="flicktownLunaPlatform">YouTube ·</span><span class="flicktownLunaName">Luna on the Streets</span></a>
 </div>
 
-<button id="sullyBack" onclick="sullyGoBack()" aria-label="Go back to previous screen" title="Back" disabled>‹</button><form id="sullySearchForm" class="sullySearchForm" role="search" onsubmit="sullySubmitSearch(event)"><input id="search" type="search" enterkeyhint="search" placeholder="Search movies, shows, channels" aria-label="Search movies, shows, channels"><button type="submit" id="sullySearchGo" aria-label="Search movies, shows and channels">Search</button><button type="button" id="sullyLibraryShortcut" onclick="sullyCategory('📚 Library')" aria-label="Open playable library" title="Library">📚 Library</button><button type="button" id="sullyStreamingShortcut" onclick="sullyCategory('📱 Streaming Platforms')" aria-label="Open streaming platforms" title="Streaming Platforms">📱 Streaming</button><div id="sullySuggestions" class="sullySuggestions" role="listbox" aria-label="Search suggestions" hidden></div></form>
+<button id="sullyBack" onclick="sullyGoBack()" aria-label="Go back to previous screen" title="Back" disabled>‹</button><button id="sullySearchToggle" type="button" aria-label="Open search" title="Search" aria-expanded="false" aria-controls="sullySearchForm"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><form id="sullySearchForm" class="sullySearchForm" role="search" hidden onsubmit="sullySubmitSearch(event)"><input id="search" type="search" enterkeyhint="search" placeholder="Search movies, shows, channels" aria-label="Search movies, shows, channels"><button type="submit" id="sullySearchGo" aria-label="Search movies, shows and channels">Search</button><button type="button" id="sullyLibraryShortcut" onclick="sullyCategory('📚 Library')" aria-label="Open playable library" title="Library">📚 Library</button><button type="button" id="sullyStreamingShortcut" onclick="sullyCategory('📱 Streaming Platforms')" aria-label="Open streaming platforms" title="Streaming Platforms">📱 Streaming</button><div id="sullySuggestions" class="sullySuggestions" role="listbox" aria-label="Search suggestions" hidden></div></form>
 </div>
 
 <div class="guideCompact sullyQuickBar" role="toolbar" aria-label="SofaHead quick controls">
@@ -2073,7 +2098,7 @@ const flicktownStaticRooms=new Set(["⏱️ I Have Time","🤝 Pass the Remote",
 let flicktownSearch=null,flicktownRouteReady=false,flicktownRouting=false,flicktownRoute="",flicktownRouteIndex=0,flicktownSkipPop=false;
 let flicktownChannelsLoaded=false,flicktownPendingFilters=null,flicktownGuideRedraw=null,flicktownScrollGoal=null;
 function flicktownSearchActive(){return !!$("content").dataset.sullySearchActive&&!!flicktownSearch}
-function flicktownLeaveSearch(){delete $("content").dataset.sullySearchActive;flicktownSearch=null}
+function flicktownLeaveSearch(){delete $("content").dataset.sullySearchActive;flicktownSearch=null;sullySetSearchOpen(false)}
 function flicktownBuildRoute(){
  const params=new URLSearchParams(),set=(key,value,skip="all")=>{if(value&&value!==skip)params.set(key,value)};
  let parts=[flicktownRoomSlugs[tab]||"home"];
@@ -2209,6 +2234,13 @@ function sullyGoBack(){if(flicktownRouteIndex>0)window.history.back();else sully
 
 /* Sully navigation suite */
 
+function sullySetSearchOpen(open,focus=false){
+ const form=$("sullySearchForm"),toggle=$("sullySearchToggle"),input=$("search");
+ if(!form||!toggle)return;
+ form.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close search":"Open search");
+ if(open&&focus)input?.focus({preventScroll:true});
+ if(!open){const suggestions=$("sullySuggestions");if(suggestions)suggestions.hidden=true;if(focus)toggle.focus({preventScroll:true})}
+}
 function sullyHideSuggestions(){clearTimeout(sullySuggestTimer);sullySuggestRequest++;const p=$("sullySuggestions");if(p)p.hidden=true}
 let sullySuggestTimer=null;
 let sullySuggestRequest=0;
@@ -2292,6 +2324,7 @@ async function sullyCatalogLookup(q,slot,generation){
 }
 
 function sullyTitleSearch(q){
+ sullySetSearchOpen(true);
  $("content").dataset.sullySearchActive="1";flicktownSearch={q,more:true};flicktownCommitRoute();
  const generation=++sullySearchGeneration;
  const root=$("content");root.replaceChildren();$("more").hidden=true;$("filters").hidden=true;
@@ -2441,6 +2474,7 @@ function sullyTitleSearch(q){
 }
 
 function sullySimpleSearch(q){
+ sullySetSearchOpen(true);
  $("content").dataset.sullySearchActive="1";flicktownSearch={q,more:false};flicktownCommitRoute();
  const root=$("content");root.replaceChildren();$("filters").hidden=true;$("more").hidden=true;$("status").textContent="";
  const heading=document.createElement("h1");heading.textContent="Search: "+q;root.append(heading);
@@ -2533,7 +2567,7 @@ function sullyMenu(){
  for(const [label,action] of actions)choice(label,()=>{sullyCloseMenu(true);action()});
  m.scrollTop=0;first?.focus({preventScroll:true});
 }
-function sullySearch(){const m=$("sullyMenu");m.hidden=true;const el=$("search");window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-90),behavior:"instant"});el.focus({preventScroll:true});el.select()}
+function sullySearch(){sullyCloseMenu(false);sullySetSearchOpen(true);const el=$("search");window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-90),behavior:"instant"});el.focus({preventScroll:true});el.select()}
 async function sullyPiP(){try{if(document.pictureInPictureElement){await document.exitPictureInPicture();return}if(!document.pictureInPictureEnabled||!player.requestPictureInPicture||player.readyState<2)throw Error("unsupported");await player.requestPictureInPicture()}catch(e){setNotice("Mini Player is unavailable for this stream or browser.")}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("viewer").hidden&&!document.fullscreenElement){e.preventDefault();stopVideo()}});
 let sullyTouch=null;
@@ -5560,6 +5594,8 @@ $("status").textContent="Unable to load live channels. Refresh to retry.";
 }
 }
 
+$("sullySearchToggle").addEventListener("click",()=>{const menu=$("sullyMenu"),willOpen=$("sullySearchForm").hidden||!menu.hidden;if(!menu.hidden)sullyCloseMenu(false);if(!willOpen)sullyHideSuggestions();sullySetSearchOpen(willOpen,true)});
+$("sullySearchForm").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();sullyHideSuggestions();sullySetSearchOpen(false,true)}});
 $("search").addEventListener("input",()=>{
 page=0;
 sullySuggest();
@@ -5729,7 +5765,7 @@ document.addEventListener("click",function(event){
  measure();if(window.ResizeObserver)new ResizeObserver(measure).observe(dock);else window.addEventListener("resize",measure);
  new MutationObserver(()=>categories.setAttribute("aria-expanded",String(!menu.hidden))).observe(menu,{attributes:true,attributeFilter:["hidden"]});
  window.addEventListener("resize",()=>{if(!menu.hidden)sullyPositionMenu()});
- document.addEventListener("pointerdown",event=>{if(!menu.hidden&&!menu.contains(event.target)&&!categories.contains(event.target))sullyCloseMenu(false)});
+ document.addEventListener("pointerdown",event=>{if(!menu.hidden&&!menu.contains(event.target)&&!categories.contains(event.target)&&!event.target.closest("#sullySearchToggle"))sullyCloseMenu(false)});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!menu.hidden){event.preventDefault();sullyCloseMenu(true)}});
 })();
 </script>
