@@ -36,8 +36,8 @@ run('navigation',[
   assert.equal((await page.where()).h1,'Search: Charade');await page.getByRole('link',{name:'Open Charade on Tubi'}).waitFor();assert.equal(await page.locator('#search').inputValue(),'Charade');
  }],
  ['late channel data leaves half-typed text and Home alone',async open=>{
-  const page=await start(open,{hold:/iptv-org|channel-index/});await shelf(page);await page.evaluate(()=>{scrollTo(0,900);window.marker=document.querySelector('#content .sullyShelfTrack')});
-  if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').evaluate(e=>{e.focus({preventScroll:true});e.value='half typ'});page.held.forEach(f=>f());await page.ready();await page.waitForTimeout(500);
+  const page=await start(open,{hold:/iptv-org|channel-index/});await shelf(page);if(!await page.locator('#search').isVisible())await page.locator('#sullySearchToggle').click();await page.locator('#search').waitFor({state:'visible'});await page.evaluate(()=>{scrollTo(0,900);window.marker=document.querySelector('#content .sullyShelfTrack')});
+  await page.locator('#search').evaluate(e=>{e.focus({preventScroll:true});e.value='half typ'});assert(await page.evaluate(()=>scrollY)>800,'fixture established the scrolled position before late data');page.held.forEach(f=>f());await page.ready();await page.waitForTimeout(500);
   assert(await page.evaluate(()=>marker.isConnected),'Home was not rebuilt');assert.equal(await page.locator('#search').inputValue(),'half typ');assert(await page.evaluate(()=>scrollY)>800);
  }],
  ['a channel room says it is loading, then fills in',async open=>{
