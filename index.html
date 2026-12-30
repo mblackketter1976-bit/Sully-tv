@@ -2123,7 +2123,7 @@ function sofaheadSetPlayHere(enabled){
   for(let i=0;i<8&&flicktownCloseTop();i++){}
   closeSullyPanel();sullySurpriseSession=null;
  }
- if(flicktownSearchActive()&&$("search").value.trim()!==flicktownSearch.q){const q=$("search").value.trim();if(q)sullySimpleSearch(q);else{flicktownLeaveSearch();render()}}else render();$("sofaheadPlayHere").focus({preventScroll:true});
+ if(flicktownSearchActive()&&$("search").value.trim()!==flicktownSearch.q){const q=$("search").value.trim();if(q)sullySimpleSearch(q);else{flicktownLeaveSearch();render()}}else render();($("sofaheadCouchPlayHere")||$("sofaheadPlayHere")).focus({preventScroll:true});
 }
 function sofaheadDirectNotice(root,message){
  const box=document.createElement("div");box.className="sofaheadDirectNotice";box.setAttribute("role","status");
@@ -4088,7 +4088,7 @@ document.body.classList.toggle("sullyKidsMode",tab==="🧸 Kids TV (2–8)");
 const root=$("content");
 const sportsWasOpen=tab==="📋 TV Guide"&&Boolean(root.querySelector("details.sullySportsDetails")?.open);
 root.innerHTML="";
-if(sofaheadPlayHereOnly&&tab!=="🍿 On Demand"){$("filters").hidden=true;$("more").hidden=true;$("status").textContent="";sofaheadDirectView(root);return;}
+if(sofaheadPlayHereOnly&&tab!=="🍿 On Demand"&&tab!=="🛋️ Couch Mode"){$("filters").hidden=true;$("more").hidden=true;$("status").textContent="";sofaheadDirectView(root);return;}
 if(tab!=="🏠 Home"){
  const room=document.createElement("section");room.className="sullyRoomHeading";
  const heading=document.createElement("h1");const labels={"🧸 Kids TV (2–8)":"Kids & Family","🔥 Trending":"Top 100","🇺🇸 USA":"Live TV","🌎 Foreign":"Foreign channels","🍿 On Demand":"On Demand","❤️ Favorites":"My List","📋 TV Guide":"TV Guide","💖 Nicol's Station":"Lifestyle & Reality","🎤 Mike's Standup":"Stand-Up Comedy","🔎 Michele's Murder Mystery Channel":"Crime & Mystery","🍥 Summy's Anime":"Anime","👻 Robinson's Horror Channel":"Horror"};
