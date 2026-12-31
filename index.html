@@ -2692,7 +2692,7 @@ function sullySimpleSearch(q){
  const sectionTitle={titles:"Watch free here",live:"On now & coming up",stations:"Live channels",providers:"Watch on other services"};
  const filter=document.createElement("div");filter.className="sullySearchTypeTabs";root.append(filter);
  Object.values(sections).forEach(x=>root.append(x));
- const count=document.createElement("p");count.className="muted";count.textContent="Searching our catalog and verified program guide…";root.append(count);
+ const count=document.createElement("p");count.className="muted";count.setAttribute("role","status");count.setAttribute("aria-atomic","true");count.textContent="Searching our catalog and verified program guide…";root.append(count);
  let selected="all";const results={titles:[],live:[],stations:[],providers:[]};let loaded=false;
  const score=i=>Math.max(0,...sullySearchNames(i).map(t=>sullySearchScore(t,q)),((i.genres||[]).some(g=>String(g).toLowerCase()===q.toLowerCase())?65:0));
  function paint(){
@@ -2736,6 +2736,8 @@ const input=$("search");const q=input.value.trim();
 if(q)sullySimpleSearch(q);else{flicktownLeaveSearch();render()}
 if(input)input.blur();
 jumpToCategory();
+// A deliberate search should start keyboard navigation at the new results, not the page body.
+if(q&&e){const heading=$("content").querySelector("h1");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 function sullyCategory(t,collection=null,featureQuery=""){sullyDemandCollection=collection;flicktownFeatureQuery=featureQuery;if(t==="🌎 Worldwide")t="🌎 Foreign";sullyGuideForeign=false;if(t!=="🌎 Foreign"){$("country").value="";sullySelectedLanguage="all";sullyEnglishOnly=false;}$( "category").value="";document.body.classList.toggle("sullyKidsMode",t==="🧸 Kids TV (2–8)");flicktownLeaveSearch();tab=t;if(tab==="🎬 Movies")sullyMovieGenre="All Movies";page=0;$("search").value="";$("sullyMenu").hidden=true;nav();render();window.scrollTo({top:0,behavior:"instant"});sullySavePlace()}
 function sullyBrowseDemand(kind="all",collection=null){
