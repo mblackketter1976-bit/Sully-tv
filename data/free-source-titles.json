@@ -5191,6 +5191,44 @@
       "description": "Field science and national park ecology. Selected full episode: Saguaro National Park (27m 27s). TV-G.",
       "source_url": "https://www.pbs.org/video/saguaro-national-park-6svrxm/",
       "availabilityChecked": "2026-12-30"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "es",
+      "id": "pbs-series-kcts9-latinos-es",
+      "title": "KCTS 9 Documentaries (en español)",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "url": "https://www.pbs.org/video/kcts-9-documentaries-latinos-en-espanol/",
+      "description": "Spanish-language documentary about Latino communities in Washington state. Selected full episode: Latinos (en Español) (53m 9s). Unrated.",
+      "source_url": "https://www.pbs.org/video/kcts-9-documentaries-latinos-en-espanol/",
+      "availabilityChecked": "2026-12-30"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "es",
+      "id": "pbs-series-latino-americanos-es",
+      "title": "Latino Americanos",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "url": "https://www.pbs.org/video/latino-americanos-episodio-1-extranjeros-en-su-propia-tierra/",
+      "description": "Spanish-language historical documentary series on Latino American history. Selected full episode: Episodio 1: Extranjeros en su propia tierra (53m 52s). Unrated.",
+      "source_url": "https://www.pbs.org/video/latino-americanos-episodio-1-extranjeros-en-su-propia-tierra/",
+      "availabilityChecked": "2026-12-30"
     }
   ],
   "article_map": {
