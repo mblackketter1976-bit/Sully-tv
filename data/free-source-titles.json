@@ -5269,6 +5269,44 @@
       "description": "Sacramento-area entrepreneurs adapt their small businesses to changing conditions. Selected full episode: Episode 16 (26m 46s). Unrated.",
       "source_url": "https://www.pbs.org/video/episode-16-gfankj/",
       "availabilityChecked": "2026-12-31"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-lost-la",
+      "title": "Lost LA",
+      "genres": [
+        "Documentary",
+        "History"
+      ],
+      "url": "https://www.pbs.org/video/borderlands-pixo98/",
+      "description": "Southern California history through interconnected lives during political transitions. Selected full episode: Borderlands (26m 50s). Unrated.",
+      "source_url": "https://www.pbs.org/video/borderlands-pixo98/",
+      "availabilityChecked": "2026-12-31"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-enchanted-planet",
+      "title": "Enchanted Planet",
+      "genres": [
+        "Education",
+        "Family"
+      ],
+      "url": "https://www.pbs.org/video/s2-ed-zfeen8/",
+      "description": "Forest Friends share lessons about friendship and Spanish phrases. Selected full episode: S2 ED (26m 45s). TV-G.",
+      "source_url": "https://www.pbs.org/video/s2-ed-zfeen8/",
+      "availabilityChecked": "2026-12-31"
     }
   ],
   "article_map": {
