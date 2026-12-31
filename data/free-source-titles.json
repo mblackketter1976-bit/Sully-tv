@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "description": "External free source pages; these are links, not owned copies. Wikimedia metadata via Wikidata CC0; original edition license asserted by each source page. PBS official viewing pages, rotating free episodes. Western feature source expansion: exact Commons file metadata and identified film runtimes; external links only.",
   "items": [
     {
@@ -5229,6 +5229,46 @@
       "description": "Spanish-language historical documentary series on Latino American history. Selected full episode: Episodio 1: Extranjeros en su propia tierra (53m 52s). Unrated.",
       "source_url": "https://www.pbs.org/video/latino-americanos-episodio-1-extranjeros-en-su-propia-tierra/",
       "availabilityChecked": "2026-12-30"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "es",
+      "id": "pbs-series-echo-es",
+      "title": "ECHO (en español)",
+      "genres": [
+        "Education",
+        "Lifestyle",
+        "Family"
+      ],
+      "url": "https://www.pbs.org/video/getting-your-child-ready-4-kindergarten-spanish-version-21472/",
+      "description": "Spanish-language community education program. Selected full episode: Getting Your Child Ready 4 Kindergarten Spanish Version (56m 40s). Unrated.",
+      "source_url": "https://www.pbs.org/video/getting-your-child-ready-4-kindergarten-spanish-version-21472/",
+      "availabilityChecked": "2026-12-31"
+    },
+    {
+      "kind": "show",
+      "provider": "PBS",
+      "access": "Free episode · official provider",
+      "rightsNote": "Official PBS outbound link only. No hosting, copying, recording, ad insertion, audio use, or embedding rights claimed. Selected episodes may rotate or require Passport.",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "language": "en",
+      "id": "pbs-series-yes-were-open",
+      "title": "Yes! We're Open",
+      "genres": [
+        "Documentary",
+        "Lifestyle",
+        "Business"
+      ],
+      "url": "https://www.pbs.org/video/episode-16-gfankj/",
+      "description": "Sacramento-area entrepreneurs adapt their small businesses to changing conditions. Selected full episode: Episode 16 (26m 46s). Unrated.",
+      "source_url": "https://www.pbs.org/video/episode-16-gfankj/",
+      "availabilityChecked": "2026-12-31"
     }
   ],
   "article_map": {
