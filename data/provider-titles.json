@@ -1269,6 +1269,90 @@
         "method": "page text review",
         "detail": "Official full-title page and provider free-access evidence reviewed; regional playback not started or verified."
       }
+    },
+    {
+      "id": "nasa-stem-webb-planetary-scientist-es",
+      "title": "NASA STEM Stars en Español: Planetary Scientist – Webb Space Telescope",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 2035,
+      "genres": [
+        "Science",
+        "Space",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-planetary-scientist-webb-space-telescope/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-planetary-scientist-webb-space-telescope/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish interview with planetary scientist Geronimo Villanueva about searching for organic molecules on Mars and icy worlds.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-01",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
+    },
+    {
+      "id": "nasa-stem-climate-research-es",
+      "title": "NASA STEM Stars en Español: Climate Change Research Initiative",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 1742,
+      "genres": [
+        "Science",
+        "Environment",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol_-climate-change-research-initiative/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol_-climate-change-research-initiative/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish interview with educator Alejandro Mundo about NASA climate research and urban environments.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-01",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
+    },
+    {
+      "id": "nasa-stem-artemis-engineer-es",
+      "title": "NASA STEM Stars en Español: Ingeniero – Preparando el SLS para su misión a la Luna",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 2046,
+      "genres": [
+        "Science",
+        "Space",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-ingeniero-preparando-el-sls-para-su-mision-a-la-luna/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-ingeniero-preparando-el-sls-para-su-mision-a-la-luna/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish interview featuring Jose Perez Morales on the Artemis lunar mission preparations.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-01",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
     }
   ]
 }
