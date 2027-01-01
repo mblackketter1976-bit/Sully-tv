@@ -5327,6 +5327,34 @@
       "description": "Pati explores history, culture and food in Arizona's Sonoran Desert. Selected full episode: Arizona - Abundance in the Desert (54m 17s), TV-PG, expires Feb 8, 2027. English narration with some Spanish dialogue.",
       "source_url": "https://www.pbs.org/video/arizona-abundance-in-the-desert-n3rs7q/",
       "availabilityChecked": "2026-12-31"
+    },
+    {
+      "id": "pbs-kids-scigirls-aquabots-es",
+      "title": "SciGirls: Aquabots (Español)",
+      "kind": "show",
+      "genres": [
+        "Family",
+        "Children",
+        "Science",
+        "Education"
+      ],
+      "provider": "PBS KIDS",
+      "access": "Free episode · official provider (US; may rotate)",
+      "url": "https://pbskids.org/videos/watch/scigirls-full-episodes-spanish/1511901/aquabots-espa%C3%B1ol/35728",
+      "language": "es",
+      "source_url": "https://pbskids.org/videos/playlist/scigirls-full-episodes-spanish/1511901",
+      "linkPermissionEvidence": "https://help.pbs.org/support/solutions/articles/5000673762-i-want-to-put-a-link-on-my-website-to-pbs-org-can-i-do-that-",
+      "termsUrl": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "description": "Official Spanish-language SciGirls full episode, Aquabots. PBS KIDS lists about 27 minutes; the exact duration and release year are not confirmed. US-oriented availability; may change by location and date. Actual regional viewing has not been tested.",
+      "rightsNote": "Official PBS KIDS outbound link only. No hosting, copying, recording, ad insertion, audio use, redistribution, or embedding rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-01",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official full-title page and provider free-access evidence reviewed; regional playback not started or verified."
+      }
     }
   ],
   "article_map": {
