@@ -1240,6 +1240,35 @@
         "method": "page text review",
         "detail": "Page text included a Watch Free control, but the country it was served to was not recorded and playback was not started. This is not verified availability."
       }
+    },
+    {
+      "id": "nasa-frank-rubio-iss-tour-es",
+      "title": "Un tour de la estación espacial con el astronauta Frank Rubio",
+      "year": 2023,
+      "kind": "documentary",
+      "durationSeconds": 835,
+      "genres": [
+        "Documentary",
+        "Science",
+        "Space",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/un-tour-de-la-estacion-espacial-con-el-astronauta-frank-rubio/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/un-tour-de-la-estacion-espacial-con-el-astronauta-frank-rubio/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Astronaut Frank Rubio gives a Spanish-language tour of the International Space Station. Official NASA+ watch page lists 13m 55s; availability may vary by region. Free service; actual viewing in a given region has not been tested.",
+      "rightsNote": "Official outbound link only. No hosting, copying, recording, embedding, advertising insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-01",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official full-title page and provider free-access evidence reviewed; regional playback not started or verified."
+      }
     }
   ]
 }
