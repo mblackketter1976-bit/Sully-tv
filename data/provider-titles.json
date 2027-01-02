@@ -1409,6 +1409,62 @@
         "method": "page text review",
         "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
       }
+    },
+    {
+      "id": "nasa-stem-optical-engineer-es",
+      "title": "NASA STEM Stars en Español: Optical Engineer",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 1836,
+      "genres": [
+        "Science",
+        "Technology",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-optical-engineer/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-optical-engineer/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish-language interview with optical engineer Margaret Dominguez about the James Webb Space Telescope.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-02",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
+    },
+    {
+      "id": "nasa-stem-systems-engineer-es",
+      "title": "NASA STEM Stars en Español: Systems Engineer",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 1865,
+      "genres": [
+        "Science",
+        "Technology",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-systems-engineer-2/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol-systems-engineer-2/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish-language interview about aerospace systems engineering and career advice.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-02",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
     }
   ]
 }
