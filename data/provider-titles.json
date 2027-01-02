@@ -1353,6 +1353,62 @@
         "method": "page text review",
         "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
       }
+    },
+    {
+      "id": "nasa-stem-instrument-engineer-es",
+      "title": "NASA STEM Stars en Español: Instrument Systems Engineer (Español)",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 1844,
+      "genres": [
+        "Science",
+        "Technology",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol_-instrument-systems-engineer-espanol/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol_-instrument-systems-engineer-espanol/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish-language interview with Begoña Vila about James Webb optical instruments and cryogenic testing.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-02",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
+    },
+    {
+      "id": "nasa-stem-engineering-es",
+      "title": "NASA STEM Stars en Español: Engineering",
+      "year": 2023,
+      "kind": "show",
+      "durationSeconds": 1924,
+      "genres": [
+        "Science",
+        "Technology",
+        "Education"
+      ],
+      "provider": "NASA+",
+      "access": "Free · official provider (region may vary)",
+      "url": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol_-engineering/",
+      "language": "es",
+      "languageEvidence": "https://plus.nasa.gov/video/nasa-stem-stars-en-espanol_-engineering/",
+      "source_url": "https://www.nasa.gov/ways-to-watch/",
+      "description": "Spanish-language STEM interview featuring Luz Maria Martinez Sierra.",
+      "rightsNote": "Official outbound link only. No copying, hosting, embedding, recording, advertisement insertion, redistribution or audio reuse rights claimed.",
+      "rightsStatus": "provider-link-only",
+      "availability": {
+        "status": "page-only",
+        "checkedAt": "2027-01-02",
+        "region": "unspecified",
+        "method": "page text review",
+        "detail": "Official episode page lists Spanish language and runtime; NASA confirms free service. Regional playback not started or verified."
+      }
     }
   ]
 }
