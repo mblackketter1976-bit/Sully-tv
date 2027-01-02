@@ -6,7 +6,7 @@
   "image_permission_url": "https://www.tvmaze.com/threads/6552/using-posters-and-data-from-tvmaze-api-on-a-commercial-website",
   "note": "TVmaze-authorized direct CDN links; no images copied or rehosted. Identity matched by IMDb ID, title and first-air year. Extracted URL map adapted from TVmaze API (CC BY-SA 4.0). Matching chart identities from W2TCH Pulse (CC BY 4.0).",
   "chart_source_url": "https://w2tch.com/press/",
-  "pulse_date": "2027-01-01",
+  "pulse_date": "2027-01-02",
   "artwork": {
     "tt13918446": {
       "imdb_id": "tt13918446",
@@ -15,6 +15,15 @@
       "url": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1621498.jpg",
       "source_url": "https://www.tvmaze.com/shows/68803/harry-potter",
       "source_id": 68803,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt9813792": {
+      "imdb_id": "tt9813792",
+      "title": "FROM",
+      "year": 2022,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/621/1554646.jpg",
+      "source_url": "https://www.tvmaze.com/shows/54723/from",
+      "source_id": 54723,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt4687880": {
@@ -26,13 +35,31 @@
       "source_id": 3039,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt9813792": {
-      "imdb_id": "tt9813792",
-      "title": "FROM",
-      "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/621/1554646.jpg",
-      "source_url": "https://www.tvmaze.com/shows/54723/from",
-      "source_id": 54723,
+    "tt33043892": {
+      "imdb_id": "tt33043892",
+      "title": "Dexter: Resurrection",
+      "year": 2025,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623432.jpg",
+      "source_url": "https://www.tvmaze.com/shows/78665/dexter-resurrection",
+      "source_id": 78665,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
+    },
+    "tt11691774": {
+      "imdb_id": "tt11691774",
+      "title": "Only Murders in the Building",
+      "year": 2021,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1630933.jpg",
+      "source_url": "https://www.tvmaze.com/shows/48830/only-murders-in-the-building",
+      "source_id": 48830,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt11041332": {
+      "imdb_id": "tt11041332",
+      "title": "Yellowjackets",
+      "year": 2021,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/647/1619412.jpg",
+      "source_url": "https://www.tvmaze.com/shows/36672/yellowjackets",
+      "source_id": 36672,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt8962124": {
@@ -53,15 +80,6 @@
       "source_id": 66811,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt11691774": {
-      "imdb_id": "tt11691774",
-      "title": "Only Murders in the Building",
-      "year": 2021,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1630933.jpg",
-      "source_url": "https://www.tvmaze.com/shows/48830/only-murders-in-the-building",
-      "source_id": 48830,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
     "tt8014982": {
       "imdb_id": "tt8014982",
       "title": "The Body",
@@ -71,23 +89,14 @@
       "source_id": 87480,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt4406178": {
-      "imdb_id": "tt4406178",
-      "title": "The Gilded Age",
-      "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1622443.jpg",
-      "source_url": "https://www.tvmaze.com/shows/34685/the-gilded-age",
-      "source_id": 34685,
+    "tt4602768": {
+      "imdb_id": "tt4602768",
+      "title": "Doctor Foster",
+      "year": 2015,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/615/1538646.jpg",
+      "source_url": "https://www.tvmaze.com/shows/3142/doctor-foster",
+      "source_id": 3142,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt33043892": {
-      "imdb_id": "tt33043892",
-      "title": "Dexter: Resurrection",
-      "year": 2025,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623432.jpg",
-      "source_url": "https://www.tvmaze.com/shows/78665/dexter-resurrection",
-      "source_id": 78665,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
     "tt37022512": {
       "imdb_id": "tt37022512",
@@ -98,13 +107,31 @@
       "source_id": 80059,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt31710249": {
-      "imdb_id": "tt31710249",
-      "title": "Stick",
-      "year": 2025,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1615054.jpg",
-      "source_url": "https://www.tvmaze.com/shows/82227/stick",
-      "source_id": 82227,
+    "tt4406178": {
+      "imdb_id": "tt4406178",
+      "title": "The Gilded Age",
+      "year": 2022,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1622443.jpg",
+      "source_url": "https://www.tvmaze.com/shows/34685/the-gilded-age",
+      "source_id": 34685,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt43630561": {
+      "imdb_id": "tt43630561",
+      "title": "The Day",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631199.jpg",
+      "source_url": "https://www.tvmaze.com/shows/91281/the-day",
+      "source_id": 91281,
+      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    },
+    "tt37196475": {
+      "imdb_id": "tt37196475",
+      "title": "Frisco King",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/657/1644215.jpg",
+      "source_url": "https://www.tvmaze.com/shows/85216/frisco-king",
+      "source_id": 85216,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt15203646": {
@@ -116,13 +143,13 @@
       "source_id": 56778,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt11041332": {
-      "imdb_id": "tt11041332",
-      "title": "Yellowjackets",
-      "year": 2021,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/647/1619412.jpg",
-      "source_url": "https://www.tvmaze.com/shows/36672/yellowjackets",
-      "source_id": 36672,
+    "tt31710249": {
+      "imdb_id": "tt31710249",
+      "title": "Stick",
+      "year": 2025,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1615054.jpg",
+      "source_url": "https://www.tvmaze.com/shows/82227/stick",
+      "source_id": 82227,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt31938062": {
@@ -134,22 +161,13 @@
       "source_id": 75632,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt31038430": {
-      "imdb_id": "tt31038430",
-      "title": "The Hunting Wives",
-      "year": 2025,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1620785.jpg",
-      "source_url": "https://www.tvmaze.com/shows/72427/the-hunting-wives",
-      "source_id": 72427,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt37196475": {
-      "imdb_id": "tt37196475",
-      "title": "Frisco King",
+    "tt33332385": {
+      "imdb_id": "tt33332385",
+      "title": "Widow's Bay",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/657/1644215.jpg",
-      "source_url": "https://www.tvmaze.com/shows/85216/frisco-king",
-      "source_id": 85216,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/623/1559488.jpg",
+      "source_url": "https://www.tvmaze.com/shows/79390/widows-bay",
+      "source_id": 79390,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt5875444": {
@@ -170,32 +188,14 @@
       "source_id": 75026,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt33332385": {
-      "imdb_id": "tt33332385",
-      "title": "Widow's Bay",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/623/1559488.jpg",
-      "source_url": "https://www.tvmaze.com/shows/79390/widows-bay",
-      "source_id": 79390,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt7587890": {
-      "imdb_id": "tt7587890",
-      "title": "The Rookie",
-      "year": 2018,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/654/1635641.jpg",
-      "source_url": "https://www.tvmaze.com/shows/32938/the-rookie",
-      "source_id": 32938,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt21097264": {
-      "imdb_id": "tt21097264",
-      "title": "East of Eden",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/643/1609556.jpg",
-      "source_url": "https://www.tvmaze.com/shows/79399/east-of-eden",
-      "source_id": 79399,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    "tt0052520": {
+      "imdb_id": "tt0052520",
+      "title": "The Twilight Zone",
+      "year": 1959,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/398/996733.jpg",
+      "source_url": "https://www.tvmaze.com/shows/787/the-twilight-zone",
+      "source_id": 787,
+      "verified_at": "2027-01-01T20:34:54.228782+00:00"
     },
     "tt36303968": {
       "imdb_id": "tt36303968",
@@ -206,14 +206,14 @@
       "source_id": 87753,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt0436992": {
-      "imdb_id": "tt0436992",
-      "title": "Doctor Who",
-      "year": 2005,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/488/1220400.jpg",
-      "source_url": "https://www.tvmaze.com/shows/210/doctor-who",
-      "source_id": 210,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    "tt7587890": {
+      "imdb_id": "tt7587890",
+      "title": "The Rookie",
+      "year": 2018,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/654/1635641.jpg",
+      "source_url": "https://www.tvmaze.com/shows/32938/the-rookie",
+      "source_id": 32938,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
     "tt6151526": {
       "imdb_id": "tt6151526",
@@ -233,22 +233,13 @@
       "source_id": 59344,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt18224594": {
-      "imdb_id": "tt18224594",
-      "title": "Blade Runner 2099",
+    "tt21097264": {
+      "imdb_id": "tt21097264",
+      "title": "East of Eden",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1634189.jpg",
-      "source_url": "https://www.tvmaze.com/shows/60458/blade-runner-2099",
-      "source_id": 60458,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt27995113": {
-      "imdb_id": "tt27995113",
-      "title": "Black Doves",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/642/1607270.jpg",
-      "source_url": "https://www.tvmaze.com/shows/68407/black-doves",
-      "source_id": 68407,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/643/1609556.jpg",
+      "source_url": "https://www.tvmaze.com/shows/79399/east-of-eden",
+      "source_id": 79399,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt7631058": {
@@ -260,22 +251,58 @@
       "source_id": 33352,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt23112594": {
-      "imdb_id": "tt23112594",
-      "title": "VisionQuest",
+    "tt31038430": {
+      "imdb_id": "tt31038430",
+      "title": "The Hunting Wives",
+      "year": 2025,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1620785.jpg",
+      "source_url": "https://www.tvmaze.com/shows/72427/the-hunting-wives",
+      "source_id": 72427,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt18224594": {
+      "imdb_id": "tt18224594",
+      "title": "Blade Runner 2099",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/636/1592334.jpg",
-      "source_url": "https://www.tvmaze.com/shows/64950/visionquest",
-      "source_id": 64950,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1634189.jpg",
+      "source_url": "https://www.tvmaze.com/shows/60458/blade-runner-2099",
+      "source_id": 60458,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt36843594": {
-      "imdb_id": "tt36843594",
-      "title": "DIG",
+    "tt0436992": {
+      "imdb_id": "tt0436992",
+      "title": "Doctor Who",
+      "year": 2005,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/488/1220400.jpg",
+      "source_url": "https://www.tvmaze.com/shows/210/doctor-who",
+      "source_id": 210,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt27995113": {
+      "imdb_id": "tt27995113",
+      "title": "Black Doves",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/642/1607270.jpg",
+      "source_url": "https://www.tvmaze.com/shows/68407/black-doves",
+      "source_id": 68407,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt4276618": {
+      "imdb_id": "tt4276618",
+      "title": "Strike",
+      "year": 2017,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/655/1639862.jpg",
+      "source_url": "https://www.tvmaze.com/shows/22390/strike",
+      "source_id": 22390,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt43732092": {
+      "imdb_id": "tt43732092",
+      "title": "Dar-E-Nijaat",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633065.jpg",
-      "source_url": "https://www.tvmaze.com/shows/84536/dig",
-      "source_id": 84536,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1632003.jpg",
+      "source_url": "https://www.tvmaze.com/shows/95774/dar-e-nijaat",
+      "source_id": 95774,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt12324366": {
@@ -287,14 +314,23 @@
       "source_id": 48108,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt36475261": {
-      "imdb_id": "tt36475261",
-      "title": "Pride and Prejudice",
+    "tt36843594": {
+      "imdb_id": "tt36843594",
+      "title": "DIG",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1604172.jpg",
-      "source_url": "https://www.tvmaze.com/shows/84008/pride-and-prejudice",
-      "source_id": 84008,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/653/1633065.jpg",
+      "source_url": "https://www.tvmaze.com/shows/84536/dig",
+      "source_id": 84536,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt23112594": {
+      "imdb_id": "tt23112594",
+      "title": "VisionQuest",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/636/1592334.jpg",
+      "source_url": "https://www.tvmaze.com/shows/64950/visionquest",
+      "source_id": 64950,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
     "tt10986410": {
       "imdb_id": "tt10986410",
@@ -314,22 +350,13 @@
       "source_id": 84641,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt4276618": {
-      "imdb_id": "tt4276618",
-      "title": "Strike",
-      "year": 2017,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/655/1639862.jpg",
-      "source_url": "https://www.tvmaze.com/shows/22390/strike",
-      "source_id": 22390,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt14688458": {
-      "imdb_id": "tt14688458",
-      "title": "Silo",
-      "year": 2023,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/631/1577677.jpg",
-      "source_url": "https://www.tvmaze.com/shows/38052/silo",
-      "source_id": 38052,
+    "tt36475261": {
+      "imdb_id": "tt36475261",
+      "title": "Pride and Prejudice",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1604172.jpg",
+      "source_url": "https://www.tvmaze.com/shows/84008/pride-and-prejudice",
+      "source_id": 84008,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt13111078": {
@@ -341,15 +368,6 @@
       "source_id": 50415,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt17491088": {
-      "imdb_id": "tt17491088",
-      "title": "The Diplomat",
-      "year": 2023,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1615567.jpg",
-      "source_url": "https://www.tvmaze.com/shows/60213/the-diplomat",
-      "source_id": 60213,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
     "tt13016388": {
       "imdb_id": "tt13016388",
       "title": "3 Body Problem",
@@ -359,22 +377,22 @@
       "source_id": 53277,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt4602768": {
-      "imdb_id": "tt4602768",
-      "title": "Doctor Foster",
-      "year": 2015,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/615/1538646.jpg",
-      "source_url": "https://www.tvmaze.com/shows/3142/doctor-foster",
-      "source_id": 3142,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    "tt17491088": {
+      "imdb_id": "tt17491088",
+      "title": "The Diplomat",
+      "year": 2023,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1615567.jpg",
+      "source_url": "https://www.tvmaze.com/shows/60213/the-diplomat",
+      "source_id": 60213,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt43732092": {
-      "imdb_id": "tt43732092",
-      "title": "Dar-E-Nijaat",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1632003.jpg",
-      "source_url": "https://www.tvmaze.com/shows/95774/dar-e-nijaat",
-      "source_id": 95774,
+    "tt14688458": {
+      "imdb_id": "tt14688458",
+      "title": "Silo",
+      "year": 2023,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/631/1577677.jpg",
+      "source_url": "https://www.tvmaze.com/shows/38052/silo",
+      "source_id": 38052,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt1196946": {
@@ -386,15 +404,6 @@
       "source_id": 116,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt27846061": {
-      "imdb_id": "tt27846061",
-      "title": "Ludwig",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/637/1594123.jpg",
-      "source_url": "https://www.tvmaze.com/shows/68919/ludwig",
-      "source_id": 68919,
-      "verified_at": "2026-12-26T13:49:35.903806+00:00"
-    },
     "tt37433759": {
       "imdb_id": "tt37433759",
       "title": "Trinity",
@@ -402,114 +411,6 @@
       "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631194.jpg",
       "source_url": "https://www.tvmaze.com/shows/85583/trinity",
       "source_id": 85583,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt33270224": {
-      "imdb_id": "tt33270224",
-      "title": "Cupertino",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/645/1612978.jpg",
-      "source_url": "https://www.tvmaze.com/shows/79196/cupertino",
-      "source_id": 79196,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt31614143": {
-      "imdb_id": "tt31614143",
-      "title": "The Murder of JonBenét Ramsey",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/656/1641915.jpg",
-      "source_url": "https://www.tvmaze.com/shows/79407/the-murder-of-jonbenet-ramsey",
-      "source_id": 79407,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt38128417": {
-      "imdb_id": "tt38128417",
-      "title": "A Tale of Two Cities",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/640/1600622.jpg",
-      "source_url": "https://www.tvmaze.com/shows/87187/a-tale-of-two-cities",
-      "source_id": 87187,
-      "verified_at": "2026-12-28T23:03:26.272123+00:00"
-    },
-    "tt11218290": {
-      "imdb_id": "tt11218290",
-      "title": "Sweetpea",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623818.jpg",
-      "source_url": "https://www.tvmaze.com/shows/46251/sweetpea",
-      "source_id": 46251,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt27497448": {
-      "imdb_id": "tt27497448",
-      "title": "A Knight of the Seven Kingdoms",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/657/1644733.jpg",
-      "source_url": "https://www.tvmaze.com/shows/53063/a-knight-of-the-seven-kingdoms",
-      "source_id": 53063,
-      "verified_at": "2026-12-27T14:03:27.796516+00:00"
-    },
-    "tt0306414": {
-      "imdb_id": "tt0306414",
-      "title": "The Wire",
-      "year": 2002,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/504/1260189.jpg",
-      "source_url": "https://www.tvmaze.com/shows/179/the-wire",
-      "source_id": 179,
-      "verified_at": "2026-12-29T20:30:31.286504+00:00"
-    },
-    "tt4236770": {
-      "imdb_id": "tt4236770",
-      "title": "Yellowstone",
-      "year": 2018,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/545/1362616.jpg",
-      "source_url": "https://www.tvmaze.com/shows/27848/yellowstone",
-      "source_id": 27848,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt13210838": {
-      "imdb_id": "tt13210838",
-      "title": "The Gentlemen",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603070.jpg",
-      "source_url": "https://www.tvmaze.com/shows/64992/the-gentlemen",
-      "source_id": 64992,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt11379026": {
-      "imdb_id": "tt11379026",
-      "title": "Ghosts",
-      "year": 2021,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/590/1475093.jpg",
-      "source_url": "https://www.tvmaze.com/shows/46573/ghosts",
-      "source_id": 46573,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt9288030": {
-      "imdb_id": "tt9288030",
-      "title": "Reacher",
-      "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/636/1591350.jpg",
-      "source_url": "https://www.tvmaze.com/shows/43031/reacher",
-      "source_id": 43031,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt14186672": {
-      "imdb_id": "tt14186672",
-      "title": "Landman",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/598/1495770.jpg",
-      "source_url": "https://www.tvmaze.com/shows/53777/landman",
-      "source_id": 53777,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt0096697": {
-      "imdb_id": "tt0096697",
-      "title": "The Simpsons",
-      "year": 1989,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/637/1594614.jpg",
-      "source_url": "https://www.tvmaze.com/shows/83/the-simpsons",
-      "source_id": 83,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt0773262": {
@@ -521,49 +422,13 @@
       "source_id": 161,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt2149175": {
-      "imdb_id": "tt2149175",
-      "title": "The Americans",
-      "year": 2013,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/146/366911.jpg",
-      "source_url": "https://www.tvmaze.com/shows/157/the-americans",
-      "source_id": 157,
-      "verified_at": "2026-12-28T23:03:26.272123+00:00"
-    },
-    "tt21906238": {
-      "imdb_id": "tt21906238",
-      "title": "Rivals",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/627/1567849.jpg",
-      "source_url": "https://www.tvmaze.com/shows/64087/rivals",
-      "source_id": 64087,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt35495073": {
-      "imdb_id": "tt35495073",
-      "title": "Heated Rivalry",
-      "year": 2025,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/598/1495771.jpg",
-      "source_url": "https://www.tvmaze.com/shows/85269/heated-rivalry",
-      "source_id": 85269,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt10466872": {
-      "imdb_id": "tt10466872",
-      "title": "Dune: Prophecy",
-      "year": 2024,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/543/1358056.jpg",
-      "source_url": "https://www.tvmaze.com/shows/42846/dune-prophecy",
-      "source_id": 42846,
-      "verified_at": "2026-12-31T20:17:00.894379+00:00"
-    },
-    "tt0944947": {
-      "imdb_id": "tt0944947",
-      "title": "Game of Thrones",
-      "year": 2011,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245274.jpg",
-      "source_url": "https://www.tvmaze.com/shows/82/game-of-thrones",
-      "source_id": 82,
+    "tt4236770": {
+      "imdb_id": "tt4236770",
+      "title": "Yellowstone",
+      "year": 2018,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/545/1362616.jpg",
+      "source_url": "https://www.tvmaze.com/shows/27848/yellowstone",
+      "source_id": 27848,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
     "tt0108778": {
@@ -575,41 +440,50 @@
       "source_id": 431,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt0203259": {
-      "imdb_id": "tt0203259",
-      "title": "Law & Order: Special Victims Unit",
-      "year": 1999,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611226.jpg",
-      "source_url": "https://www.tvmaze.com/shows/103/law-order-special-victims-unit",
-      "source_id": 103,
+    "tt33270224": {
+      "imdb_id": "tt33270224",
+      "title": "Cupertino",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/645/1612978.jpg",
+      "source_url": "https://www.tvmaze.com/shows/79196/cupertino",
+      "source_id": 79196,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt0903747": {
-      "imdb_id": "tt0903747",
-      "title": "Breaking Bad",
-      "year": 2008,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
-      "source_url": "https://www.tvmaze.com/shows/169/breaking-bad",
-      "source_id": 169,
+    "tt11218290": {
+      "imdb_id": "tt11218290",
+      "title": "Sweetpea",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623818.jpg",
+      "source_url": "https://www.tvmaze.com/shows/46251/sweetpea",
+      "source_id": 46251,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt0071042": {
-      "imdb_id": "tt0071042",
-      "title": "The Rockford Files",
-      "year": 1974,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15776.jpg",
-      "source_url": "https://www.tvmaze.com/shows/832/the-rockford-files",
-      "source_id": 832,
-      "verified_at": "2026-12-30T19:56:45.740939+00:00"
-    },
-    "tt0098936": {
-      "imdb_id": "tt0098936",
-      "title": "Twin Peaks",
-      "year": 1990,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/397/992910.jpg",
-      "source_url": "https://www.tvmaze.com/shows/156/twin-peaks",
-      "source_id": 156,
+    "tt11379026": {
+      "imdb_id": "tt11379026",
+      "title": "Ghosts",
+      "year": 2021,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/590/1475093.jpg",
+      "source_url": "https://www.tvmaze.com/shows/46573/ghosts",
+      "source_id": 46573,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt31614143": {
+      "imdb_id": "tt31614143",
+      "title": "The Murder of JonBenét Ramsey",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/656/1641915.jpg",
+      "source_url": "https://www.tvmaze.com/shows/79407/the-murder-of-jonbenet-ramsey",
+      "source_id": 79407,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt14186672": {
+      "imdb_id": "tt14186672",
+      "title": "Landman",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/598/1495770.jpg",
+      "source_url": "https://www.tvmaze.com/shows/53777/landman",
+      "source_id": 53777,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
     "tt0413573": {
       "imdb_id": "tt0413573",
@@ -620,76 +494,76 @@
       "source_id": 67,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt0141842": {
-      "imdb_id": "tt0141842",
-      "title": "The Sopranos",
-      "year": 1999,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/4/11341.jpg",
-      "source_url": "https://www.tvmaze.com/shows/527/the-sopranos",
-      "source_id": 527,
+    "tt2149175": {
+      "imdb_id": "tt2149175",
+      "title": "The Americans",
+      "year": 2013,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/146/366911.jpg",
+      "source_url": "https://www.tvmaze.com/shows/157/the-americans",
+      "source_id": 157,
+      "verified_at": "2026-12-28T23:03:26.272123+00:00"
+    },
+    "tt0098936": {
+      "imdb_id": "tt0098936",
+      "title": "Twin Peaks",
+      "year": 1990,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/397/992910.jpg",
+      "source_url": "https://www.tvmaze.com/shows/156/twin-peaks",
+      "source_id": 156,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt0460681": {
-      "imdb_id": "tt0460681",
-      "title": "Supernatural",
-      "year": 2005,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/445/1114097.jpg",
-      "source_url": "https://www.tvmaze.com/shows/19/supernatural",
-      "source_id": 19,
+    "tt9288030": {
+      "imdb_id": "tt9288030",
+      "title": "Reacher",
+      "year": 2022,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/636/1591350.jpg",
+      "source_url": "https://www.tvmaze.com/shows/43031/reacher",
+      "source_id": 43031,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt33546863": {
-      "imdb_id": "tt33546863",
-      "title": "Off Campus",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/624/1562439.jpg",
-      "source_url": "https://www.tvmaze.com/shows/79932/off-campus",
-      "source_id": 79932,
+    "tt0071042": {
+      "imdb_id": "tt0071042",
+      "title": "The Rockford Files",
+      "year": 1974,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15776.jpg",
+      "source_url": "https://www.tvmaze.com/shows/832/the-rockford-files",
+      "source_id": 832,
       "verified_at": "2026-12-30T19:56:45.740939+00:00"
     },
-    "tt31842126": {
-      "imdb_id": "tt31842126",
-      "title": "The Good Daughter",
+    "tt13210838": {
+      "imdb_id": "tt13210838",
+      "title": "The Gentlemen",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603070.jpg",
+      "source_url": "https://www.tvmaze.com/shows/64992/the-gentlemen",
+      "source_id": 64992,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt27497448": {
+      "imdb_id": "tt27497448",
+      "title": "A Knight of the Seven Kingdoms",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623830.jpg",
-      "source_url": "https://www.tvmaze.com/shows/75488/the-good-daughter",
-      "source_id": 75488,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/657/1644733.jpg",
+      "source_url": "https://www.tvmaze.com/shows/53063/a-knight-of-the-seven-kingdoms",
+      "source_id": 53063,
+      "verified_at": "2026-12-27T14:03:27.796516+00:00"
     },
-    "tt0121955": {
-      "imdb_id": "tt0121955",
-      "title": "South Park",
-      "year": 1997,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/0/935.jpg",
-      "source_url": "https://www.tvmaze.com/shows/112/south-park",
-      "source_id": 112,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    "tt0203259": {
+      "imdb_id": "tt0203259",
+      "title": "Law & Order: Special Victims Unit",
+      "year": 1999,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611226.jpg",
+      "source_url": "https://www.tvmaze.com/shows/103/law-order-special-victims-unit",
+      "source_id": 103,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt52101992": {
-      "imdb_id": "tt52101992",
-      "title": "TIMBERLAKE",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/658/1646354.jpg",
-      "source_url": "https://www.tvmaze.com/shows/95928/timberlake",
-      "source_id": 95928,
-      "verified_at": "2026-12-31T07:29:03.739989+00:00"
-    },
-    "tt10166622": {
-      "imdb_id": "tt10166622",
-      "title": "The Dropout",
-      "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/395/987963.jpg",
-      "source_url": "https://www.tvmaze.com/shows/41736/the-dropout",
-      "source_id": 41736,
-      "verified_at": "2026-12-26T13:49:35.903806+00:00"
-    },
-    "tt11280740": {
-      "imdb_id": "tt11280740",
-      "title": "Severance",
-      "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg",
-      "source_url": "https://www.tvmaze.com/shows/44933/severance",
-      "source_id": 44933,
+    "tt35495073": {
+      "imdb_id": "tt35495073",
+      "title": "Heated Rivalry",
+      "year": 2025,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/598/1495771.jpg",
+      "source_url": "https://www.tvmaze.com/shows/85269/heated-rivalry",
+      "source_id": 85269,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
     "tt0386676": {
@@ -701,14 +575,68 @@
       "source_id": 526,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt9140554": {
-      "imdb_id": "tt9140554",
-      "title": "Loki",
+    "tt14452776": {
+      "imdb_id": "tt14452776",
+      "title": "The Bear",
+      "year": 2022,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/629/1574642.jpg",
+      "source_url": "https://www.tvmaze.com/shows/54198/the-bear",
+      "source_id": 54198,
+      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    },
+    "tt21906238": {
+      "imdb_id": "tt21906238",
+      "title": "Rivals",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/627/1567849.jpg",
+      "source_url": "https://www.tvmaze.com/shows/64087/rivals",
+      "source_id": 64087,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt13406094": {
+      "imdb_id": "tt13406094",
+      "title": "The White Lotus",
       "year": 2021,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/478/1195717.jpg",
-      "source_url": "https://www.tvmaze.com/shows/41007/loki",
-      "source_id": 41007,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/557/1393876.jpg",
+      "source_url": "https://www.tvmaze.com/shows/51394/the-white-lotus",
+      "source_id": 51394,
+      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    },
+    "tt11280740": {
+      "imdb_id": "tt11280740",
+      "title": "Severance",
+      "year": 2022,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg",
+      "source_url": "https://www.tvmaze.com/shows/44933/severance",
+      "source_id": 44933,
       "verified_at": "2026-12-31T20:17:00.894379+00:00"
+    },
+    "tt0903747": {
+      "imdb_id": "tt0903747",
+      "title": "Breaking Bad",
+      "year": 2008,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
+      "source_url": "https://www.tvmaze.com/shows/169/breaking-bad",
+      "source_id": 169,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt0141842": {
+      "imdb_id": "tt0141842",
+      "title": "The Sopranos",
+      "year": 1999,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/4/11341.jpg",
+      "source_url": "https://www.tvmaze.com/shows/527/the-sopranos",
+      "source_id": 527,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt0306414": {
+      "imdb_id": "tt0306414",
+      "title": "The Wire",
+      "year": 2002,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/504/1260189.jpg",
+      "source_url": "https://www.tvmaze.com/shows/179/the-wire",
+      "source_id": 179,
+      "verified_at": "2026-12-29T20:30:31.286504+00:00"
     },
     "tt14379784": {
       "imdb_id": "tt14379784",
@@ -719,6 +647,15 @@
       "source_id": 53882,
       "verified_at": "2026-12-28T23:03:26.272123+00:00"
     },
+    "tt0096697": {
+      "imdb_id": "tt0096697",
+      "title": "The Simpsons",
+      "year": 1989,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/637/1594614.jpg",
+      "source_url": "https://www.tvmaze.com/shows/83/the-simpsons",
+      "source_id": 83,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
     "tt2802850": {
       "imdb_id": "tt2802850",
       "title": "Fargo",
@@ -728,58 +665,67 @@
       "source_id": 32,
       "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt0364845": {
-      "imdb_id": "tt0364845",
-      "title": "NCIS",
-      "year": 2003,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611234.jpg",
-      "source_url": "https://www.tvmaze.com/shows/60/ncis",
-      "source_id": 60,
-      "verified_at": "2026-12-30T19:56:45.740939+00:00"
+    "tt0944947": {
+      "imdb_id": "tt0944947",
+      "title": "Game of Thrones",
+      "year": 2011,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245274.jpg",
+      "source_url": "https://www.tvmaze.com/shows/82/game-of-thrones",
+      "source_id": 82,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
     },
-    "tt22202452": {
-      "imdb_id": "tt22202452",
-      "title": "Pluribus",
-      "year": 2025,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/592/1481086.jpg",
-      "source_url": "https://www.tvmaze.com/shows/86175/pluribus",
-      "source_id": 86175,
-      "verified_at": "2026-12-30T19:56:45.740939+00:00"
+    "tt10466872": {
+      "imdb_id": "tt10466872",
+      "title": "Dune: Prophecy",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/543/1358056.jpg",
+      "source_url": "https://www.tvmaze.com/shows/42846/dune-prophecy",
+      "source_id": 42846,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
     },
-    "tt21952924": {
-      "imdb_id": "tt21952924",
-      "title": "Phony",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1617071.jpg",
-      "source_url": "https://www.tvmaze.com/shows/63873/phony",
-      "source_id": 63873,
-      "verified_at": "2026-12-26T13:49:35.903806+00:00"
-    },
-    "tt11198330": {
-      "imdb_id": "tt11198330",
-      "title": "House of the Dragon",
-      "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/627/1568449.jpg",
-      "source_url": "https://www.tvmaze.com/shows/44778/house-of-the-dragon",
-      "source_id": 44778,
-      "verified_at": "2026-12-29T20:30:31.286504+00:00"
-    },
-    "tt43630561": {
-      "imdb_id": "tt43630561",
-      "title": "The Day",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631199.jpg",
-      "source_url": "https://www.tvmaze.com/shows/91281/the-day",
-      "source_id": 91281,
+    "tt14218830": {
+      "imdb_id": "tt14218830",
+      "title": "Abbott Elementary",
+      "year": 2021,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611887.jpg",
+      "source_url": "https://www.tvmaze.com/shows/55350/abbott-elementary",
+      "source_id": 55350,
       "verified_at": "2027-01-01T20:34:54.228782+00:00"
     },
-    "tt0052520": {
-      "imdb_id": "tt0052520",
-      "title": "The Twilight Zone",
-      "year": 1959,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/398/996733.jpg",
-      "source_url": "https://www.tvmaze.com/shows/787/the-twilight-zone",
-      "source_id": 787,
+    "tt31842126": {
+      "imdb_id": "tt31842126",
+      "title": "The Good Daughter",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623830.jpg",
+      "source_url": "https://www.tvmaze.com/shows/75488/the-good-daughter",
+      "source_id": 75488,
+      "verified_at": "2026-12-31T07:29:03.739989+00:00"
+    },
+    "tt9140554": {
+      "imdb_id": "tt9140554",
+      "title": "Loki",
+      "year": 2021,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/478/1195717.jpg",
+      "source_url": "https://www.tvmaze.com/shows/41007/loki",
+      "source_id": 41007,
+      "verified_at": "2026-12-31T20:17:00.894379+00:00"
+    },
+    "tt38128417": {
+      "imdb_id": "tt38128417",
+      "title": "A Tale of Two Cities",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/640/1600622.jpg",
+      "source_url": "https://www.tvmaze.com/shows/87187/a-tale-of-two-cities",
+      "source_id": 87187,
+      "verified_at": "2026-12-28T23:03:26.272123+00:00"
+    },
+    "tt36885662": {
+      "imdb_id": "tt36885662",
+      "title": "Best Medicine",
+      "year": 2026,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/639/1597644.jpg",
+      "source_url": "https://www.tvmaze.com/shows/84556/best-medicine",
+      "source_id": 84556,
       "verified_at": "2027-01-01T20:34:54.228782+00:00"
     },
     "tt0898266": {
@@ -791,60 +737,132 @@
       "source_id": 66,
       "verified_at": "2027-01-01T20:34:54.228782+00:00"
     },
-    "tt14218830": {
-      "imdb_id": "tt14218830",
-      "title": "Abbott Elementary",
-      "year": 2021,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611887.jpg",
-      "source_url": "https://www.tvmaze.com/shows/55350/abbott-elementary",
-      "source_id": 55350,
-      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    "tt22202452": {
+      "imdb_id": "tt22202452",
+      "title": "Pluribus",
+      "year": 2025,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/592/1481086.jpg",
+      "source_url": "https://www.tvmaze.com/shows/86175/pluribus",
+      "source_id": 86175,
+      "verified_at": "2026-12-30T19:56:45.740939+00:00"
     },
-    "tt35685457": {
-      "imdb_id": "tt35685457",
-      "title": "Tantara",
-      "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1622955.jpg",
-      "source_url": "https://www.tvmaze.com/shows/89632/tantara",
-      "source_id": 89632,
-      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    "tt30495117": {
+      "imdb_id": "tt30495117",
+      "title": "The Twin",
+      "year": 2027,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/656/1641886.jpg",
+      "source_url": "https://www.tvmaze.com/shows/75360/the-twin",
+      "source_id": 75360,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
     },
-    "tt14452776": {
-      "imdb_id": "tt14452776",
-      "title": "The Bear",
+    "tt27846061": {
+      "imdb_id": "tt27846061",
+      "title": "Ludwig",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/637/1594123.jpg",
+      "source_url": "https://www.tvmaze.com/shows/68919/ludwig",
+      "source_id": 68919,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt9340526": {
+      "imdb_id": "tt9340526",
+      "title": "P-Valley",
+      "year": 2020,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1621545.jpg",
+      "source_url": "https://www.tvmaze.com/shows/19678/p-valley",
+      "source_id": 19678,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt10166622": {
+      "imdb_id": "tt10166622",
+      "title": "The Dropout",
       "year": 2022,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/629/1574642.jpg",
-      "source_url": "https://www.tvmaze.com/shows/54198/the-bear",
-      "source_id": 54198,
-      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/395/987963.jpg",
+      "source_url": "https://www.tvmaze.com/shows/41736/the-dropout",
+      "source_id": 41736,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
     },
-    "tt13406094": {
-      "imdb_id": "tt13406094",
-      "title": "The White Lotus",
-      "year": 2021,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/557/1393876.jpg",
-      "source_url": "https://www.tvmaze.com/shows/51394/the-white-lotus",
-      "source_id": 51394,
-      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    "tt13622776": {
+      "imdb_id": "tt13622776",
+      "title": "Ahsoka",
+      "year": 2023,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/636/1592346.jpg",
+      "source_url": "https://www.tvmaze.com/shows/52343/ahsoka",
+      "source_id": 52343,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
     },
-    "tt8772296": {
-      "imdb_id": "tt8772296",
-      "title": "Euphoria",
-      "year": 2019,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/621/1552657.jpg",
-      "source_url": "https://www.tvmaze.com/shows/28826/euphoria",
-      "source_id": 28826,
-      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+    "tt0106179": {
+      "imdb_id": "tt0106179",
+      "title": "The X-Files",
+      "year": 1993,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253511.jpg",
+      "source_url": "https://www.tvmaze.com/shows/430/the-x-files",
+      "source_id": 430,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
     },
-    "tt36885662": {
-      "imdb_id": "tt36885662",
-      "title": "Best Medicine",
+    "tt0804503": {
+      "imdb_id": "tt0804503",
+      "title": "Mad Men",
+      "year": 2007,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/2/5589.jpg",
+      "source_url": "https://www.tvmaze.com/shows/385/mad-men",
+      "source_id": 385,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt3526078": {
+      "imdb_id": "tt3526078",
+      "title": "Schitt's Creek",
+      "year": 2015,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/279/697623.jpg",
+      "source_url": "https://www.tvmaze.com/shows/1775/schitts-creek",
+      "source_id": 1775,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt4934214": {
+      "imdb_id": "tt4934214",
+      "title": "Taskmaster",
+      "year": 2015,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/639/1599040.jpg",
+      "source_url": "https://www.tvmaze.com/shows/2955/taskmaster",
+      "source_id": 2955,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt24053860": {
+      "imdb_id": "tt24053860",
+      "title": "The Day of the Jackal",
+      "year": 2024,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/541/1352923.jpg",
+      "source_url": "https://www.tvmaze.com/shows/64977/the-day-of-the-jackal",
+      "source_id": 64977,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt2303687": {
+      "imdb_id": "tt2303687",
+      "title": "Line of Duty",
+      "year": 2012,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/199/499692.jpg",
+      "source_url": "https://www.tvmaze.com/shows/353/line-of-duty",
+      "source_id": 353,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt26545992": {
+      "imdb_id": "tt26545992",
+      "title": "Lanterns",
       "year": 2026,
-      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/639/1597644.jpg",
-      "source_url": "https://www.tvmaze.com/shows/84556/best-medicine",
-      "source_id": 84556,
-      "verified_at": "2027-01-01T20:34:54.228782+00:00"
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/637/1592971.jpg",
+      "source_url": "https://www.tvmaze.com/shows/44776/lanterns",
+      "source_id": 44776,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
+    },
+    "tt15557874": {
+      "imdb_id": "tt15557874",
+      "title": "The Traitors",
+      "year": 2023,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/643/1607830.jpg",
+      "source_url": "https://www.tvmaze.com/shows/58177/the-traitors",
+      "source_id": 58177,
+      "verified_at": "2027-01-02T18:46:20.664607+00:00"
     }
   },
-  "updated_at": "2027-01-01T20:34:54.228782+00:00"
+  "updated_at": "2027-01-02T18:46:20.664607+00:00"
 }
